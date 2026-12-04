@@ -9,7 +9,7 @@
 | Schritt | Was | Aufträge | Läufe (grob) |
 |---|---|---|---|
 | **G0** ✓ | **Grundlagen umgebaut:** Auto zuerst, drei Stufen, Wissens-Blöcke, neue Crew (Skipperin Smilla, Legende Hinnerk), wenige Running Gags, Rahmen „Boot gewonnen“, Kajüte als Schnitt, Deck startet „Leinen los“, Auftragsliste | A1–A59 | 1 (dieser Lauf) |
-| **G1** | **Grafik-Tests in der App**, in dieser Reihenfolge: 2D, das räumlich wirkt (FK22) · Boot und Wellen im Stil der Figuren (FK24) · Startbild mit fahrendem Boot (A33) · Figuren laufen frei, Smilla löst Hinnerk am Steuer ab (FK23, A13) · Kajüte als Schnitt mit neuer Ordnung (FK25) · Leiste ohne „Frei üben“ · Messung der Vertonung mit einer kurzen Szene (A43) | A7, A13–A15, A24b, A25b, A33, A43, A53, A57 | 2–3 |
+| **G1** ◐ | **Grafik-Tests in der App** (v5.88 gebaut, wartet auf das Urteil des Nutzers; offen: Leiste ohne „Frei üben“, Messung der Vertonung), in dieser Reihenfolge: 2D, das räumlich wirkt (FK22) · Boot und Wellen im Stil der Figuren (FK24) · Startbild mit fahrendem Boot (A33) · Figuren laufen frei, Smilla löst Hinnerk am Steuer ab (FK23, A13) · Kajüte als Schnitt mit neuer Ordnung (FK25) · Leiste ohne „Frei üben“ · Messung der Vertonung mit einer kurzen Szene (A43) | A7, A13–A15, A24b, A25b, A33, A43, A53, A57 | 2–3 |
 | **G2** | **Reiseplan neu** mit Wissens-Bausteinen je Thema, Hörtagen von 20–30 Minuten, chronologisch ab dem Anmelden des Boots, Harms ab Tag 2, Strecke von Ort zu Ort; Mechanismus fürs Wiederholen über die Reise | A38, A60, A61, A70 | 2–3 |
 | **G3** | **Tag 1 neu** mit der neuen Crew und den neuen Regeln, dann Hörtest des Nutzers in der Stufe „Nur hören“ | A62, A63 | 1–2 |
 | **G4** | **Serie:** die übrigen Reisetage (F3 unten), je Hörtag ein Block mit Lektorat | A64 | 6–10 |

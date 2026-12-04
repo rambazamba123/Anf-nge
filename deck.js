@@ -155,6 +155,8 @@
     const vonHand = !!deck.neu;
     if (S.deckTitel == null || deck.neu) { S.deckTitel = ((S.deckTitel || 0) + 1 + Math.floor(Math.random() * (TITEL.length - 1))) % TITEL.length; save(); }
     deck.neu = false;
+    /* v5.88 (Grafik-Tests, A33): neues Startbild „Leinen los“ vor dem Deck, nur wenn in den Grafik-Tests eingeschaltet (S.cfg.startNeu, Standard aus); einmal je App-Start, „Deck wie bisher“ führt zurück */
+    if (S.cfg && S.cfg.startNeu && !window.__startbildGezeigt) { window.__startbildGezeigt = true; return nachladen('grafiktest.js').then(() => GRAFIKTEST.startbild(() => setTab('deck'))).catch(() => setTab('deck')); }
     if (bordGeht()) return deckNeu(wer, vonHand);
     /* Die Szene bekommt das Format ihres Kastens: nichts wird seitlich abgeschnitten (sonst fehlt auf schmalen Handys der Motor), oben und unten gibt es mehr Himmel und Meer */
     const szeneFuer = h => { const hz = h * .55, hot = `<rect class="dhot" data-go="kajuete" x="36" y="${(hz - 20).toFixed(1)}" width="28" height="15" rx="3"/><rect class="dhot" data-go="motor" x="83" y="${(hz - 13).toFixed(1)}" width="10" height="20" rx="3"/>`; return Z().szene({h, stim: st, fig, hot}); };
@@ -183,7 +185,8 @@
     const t = weiterTeile();
     app.innerHTML = `<div class="ddeck bdeck"><div class="dszene bbuehne"></div>
       <div class="bunten"><div class="bpaar"><button class="dempf bkarte" id="dempf">${kopf(wer, 40)}<span><small>${wer === 'hinnerk' ? 'Hinnerk' : 'Smilla'}</small><b>${TITEL[S.deckTitel]}</b></span></button>${t.weiter}</div>${t.abend}${rennenNeu()}</div>
-      <button class="gear dgear" id="gear" aria-label="Einstellungen">${ic('zahn', '')}</button><button class="dgear dwerft" id="dwerft" aria-label="Werft: Boot und Crew">⚓</button></div>`;
+      <button class="gear dgear" id="gear" aria-label="Einstellungen">${ic('zahn', '')}</button><button class="dgear dwerft" id="dwerft" aria-label="Werft: Boot und Crew">⚓</button><button class="dgear dtest" id="dtest" aria-label="Grafik-Tests">🧪</button></div>`;
+    $('#dtest').onclick = () => { AUD.click(); BORD.stumm(); nachladen('grafiktest.js').then(() => GRAFIKTEST.seite(null, () => setTab('deck'))).catch(() => toast('Die Grafik-Tests ließen sich nicht laden.')); };
     $('#dempf').onclick = () => { AUD.unlock(); AUD.click(); BORD.stumm(); happen(); };
     const dw = $('#dweiter'); if (dw) dw.onclick = () => { AUD.unlock(); AUD.click(); BORD.stumm(); if (dw.dataset.alle) return hoerreiseWahl(); hoerreiseOeffnen(dw.dataset.id); };
     const da = $('#dabend'); if (da) da.onclick = () => { AUD.unlock(); AUD.click(); BORD.stumm(); naviFolgeOeffnen('nf1'); };

@@ -217,7 +217,12 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Überblick Fassung 2** (`docs/ueberblick/regelwerk-ueberblick.pdf`, 43 Seiten): geänderte Punkte markiert, Teil N mit Nr. 578–609, zwölf Fragen F1–F12 an den Nutzer.
   - **Moin-Hörprobe** in der Werkstatt (`moin.js`, zehn Ketten, 25 neue Clips mit Eleven v4, 608 Zeichen).
 
+- [x] v5.88 (04.12.2026) **Grafik-Tests zuerst** (A79: „Die Dinge, die ich testen soll, bevorzugt machen. Besonders bei der Grafik Mühe geben. Aber auch die Möglichkeit zurückzugehen.“):
+  - **Raum-Bühne** `raum.js` (FK22): die Welt schräg von oben, Boote, Steg und Häuser als Körper mit Licht und Schatten, Wasser mit Flecken, Dünung, Kiel- und Bugwelle; Hafen Kuttershaven (Frieda fährt rückwärts aus der Box und eine Runde) und offene See; Zeichenweise Feder laviert oder weich (FK24); regelt sich auf langsamen Handys selbst herunter.
+  - **Testseite** `grafiktest.js` (Werkstatt „🧪 Grafik-Tests“ und 🧪 an Deck), vier Reiter mit **Vorher/Nachher**: Räumlich · Startbild „Leinen los“ (fahrendes Boot, Motor, Tipp aufs Boot → Stufe wählen → nächste Folge; Schalter „Als Startbild der App“, „Deck wie bisher“) · Crew läuft (Smilla ans Steuer, Hinnerk nach vorn oder in die Kajüte, Mann über Bord mit Rettungsring, Fender; schräg und von der Seite) · Kajüte als Schnitt (Bug mit SKS-Ecke grau, Spiele, Lern-Mitte mit echten Funktionen, Funk und Pyro grau mit „Quak“, Motor im Heck).
+
 ### Jetzt dran
+- **Nach v5.88:** Urteil des Nutzers zu den vier Grafik-Tests (was bleibt, was anders), dann in Filmfolgen und App übernehmen; offen aus G1: Leiste ohne „Frei üben“ (A25b), Messung der Vertonung (A43).
 - **Nach v5.87:** Antworten auf F1–F12 (Überblick Fassung 2) und die Moin-Wahl abwarten; dann **G1 Grafik-Tests** (`docs/fahrplan.md`, Aufträge A57, A7, A33, A13/A14, A15, A43 in `docs/auftraege.md`). Alles Offene steht in `docs/auftraege.md`; die Einträge unten sind älter und teils überholt.
 - **Überblick zum Drucken (04.12.2026):** `docs/ueberblick/regelwerk-ueberblick.pdf` (A4, 577 nummerierte Punkte aus allen Regel-Dateien; dieselben Nummern in der `.md`). Der Nutzer liest es und meldet Änderungen mit Nummer („Nr. 245 …“); Claude ordnet sie über die `.md` zu und trägt sie an der Quelle ein.
 - **Rückmeldung 04.12.2026 (RM1–RM11) in `docs/plan-lauf8.md` §0:** G1 entschieden (Grafik zuerst), RM3–RM9 erledigt in v5.86. Vor neuen Folgen das Grafik-Tor prüfen (`docs/fehler-katalog.md` Teil E).
