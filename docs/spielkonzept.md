@@ -14,6 +14,44 @@ Fassung 1 vom 10.11.2026, **Entwurf zur Freigabe** (R16). Fassung 1.1 vom 10.11.
 - **SK…** = Vorschlag von Claude oder offene Frage. Gilt erst nach Antwort.
 - Was erst ganz am Ende geklärt wird (Recht, Lizenzen, Freischaltung, Vertrieb), steht in `docs/am-ende-klaeren.md`.
 
+## 00. Umbau vom 04.12.2026 (E38, gilt vor allem Folgenden)
+> Wortlaut: `docs/rueckmeldungen/2026-12-04.md`, Anweisungen mit Stand: `docs/auftraege.md`, Gesamtbild: `VISION.md` §0.
+
+**00.1 Drei Orte, neu verteilt.**
+- **Deck = Start der Reise.** Der Startbildschirm zeigt das fahrende Boot (die Wellen ziehen schnell vorbei, ganz leises Motorgeräusch). Antippen des Boots startet die Hörreise **„Leinen los“** (SK17 entschieden). Beim Start wählt man die Stufe (00.3).
+- **Kajüte = Schnitt durchs Boot.** Unten der Kajütboden, etwa auf Kniehöhe angeschnitten; steht Hinnerk, ist über ihm nicht mehr viel Platz; darüber das Deck mit allem, was dort passiert. Beim Wischen nach links und rechts sieht man den Schnitt durchs ganze Boot, die Kajüte wird kleiner und hat weniger Einzelheiten.
+- **Leiste unten:** ohne „Frei üben“ (bisher „Deck · Kajüte · Frei üben“, O90). Vorschlag von Claude: **Deck · Kajüte**, dazu ⚙️ oben. Frei geübt wird in der Bibliothek der Kajüte.
+
+**00.2 Ordnung in der Kajüte, von links nach rechts** (ersetzt SK9 und die Regel „Minispiele raus aus der Kajüte“ vom 10.11.2026):
+| Abschnitt | Was dort ist | antippen |
+|---|---|---|
+| Vorschiff, ganz links | **SKS-Ecke** | ausgegraut, solange der SKS nicht gewählt ist |
+| links | Minispiele und Easter-Eggs | Spaß |
+| **Mitte** | **Lernen:** Knotenbrett (Knotenkunde), Seekarte und Kartentisch (Navigation), **Bibliothek = Frei üben** (Lernkartei, Zeichen und Begriffe), Telefon (Harms, Probeprüfung), Logbuch (Meine Prüfungen), Manöverbrett (Manöver) | die Lernfunktionen |
+| rechts | Minispiele und Easter-Eggs | Spaß |
+| Funk- und Pyro-Ecke | Funkgerät (SRC/UBI), Signalmittel (FKN) | ausgegraut; antippen macht nur einen einzigen monotonen Ton („Quak“), bis die Kataloge da sind |
+| Heck, ganz rechts | **Motor** | Motorkunde |
+
+**00.3 Drei Stufen der Hörreise** (ersetzen die zwei Modi „Vor Anker“ und „In Fahrt“ aus §4.0, SK18):
+1. **Nur hören** (Standard): fürs Auto. Die Geschichte läuft flüssig durch, kurze Denkpausen, keine Antwort nötig, kein Hinsehen nötig.
+2. **Mitreden:** Antworten per Zuruf (Freisprechen); die Folge wartet auf die Antwort.
+3. **Mit Set:** Karte, Knotenbrett und alles aus der Box liegt bereit; die Crew sagt, was du mit den Händen machst, und wartet.
+Gewählt wird beim Start der Geschichte, umschalten geht jederzeit. Die Arbeitsnamen entscheidet Claude, der Nutzer kann sie ändern.
+
+**00.4 Box:** nichts zusätzlich hinein. Kein Kursdreieck, kein Zirkel (SK3 nein), keine Kästchen zum Ausmalen auf der Karte (SK6 nein). Gezeichnet wird auf der Karte trotzdem: beim Navigieren.
+
+**00.5 Ausbau des Boots** (SK12 neu): zwei Gegenstände unterwegs, die Kanone relativ am Ende der Reise. Vorschlag von Claude für die zwei: die **Glocke** (wenn Schallsignale dran sind) und der **Grill** (erster Abend vor Anker). Dazu kommt ein Upgrade aus dem Spiel nach dem Rummel (00.6).
+
+**00.6 Folge 0 und erster Start (Gedanken, wird später geschrieben; Folge 0 entfällt nicht mehr)**
+- **Wie man ankommt:** Man bekommt die Box geschenkt oder bestellt sie. Beim Öffnen liegt obenauf ein QR-Code mit dem Hinweis, ihn gleich zu scannen (vielleicht auch erste Dinge zum Herausnehmen). Man lädt die App und startet sie zum ersten Mal, vielleicht gerade in der Bahn. Daraus folgt: Der erste Start muss **ohne Box auf dem Tisch** und **leise oder mit Kopfhörer** funktionieren.
+- **Der erste Start:** Man gibt seinen Namen ein. Die Begrüßung ist viel gemütlicher als heute.
+- **Rummel:** Man taucht gleich in ein Minispiel ein: Dosenwerfen. Mit den Punkten gewinnt man einen Rumpf; hinten stehen drei oder vier Bootstypen als Preise (austauschbar gezeichnet, Baukasten `docs/baukasten.md`).
+- **Vielleicht ein zweites Spiel** um ein Upgrade fürs Boot, ein Feature.
+- **Dann trifft man auf Harms,** den Prüfer.
+- **Kennenlernen der Crew:** als Einblende, eine Szene in der Kneipe oder Ähnliches. Ab Folge 1 kennt man die Crew schon ein bisschen (so ist es heute schon geschrieben).
+- **Offen (A66):** Wie passt „Die Frieda war früher Hinnerks Boot“ zu „Du gewinnst das Boot“? Vorschlag von Claude: Auf dem Rummel wird Hinnerks altes Boot verlost; der Rumpf, den man wählt, bestimmt nur, wie es aussieht. Oder einfacher: Man gewinnt irgendein Boot, und Hinnerk tauft jedes Boot, auf dem er fährt, „Frieda“ (passt zum Running Gag mit dem Namen). Entschieden wird mit Folge 0.
+- **Nach dem Rummel:** Kennenlernen mit Knöpfen (Schein, Termine, Minuten, Stufe der Hörreise) wie bisher, nur kürzer; Rundgang etwa 30 Sekunden, am Ende wählt man, was einzeln erklärt werden soll.
+
 ## 0. Rückmeldung vom 11.11.2026 (Leitfaden Fassung 1) und Stand
 Artifact „Skipper Leitfaden“, Fassung 2, mit Nummern LF24–LF44. ✓ = in der App gebaut, ◇ = im Entwurf gezeigt, wartet auf deine Freigabe, ! = geht nicht wie gewünscht (Begründung dabei).
 
@@ -145,7 +183,7 @@ Du kaufst eine kleine Box. Ihre Verpackung ist ein Stück Pier mit Klampe, Polle
 ### 4.1 Kajüte: Lernen (das Herzstück)
 - **✓** Die Hörreise findet in der Kajüte statt. Wer sie durchspielt, lernt alles in sinnvoller Reihenfolge.
 - **✓** In der Kajüte gibt es außerdem einen Knopf für die **Übung der Praxis**; er öffnet das 3D-Fenster (Manöver und Fahraufgaben), das wir verbessern.
-- **✓** Die **Minispiele verschwinden aus der Kajüte.** Dort konzentriert man sich aufs Lernen.
+- ~~**✓** Die **Minispiele verschwinden aus der Kajüte.**~~ Aufgehoben am 04.12.2026: Minispiele und Easter-Eggs liegen links und rechts der Lern-Mitte (§00.2).
 - **SK9 Fünf Dinge in der Kajüte, jedes ein Gegenstand:**
   | Gegenstand | Funktion | wer führt |
   |---|---|---|
@@ -201,17 +239,17 @@ Jede Folge der Hörreise ist eine Station auf der Reisekarte. Für die Skripte g
 ## 9. Offene Fragen (bitte mit Nummer beantworten)
 - **SK1** ✓ Pier-Plan mit festen Plätzen; die Leinenpunkte am Modell passen genau dazu. Offen: der drehbare Wind- und Strompfeil.
 - **SK2** ✓ Tütchen: nummerierte Papiertütchen in der Box, darin Tau, Ring, Klampe und so weiter; aufmachen, wenn die Crew es sagt.
-- **SK3** Kursdreieck und Zirkel in die Box?
-- **SK5** ✓ Kurs selbst zeichnen, selbst navigieren. **SK6** Kästchen zum Ausmalen: mit auf die neue Karte (§3a)?
+- **SK3** ✓ Nein (Nutzer, 04.12.2026): nichts zusätzlich in die Box.
+- **SK5** ✓ Kurs selbst zeichnen, selbst navigieren. **SK6** ✓ Nein (04.12.2026): keine Kästchen; gezeichnet wird beim Navigieren.
 - **SK7** ✓ geändert: Seekarte 7 bleibt Übung, die Reise bekommt eine kleine Piratenkarte vom Nutzer (§3a).
 - **SK8** ✓ Die Orte der Geschichte liegen auf der Reisekarte (jetzt auf der neuen kleinen Karte).
-- **SK9** Fünf Gegenstände in der Kajüte wie in der Tabelle?
+- **SK9** ✓ ersetzt durch die neue Ordnung in §00.2 (04.12.2026).
 - **SK11** Häfen an Deck erst frei, wenn die Reise sie erreicht hat?
-- **SK12/SK13** Ausbau als Belohnung fürs Lernen, Minispiele als Fundstücke?
+- **SK12/SK13** Ausbau: zwei Gegenstände unterwegs, Kanone gegen Ende (§00.5). Minispiele liegen jetzt links und rechts in der Kajüte (§00.2); ob sie dort als Fundstücke erscheinen, entscheidet Claude beim Bau.
 - **SK14** ✓ alle Punkte; Törn und alter Probetag fallen weg.
 - **SK15** Die Regeln aus §5 als feste Regeln für die Folgen (HR47 ff.)?
-- **SK18** ✓ Modi Vor Anker und In Fahrt, umschaltbar in der Folge (§4.0); Namen noch bestätigen.
-- **SK17 Name der Hörreise.** Vorschläge: „Frieda funkt“, „Sieben Tage Frieda“, „Leinen los“, „Kurs Harmsoog“, „Logbuch der Frieda“, „Kajütenfunk“ (der alte Name). Meine Wahl: „Frieda funkt“, kurz, nach Hören klingend, mit dem Boot im Namen. Vor der Veröffentlichung Markenrecherche (`docs/am-ende-klaeren.md`).
+- **SK18** ✓ ersetzt durch drei Stufen (§00.3, 04.12.2026).
+- **SK17** ✓ **„Leinen los“** (Nutzer, 04.12.2026). Bisherige Vorschläge: Vorschläge: „Frieda funkt“, „Sieben Tage Frieda“, „Leinen los“, „Kurs Harmsoog“, „Logbuch der Frieda“, „Kajütenfunk“ (der alte Name). Meine Wahl: „Frieda funkt“, kurz, nach Hören klingend, mit dem Boot im Namen. Vor der Veröffentlichung Markenrecherche (`docs/am-ende-klaeren.md`).
 
 ## 10. Reihenfolge (Vorschlag)
 | Schritt | Was |

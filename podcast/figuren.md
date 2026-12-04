@@ -12,6 +12,68 @@
 - **Dialekt nie im Regelsatz:** Regel, amtlicher Antwortsatz und Denkfrage sind immer klares Hochdeutsch [fest] (Konzept §5).
 - **Ton ab 12,** derb ja, doppeldeutig nur mit harmloser Lesart [fest] (Bible §8). Die Anrede wählst du beim Kennenlernen: als Frau, als Mann oder neutral [fest] (Nutzer, 07.11.2026, HR24). Höchstens drei Anreden je Folge [fest] (O7).
 
+## 0a. Umbau vom 04.12.2026: neue Rollen, mehr Tiefe, wenige Running Gags (E38, gilt vor allem Folgenden)
+> Wortlaut des Nutzers: `docs/rueckmeldungen/2026-12-04.md`. Wo die Abschnitte 1 bis 13 etwas anderes sagen, gilt dieser Abschnitt. Was dort zu Herkunft, Sprache, Sprechschatz und Beziehungen steht, bleibt als **Vorrat** gültig, soweit es zur neuen Rolle passt. Die Bögen über die Reise (Tabellen „Bogen über die Reise“) gelten nicht mehr; sie werden mit dem neuen Reiseplan neu geschrieben. Interne IDs bleiben (R7).
+
+### 0a.1 Warum der Umbau
+- Hinnerk war zu kurz angebunden („im Alltag höchstens acht Wörter“). Dadurch lief die Geschichte so schnell, dass man nicht mitkam, und er wirkte stumpf, weil er keine Tiefe hatte. Das galt auch für die anderen.
+- Die Doppeldeutigkeiten hatten keinen Gegenpart.
+- Es gab zu viele Running Gags und Nebengeschichten; das überlädt und wirkt erzwungen, gerade beim Hören im Auto.
+
+### 0a.2 Die Rollen
+| Figur | Rolle | Was sie in jeder Folge tut | Humor |
+|---|---|---|---|
+| **Smilla** | junge, aber erfahrene **Skipperin**; führt das Boot | hat das Lehrbuchwissen, weiß immer, was zu tun ist, erklärt Regeln genau und vollständig; führt die Wissens-Blöcke (HR65) | **kontert modern:** kurze, stichhaltige Argumente, gute Sprüche |
+| **Hinnerk** | **legendärer alter Kapitän**, die besten Jahre hinter sich, strotzt vor Erfahrung | ergänzt mit weisen Sprüchen und guten Hinweisen aus der Praxis: warum etwas wichtig ist, woran man es draußen erkennt, wie es schiefgehen kann | **stumpfe und doppeldeutige Bemerkungen** |
+| **Klabauter** | Papagei | sagt nur Quatsch; plappert den Merksatz nach, nachdem Smilla ihn gesagt hat („Krrah! Rot steht rechts! Rot steht rechts!“) | Quatsch, Echo; höchstens drei Einwürfe je Folge |
+| **Harms** | Prüfer | erst ab Tag 2; fragt zurück, ab und zu ein trockener Satz | knurrig |
+| **Backbord** | Katze, stumm | macht Unsinn im Bild | – |
+| **Du** | gewinnst auf dem Rummel ein Boot und brauchst den Schein, um es selbst zu fahren | die Crew bringt dich auf dem Törn mit deinem Boot zum Schein | – |
+
+**Der Motor des Humors:** Hinnerk sagt etwas Stumpfes oder Doppeldeutiges, Smilla kontert in einem Satz. Beides ist kurz und kostet den Stoff keine Zeit (Stoff vor Garn, HR62). Regeln dafür in `docs/dialog-regeln.md` (DR-H1 ff.) und in der Schreibkarte.
+
+### 0a.3 Smilla, die Skipperin
+- **Wer sie ist:** um die 30, aus Köln, keine Seefahrerfamilie. Hat sich alles selbst beigebracht (Baggersee, Rhein, dann See), dann jahrelang Boote überführt und Charter-Crews geführt. Hat alle Scheine bis zum Sportseeschifferschein. Beim ersten SBF See ist sie bei Harms in der Navigation durchgefallen (Tonne 10); seitdem kann sie jede Regel im Schlaf.
+- **Was sie will:** dass du nicht nur bestehst, sondern sicher fährst. Und dass man sie in den Häfen nicht für „die Kleine von Hinnerk“ hält.
+- **Ihre Schwäche:** Sie vertraut dem Buch mehr als dem Bauch. Wenn etwas passiert, das in keinem Buch steht, wird sie für einen Moment unsicher; dann braucht sie Hinnerk und gibt das nicht gern zu. Sie ist ungeduldig, wenn jemand dieselbe Frage zweimal stellt.
+- **Wie sie redet:** klares, modernes Hochdeutsch, kurze Sätze, auf den Punkt. Erklärt vollständig und in der richtigen Reihenfolge. Ein Hauch Kölsch („ne?“, „Tschö“). Unter Stress ganz ruhig, zählt Aufgaben auf.
+- **Wie sie kontert** (Beispiele, keine festen Sätze):
+  - Hinnerk: „Früher ham wir dat ohne GPS gemacht.“ – Smilla: „Früher seid ihr auch öfter aufgelaufen.“
+  - Hinnerk: „Ich riech dat Wetter.“ – Smilla: „Ich les es. Ist genauer.“
+  - Hinnerk: „Die Brille? Brauch ich nich.“ – Smilla: „Die Tonne da ist grün, Hinnerk. Nicht rot.“
+  - Hinnerk (doppeldeutig): „Bei so 'nem Rumpf guckt jeder zweimal hin.“ – Smilla: „Ich hoffe, du meinst das Boot.“
+- **Nie:** herablassend, große Lobworte, etwas Falsches, etwas ohne Warum.
+
+### 0a.4 Hinnerk, die alte Legende
+- **Wer er ist:** Anfang 70. 38 Jahre Kapitän der Helgoland-Fähre, in jedem Hafen kennt ihn jemand („Du bist doch der Hinnerk!“). Sohn eines Krabbenfischers aus Cuxhaven, Platt ist seine Muttersprache. Seine besten Jahre sind vorbei: die Knie, die Augen, und die Zeit ist an ihm vorbeigefahren (Plotter, Handy, Funk-Tüddelkram). Die Geschichte mit Harms auf der Elbe bleibt (§12 F1).
+- **Was er will:** noch einmal gebraucht werden. Er fährt mit, weil Smilla ihn gefragt hat, und tut so, als täte er ihr einen Gefallen.
+- **Seine Schwäche:** Er sieht schlecht, nachts und auf Entfernung, und gibt es nicht zu (Running Gag und ernste Schicht zugleich, E20, HR53). Er hält Papierkram für überflüssig.
+- **Was er beiträgt:** Er macht das Wissen lebendig. Nach Smillas Regel kommt sein Satz aus der Praxis: woran man es draußen erkennt, wie es einmal schiefging, worauf man achten muss. Zwei, drei ruhige Sätze, kein langes Garn.
+- **Wie er redet:** Missingsch, langsam, mit Pausen. **Er ist nicht mehr kurz angebunden:** Er nimmt sich Zeit, damit man mitkommt, und sein ruhiges Tempo bremst die Folge an den richtigen Stellen. Weise Sprüche („Wer zu spät dreht, dreht zweimal.“), stumpfe Bemerkungen, Doppeldeutiges mit harmloser Lesart (Bible §8, keine Anspielungen auf Kinder).
+- **Nie:** in jeder Folge falsch; ein Fehler, der stehen bleibt; Dialekt im Regelsatz (den sagt Smilla).
+
+### 0a.5 Klabauter
+- Sagt nur Quatsch und plappert nach. Den Merksatz sagt Smilla, Klabauter wiederholt ihn als Echo; so bleibt er hängen, ohne dass Klabauter etwas erklärt. Höchstens drei Einwürfe je Folge (bleibt).
+
+### 0a.6 Running Gags: höchstens drei für die ganze Reise
+- **Gesetzt:** Hinnerk sieht schlecht und gibt es nicht zu (er hält die Karte auf Armlänge, verwechselt Dinge, „dat Licht is falsch montiert“).
+- **Der Nutzer wählt die übrigen** (höchstens zwei). Vorschläge aus den Unterlagen:
+  - (a) Warum heißt das Boot Frieda? Jedes Mal eine andere Antwort (§11a).
+  - (b) Der Sturm von 87 wird mit jedem Erzählen höher.
+  - (c) Hinnerk kommentiert fremde Anlegemanöver wie ein Fußballreporter; dabei lernt man, worauf es ankommt.
+  - (d) Hinnerks Aberglaube: keine Bananen, freitags nicht auslaufen; Smilla zerlegt ihn.
+  - (e) Backbord klaut den Zwieback.
+  - (f) Quirin will unbedingt einen Seehund sehen.
+  - (g) Hinnerk und Harms reden nicht miteinander.
+- **Alles andere** (Tonne 10, Kölsches Grundgesetz, Wetten, Krickelmännchen, Flüche, „Sag ich doch.“ …) ist **Vorrat**: darf vorkommen, muss nicht, nie mehr als einmal je Hörtag. Die Budgets der Sprüchekiste (§11) bleiben als Obergrenzen.
+- **Nebengeschichten:** ein roter Faden (der Törn von Ort zu Ort) und höchstens eine kleine Nebengeschichte je Reisetag; sie muss in derselben Folge oder am selben Tag aufgehen. Neue Nebengeschichten nur, wenn sie Stoff tragen.
+
+### 0a.7 Was damit aus den alten Abschnitten nicht mehr gilt
+- **Redeanteile in Prozent** (§1): aufgehoben, keine Quote (E26).
+- **„Alltag höchstens acht Wörter“** (§3): aufgehoben.
+- **Smilla „geht am Ziel auf die Albertine“, Hinnerk „will sie sicher zur Albertine bringen“, „ohne deinen Schein muss Hinnerk allein heimfahren“** (§2–§4): passen nicht mehr zur neuen Rolle und zum neuen Rahmen (du gewinnst das Boot). Vorschlag von Claude: streichen; der Abschied am Ende wird mit dem neuen Reiseplan neu erfunden (Frage an den Nutzer im Überblick Fassung 2).
+- **„Wer erklärt was“** (§1): Smilla erklärt jetzt die Regeln und den Prüfungsstoff, Hinnerk die Praxis dazu. Die alte Sorge „damit nicht immer Smilla erklärt“ (HR10) wird so gelöst: Hinnerk ergänzt jede Regel mit seinem Satz aus der Praxis, Gäste tragen ihr Berufswissen.
+
 ## 1. Das Ensemble
 **Die Grundidee:** Jede Figur steht für eine Art, mit dem Wasser umzugehen. Aus ihren Unterschieden entsteht der Streit, und aus dem Streit entsteht das Lernen.
 | Figur | steht für | sagt im Kern |
@@ -54,7 +116,7 @@
 **Die Crew wächst** [fest] (Nutzer, 07.11.2026): Tag 1 Hinnerk, Smilla und du; Klabauter ist einfach abgehauen und kommt am ersten Abend zurück (1-6); Quirin steigt am Abend von Tag 2 zu (2-7).
 **Quirin oder Jasper, nie beide zugleich** [fest] (Nutzer, 07.11.2026): Quirin geht in 4-5 übers Watt zu einem Probetag auf einem Versorgungsschiff. Von 4-6 bis 6-6 ist Jasper der Gast. Quirin kommt in 7-3 zur Prüfung zurück. Das prüft `tools/reiseplan.js`. Höchstens drei Stimmen je Szene.
 
-**Redeanteile** (Richtwert je Folge): Smilla 35 %, Hinnerk 30 %, Quirin oder Jasper 15 %, Gäste und Harms 15 %, Klabauter höchstens 5 % (höchstens drei Einwürfe je Folge) [fest] (Nutzer, 07.11.2026: „Klabauter war im Kajütenfunk zu präsent“). Die Gäste von außen reden aktiv mit und tragen ganze Szenen.
+**Redeanteile** ~~(Richtwert je Folge)~~ **aufgehoben (E26, §0a.7), nur noch die Grenze für Klabauter gilt:** Smilla 35 %, Hinnerk 30 %, Quirin oder Jasper 15 %, Gäste und Harms 15 %, Klabauter höchstens 5 % (höchstens drei Einwürfe je Folge) [fest] (Nutzer, 07.11.2026: „Klabauter war im Kajütenfunk zu präsent“). Die Gäste von außen reden aktiv mit und tragen ganze Szenen.
 
 ## 2. Du
 - **Wer du bist:** Du heuerst an, um den SBF See zu machen. Ohne deinen Schein muss Hinnerk allein heimfahren [fest] (E24). Später kommt dazu: Nachts braucht die Frieda einen zweiten Bootsführer, weil Hinnerk schlecht sieht.
@@ -64,6 +126,8 @@
 - **Quirin ist kein Ersatz für dich:** Er lernt mit, aber du antwortest zuerst.
 
 ## 3. Käpt'n Hinnerk – Gefühl, Garn und ein Geheimnis
+> Seit 04.12.2026 gilt zuerst §0a.4 (alte Legende, nicht mehr kurz angebunden). Dieser Abschnitt ist Vorrat.
+
 **Auf einen Blick:** brummiger Ex-Fährkapitän, der alles mit den Händen weiß und nichts mit Papier; redet wenig, außer beim Garn; versteckt, dass er nachts schlecht sieht.
 
 **Steckbrief**
@@ -94,7 +158,7 @@
 
 **Wie er spricht** [neu]
 - **Missingsch:** Hochdeutsch mit plattdeutschem Unterbau, wie früher im Hamburger Hafen (`wortschatz.md` §13.3). „nich“, „dat“, „wat“, „is“, „büschen“, „lütt“, „kiek mol“; bei Gefühl und Garn ganze Platt-Sätze.
-- **Alltag:** höchstens acht Wörter am Stück. **Garn:** lange Sätze, Pausen, Übertreibung.
+- ~~**Alltag:** höchstens acht Wörter am Stück.~~ (aufgehoben 04.12.2026: er nimmt sich Zeit) **Garn:** kurz (Stoff vor Garn), Pausen, Übertreibung.
 - **Unter Stress:** wird leise und spricht klares Hochdeutsch. Das ist das Alarmzeichen für alle.
 - **Gerührt:** brummt, wechselt das Thema, fummelt an der Pfeife.
 - **Ertappt:** schiebt es aufs Material („dat Dingens“), räuspert sich, bietet Kaffee an.
@@ -136,6 +200,8 @@
 **Nie:** in jeder Folge falsch [fest] (Bible X7); ein Fehler, der stehen bleibt (jeder wird in derselben Szene aufgelöst, HR15); Dialekt im Regelsatz; Rauchen als cool darstellen.
 
 ## 4. Smilla – Kopf, Tempo und ein Abschied
+> Seit 04.12.2026 gilt zuerst §0a.3 (Skipperin, kontert modern). Dieser Abschnitt ist Vorrat.
+
 **Auf einen Blick:** schnell, frech, hat sich alles selbst beigebracht, erklärt gern zu viel; geht am Ziel auf die Albertine und will es sich nicht schwer machen.
 
 **Steckbrief**
@@ -191,6 +257,8 @@
 - **Abschied:** „Tschö!“ · „Bis morgen, und ohne Nachsitzen.“ · „Gute Nacht, ihr Süßwassermatrosen.“ · „Schlaf schön. Ich mach noch Logbuch.“
 
 ## 5. Klabauter – Gedächtnis, Warnung, Quatsch
+> Seit 04.12.2026 gilt zuerst §0a.5 (nur Quatsch, Echo des Merksatzes).
+
 **Auf einen Blick:** alter Graupapagei der Frieda, plappert nach, warnt als Erster, liefert das Merkwort; ist am Anfang der Reise verschwunden.
 
 **Steckbrief**

@@ -143,6 +143,10 @@ Die Kanten-Filter wirken nur auf mittlere und vordere Platten (Rechenzeit). Auf 
 - **Kleidung live:** Farben, Stil und Ausbau wirken sofort. Neue Kleidung erscheint erst beim nächsten Zeichnen einer Szene.
 - **Ölzeug, Ringelpulli, Joppe** haben feste Farben; der Farbregler „Jacke“ wirkt nur bei den anderen Jacken.
 
+## Ausbau über die Reise (Nutzer, 04.12.2026)
+- Die **Kanone** kommt relativ am Ende der Reise, unterwegs kommen **zwei weitere Gegenstände** dazu. Vorschlag von Claude: die Glocke (wenn die Schallsignale dran sind) und der Grill (erster Abend vor Anker). Dazu ein Upgrade aus dem Spiel nach dem Rummel (Folge 0). Die `tag`-Werte in `BOOT.TEILE` werden mit dem neuen Reiseplan gesetzt (A60); bis dahin bleibt der Testmodus an.
+- Das **Boot ist austauschbar:** Auf dem Rummel gewinnt man einen von drei oder vier Rümpfen; alle Ansichten, Plätze und Crew-Haltungen müssen für jeden Rumpf gelten.
+
 ## Offen (Entscheidung des Nutzers)
 - Welches Teil kommt nach welchem Tag? Heute stehen Vorschläge in `TEILE[].tag`, der Testmodus macht alles frei, bis der Nutzer entschieden hat.
 - Welcher Zeichenstil ist der Standard (Feder, Kreide, Aquarell)?
