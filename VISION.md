@@ -23,6 +23,49 @@ Stand 28.10.2026, Fassung 1 (gilt; Antworten O88–O92 vom Nutzer eingearbeitet)
 > **Stand 04.11.2026 (E24, vom Nutzer bestätigt):** Die Reise ist jetzt eine durchgehende Geschichte in sieben Tagen mit dem Ziel, Smilla zu ihrem neuen Schiff zu bringen. Geschichte, Orte, Lernaufbau und Reiseplan stehen in `docs/reise.md`; wo diese Vision von Etappen auf der Seekarte 7, vom Kartentisch als Start oder von 63 Tagen spricht, gilt `docs/reise.md`. Grundsätze, Lernforschung und Starter-Set gelten weiter.
 >
 > **Stand 07.11.2026 (E25, vom Nutzer bestätigt):** Das Herz ist die **Hörreise**: ein Hörspiel mit Zwischenfragen, Bildern und Animationen, gemacht zum Hören im Auto, im Gym oder unterwegs. 3D, Knoten mit Tau und Karte sind Aufgaben dazu, sofort im Modus Mitmachen oder später über die Etappe. Einzelheiten und Regeln in `docs/reise.md` §3 und §7.
+
+## 0. Umbau vom 04.12.2026 (E38, vom Nutzer bestätigt; gilt vor allem Folgenden)
+> Wortlaut: `docs/rueckmeldungen/2026-12-04.md`. Jede Anweisung mit Stand: `docs/auftraege.md`. Wo diese Datei weiter unten etwas anderes sagt, gilt dieser Abschnitt.
+
+**0.1 Die Hörreise heißt „Leinen los“ und ist fürs Auto gemacht.**
+- Hauptfall ist jemand, der im Auto hört und nicht mitmacht. Die Geschichte muss in dieser Grundfassung flüssig laufen: nichts setzt Hinsehen oder Hände voraus, Fragen lassen sich im Kopf beantworten, Denkpausen sind kurz. Das Fitnessstudio passt damit automatisch.
+- **Drei Stufen**, gewählt beim Start der Geschichte (später in den Einstellungen änderbar):
+  1. **Nur hören** (Standard, Auto): läuft durch, kurze Denkpausen, keine Antwort nötig.
+  2. **Mitreden** (Freisprechen): Antworten per Zuruf, Pause bis zur Antwort.
+  3. **Mit Set** (Karte, Knotenbrett, alles aus der Box): die Crew sagt, was du mit den Händen machst, und wartet.
+- Gestartet wird zentral auf dem Startbildschirm über das Boot („Leinen los“). Das Boot fährt dort sichtbar, die Wellen ziehen schnell vorbei, ganz leise läuft der Motor.
+
+**0.2 Die Geschichte: Du gewinnst ein Boot, die Crew bringt dich zum Schein.**
+- **Anfang (Folge 0, wird später geschrieben):** Beim ersten Start gibst du deinen Namen ein, die Begrüßung ist gemütlich. Du stehst auf einem Rummel und gewinnst beim Dosenwerfen ein Boot (drei oder vier Bootstypen, der Rumpf ist austauschbar). Vielleicht folgt ein zweites Spiel um ein Upgrade fürs Boot. Dann triffst du auf Harms, den Prüfer. Ab Folge 1 kennst du die Crew schon ein bisschen. Gedanken dazu in `docs/spielkonzept.md` §Folge 0.
+- **Die Reise:** ein Törn mit der Crew von einem Ort zum nächsten, auf einer erfundenen Karte mit guten Orten und Landschaften. Kuttershaven, Brede, Schilfwinkel und Klüverhafen bleiben der erste Teil der Strecke; das Ziel ist eine größere, erfundene Stadt.
+- **Chronologisch:** Die Geschichte beginnt mit dem, was man zuerst tut, also dem Anmelden des Boots (soweit der Katalog dazu Fragen hat), und folgt der Logik einer echten Fahrt.
+- Das frühere Ziel „Smilla zu ihrem neuen Schiff bringen“ (E24) gilt nicht mehr; Smilla ist jetzt die Skipperin.
+
+**0.3 Die Crew neu (Einzelheiten in `podcast/figuren.md` §0).**
+- **Smilla** ist die junge, aber erfahrene Skipperin. Sie hat das Lehrbuchwissen, weiß immer, was zu tun ist, und erklärt die Regeln genau. Sie kontert modern: kurze, stichhaltige Argumente, gute Sprüche.
+- **Hinnerk** ist der legendäre alte Kapitän, dessen beste Jahre vorbei sind. Er strotzt vor Erfahrung, ergänzt mit weisen Sprüchen und guten Hinweisen aus der Praxis und macht die stumpfen und doppeldeutigen Bemerkungen. Er ist nicht mehr kurz angebunden: Er nimmt sich Zeit, damit man mitkommt.
+- **Klabauter** sagt nur Quatsch; Merksätze plappert er nach, nachdem Smilla sie gesagt hat.
+- **Harms** kommt erst ab Tag 2 vor (dann gibt es genug Stoff zum Abfragen).
+- Alle Figuren bekommen Tiefe: Vorgeschichte, Wunsch, Schwäche, eigene Art zu reden.
+- **Running Gags:** höchstens drei für die ganze Reise. Gesetzt ist „Hinnerk sieht schlecht und gibt es nicht zu“; die anderen wählt der Nutzer. Alles Übrige ist Vorrat, keine Pflicht.
+
+**0.4 Lernen in der Hörreise: bündeln, kürzen, entzerren.**
+- Eine Lage löst einen Wissens-Block aus. Beispiel: Die Polizei kontrolliert, und die Crew zählt zügig alle Prüfungsfälle mit der Polizei auf. Am Anfang behutsam, dann zunehmend. Das spart viel Zeit; die Hörreise wird kürzer und dafür entzerrt.
+- Wissen kommt als **Bausteine je Thema**, getrennt von der Geschichte. So lässt sich später auch eine andere Geschichte schnell darum schreiben.
+- Hände braucht man nicht in der Hörreise, sondern bei Minispielen, Navigation (man zeichnet auf der Karte), Knoten und Manövern.
+
+**0.5 App: Deck startet die Reise, die Kajüte ist der Schnitt durchs Boot.**
+- **Deck:** der Startbildschirm mit dem fahrenden Boot; Antippen startet „Leinen los“.
+- **Leiste unten:** ohne „Frei üben“. Frei geübt wird in der Bibliothek der Kajüte.
+- **Kajüte als Schnitt durchs Boot** (Test im nächsten Lauf): unten der Kajütboden, etwa auf Kniehöhe angeschnitten, über den Köpfen das Deck mit allem, was dort passiert. Beim Wischen nach links und rechts sieht man den Schnitt durchs ganze Boot. Ordnung von links nach rechts: SKS-Ecke im Vorschiff (ausgegraut, solange nicht gewählt) · Minispiele und Easter-Eggs · **Mitte zum Lernen** (Knotenbrett, Seekarte und Navigation, Bibliothek = Frei üben, Telefon zu Harms, Logbuch = Meine Prüfungen, Manöverbrett) · Minispiele und Easter-Eggs · Funk und Pyro (ausgegraut, antippen macht nur „Quak“) · ganz rechts im Heck der Motor mit der Motorkunde.
+- **Grafik:** eine Methode, mit der die 2D-Welt dreidimensional wirkt (Vogelperspektive, leicht schräg); Boot und Wellen im Stil der Figuren. Wird als Erstes getestet (`docs/film-regeln.md` FK22).
+- **Figuren laufen frei übers Boot** (Wegpunkte, auch über Bord), Gegenstände lassen sich leicht animieren (`docs/film-regeln.md` FK23).
+- **Ausbau des Boots:** zwei Gegenstände unterwegs, die Kanone relativ am Ende.
+- **Rundgang:** etwa 30 Sekunden Überblick über die Hauptfunktionen, danach wählt man, was einzeln erklärt werden soll (später).
+- **Box:** nichts zusätzlich hinein (kein Dreieck, kein Zirkel, keine Kästchen zum Ausmalen).
+
+**0.6 Vorgehen.** Erst alle Regeln festlegen, dann die Grafik-Tests, dann Reiseplan und Geschichte neu, ganz am Ende die teure Vertonung (`docs/fahrplan.md`).
+
 ## 1. Die Vision in deinen Worten
 - „Benutzer startet die App und es fühlt sich nicht wie eine Lernapp an, sondern so als würde man in ein Boot einsteigen, das man erleben kann. Erkunden und detailliert sehen wie ein Boot aufgebaut ist.“ (27.10.)
 - „Design sehr freundlich und warm, übersichtlich aber ‚süß‘.“ (27.10.)
@@ -33,12 +76,16 @@ Stand 28.10.2026, Fassung 1 (gilt; Antworten O88–O92 vom Nutzer eingearbeitet)
 - „Dass die Crew wirklich bei allem dabei ist und mithilft … interaktiv und gemeinsam mit der Crew lernen. Trotzdem sollen die Lernfragen nicht immer neu generiert werden, sondern alles mit Multiple Choice und vorgefertigten Audiodateien … Es soll sich so anfühlen, als würden sie einen supporten und immer genau wissen, wo es lang geht … etwas Mitbestimmungsrecht … Aber die Crew empfiehlt.“ (28.10.)
 - „Die App ist gratis. Und Set wird dazu verkauft … Man geht in die Bücherei. Da ist eine kleine Schachtel. Wenn man sie kauft, bekommt man die App und das Starter-Set.“ (28.10.)
 - „Navigieren soll auch früher Bestandteil sein und während der Reise wirklich gelernt werden. Auch die Knoten alles gut auf die Lernzeit verteilt. Nach wissenschaftlichen Studien didaktisch gut aufgeteilt.“ (28.10.)
+- „Die Hörreise soll fürs Autofahren geeignet sein.“ – „Nach wie vor priorisieren wir den nicht interaktiven Modus, also wirklich den Autofahrer … Das ist die Hauptgeschichte, dass die flüssig funktioniert.“ (04.12.)
+- „Eine erfahrene, aber junge Kapitänin und ein legendärer Kapitän, der aber seine besten Jahre hinter sich hat, vor Erfahrung strotzt.“ – „Smilla hat das Lehrbuchwissen, weiß immer, was zu tun ist. Und Hinnerk ergänzt mit weisen Sprüchen und guten Hinweisen. Nur Klabauter sagt Quatsch.“ (04.12.)
+- „Recht bald sollte man schon manche Themen einfach stumpf präsentiert bekommen. Nach dem Motto: Wir werden von der Polizei kontrolliert. Und dann zählt die Crew gleich … alle Situationen auf, die in der Prüfung vorkommen … Den Podcast kürzen und dafür entzerren.“ (04.12.)
+- „Man gewinnt da das Boot.“ – „Dass man einen Törn mit der Crew fährt, von einer bekannteren Stadt zur anderen … Die Karte kann fiktiv aussehen.“ (04.12.)
 
 ## 2. Die Vision in einem Absatz
 Skipper ist eine Reise mit einer Crew, die dich zum Bootsführerschein bringt. Du steigst an Bord, lernst Hinnerk, Smilla, Klabauter und die Katze kennen, und die Crew findet heraus, was du brauchst. Danach fahrt ihr gemeinsam Etappe für Etappe durch echte Reviere. Am Kartentisch wird jede Etappe besprochen und geplant. Unterwegs hörst du den Kajütenfunk, siehst die Fahrt wie in einem kleinen Film, erkennst Tonnen und Lichter, bindest Knoten mit echtem Tau und navigierst auf der echten Karte. Am Abend fragt Smilla ab, was heute dran war. Die Crew weiß immer, was als Nächstes wichtig ist, und empfiehlt es; du entscheidest mit. Wenn die Reise zu Ende ist, kannst du die Grundlagen des Bootfahrens und hast jede Prüfungsfrage schon einmal gehört und beantwortet. Danach wird gefestigt, bis Kapitän Harms dich für prüfungsreif hält. Wer keine Reise will, übt jederzeit frei mit den Karteikarten und echten Prüfungsaufgaben. Die App ist gratis. Das Starter-Set aus dem Buchhandel bringt Tau, Seekarte und Werkzeug, denn Knoten und Navigation lernt man am besten mit den Händen.
 
 ## 3. Sieben Grundsätze
-1. **Die Reise ist der rote Faden, kein Zwang.** Alles hängt an ihr, aber „Frei üben“ ist immer einen Tipp entfernt.
+1. **Die Reise ist der rote Faden, kein Zwang.** Alles hängt an ihr, aber „Frei üben“ ist immer erreichbar (seit 04.12.2026 über die Bibliothek in der Kajüte, nicht mehr über die Leiste).
 2. **Die Crew ist bei allem dabei.** Sie begrüßt, bespricht, erklärt, macht vor, fragt ab, neckt und treibt an. Dabei gilt:
    - Alles ist **fest geschrieben**, Fragen sind **Multiple Choice**, Töne sind **vorgefertigt**. Live wird nichts erzeugt.
    - Bis zur Vertonung spricht eine Gratis-Stimme.
@@ -48,7 +95,8 @@ Skipper ist eine Reise mit einer Crew, die dich zum Bootsführerschein bringt. D
    - verteilen statt ballen
    - mischen, wo man unterscheiden muss
    - kleine Happen
-   - Praxis mit den Händen
+   - Praxis mit den Händen (Knoten, Navigation, Minispiele; nie als Voraussetzung in der Hörreise, die fürs Auto gemacht ist)
+   - bündeln: eine Lage, alle Prüfungsfälle dazu in einem Block (seit 04.12.2026)
 5. **Ein Boot zum Liebhaben.** Warm, flach, gezeichnet, süß und übersichtlich. Das Bühnenbild hört nicht bei den Menüs auf.
 6. **Prüfungstreu und ehrlich.**
    - Nur amtliche Inhalte, Bilder wie in der Prüfung, alle Zeichen mit dem Hinweis, ob sie prüfungsrelevant sind.
@@ -158,18 +206,18 @@ Die Folgen selbst dürfen nach Themen geordnet bleiben. Neu ist, dass die **Prax
 
 | Figur | Führt | Typische Momente |
 |---|---|---|
-| Käpt'n Hinnerk | Praxis: Knoten, Manöver, Seemannschaft; Begrüßung; Logbuch | „Moin“, macht vor, „Wahrschau!“, stopft seine Zigarre und zündet sie an |
-| Smilla | Theorie und Navigation; Tagesbesprechung; Abendrunde | empfiehlt, erklärt das Warum, treibt an statt zu loben |
-| Klabauter | Merksätze und Kernsätze | Glocke, „Krrah! Merken!“, Quatsch zwischendurch |
-| Kapitän Harms | Prüfung (Telefon), Fallen-Check, Generalprobe | knapp, „Geht.“ |
+| Smilla (Skipperin, seit 04.12.2026) | führt das Boot; Lehrbuchwissen zu allem: Regeln, Theorie, Navigation; Tagesbesprechung; Abendrunde | weiß immer, was zu tun ist, erklärt genau, kontert modern mit kurzen, stichhaltigen Argumenten |
+| Käpt'n Hinnerk (alte Legende, seit 04.12.2026) | Praxis und Erfahrung: Kniffe, Knoten, Manöver, Seemannschaft; Begrüßung; Logbuch | „Moin“, weise Sprüche, Hinweise aus der Praxis, stumpfe und doppeldeutige Bemerkungen; sieht schlecht und gibt es nicht zu |
+| Klabauter | nur Quatsch; plappert Merksätze nach | „Krrah! Merken!“ nach Smillas Merksatz |
+| Kapitän Harms | Prüfung (Telefon) ab Tag 2, Fallen-Check, Generalprobe | knapp, „Geht.“ |
 | Quirin | Binnen-Teil | Schleusen, Strom, Berufsschifffahrt |
 | Backbord (Katze) | nichts, und das mit Hingabe | läuft herum, schläft auf der Karte, klaut Zwieback |
 
 **Wie die Crew mit dir spricht (fünf Muster):**
 1. **Empfehlung und Wahl:** ein hervorgehobener Vorschlag mit Grund, dazu Alternativen.
-2. **Szene mit Aktion:** Die Crew redet, öffnet ein Werkzeug („Nimm mal den Zirkel“), wartet, bis du fertig bist, und redet weiter.
+2. **Szene mit Aktion:** Die Crew redet, öffnet ein Werkzeug („Nimm mal den Zirkel“), wartet, bis du fertig bist, und redet weiter. In der Hörreise nur in der Stufe „Mit Set“; in der Grundfassung fürs Auto erledigt die Crew das selbst und sagt laut, was sie tut (04.12.2026).
 3. **Rückmeldung:** kurze feste Sätze nach Übungen; Smilla treibt an.
-4. **Zwischenruf:** Klabauters Merksatz, Hinnerks Garn-Schnipsel.
+4. **Zwischenruf:** Smillas Merksatz mit Klabauters Echo, Hinnerks Spruch aus der Praxis (kurz, Stoff vor Garn).
 5. **Begrüßung und Abschied:** Moin-Kette, „Tschö“, „Hol di fuchtig“.
 
 **Die Crew begleitet das Gesehene (Nutzer, 01.11.2026):** Die Crew „redet“ mit dem Nutzer und mit dem, was auf dem Bildschirm zu sehen ist. Sie zeigt auf Teile der Zeichnung („Siehst du die Leine da vorn?“), kommentiert, was in einer Animation passiert, und sagt dem Nutzer, was er mit seinem **echten Übungsset** nachmachen soll („Leg dein Boot parallel zur Kante“). Jede Animation hat deshalb gesprochene Phasen, die auch ohne Bild verständlich sind (E16).
@@ -186,7 +234,7 @@ Die Folgen selbst dürfen nach Themen geordnet bleiben. Neu ist, dass die **Prax
   - Das ganze Boot in Ruhe, wechselnd mit Tageszeit und Wetter.
   - Der Mast zeigt den Fortschritt (Abschnitt 4.4).
 - **Boot im Detail:** Nahansicht in fünf Abschnitten zum Wischen (Bug, Mast und Vorschiff, Cockpit mit Steuer und Niedergang, Heck, unter Deck). Sie ist für Rundgang 2 und zum Erkunden gedacht, nicht als Start. Die lange Wischansicht als Start wurde am 09.10. bewusst entfernt.
-- **Unter Deck im Schnitt:** eine gezeichnete Schrägansicht (Axonometrie) mit Kajüte, Vorschiff, Maschinenraum und Funk- und Navi-Ecke. Die neuen Räume sind **nur Zeichnung ohne Funktion** (O86). Kein 3D.
+- **Unter Deck im Schnitt:** ~~eine gezeichnete Schrägansicht mit Räumen nur als Zeichnung (O86)~~. **Seit 04.12.2026:** Der Schnitt durchs Boot *ist* die Kajüte, mit Funktionen in jedem Abschnitt (Abschnitt 0.5). Kein echtes 3D, aber eine Zeichenweise, die räumlich wirkt (Vogelperspektive, leicht schräg).
 - **Kajüte:** der Lernraum, wie seit dem 22.10.
 - **Kartentisch von oben:** Hinsetzen, und die Sicht kippt von oben auf den Tisch. Dort liegen die Reisekarte, Dreieck, Zirkel und Logbuch, die Crew sitzt drum herum.
 - **Fahrt-Szene:** Blick vom Steuer wie ein kleiner Film, gebaut aus dem bisherigen Törn.
@@ -208,7 +256,8 @@ Die Folgen selbst dürfen nach Themen geordnet bleiben. Neu ist, dass die **Prax
 - Alles bleibt in den Einstellungen änderbar.
 
 **M3 Deck:**
-- Boot, Begrüßung, zwei Wege („Mit der Crew weiter“, „Frei üben“).
+- **Seit 04.12.2026:** Startbildschirm mit dem fahrenden Boot (Wellen ziehen vorbei, leiser Motor). Antippen des Boots startet „Leinen los“. Der Weg „Frei üben“ fällt hier weg, er liegt in der Kajüte.
+- Bisher: Boot, Begrüßung, zwei Wege („Mit der Crew weiter“, „Frei üben“).
 - Ein einziges Fortschrittsbild statt Rennen, Prozent, Phase, Punkten und Countdown nebeneinander.
 - Katze, Eggs, Fernglas.
 - Der Knopf „App aufs Handy“ erscheint nur, wenn das geht.
@@ -216,7 +265,7 @@ Die Folgen selbst dürfen nach Themen geordnet bleiben. Neu ist, dass die **Prax
 **M4 Rundgang 1 „Willkommen an Bord“:**
 - Wo was ist und wie es geht, geführt von der Crew.
 - Beim ersten Start und jederzeit über den Käpt'n oder das Fernglas.
-- Etwa drei Minuten, überspringbar.
+- Etwa drei Minuten, überspringbar. **Seit 04.12.2026 (später umzusetzen):** etwa 30 Sekunden Überblick über die Hauptfunktionen, am Ende wählt man, was einzeln erklärt werden soll.
 
 **M5 Rundgang 2 „Das Boot“:**
 - Nahansicht und Schnitt.
@@ -225,6 +274,7 @@ Die Folgen selbst dürfen nach Themen geordnet bleiben. Neu ist, dass die **Prax
 - Er sorgt dafür, dass man die Teile und Begriffe kennt, bevor die Regeln kommen (Q4).
 
 **M6 Kajüte:**
+- **Seit 04.12.2026:** Kajüte als Schnitt durchs Boot mit neuer Ordnung (Abschnitt 0.5): Mitte zum Lernen (Knotenbrett, Seekarte, Bibliothek = Frei üben, Telefon, Logbuch, Manöverbrett), links und rechts Minispiele und Easter-Eggs, ganz links die SKS-Ecke, rechts Funk und Pyro ausgegraut mit „Quak“, ganz rechts der Motor mit der Motorkunde. Die Liste darunter ist der bisherige Stand.
 - Seekarte an der Wand → Navigation.
 - Manöverbrett → Manöver.
 - Knotenbrett → Knoten; anfangs ein großer Knoten, gelernte kommen dazu.
@@ -245,9 +295,9 @@ Die Folgen selbst dürfen nach Themen geordnet bleiben. Neu ist, dass die **Prax
 
 **M8 Etappe:** Ablauf wie in 4.3. Jeder Teil ist einzeln fortsetzbar, abgeschlossene Teile werden abgehakt.
 
-**M9 Kajütenfunk-Player:**
-- Auto-Modus und interaktiver Modus.
-- Denkpausen sechs Sekunden, im Auto-Modus immer sechs (B152).
+**M9 Kajütenfunk-Player (seit 04.12.2026 „Leinen los“):**
+- **Drei Stufen**, gewählt beim Start der Geschichte: Nur hören (Standard, Auto) · Mitreden (Freisprechen) · Mit Set (Abschnitt 0.1). Die Stufe „Nur hören“ ist der Hauptfall und muss flüssig laufen.
+- Denkpausen kurz (Nutzer, 04.12.2026: „Die Denkpausen waren zu viel.“). Die alten sechs Sekunden (B152) gelten nicht mehr für „Nur hören“.
 - Antwortknöpfe mitten in der Folge zählen in der Statistik. Nach einer falschen Antwort kommt eine Vertiefung.
 - Bilder etwa zwei Sekunden früher (B158).
 - Wechselnde Ansage der amtlichen Frage (B153).

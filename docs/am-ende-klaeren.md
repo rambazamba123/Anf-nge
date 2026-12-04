@@ -14,8 +14,8 @@
 ## Recht
 - **AE6 Impressum und Datenschutz:** Name, Anschrift, E-Mail eintragen (gelbe Platzhalter); Datenschutz anpassen, sobald es Konten oder Freischaltcodes gibt.
 - **AE7 Haftungsausschluss (E13):** anwaltlich prüfen lassen.
-- **AE8 Jugendschutz und Ton:** Freigabe ab 12; Ton der Hörreise (Bible §8, O43) noch einmal gegen die Freigabe prüfen.
-- **AE9 Namen und Marken:** „Skipper“, der Name der Hörreise (SK17) und der Name der Box auf bestehende Marken prüfen.
+- **AE8 Jugendschutz und Ton:** „Ab 12“ ist seit 04.12.2026 eine Leitlinie für den Inhalt (eine Ton-Regel, `CLAUDE.md` §3), keine beantragte Freigabe. Zu klären: ob App oder Box überhaupt eine Altersprüfung brauchen. Lern- und Infoprogramme sind davon wohl teils ausgenommen (von Claude nicht geprüft); ob das bei Spielteilen und derben Witzen noch gilt. Es gibt keine Stufe „ab 14“, nur 0, 6, 12, 16 und 18. Zielgruppe: Jugendliche (SBF Binnen unter Segel ab 14, SBF See ab 16) und Erwachsene.
+- **AE9 Namen und Marken:** „Skipper“, der Name der Hörreise („Leinen los“, entschieden 04.12.2026) und der Name der Box auf bestehende Marken prüfen.
 
 ## Box (Produkt)
 - **AE10 Produktsicherheit:** Kleinteile (Klampe, Ring, Poller) und Schnüre: Altersangabe und Warnhinweise; ob die Box als Spielzeug gilt (Spielzeugrichtlinie, CE) oder als Lernmaterial.

@@ -1,0 +1,48 @@
+{
+  "_hinweis": "Moin-Hörprobe (Nutzer, 04.12.2026: „Es ist fast immer das lange Moin. Hier will ich mehrere Varianten testen können. Oder einfach durchlaufend als eine Hörprobe. Mehrere Varianten. Sei kreativ.“). Clips erzeugt mit tools/moin-erzeugen.js (Eleven v4), liegen in audio/moin/. Die Kette „Heute in der App“ nutzt die alten Clips aus dem Stimmenpaket. Nach der Wahl des Nutzers kommen die gewählten Ketten in die Begrüßung (moinKette in index.html, STIMME in bord.js).",
+  "modell": "eleven_v4",
+  "stimmen": {
+    "hinnerk": "pqHfZKP75CvOlQylNhV4",
+    "smilla": "pFZP5JQG7iQjIQuC4Bku",
+    "klabauter": "aHb0rsWUX1Fsr1L8EX7f"
+  },
+  "clips": {
+    "h-lang": {"wer": "hinnerk", "text": "Mooooooooooin!"},
+    "h-lang-warm": {"wer": "hinnerk", "text": "Moooooin. Moin."},
+    "h-muede": {"wer": "hinnerk", "text": "[yawns] Moin…"},
+    "h-kurz": {"wer": "hinnerk", "text": "Moin."},
+    "h-jo": {"wer": "hinnerk", "text": "Jo."},
+    "h-ruf": {"wer": "hinnerk", "text": "[shouting] Mooooooooooooin!"},
+    "h-wett": {"wer": "hinnerk", "text": "Moooooooooooooooooooin!"},
+    "h-erst": {"wer": "hinnerk", "text": "Erst Moin. Dann Zwieback."},
+    "h-sing": {"wer": "hinnerk", "text": "[sings] Moin, moin, moin… mooooin."},
+    "h-weg": {"wer": "hinnerk", "text": "Na, moin! Dich gibt's ja auch noch!"},
+    "h-sieht": {"wer": "hinnerk", "text": "Moin! Na, gut siehst aus. Bisschen blass um die Nase, aber…"},
+    "h-gruss": {"wer": "hinnerk", "text": "Komm an Bord. Der Kaffee is noch warm."},
+    "s-kurz": {"wer": "smilla", "text": "Moin."},
+    "s-hell": {"wer": "smilla", "text": "Moin!"},
+    "s-wett1": {"wer": "smilla", "text": "Mooooin."},
+    "s-wett2": {"wer": "smilla", "text": "Mooooooooooin!"},
+    "s-morgen": {"wer": "smilla", "text": "Morgen! … Äh. Moin!"},
+    "s-gesabbel": {"wer": "smilla", "text": "Moin moin ist hier schon Gesabbel, ne?"},
+    "s-lacht": {"wer": "smilla", "text": "[laughs] Das übt er seit vierzig Jahren."},
+    "s-weg": {"wer": "smilla", "text": "Wir dachten schon, du machst den Schein ohne uns."},
+    "s-sieht": {"wer": "smilla", "text": "Hinnerk. Das ist der Fender."},
+    "k-moin3": {"wer": "klabauter", "text": "Moooin! Moin! Moin!"},
+    "k-echo": {"wer": "klabauter", "text": "Moooin! Moooin!"},
+    "k-zwieback": {"wer": "klabauter", "text": "Moin! Zwieback? Zwieback?"},
+    "k-angeber": {"wer": "klabauter", "text": "Krrah! Angeber! Angeber!"}
+  },
+  "ketten": [
+    {"id": "klassisch", "name": "Klassisch: das lange Moin", "was": "Hinnerk zieht das Moin, Smilla kurz, dann sein Satz.", "schritte": ["h-lang", "s-hell", "h-gruss"]},
+    {"id": "muffel", "name": "Morgenmuffel", "was": "Hinnerk gähnt, Smilla verspricht sich, Klabauter ist hellwach.", "schritte": ["h-muede", "s-morgen", "k-moin3"]},
+    {"id": "wettbewerb", "name": "Wer hat das längste Moin?", "was": "Die beiden schaukeln sich hoch, Klabauter urteilt.", "schritte": ["s-wett1", "h-lang-warm", "s-wett2", "h-wett", "k-angeber"]},
+    {"id": "knapp", "name": "Norddeutsch knapp", "was": "Moin. Moin. Jo. Mehr braucht's nicht.", "schritte": ["h-kurz", "s-kurz", {"pause": 1.2}, "h-jo", "s-gesabbel"]},
+    {"id": "ruf", "name": "Über den Hafen gerufen", "was": "Hinnerk ruft vom Steg, Klabauter macht das Echo.", "schritte": ["h-ruf", "k-echo", "s-lacht"]},
+    {"id": "sieht", "name": "Hinnerk sieht schlecht", "was": "Der gesetzte Running Gag: Er begrüßt den Fender.", "schritte": ["h-sieht", "s-sieht", {"pause": 0.6}, "h-jo"]},
+    {"id": "weg", "name": "Lange nicht gesehen", "was": "Für alle, die eine Woche weg waren; Backbord maunzt.", "schritte": ["h-weg", "s-weg", {"ton": "audio/katze.mp3"}]},
+    {"id": "klabauter", "name": "Klabauter zuerst", "was": "Der Papagei will nur Zwieback.", "schritte": ["k-zwieback", "h-erst", {"ton": "audio/katze2.mp3"}]},
+    {"id": "gesungen", "name": "Gesungen", "was": "Hinnerk singt sein Moin, Smilla lacht.", "schritte": ["h-sing", "s-lacht"]},
+    {"id": "heute", "name": "Heute in der App (alte Stimmen)", "was": "Zum Vergleich: die bisherigen Clips aus dem Stimmenpaket, gezogene Moins gedehnt.", "alt": true, "schritte": [{"alt": "8zipg1", "dehnen": true}, {"alt": "1degtj5"}, {"alt": "1cjnlxp"}]}
+  ]
+}

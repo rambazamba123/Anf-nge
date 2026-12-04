@@ -5,6 +5,8 @@
 > **Erledigt in v5.84:** P1 (PL1–PL4 im Film, Bühnentest), P4 (Tag 1: Harms ab 1-3, Pauls Fender, neuer Witz, Klüverhafen als Vorstellung, 1-4/1-5 als Film und neu geordnet, Hafenkino bewegt), P5 (Klabauter), aus P3 die Standbilder (`tools/film-bilder.js`) und das Lektorat je Folge gleichzeitig ohne Code. Offen: P2, P6, P7, P8, P9, P10 (Rest).
 > Nach einem Abbruch hier weiterlesen. Erledigtes wird abgehakt, Nummern bleiben.
 
+> **Seit 04.12.2026 abends (E38):** Die Grundlagen sind umgebaut, alle offenen Anweisungen stehen jetzt in `docs/auftraege.md`, die Reihenfolge in `docs/fahrplan.md` (G0–G6). Offene Pakete dieser Datei (P2, P6–P9) sind dort als A72–A76 eingetragen.
+
 ## 0. Rückmeldung vom 04.12.2026 (nach v5.85, Folgen 1-6 und 1-7 gesehen) – noch umzusetzen
 > Der Nutzer: „Behalte die Infos bei, sodass wir das nicht vergessen, dass wir diese Sachen ändern müssen.“ **G1 entschieden (04.12.2026): Grafik zuerst** („dass die Grafik zuerst passt und wir die Szenen überall wiederverwenden können“), Stoff vor Garn (HR62). **Stand v5.86:** RM3–RM9 erledigt, RM10 verbessert (Sog ohne Halt, Lieger im Wasser), RM5 Lichter und Kegel wieder in 1-9. Offen: Vertonung (Bericht v5.86), weitere Haltungen (Smilla steht in der Kajüte, Gäste) vor der Serie.
 - **RM1 Vollbild:** funktioniert, Leiste und Kopf so beibehalten (PL5 bestätigt).

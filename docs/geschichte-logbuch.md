@@ -156,6 +156,7 @@
 | Box: „Schieb deine Frieda rückwärts vom Pier“ | Ablegen aus der Box | 1 | Abendwache |
 
 ## 3. Requisiten und Running Gags
+> **Seit 04.12.2026 (HR66, `podcast/figuren.md` §0a.6):** höchstens drei Running Gags für die ganze Reise; gesetzt ist „Hinnerk sieht schlecht“, die übrigen wählt der Nutzer. Die Einträge unten sind Vorrat aus Tag 1 (alte Crew-Rollen); beim Neuschreiben von Tag 1 (A62) wird diese Liste ausgedünnt. Smilla ist jetzt Skipperin, Hinnerk die alte Legende.
 - **Streichholz:** Smilla hat sie konfisziert (1-2). Hinnerks Pfeife geht nur kurz an, Smilla nimmt sie ihm weg.
 - **Strom nicht bezahlt:** Hilke mahnt (1-2), „Heute.“ Offen: Bezahlt er?
 - **Charter-Crew von gegenüber:** Hafenkino (1-1), Anlegerbier, rückwärts zu spät; Hinnerk zitiert sie in 1-3. Kann in Klüverhafen wieder auftauchen.

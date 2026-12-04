@@ -1,0 +1,206 @@
+{
+ "modell": "eleven_v4",
+ "clips": {
+  "h-lang": {
+   "wer": "hinnerk",
+   "text": "Mooooooooooin!",
+   "stimme": "pqHfZKP75CvOlQylNhV4",
+   "modell": "eleven_v4",
+   "zeichen": 14,
+   "am": "2026-12-04T22:28:17.717Z"
+  },
+  "h-lang-warm": {
+   "wer": "hinnerk",
+   "text": "Moooooin. Moin.",
+   "stimme": "pqHfZKP75CvOlQylNhV4",
+   "modell": "eleven_v4",
+   "zeichen": 15,
+   "am": "2026-12-04T22:28:30.098Z"
+  },
+  "h-muede": {
+   "wer": "hinnerk",
+   "text": "[yawns] Moin…",
+   "stimme": "pqHfZKP75CvOlQylNhV4",
+   "modell": "eleven_v4",
+   "zeichen": 13,
+   "am": "2026-12-04T22:28:30.971Z"
+  },
+  "h-kurz": {
+   "wer": "hinnerk",
+   "text": "Moin.",
+   "stimme": "pqHfZKP75CvOlQylNhV4",
+   "modell": "eleven_v4",
+   "zeichen": 5,
+   "am": "2026-12-04T22:28:31.472Z"
+  },
+  "h-jo": {
+   "wer": "hinnerk",
+   "text": "Jo.",
+   "stimme": "pqHfZKP75CvOlQylNhV4",
+   "modell": "eleven_v4",
+   "zeichen": 3,
+   "am": "2026-12-04T22:28:31.923Z"
+  },
+  "h-ruf": {
+   "wer": "hinnerk",
+   "text": "[shouting] Mooooooooooooin!",
+   "stimme": "pqHfZKP75CvOlQylNhV4",
+   "modell": "eleven_v4",
+   "zeichen": 27,
+   "am": "2026-12-04T22:28:32.599Z"
+  },
+  "h-wett": {
+   "wer": "hinnerk",
+   "text": "Moooooooooooooooooooin!",
+   "stimme": "pqHfZKP75CvOlQylNhV4",
+   "modell": "eleven_v4",
+   "zeichen": 23,
+   "am": "2026-12-04T22:28:33.254Z"
+  },
+  "h-erst": {
+   "wer": "hinnerk",
+   "text": "Erst Moin. Dann Zwieback.",
+   "stimme": "pqHfZKP75CvOlQylNhV4",
+   "modell": "eleven_v4",
+   "zeichen": 25,
+   "am": "2026-12-04T22:28:34.016Z"
+  },
+  "h-sing": {
+   "wer": "hinnerk",
+   "text": "[sings] Moin, moin, moin… mooooin.",
+   "stimme": "pqHfZKP75CvOlQylNhV4",
+   "modell": "eleven_v4",
+   "zeichen": 34,
+   "am": "2026-12-04T22:28:35.044Z"
+  },
+  "h-weg": {
+   "wer": "hinnerk",
+   "text": "Na, moin! Dich gibt's ja auch noch!",
+   "stimme": "pqHfZKP75CvOlQylNhV4",
+   "modell": "eleven_v4",
+   "zeichen": 35,
+   "am": "2026-12-04T22:28:35.890Z"
+  },
+  "h-sieht": {
+   "wer": "hinnerk",
+   "text": "Moin! Na, gut siehst aus. Bisschen blass um die Nase, aber…",
+   "stimme": "pqHfZKP75CvOlQylNhV4",
+   "modell": "eleven_v4",
+   "zeichen": 59,
+   "am": "2026-12-04T22:28:37.288Z"
+  },
+  "h-gruss": {
+   "wer": "hinnerk",
+   "text": "Komm an Bord. Der Kaffee is noch warm.",
+   "stimme": "pqHfZKP75CvOlQylNhV4",
+   "modell": "eleven_v4",
+   "zeichen": 38,
+   "am": "2026-12-04T22:28:38.160Z"
+  },
+  "s-kurz": {
+   "wer": "smilla",
+   "text": "Moin.",
+   "stimme": "pFZP5JQG7iQjIQuC4Bku",
+   "modell": "eleven_v4",
+   "zeichen": 5,
+   "am": "2026-12-04T22:28:38.621Z"
+  },
+  "s-hell": {
+   "wer": "smilla",
+   "text": "Moin!",
+   "stimme": "pFZP5JQG7iQjIQuC4Bku",
+   "modell": "eleven_v4",
+   "zeichen": 5,
+   "am": "2026-12-04T22:28:39.145Z"
+  },
+  "s-wett1": {
+   "wer": "smilla",
+   "text": "Mooooin.",
+   "stimme": "pFZP5JQG7iQjIQuC4Bku",
+   "modell": "eleven_v4",
+   "zeichen": 8,
+   "am": "2026-12-04T22:28:39.774Z"
+  },
+  "s-wett2": {
+   "wer": "smilla",
+   "text": "Mooooooooooin!",
+   "stimme": "pFZP5JQG7iQjIQuC4Bku",
+   "modell": "eleven_v4",
+   "zeichen": 14,
+   "am": "2026-12-04T22:28:40.452Z"
+  },
+  "s-morgen": {
+   "wer": "smilla",
+   "text": "Morgen! … Äh. Moin!",
+   "stimme": "pFZP5JQG7iQjIQuC4Bku",
+   "modell": "eleven_v4",
+   "zeichen": 19,
+   "am": "2026-12-04T22:28:41.158Z"
+  },
+  "s-gesabbel": {
+   "wer": "smilla",
+   "text": "Moin moin ist hier schon Gesabbel, ne?",
+   "stimme": "pFZP5JQG7iQjIQuC4Bku",
+   "modell": "eleven_v4",
+   "zeichen": 38,
+   "am": "2026-12-04T22:28:41.941Z"
+  },
+  "s-lacht": {
+   "wer": "smilla",
+   "text": "[laughs] Das übt er seit vierzig Jahren.",
+   "stimme": "pFZP5JQG7iQjIQuC4Bku",
+   "modell": "eleven_v4",
+   "zeichen": 40,
+   "am": "2026-12-04T22:28:42.883Z"
+  },
+  "s-weg": {
+   "wer": "smilla",
+   "text": "Wir dachten schon, du machst den Schein ohne uns.",
+   "stimme": "pFZP5JQG7iQjIQuC4Bku",
+   "modell": "eleven_v4",
+   "zeichen": 49,
+   "am": "2026-12-04T22:28:43.786Z"
+  },
+  "s-sieht": {
+   "wer": "smilla",
+   "text": "Hinnerk. Das ist der Fender.",
+   "stimme": "pFZP5JQG7iQjIQuC4Bku",
+   "modell": "eleven_v4",
+   "zeichen": 28,
+   "am": "2026-12-04T22:28:44.595Z"
+  },
+  "k-moin3": {
+   "wer": "klabauter",
+   "text": "Moooin! Moin! Moin!",
+   "stimme": "aHb0rsWUX1Fsr1L8EX7f",
+   "modell": "eleven_v4",
+   "zeichen": 19,
+   "am": "2026-12-04T22:29:10.704Z"
+  },
+  "k-echo": {
+   "wer": "klabauter",
+   "text": "Moooin! Moooin!",
+   "stimme": "aHb0rsWUX1Fsr1L8EX7f",
+   "modell": "eleven_v4",
+   "zeichen": 15,
+   "am": "2026-12-04T22:28:46.438Z"
+  },
+  "k-zwieback": {
+   "wer": "klabauter",
+   "text": "Moin! Zwieback? Zwieback?",
+   "stimme": "aHb0rsWUX1Fsr1L8EX7f",
+   "modell": "eleven_v4",
+   "zeichen": 25,
+   "am": "2026-12-04T22:28:47.292Z"
+  },
+  "k-angeber": {
+   "wer": "klabauter",
+   "text": "Krrah! Angeber! Angeber!",
+   "stimme": "aHb0rsWUX1Fsr1L8EX7f",
+   "modell": "eleven_v4",
+   "zeichen": 24,
+   "am": "2026-12-04T22:28:48.233Z"
+  }
+ },
+ "zeichen_gesamt": 580
+}

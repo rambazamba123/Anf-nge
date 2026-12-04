@@ -563,7 +563,7 @@ html[data-motion="less"] *{animation:none!important;transition:none!important}
 </div></nav>
 <script>
 (function () {
-  window.__ver = "5.86";
+  window.__ver = "5.87";
   function bar(msg) {
     var b = document.getElementById('errbar');
     if (!b) { b = document.createElement('div'); b.id = 'errbar'; b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;background:#8a1f17;color:#fff;padding:10px 12px;font:14px/1.4 sans-serif;max-height:45vh;overflow:auto'; b.innerHTML = '<b>Skipper v4.2 hat ein Problem. Mach bitte einen Screenshot davon.</b>'; (document.body || document.documentElement).appendChild(b); }
@@ -4145,6 +4145,7 @@ function renderSettings() {
 
 
   <details class="werkstatt" id="werkstatt"><summary><b>🔧 Werkstatt</b> <span class="small muted">KI, Schlüssel, Stimmen erzeugen, Casting, Protokoll</span></summary>
+  <div class="card"><b>🎙️ Moin-Hörprobe</b><p class="small muted" style="margin:4px 0 8px">Zehn Begrüßungen der Crew zum Vergleichen, neu mit Eleven v4. Mit ♥ wählen, was bleibt.</p><button class="btn ghost" id="moinprobe">Anhören</button></div>
   <div class="card"><b>🗄️ Alte Folgen und Tests</b><p class="small muted" style="margin:4px 0 8px">3D-Folgen, Rohbau, alter Probetag, Test Wiedersehen, Test Bühne, Crew-Gespräche. Nur zum Vergleichen.</p><button class="btn ghost" id="altefolgen">Öffnen</button></div>
   <div class="card"><label for="altbord" style="margin-top:0">Deck und Kajüte</label>${sel('altbord', [['neu', 'Neu: Glasbühne zum Wischen (Standard)'], ['alt', 'Alt: das bisherige Bild, zum Vergleichen']], c.altesBord ? 'alt' : 'neu')}<p class="small muted" style="margin:6px 0 0">Wenn das neue Bild auf deinem Handy ruckelt oder etwas fehlt, kannst du hier zurückschalten.</p></div>
   <div class="card ki"><b>✦ Mit der KI-Crew klönen</b><p class="small muted" style="margin:4px 0 8px">Freies Gespräch mit eigenem Schlüssel. Nicht Teil der Reise, dort ist alles fest geschrieben.</p><button class="btn ki" id="toklon">Gespräch öffnen</button></div>
@@ -4273,6 +4274,7 @@ function renderSettings() {
   $('#course').onchange = () => { const v = $('#course').value; switchCourse(v); LOG.add('schein', 'gewechselt zu ' + COURSES[v].short); toast('Jetzt lernst du für den ' + COURSES[v].name + '.'); renderSettings(); };
   $('#rg1').onclick = () => { AUD.unlock(); rundgangStarten(); };
   $('#altefolgen').onclick = () => { AUD.click(); alteFolgen(); };
+  $('#moinprobe').onclick = () => { AUD.click(); nachladen('moin.js').then(() => MOINPROBE.seite()).catch(() => toast('Die Hörprobe ließ sich nicht laden. Prüf dein Internet.')); };
   $('#intro').onclick = () => { stopAll(); S.introDone = false; save(); AUD.unlock(); runIntro(); };
   $('#src').onclick = renderSources;
   $('#bk').onclick = doBackup;

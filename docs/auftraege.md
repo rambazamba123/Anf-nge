@@ -1,0 +1,99 @@
+# Auftragsliste: alle Anweisungen des Nutzers, bis sie erledigt sind
+
+> **Warum es diese Liste gibt** (Nutzer, 04.12.2026): „Nichts darf verloren gehen. Speichere alle Anweisungen. Bis sie nicht bearbeitet sind, führe sie auf einer Liste.“
+> **So funktioniert sie (Regel R18 in `CLAUDE.md`):**
+> - Jede Anweisung des Nutzers bekommt eine feste Nummer **A1, A2 …** mit Datum und Quelle (Wortlaut in `docs/rueckmeldungen/`).
+> - Claude liest die Liste am Anfang jedes Laufs und pflegt sie am Ende. Erledigtes bekommt ✓ mit Version und Datei und rutscht nach einem Lauf in „Erledigt“ unten. Nummern bleiben fest.
+> - Zeichen: ☐ offen · ◐ angefangen · ⏸ bewusst später (so gewollt) · ❓ wartet auf den Nutzer · ✓ erledigt.
+> - Diese Liste ist auch die „Irgendwann-mal-machen-Liste“ des Nutzers (Teil D).
+
+## A. Dieser Lauf: Grundlagen umbauen (v5.87, 04.12.2026)
+Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entscheidungen.md`.
+- ✓ **A1** Running Gags und Nebengeschichten stark begrenzen; prüfen, ob zu viele Nebengeschichten die Reise überladen. Höchstens drei Running Gags für die ganze Reise; gesetzt: Hinnerk sieht schlecht und gibt es nicht zu. Den Rest wählt der Nutzer (A49). → `podcast/figuren.md` §0, `docs/reise.md` HR66, `docs/geschichte-logbuch.md` §3
+- ✓ **A2** Die Hörreise ist in erster Linie fürs Autofahren gemacht (Fitnessstudio passt mit). Nichts in der Grundfassung setzt Hinsehen oder Hände voraus. → `VISION.md`, `docs/reise.md` HR64
+- ✓ **A3** Ton-Regel vereinfachen: eine einzige Regel statt der alten Nr. 27, 28 und der offenen Frage, ob die App nachzieht. „Ab 12“ bleibt als Leitlinie für den Inhalt. → `CLAUDE.md` §3, `PODCAST_BIBLE.md` (Kasten oben)
+- ✓ **A4** Grundsatz „Der Code ist die Wahrheit“ so umformulieren, dass klar ist: Das Wort des Nutzers gilt immer; der Code zeigt nur, was die App heute tatsächlich tut. → `CLAUDE.md` Kopf
+- ✓ **A5** Nr. 1–25 des Überblicks bewerten und Vorschläge machen (im Chat am 04.12.2026 gemacht; Folgen eingepflegt).
+- ✓ **A6** Der Nutzer will auch Details entscheiden: Kleinigkeiten entscheidet Claude weiter, nennt sie aber im Bericht in einer eigenen Liste „Das habe ich entschieden“; Grafik und Geschichte kommen als Varianten zum Testen. → `CLAUDE.md` R3, R14
+- ✓ **A10** Hinnerk ist zu kurz angebunden, man kommt bei der Geschichte nicht mit: entschärfen. → `podcast/figuren.md` (neue Hinnerk-Beschreibung), `docs/reise.md` HR67
+- ✓ **A11** Doppeldeutiges braucht einen Gegenpart: Hinnerk macht die stumpfen, doppeldeutigen Bemerkungen, Smilla kontert. → `podcast/figuren.md`
+- ✓ **A12** Rollentausch: Smilla ist die junge, aber erfahrene Skipperin; Hinnerk der legendäre alte Kapitän, dessen beste Jahre vorbei sind, der vor Erfahrung strotzt. Name Smilla bleibt. → `podcast/figuren.md`, `VISION.md`, `CLAUDE.md` §1, §3
+- ✓ **A16** Erst alle Regeln festlegen, dann teuer vertonen. → `CLAUDE.md` §4 (Grundsatz), `docs/fahrplan.md`
+- ✓ **A18** Punkt 39 (Qualität der Stimmen) besser formulieren. → `CLAUDE.md` §4
+- ✓ **A19** Rahmen der Geschichte: Man gewinnt das Boot (statt „als ob Geld keine Rolle spielt“). → `VISION.md`, `docs/spielkonzept.md`
+- ✓ **A20** Die Geschichte ist ein Törn mit der Crew von einem Ort zum nächsten; die Karte ist erfunden, mit guten Orten und Landschaften. Bekannte Orte (Kuttershaven, Brede, Schilfwinkel, Klüverhafen) bleiben als erster Teil der Strecke. → `VISION.md`, `docs/reise.md` HR68
+- ✓ **A21** „Praxis mit den Händen“ gehört nicht in die Hörreise (Auto). Hände: Minispiele, Navigation, Zeichnen auf der Karte, Knoten. → `VISION.md` (Grundsatz Lernen), `docs/reise.md` HR64
+- ✓ **A22** Neue Aufgaben der Crew: Smilla hat das Lehrbuchwissen und weiß immer, was zu tun ist; Hinnerk ergänzt mit weisen Sprüchen und Hinweisen aus der Praxis; Klabauter sagt nur Quatsch (und plappert Merksätze nach). → `podcast/figuren.md`, `VISION.md` §Crew
+- ✓ **A23** Gesprächsmuster der Crew fürs Auto anpassen („Nimm mal den Zirkel“ nur in der Stufe mit Set). → `VISION.md`, `docs/reise.md` HR64
+- ✓ **A24** Kajüte neu ordnen (Konzept): in der Mitte die Lernfunktionen, links und rechts Minispiele und Easter-Eggs, ganz links die SKS-Ecke, rechts Funk und Pyro (ausgegraut, antippen macht „Quak“), ganz rechts der Motor mit der Motorkunde. → `docs/spielkonzept.md`, `VISION.md`
+- ✓ **A25** „Frei üben“ fliegt aus der Leiste unten und wandert in die Bibliothek der Kajüte; an Deck startet man die Folge über das Boot. → `VISION.md`, `docs/spielkonzept.md`
+- ✓ **A28** Denkpausen waren zu lang. Hauptfall ist der Autofahrer, der nicht mitmacht; die Geschichte muss flüssig laufen. Drei Stufen: nur hören · mitreden per Freisprechen · mit Set (Karte, Knotenbrett). Gewählt wird beim Start der Geschichte. → `VISION.md`, `docs/reise.md` HR64, `docs/film-regeln.md` PL6
+- ✓ **A30** Heimathafen und Richtung der Reise: wird mit dem neuen Reiseplan festgelegt; Kuttershaven bleibt Start (Widerspruch Flensburg aufgelöst). → `PODCAST_BIBLE.md`, `podcast/figuren.md`
+- ✓ **A31** Alle Figuren brauchen mehr Tiefe (Vorgeschichte, Wunsch, Schwäche, wie sie reden). → `podcast/figuren.md` §0
+- ✓ **A32** Die Hörreise heißt „Leinen los“ und wird zentral auf dem Startbildschirm über das Boot gestartet. → `VISION.md`, `docs/spielkonzept.md`
+- ✓ **A34** Einschätzung, wie die Reise aufgebaut ist und wie lang die Tage sind. → `docs/reise.md` HR69, `docs/fahrplan.md`
+- ✓ **A35** Wissen bündeln: Eine Lage (zum Beispiel Polizeikontrolle) löst einen Block aus, in dem die Crew alle Prüfungsfälle zum Thema zügig aufzählt. Spart viel Zeit; die Hörreise wird kürzer und dafür entzerrt. Am Anfang behutsam, dann zunehmend. → `docs/reise.md` HR65, `podcast/schreibkarte.md`
+- ✓ **A36** Ausbau des Boots: die Kanone relativ am Ende, unterwegs zwei weitere Gegenstände. → `VISION.md`, `docs/baukasten.md`
+- ✓ **A37** Folge 0 entfällt nicht (alte Entscheidung aufgehoben). Gedanken dazu festgehalten: Name eingeben, gemütliche Begrüßung, Box auspacken mit QR-Code, vielleicht in der Bahn. Folge 1 behandelt einen so, als kenne man die Crew schon ein bisschen. → `docs/spielkonzept.md` §Folge 0, `VISION.md`
+- ✓ **A38** Die Geschichte beginnt chronologisch mit dem Anmelden des Boots, soweit der Katalog Fragen dazu hat; logische Abfolge über die ganze Reise. → `docs/reise.md` HR68 (Fragen im Katalog prüfen: A70)
+- ✓ **A41** Harms erst ab Tag 2: Er stört am Anfang den Fluss, später gibt es mehr Stoff zum Abfragen. → `docs/reise.md` HR70, `docs/film-regeln.md` FK18
+- ✓ **A42** Nichts zusätzlich in die Box (kein Kursdreieck, kein Zirkel, keine Kästchen zum Ausmalen); gezeichnet wird auf der Karte beim Navigieren. → `docs/spielkonzept.md`
+- ✓ **A44** Aufgaben des Nutzers (Hörtest usw.) an den Umbau anpassen. → `docs/aufgaben-nutzer.md`, `CLAUDE.md` §8
+- ✓ **A45** Die Skripte der Folgen gelten selbst als Liste der festen Sätze (nicht jede Zeile in `feste-saetze.md` übertragen). → `docs/feste-saetze.md`
+- ✓ **A46** Ungelesenen Teil des Überblicks (Nr. 92–545) selbst durchgehen, ändern, was aus den Antworten folgt, höchstens 20 Punkte vorlegen. → `docs/ueberblick/regelwerk-ueberblick.pdf` Fassung 2 (43 Seiten, 158 Punkte markiert, Teil N mit 32 neuen Punkten Nr. 578–609, zwölf Fragen F1–F12, Liste „Das habe ich entschieden“); Fassung 1 bleibt als `regelwerk-ueberblick-fassung1.*`
+- ✓ **A47** Große Rückmeldungen wörtlich speichern. → `docs/rueckmeldungen/`, `CLAUDE.md` R18
+- ✓ **A50** Smilla kontert modern: kurze, stichhaltige Argumente und gute Sprüche. Das ist der zweite wichtige Baustein des Humors neben Hinnerks stumpfen Sprüchen. → `podcast/figuren.md`, `podcast/schreibkarte.md`
+- ✓ **A52** Die drei Stufen stellt man ein, wenn man die Geschichte startet. → `docs/film-regeln.md` PL6
+- ✓ **A54** „Ab 14“ war ein Fehler (es gibt keine Freigabestufe 14): „ab 12“ bleibt als Leitlinie für den Inhalt; ob die Box eine Prüfung braucht, steht in „am Ende klären“. → `CLAUDE.md` §1, `docs/am-ende-klaeren.md`
+- ✓ **A56** Architektur jetzt einpflegen, damit danach nur noch abgearbeitet werden muss. → dieser Lauf
+- ✓ **A58** Anfang der Geschichte (Entwurf, wird später geschrieben): Man gewinnt auf dem Rummel das Boot; vielleicht folgt ein Spiel um ein Upgrade (ein Feature fürs Boot); dann trifft man auf Harms, den Prüfer. → `docs/spielkonzept.md` §Folge 0
+- ✓ **A59** Diese Auftragsliste führen. → `docs/auftraege.md`, `CLAUDE.md` R18
+- ✓ **A17 / A55** Moin-Varianten mit echten Stimmen erzeugen und als Hörprobe am Stück testen können; kreativ, mehrere Varianten. → Werkstatt „🎙️ Moin-Hörprobe“ (`moin.js`, `data/moin-hoerprobe.json`, 25 Clips in `audio/moin/` mit Eleven v4, 608 Zeichen; Werkzeug `tools/moin-erzeugen.js`). Befund zu „fast immer das lange Moin“: In der neuen Kajüte (`bord.js` `STIMME.hinnerk.moin`) sind drei von fünf Clips gezogene Moins, und gezogene Clips werden zusätzlich auf 0,8 gedehnt. Wird nach deiner Wahl umgestellt (A67).
+
+## B. Nächster Lauf: Grafik-Tests in der App (Reihenfolge)
+- ☐ **A57** Methode finden, mit der die 2D-Welt dreidimensional wirkt: Vogelperspektive, ein bisschen schräg. Als Erstes testen, weil alles andere davon abhängt (Plan in `docs/film-regeln.md` FK22).
+- ☐ **A7** Stil weiterdenken: Die Figuren sind gut; Boot, Wellen usw. im Stil der Figuren zeichnen (könnte die Grafik auch einfacher machen). Zum Vergleich neben dem heutigen Bild.
+- ☐ **A33** Startbild: Das Boot fährt, die Wellen ziehen schnell vorbei, ganz leises Motorgeräusch; Antippen des Boots startet „Leinen los“.
+- ☐ **A13** In der ersten Szene geht Smilla ans Steuer und löst Hinnerk ab (schon beim letzten Mal gesagt!).
+- ☐ **A14** Figuren laufen frei übers Boot: feste Punkte an Bord (Niedergang, Vorschiff, Mitte, Steuer, Heck), im Skript eine Marke wie „Smilla geht ans Steuer“; auch „über Bord gehen“; Gegenstände lassen sich leicht animieren; die Leute bewegen sich, während der Film läuft (flexibel gebaut statt fester Animationen). Plan: `docs/film-regeln.md` FK23.
+- ☐ **A15** Kajüte als Schnitt durchs Boot: unten der Kajütboden, etwa auf Kniehöhe abgeschnitten; steht Hinnerk, ist über ihm nicht mehr viel Platz, darüber das Deck mit allem, was dort passiert. Beim Wischen nach links und rechts sieht man den Schnitt durchs ganze Boot. Die Kajüte wird dadurch kleiner, weniger Einzelheiten.
+- ☐ **A53** Die Kajüte im neuen Stil.
+- ☐ **A24b** Neue Ordnung der Kajüte einbauen (Konzept aus A24), Funk/Pyro ausgegraut mit „Quak“.
+- ☐ **A25b** Leiste unten ohne „Frei üben“ einbauen; Deck startet die Folge.
+- ☐ **A43** Eine kurze Szene von etwa 3 Minuten aus einer bestehenden Folge vertonen, um Credits pro Minute und den Klang zu messen; der Nutzer prüft den Verbrauch. Die echte Vertonung erst nach dem Umbau (A16).
+
+## C. Danach: Reiseplan und Geschichte neu
+- ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).
+- ☐ **A61** Mechanismus fürs Wiederholen über die ganze Reise: genug Neues je Tag, Älteres gezielt dazumischen, so effizient wie möglich. Grundlage: Lernkartei mit Fälligkeit und `harmsRunde` in `kurs.js` (A41).
+- ☐ **A62** Tag 1 mit der neuen Crew und den neuen Regeln neu schreiben (Hinnerk mit Tiefe, Smilla als Skipperin, gebündelt, kürzer, Smilla übernimmt das Steuer).
+- ☐ **A63** Schlanke Schreibkarte im Alltag erproben; Prüfwerkzeuge für die neuen Regeln HR64–HR70 (Auto-Tauglichkeit, Running Gags zählen, Bündel-Blöcke, Harms ab Tag 2).
+- ☐ **A64** Grafik-Tor vor jeder neuen Folge (`docs/fehler-katalog.md` Teil E).
+
+## D. Später (Irgendwann-mal-machen-Liste)
+- ⏸ **A9** SKS: Wer den SKS macht, wird noch mehr gepiesackt, und zwar richtig witzig (Ideen sammeln, wenn die SKS-Folgen kommen).
+- ⏸ **A26** Erster Start und Folge 0 schreiben: Einblende, Szene in der Kneipe oder Ähnliches, wo man die Leute kennenlernt (Gedanken in `docs/spielkonzept.md` §Folge 0).
+- ⏸ **A27** Rundgang viel kürzer (etwa 30 Sekunden statt 3 Minuten): schneller Überblick über die Hauptfunktionen, am Ende wählt man, was einzeln erklärt werden soll.
+- ⏸ **A29** Knoten-Quiz mit Stoppuhr; dann zu jedem Knoten eine eigene Erklärung.
+- ⏸ **A39** Sobald die Navigation in der Geschichte losgeht: Animation mit der Hand der Crew, die navigiert und die neue Strecke findet (wie in der Navigationsschule).
+- ⏸ **A40 / A51** Rummel beim ersten Start: Minispiel Dosenwerfen, Punkte, als Preise drei oder vier Bootstypen (Rumpf), austauschbar animiert; das Boot ist austauschbar.
+- ⏸ **A58b** Danach vielleicht ein zweites Spiel um ein Upgrade fürs Boot; dann trifft man auf Harms.
+
+## E. Wartet auf den Nutzer
+- ❓ **A49** Welche Running Gags (höchstens drei)? Gesetzt: Hinnerk sieht schlecht. Vorschläge in `podcast/figuren.md` §0.4.
+- ❓ **A65** Zwölf Fragen F1–F12 vorn im Überblick Fassung 2 (`docs/ueberblick/regelwerk-ueberblick.pdf`, rote Box „Für dich“); was unbeantwortet bleibt, gilt wie vorgeschlagen. F1 = A49, F2 = A66.
+- ❓ **A66** Wie passt „Die Frieda war früher Hinnerks Boot“ zu „Du gewinnst das Boot“? Vorschlag in `docs/spielkonzept.md` §Folge 0, entschieden wird mit Folge 0.
+- ❓ **A67** Moin-Hörprobe anhören (Einstellungen → Werkstatt → „🎙️ Moin-Hörprobe“), mit ♥ wählen und „Auswahl kopieren“ schicken. Danach baut Claude die gewählten Ketten in die Begrüßung ein (index.html `moinKette`, `bord.js` `STIMME`) und nimmt die Dehnung zurück, wo sie stört.
+
+## F. Ältere offene Aufträge (vor dem 04.12.2026, weiter gültig)
+- ☐ **A70** Am Katalog prüfen, welche Fragen zum Anmelden, Kennzeichnen und zu Papieren des Boots es gibt (für A38).
+- ☐ **A71** Aus dem Lektorat offen: Licht der Bullaugen bei Nacht, Ankerlicht in der Bucht, Geräusch „Motor stottert“, Fluss mit Kurve und Seitenarm von oben, Feuerlöscher und Westen im Bild.
+- ☐ **A72** Aufräumen (plan-lauf8 P2): Hocker zeigt nur aktuelle Folgen, alte Folgen und Entwurfsseiten ins Archiv.
+- ☐ **A73** Figuren-Qualität deutlich anheben (plan-lauf8 P6), zuerst als Probe mit Hinnerk und Smilla.
+- ☐ **A74** Gesamtkonzept Oberfläche (plan-lauf8 P7) mit Varianten; jetzt mit Leiste ohne „Frei üben“ (A25).
+- ☐ **A75** Kajüte erweitern (plan-lauf8 P8): Smilla steht auf, freier Stuhl für Gäste, runder Navi-Tisch mit Händen aus der richtigen Richtung. Geht im Schnitt-Umbau (A15) auf.
+- ☐ **A76** Beim langen „Mooooin“ bleibt der Mund offen (plan-lauf8 P9).
+- ☐ **A77** Rechtliches (V18), Handy-Checkliste (V20), Quellen (V29), Katalogbilder in Farbe (V32), Funk-Kataloge, zwölf Sätze fürs Stimmenpaket, SBF 279 und SKS recht-23 am Original prüfen.
+- ⏸ **A78** Nach dem Freigeben der Hörreise alle App-Stimmen mit Eleven v4 neu sprechen, Klabauter mit neuer Stimme.
+
+## Erledigt
+(Einträge rutschen nach dem Lauf, in dem sie erledigt wurden, hierher.)

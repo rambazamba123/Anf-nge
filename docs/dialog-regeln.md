@@ -15,14 +15,14 @@
 
 ## 2. Regeln für unsere Folgen
 1. **Ein Satz, eine Absicht:** Jeder Satz tut etwas: fragen, necken, ablehnen, warnen, angeben. Kein Satz ist nur zum Informieren da.
-2. **Wissen kommt als Antwort:** Erklärt wird, weil jemand fragt, etwas falsch macht oder streitet. Nie als Vortrag.
+2. **Wissen kommt als Antwort:** Erklärt wird, weil jemand fragt, etwas falsch macht oder streitet. Nie als Vortrag. **Ausnahme seit 04.12.2026: der Wissens-Block** (HR65). Eine Lage (Polizeikontrolle, Nebel, Tankstelle …) löst aus, dass Smilla alle Prüfungsfälle zum Thema zügig aufzählt; das darf bewusst „stumpf“ sein, weil es Zeit spart. Die Lage liefert den Anlass, Hinnerk und Klabauter setzen danach den Punkt.
 3. **Aber: Aufgaben werden klar erklärt.** (Nutzer, 03.11.2026) Bevor du etwas tun musst, sagt die Crew ausdrücklich: was das ist, warum, und was du jetzt tust. Nichts muss man sich aus dem Zusammenhang erschließen. Danach wird gesagt, was passiert ist und warum.
 4. **Unterbrechen erlaubt:** Höchstens jeder vierte Satz darf abbrechen („Ich wollt grad …“ – „Weiß ich.“).
 5. **Kein Echo der Frage:** Auf „Wann ist man in Fahrt?“ antwortet niemand mit „Man ist in Fahrt, wenn …“. Erst kommt eine Reaktion („Wieso fragst du mich das?“), dann die Sache.
 6. **Sprechweisen:**
-   - **Hinnerk:** höchstens etwa acht Wörter am Stück, Platt-Einsprengsel („nich“, „dat“, „Schiet“), lobt nie direkt.
-   - **Smilla:** schnell, fragt zurück, frotzelt, kölsche Färbung selten („Jeck“), erklärt gern, wird dabei unterbrochen.
-   - **Klabauter:** ein bis drei Wörter, doppelt, oft im falschen Moment. Seit 07.11.2026 seine feste Aufgabe: Er wiederholt das Merkwort („Dreihundert! Dreihundert!“). Erst ab Folge 1-6 an Bord.
+   - **Hinnerk** (seit 04.12.2026, `podcast/figuren.md` §0a.4): die alte Legende. Ruhig, langsam, nimmt sich Zeit; ~~höchstens etwa acht Wörter am Stück~~ (aufgehoben). Platt-Einsprengsel („nich“, „dat“, „Schiet“), weise Sprüche, Hinweise aus der Praxis, stumpfe und doppeldeutige Bemerkungen, lobt nie direkt.
+   - **Smilla** (seit 04.12.2026, §0a.3): die Skipperin. Klares, modernes Hochdeutsch, kurze Sätze, erklärt Regeln vollständig und in der richtigen Reihenfolge, kontert Hinnerk in einem Satz. Kölsche Färbung selten („ne?“, „Tschö“).
+   - **Klabauter:** ein bis drei Wörter, doppelt, oft im falschen Moment; nur Quatsch. Den Merksatz sagt Smilla, er plappert ihn nach (Echo). Höchstens drei Einwürfe je Folge.
    - **Quirin:** sehr bairisch, Binnenschiffer: Boote und Handgriffe kann er, die Regeln auf See nicht (Mitlernender, seit 07.11.2026). Fragt nach, vergleicht mit dem Fluss („Bei uns aufm Main …“), versteht Hinnerks Platt nicht immer. Ab Folge 2-7 an Bord.
    - **Gäste:** eigene Marotte, zum Beispiel sagt die Hafenmeisterin nie „bitte“.
 7. **Necken in beide Richtungen:** Die Crew zieht dich auf, aber auch sich gegenseitig. Etwa jeder fünfte Satz ist ein kleiner Seitenhieb.
@@ -30,6 +30,13 @@
 9. **Scheinwahl:** Etwa zwei je Folge. Die „falsche“ Wahl bekommt eine glaubwürdige Ausrede, die selbst etwas lehrt (flach, Strom, Sperrgebiet).
 10. **Gäste sind Personen:** Wer spricht, ist sichtbar da: auf dem Steg in 3D oder als Figur in der Kajüte.
 11. **Laut lesen:** Jede Szene einmal laut gelesen, bevor sie ins Repo kommt.
+
+## 2c. Humor-Motor und Gegenpart (Nutzer, 04.12.2026, E38)
+- **DR-H1 Stumpf und Konter:** Hinnerk macht die stumpfen und doppeldeutigen Bemerkungen, Smilla kontert modern: ein Satz, kurze, stichhaltige Argumente, guter Spruch. Kein Augenverdrehen als einzige Antwort.
+- **DR-H2 Kurz:** Bemerkung und Konter zusammen höchstens etwa zwei Zeilen. Sie stehen nie zwischen Frage und Auflösung und kosten den Stoff keine Zeit (HR62).
+- **DR-H3 Doppeldeutig mit harmloser Lesart:** Jede doppeldeutige Bemerkung muss auch harmlos verstanden werden können (Bible §8). Nie über Kinder, nie eindeutig sexuell.
+- **DR-H4 Der Konter stimmt:** Berührt Smillas Konter eine Regel, muss er fachlich richtig sein; er darf Wissen tragen („Früher seid ihr auch öfter aufgelaufen.“ trägt: GPS ersetzt nicht den Ausguck, aber hilft).
+- **DR-H5 Hinnerk zieht das Tempo raus:** Nach einem Wissens-Block oder einer schnellen Szene kommt Hinnerks ruhiger Satz aus der Praxis. So kommt man im Auto mit.
 
 ## 2b. Zweite Recherche (03.11.2026): Hersteller und Foren
 **Was sich durchsetzt** (mehrere Quellen unabhängig voneinander):

@@ -3,7 +3,19 @@
 > **Wozu:** Hier steht alles, was nur du tun kannst. Claude schreibt die Liste fort: Neues kommt dazu, Erledigtes wird abgehakt (✓) und nach einiger Zeit gelöscht.
 > **Spalte „Was Claude tun kann“:** Hier steht, was ich dir dabei abnehmen kann. Sag einfach „mach Aufgabe 3“.
 > **Dateien hochladen geht immer so:** github.com → Repository → Ordner `import` → „Add file“ → „Upload files“ → „Commit changes“. Was privat bleiben soll (amtliche PDFs), gehört in `quellen/` auf deinem Rechner und wird nie hochgeladen.
-> Stand: 08.11.2026
+> Stand: 04.12.2026 (neue Tabelle oben), ältere Einträge vom 08.11.2026
+
+## Neu seit 04.12.2026 (Umbau E38): das ist jetzt dran
+> Die Liste darunter ist älter; vieles darin ist mit dem Umbau überholt („wir bauen alles nochmal um“, Nutzer 04.12.2026). Alle offenen Anweisungen stehen in `docs/auftraege.md`.
+
+| Nr. | Aufgabe | Was Claude tun kann |
+|---|---|---|
+| 40 | **Running Gags wählen** (höchstens drei, gesetzt: Hinnerk sieht schlecht). Vorschläge (a) bis (g) in `podcast/figuren.md` §0a.6. | – |
+| 41 | **Die Liste „Für dich“ im Überblick Fassung 2 beantworten** (höchstens 20 Punkte aus dem Teil, den du nicht gelesen hast). | Ich trage deine Antworten an der Quelle ein. |
+| 42 | **Moin-Hörprobe anhören** (Einstellungen → Werkstatt → „Moin-Hörprobe“) und sagen, welche Ketten bleiben. | Ich baue die gewählten in die Begrüßung ein. |
+| 43 | **Credits prüfen**, sobald ich die Messung mit einer kurzen Szene gemacht habe (nächster Lauf); oder dem ElevenLabs-Schlüssel das Recht „user_read“ geben, dann sehe ich den Stand selbst. | Ich rechne aus, was ein Hörtag kostet. |
+| 44 | **Grafik-Tests im nächsten Lauf ansehen** (räumliche Ansicht, Stil von Boot und Wellen, Startbild, laufende Figuren, Kajüte als Schnitt). | Ich baue sie als Varianten nebeneinander. |
+| – | Der Hörtest von Tag 1 in der heutigen Fassung ist nicht mehr nötig: Tag 1 wird mit der neuen Crew neu geschrieben (G3). | – |
 
 ## Jetzt wichtig: Hörreise
 | Nr. | Aufgabe | Was Claude tun kann |

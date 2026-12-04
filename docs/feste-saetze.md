@@ -1,5 +1,7 @@
 # Feste Sätze fürs Stimmenpaket (Törn 2.0)
 
+> **Seit 04.12.2026 (Nutzer zu Punkt 525: „dann so machen“):** Die Skripte der Folgen (`podcast/folgen/*.md`, `podcast/skripte/*.md`) gelten selbst als Liste ihrer festen Sätze. Sie werden nicht Zeile für Zeile hier eingetragen; hier stehen nur die festen Sätze der App außerhalb der Folgen.
+
 Stand v4.34 · Quelle: `data/ereignisse.json` → `crew`. Alle Sätze ohne Namen, damit sie für jede Crew passen (CLAUDE.md §2). Die App sammelt sie über `packLines` (`TOERN.LINES`), sobald der Törn einmal geladen war.
 
 | Anlass | Rolle | Satz |

@@ -1,15 +1,16 @@
 # Skipper – Projekt-Brief für Claude Code (Version 6, 17.11.2026)
 
-> **Der Code ist die Wahrheit.** Widersprechen sich Brief und Code, gilt der Code, und der Widerspruch kommt in den Bericht. Die Code-Karte (`docs/code-karte.md`) und Abschnitt 8 (Status) pflegt Claude am Ende jedes Laufs. Nach einem Abbruch geht es immer mit Abschnitt 8 weiter.
+> **Was die App heute kann, zeigt der Code.** Beschreibt dieser Brief etwas anders, als der Code es tatsächlich macht, glaubt Claude beim Ist-Stand dem Code und meldet den Widerspruch im Bericht. Was die App werden soll, entscheidet immer der Nutzer: Sein Wort gilt vor Brief und Code (umformuliert am 04.12.2026). Die Code-Karte (`docs/code-karte.md`) und Abschnitt 8 (Status) pflegt Claude am Ende jedes Laufs. Nach einem Abbruch geht es immer mit Abschnitt 8 weiter.
 > Ältere Fassungen: `docs/archiv/claude-v3.md` (Konzepte Navigationsschule, Törn 2.0, Läufe 1–3) und `docs/archiv/claude-v4-status.md` (alter Fahrplan V1–V42, Status der Läufe 4–5).
 > **Nummern zum Kommentieren:** Regeln `R1…`, Vorhaben `V1…`, Lizenzpunkte `L1…`, Entscheidungen `E1…`. Die Nummern bleiben fest, Erledigtes wird abgehakt und nicht neu nummeriert.
 
 ## 1. Worum es geht
+> **Umbau seit 04.12.2026 (E38):** Die Hörreise heißt **„Leinen los“** und ist fürs Auto gemacht (drei Stufen: Nur hören, Mitreden, Mit Set). **Smilla ist die junge Skipperin** mit dem Lehrbuchwissen, **Hinnerk die alte Legende** mit Praxis, weisen und stumpfen Sprüchen, Klabauter sagt nur Quatsch. Wissen wird gebündelt (eine Lage, alle Prüfungsfälle). Man gewinnt das Boot, Folge 0 kommt wieder, Harms erst ab Tag 2. Kajüte als Schnitt durchs Boot, Deck startet die Reise, „Frei üben“ in der Kajüte. Gesamtbild `VISION.md` §0, Wortlaut `docs/rueckmeldungen/2026-12-04.md`, alle offenen Anweisungen **`docs/auftraege.md`**.
 > **Anker seit 28.10.2026: `VISION.md`.** Skipper ist eine Reise mit einer Crew, die dich zum Bootsführerschein bringt. Etappe für Etappe am Kartentisch geplant, mit Kajütenfunk, Fahrt-Szenen, Knoten mit echtem Tau und Navigation auf der echten Karte; die Crew ist bei allem dabei (feste Sätze, Multiple Choice, vorgefertigte Töne), empfiehlt, und du entscheidest mit. „Frei üben“ geht immer. App gratis, Starter-Set im Buchhandel. Die Vision gilt vor den älteren Angaben in §1 (R16). Plan H0–H10 in §6, Aufräumliste in `docs/aufraeumen.md`. **Seit 10.11.2026:** Gesamtkonzept mit Box (Pier, Modell, Leinen, Seekarte), Reisekarte, Kajüte (Hörreise, Lernkartei, Knotenkunde, Navigationsschule, Praxis in 3D) und Deck (Spaßabteilung) in `docs/spielkonzept.md` (Entwurf, SK1–SK17); Liste für ganz am Ende `docs/am-ende-klaeren.md` (AE1…).
 
 „Skipper“ ist eine Lern-App für Bootsführerscheine: SBF See, SKS und SBF Binnen sind drin. Funk (SRC/UBI) und Pyrotechnik (FKN) kommen, wenn der Nutzer die Kataloge liefert.
 
-Man lernt an Bord des Motorboots „Frieda“ (Ausbildungsfahrt in sieben Tagen, `docs/reise.md`) mit drei Crew-Figuren: **Käpt'n Hinnerk**, **Matrosin Smilla** und **Papagei Klabauter**. Dazu kommt **Bordkatze Backbord** ohne Stimme, die überall herumläuft und Unsinn macht. Geprüft wird von **Kapitän Harms** (interne ID `kroeger`).
+Man lernt an Bord des Motorboots „Frieda“ (Ausbildungsfahrt in sieben Tagen, `docs/reise.md`) mit drei Crew-Figuren: **Käpt'n Hinnerk** (alte Legende), **Skipperin Smilla** (seit 04.12.2026; vorher Matrosin) und **Papagei Klabauter**. Dazu kommt **Bordkatze Backbord** ohne Stimme, die überall herumläuft und Unsinn macht. Geprüft wird von **Kapitän Harms** (interne ID `kroeger`).
 
 Die App läuft als Web-App auf GitHub Pages. Hauptgerät ist Android mit Chrome im Hochformat.
 
@@ -21,7 +22,7 @@ Die App läuft als Web-App auf GitHub Pages. Hauptgerät ist Android mit Chrome 
 ## 2. Regeln für die Arbeit
 - **R1 Antworten:** kurz, auf Deutsch, laienverständlich. Der Nutzer ist GitHub-Anfänger.
 - **R2 Ehrlichkeit:** Nichts erfinden, Unsicherheit offen sagen und Übersehenes ansprechen.
-- **R3 Neue Wünsche:** Erst die eigene Meinung zu jedem Punkt, Ideen schärfen und Fragen stellen. Nach der Antwort den Lauf am Stück abarbeiten. Kleine Unklarheiten entscheidet Claude selbst und nennt sie im Bericht. Stoppen nur bei Grundsatzfragen oder Fehlern, die sich nicht lösen lassen.
+- **R3 Neue Wünsche:** Erst die eigene Meinung zu jedem Punkt, Ideen schärfen und Fragen stellen. Nach der Antwort den Lauf am Stück abarbeiten. Kleine Unklarheiten entscheidet Claude selbst und nennt sie im Bericht in einer eigenen Liste „Das habe ich entschieden“, damit der Nutzer jede kippen kann; Grafik und Geschichte kommen als Varianten zum Testen (Nutzer, 04.12.2026: „Ich will auch die Details entscheiden.“). Stoppen nur bei Grundsatzfragen oder Fehlern, die sich nicht lösen lassen.
 - **R4 Pro Etappe:** gezielt editieren (nie ganze Dateien neu schreiben), testen, `__ver` und `VERSION` in `sw.js` hochzählen, committen, in §8 abhaken.
 - **R5 Testen:** Hochformat 400×860, Konsole fehlerfrei, alte Spielstände laden ohne Fehler, wenn möglich mit Screenshots.
   - Der Rauchtest (`tests/smoke/rauchtest.js`) läuft automatisch vor jedem Commit über `.githooks/pre-commit`, einmalig einschalten mit `git config core.hooksPath .githooks`.
@@ -41,7 +42,7 @@ Die App läuft als Web-App auf GitHub Pages. Hauptgerät ist Android mit Chrome 
   1. **Fertig und online:** was jetzt in der App neu ist.
   2. **Bitte am Handy testen:** konkrete Handgriffe.
   3. **Deine Entscheidung nötig:** mit Nummer. Zu jeder Nummer (V…, O…, K…, X…, E…) steht immer kurz dabei, was gemeint ist, mindestens ein Stichpunkt oder Beispiel (Nutzer, 24.10.2026).
-  4. **Hinweise:** bewusst anders entschieden, Lizenzen, was du übersehen könntest.
+  4. **Hinweise:** bewusst anders entschieden, Lizenzen, was du übersehen könntest; darin die Liste „Das habe ich entschieden“ (R3).
 - **R15 Podcast (Kajütenfunk):** Vor jeder Arbeit an Podcastinhalten liest Claude `PODCAST_BIBLE.md` und wendet sie an, bei Bedarf auch `PODCAST_STATUS.md`.
   - Die Bible ist das verbindliche Regelwerk für die Folgen. Sie geht älteren Angaben zu den Folgen in dieser Datei vor.
   - Dort dokumentierte Entscheidungen ändert Claude nie stillschweigend: erst vorschlagen, dann die Bestätigung des Nutzers einholen, dann eintragen.
@@ -50,20 +51,23 @@ Die App läuft als Web-App auf GitHub Pages. Hauptgerät ist Android mit Chrome 
   - Seit 16.11.2026 (E26): **Wir machen ein Hörspiel.** Beim Schreiben liegt `podcast/schreibkarte.md` offen (eine Seite), dazu `podcast/dialog-beispiele.md` und die Vorlage `podcast/folgen/VORLAGE.md`; die HR-Regeln sind Nachschlagewerk und Prüfliste (neu HR56–HR60). `node tools/dichte-messer.js` zeigt Hinweise, keine Verbote.
   - Vorher galt das Coaching-Konzept (E12, `docs/konzept-kajuetenfunk.md` Fassung 5); daraus gelten Lehrformen, Bündeln, Themenblöcke, Merksätze und Hörkarten weiter.
 - **R17 Fehler nicht zweimal** (Nutzer, 09.11.2026): Vor jedem Bericht geht Claude `docs/fehler-katalog.md` durch (Teil A bei Folgen, Teil B bis E bei Code) und lässt die dort genannten Werkzeuge laufen, nach Änderungen an der Hörreise auch `node tests/buehne-pruefen.js`. Neue oder geänderte Folgen und Animationen gehen vorher ans **Lektorat** (HR61): `node tools/lektorat.js <folge> --bilder`, dann ein unabhängiger Unteragent mit `podcast/lektorat-auftrag.md`; Befunde und Entscheidungen in `docs/lektorat/<folge>.md`. Jeder neue Fehler, den der Nutzer findet, kommt dort hinein, mit Ursache und Prüfung; was prüfbar ist, wird ein Werkzeug.
+- **R18 Nichts geht verloren** (Nutzer, 04.12.2026: „Nichts darf verloren gehen. Speichere alle Anweisungen. Bis sie nicht bearbeitet sind, führe sie auf einer Liste.“): Jede Anweisung des Nutzers kommt mit fester Nummer (A1 …) in `docs/auftraege.md`; Claude liest die Liste am Anfang jedes Laufs und pflegt sie am Ende. Große Rückmeldungen kommen wörtlich (nur Hörfehler geglättet) nach `docs/rueckmeldungen/<datum>.md`. Zwischen zwei Unterhaltungen weiß Claude nur, was in Dateien steht.
 - **R16 Vision:** Vor jeder größeren Arbeit liest Claude `VISION.md` (Anker seit 28.10.2026) und `docs/spielkonzept.md` (Box, Karte, Kajüte, Deck; seit 10.11.2026) und baut nach ihrem Plan (H0–H10). Die Vision ändert Claude nie stillschweigend: vorschlagen, bestätigen lassen, eintragen. Was der Code heute kann, steht weiter in §7.
 
 ## 3. Stil und Ton
 - **Grafik:** warm, flach, gezeichnet, im Stil von Pettersson und Findus oder Janosch (nur der Stil, keine fremden Figuren). Szenen hängen von Tageszeit und Wetter ab.
-- **Ton:** jugendfrei ab 12, aber derb und hart, plattdeutsch angehaucht. Keine sexuellen Anspielungen, kein Alkohol als Witz über Kinder, keine Beleidigungen von Gruppen. **Ausnahme Podcast:** doppeldeutige Anspielungen nach `PODCAST_BIBLE.md` §8 (Nutzer, 20.10.2026). Dort hat der Nutzer am 23.10.2026 außerdem „keine Beleidigungen von Gruppen“, „keine Witze über Bayern“ und „kein Alkohol als Witz über Kinder“ gestrichen (Bible X3, X4). Anspielungen auf Kinder bleiben verboten. Ob die App (`TONE`, `styleRules`) nachzieht, ist offen (O43).
+- **Ton (eine Regel für App und Hörreise, seit 04.12.2026):** Leitlinie „ab 12“ für den Inhalt, Zielgruppe Jugendliche und Erwachsene. Derb, hart und plattdeutsch angehaucht; doppeldeutig erlaubt, aber jede Doppeldeutigkeit hat eine harmlose Lesart. Nie eindeutig sexuell, keine Anspielungen auf Kinder. Necken und Frotzeln über Gruppen ist erlaubt (Bayern, Segler, Charter-Crews; vom Nutzer am 23.10.2026 für die Folgen freigegeben, gilt seit 04.12.2026 auch für die App). Einzelheiten für die Folgen in `PODCAST_BIBLE.md` §8. Ob eine Altersprüfung nötig ist: `docs/am-ende-klaeren.md` AE8. (Ersetzt die alte Regel mit Ausnahmen und die offene Frage O43.)
 - **Alle werden aufgezogen,** egal welcher Schein. SBF-Lernende sind „Badewannen-Kapitäne“. SKS-Lernende bekommen genauso Sprüche, die aber auf Augenhöhe.
 - **Die Figuren:**
-  - **Käpt'n Hinnerk:** trocken, kurz angebunden, grüßt mit „Moin“.
-  - **Smilla:** frech und schnell.
-  - **Klabauter:** wiederholt Wörter.
+  - **Käpt'n Hinnerk:** legendärer alter Kapitän, beste Jahre vorbei, strotzt vor Erfahrung; weise Sprüche, Hinweise aus der Praxis, stumpfe und doppeldeutige Bemerkungen; ruhig, nicht mehr kurz angebunden; sieht schlecht und gibt es nicht zu; grüßt mit „Moin“.
+  - **Smilla:** junge, erfahrene Skipperin mit dem Lehrbuchwissen; weiß immer, was zu tun ist; kontert modern mit kurzen, stichhaltigen Argumenten.
+  - **Klabauter:** sagt nur Quatsch, wiederholt Wörter und plappert Merksätze nach.
   - **Backbord:** spricht nicht, macht Unsinn.
   - **Harms:** streng und knurrig.
 
 ## 4. Stimmen und Kosten (wichtig)
+**Erst die Regeln, dann vertonen** (Nutzer, 04.12.2026): Teuer vertont wird erst, wenn alle Regeln festgelegt sind. Bis dahin nur kleine Proben (Moin-Hörprobe, eine Messung mit einer kurzen Szene).
+
 **Grundsatz:** Jeder feste Satz wird genau einmal bei ElevenLabs erzeugt und liegt danach als MP3 in der App (`audio/stimmen/` mit `manifest.json`). Alle Nutzer hören diese Dateien. Bei 50 oder 5000 Nutzern kostet das nichts zusätzlich.
 
 **So funktioniert es heute im Code:**
@@ -92,7 +96,7 @@ Die App läuft als Web-App auf GitHub Pages. Hauptgerät ist Android mit Chrome 
   - Danach erzeugt Claude mit `tools/stimmenpaket.js` und legt das Paket ins Repo.
 - **(b) Am Handy durch den Nutzer:** ZIP aus der App exportieren und als `stimmen.zip` ins Repo legen. `tools/stimmen-import.js` baut es ein.
 
-**Qualität:** Das Modell „Multilingual v2“ spricht Deutsch in hoher Qualität. Vor der Erzeugung prüft Claude, ob ElevenLabs inzwischen ein besseres Modell für Deutsch anbietet (z. B. „v3“), und erzeugt zuerst drei Probesätze zum Anhören. Für den Podcast gilt stattdessen `PODCAST_BIBLE.md` §14. Nach der Freigabe des Kurses werden alle App-Stimmen mit Eleven v4 neu gesprochen, Klabauter mit seiner neuen Stimme (O38, Nutzer 23.10.2026; etwa 25.000 Zeichen).
+**Qualität:** Gesprochen wird mit **Eleven v4**. Das hat der Nutzer nach einem Hörvergleich entschieden: „V4 ist viel besser als v3. Wir machen alles mit V4.“ Vor jeder größeren Erzeugung prüft Claude, ob es inzwischen ein besseres Modell für Deutsch gibt, und erzeugt zuerst ein paar Probesätze. Für die Hörreise gilt zusätzlich `PODCAST_BIBLE.md` §14. Die App-Stimmen (feste Sätze) werden nach der Freigabe der Hörreise einmal komplett neu mit v4 gesprochen, Klabauter mit seiner neuen Stimme (O38, Nutzer 23.10.2026; etwa 25.000 Zeichen).
 
 **Live-KI** (freies Gespräch, Erklärungen auf Nachfrage) lässt sich nicht vorab erzeugen. Sie bleibt hinter grauen Kostenknöpfen. Ein Tageslimit kommt später (E4).
 
@@ -106,6 +110,8 @@ Die App läuft als Web-App auf GitHub Pages. Hauptgerät ist Android mit Chrome 
 - **L7** Alle Zeichnungen sind selbst gezeichnete SVGs im Code, die Karte ist erfunden. Beides ist in Ordnung.
 
 ## 6. Plan (aus `VISION.md` §12)
+> **Seit 04.12.2026 gilt die Reihenfolge G0–G6 in `docs/fahrplan.md`:** G0 Grundlagen (erledigt v5.87) · G1 Grafik-Tests · G2 Reiseplan neu · G3 Tag 1 neu · G4 Serie · G5 Folge 0 und erster Start · G6 Vertonung. Die H-Schritte unten sind der ältere Plan.
+
 Der alte Fahrplan (Blöcke A–F, V1–V42) liegt in `docs/archiv/claude-v4-status.md`. Noch offen daraus: **V18** ◐ Rechtliches (Platzhalter im Impressum, anwaltliche Prüfung), **V20** ◐ Feinschliff und Handy-Checkliste, **V29** Etappe 2 mit Quellen, **V32** Katalogbilder in Farbe, **V41** Kajütenfunk (Folgen erst mit Story und Figuren, H10).
 
 - ✓ **H0** Vision freigegeben (28.10.2026, Antworten O88–O92)
@@ -202,7 +208,17 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Folgen:** 1-7 ohne Rückblende, 1-9 mit Segler, Kegel und Lichtern (7, 12, 13) und den Heften (58), 1-8 mit dem Anlaufwinkel (40, fehlte in Tag 1), 1-6 mit sichtbarem Pinnenwechsel; Licht wandert mit der Geschichte (1-9: Sonnenuntergang, dann Nacht). Lektorat `docs/lektorat/v586-1-7-und-1-9.md`.
   - **Vertonung:** nicht gemacht. Es gibt nur Tag 1 (Tag 2 bis 7 sind nicht geschrieben), Tag 1 hat rund 35.000 Zeichen und liegt über dem Credit-Deckel T5 (25.000), und in der Cloud fehlt der Zugang (kein Secret, der ElevenLabs-Connector braucht neue Rechte). Entscheidung im Bericht.
 
+- [x] v5.87 (04.12.2026) **Umbau der Grundlagen** nach der Rückmeldung zum Überblick (E38, Wortlaut `docs/rueckmeldungen/2026-12-04.md`):
+  - **Auftragsliste** `docs/auftraege.md` (R18): jede Anweisung mit Nummer A1 ff., bis sie erledigt ist; große Rückmeldungen wörtlich in `docs/rueckmeldungen/`.
+  - **Hörreise „Leinen los“ fürs Auto:** drei Stufen Nur hören, Mitreden, Mit Set (HR64, PL6); Wissens-Blöcke „eine Lage, alle Fälle“ (HR65); höchstens drei Running Gags (HR66); Tempo zum Mitkommen (HR67); Rahmen „Boot gewonnen“, Törn von Ort zu Ort, chronologisch ab dem Anmelden (HR68); Hörtag 20–30 Minuten (HR69); Harms ab Tag 2 (HR70).
+  - **Crew neu:** Smilla junge Skipperin mit Lehrbuchwissen, kontert modern; Hinnerk alte Legende, weise und stumpfe Sprüche, nicht mehr kurz angebunden; Klabauter nur Quatsch (`podcast/figuren.md` §0a, `docs/dialog-regeln.md` §2c).
+  - **App-Konzept:** Deck startet die Reise über das fahrende Boot, „Frei üben“ in der Kajüte, Kajüte als Schnitt durchs Boot mit neuer Ordnung, Folge 0 kommt wieder (Rummel, Boot gewinnen, Harms), Rundgang 30 Sekunden (`VISION.md` §0, `docs/spielkonzept.md` §00); Grafik-Pläne FK22–FK25 (2D räumlich, Figuren laufen frei, Boot im Figuren-Stil, Kajüte als Schnitt).
+  - **Ton:** eine Regel für App und Hörreise (§3). Grundsatz „Code ist die Wahrheit“ klarer formuliert, Liste „Das habe ich entschieden“ im Bericht (R3, R14). Neue Reihenfolge G0–G6 (`docs/fahrplan.md`).
+  - **Überblick Fassung 2** (`docs/ueberblick/regelwerk-ueberblick.pdf`, 43 Seiten): geänderte Punkte markiert, Teil N mit Nr. 578–609, zwölf Fragen F1–F12 an den Nutzer.
+  - **Moin-Hörprobe** in der Werkstatt (`moin.js`, zehn Ketten, 25 neue Clips mit Eleven v4, 608 Zeichen).
+
 ### Jetzt dran
+- **Nach v5.87:** Antworten auf F1–F12 (Überblick Fassung 2) und die Moin-Wahl abwarten; dann **G1 Grafik-Tests** (`docs/fahrplan.md`, Aufträge A57, A7, A33, A13/A14, A15, A43 in `docs/auftraege.md`). Alles Offene steht in `docs/auftraege.md`; die Einträge unten sind älter und teils überholt.
 - **Überblick zum Drucken (04.12.2026):** `docs/ueberblick/regelwerk-ueberblick.pdf` (A4, 577 nummerierte Punkte aus allen Regel-Dateien; dieselben Nummern in der `.md`). Der Nutzer liest es und meldet Änderungen mit Nummer („Nr. 245 …“); Claude ordnet sie über die `.md` zu und trägt sie an der Quelle ein.
 - **Rückmeldung 04.12.2026 (RM1–RM11) in `docs/plan-lauf8.md` §0:** G1 entschieden (Grafik zuerst), RM3–RM9 erledigt in v5.86. Vor neuen Folgen das Grafik-Tor prüfen (`docs/fehler-katalog.md` Teil E).
 - **Hörtest Tag 1 (Nutzer):** Folge 1-1 bis 1-9 mit der Gratis-Stimme hören und sehen (seit v5.85 alle neun als Film im Vollbild; Tag 1 ist damit etwa 65 Minuten lang, die Aufteilung in Hörtage gehört zu Etappe 5), zum Vergleich die alte 1-3, danach die Abendwache (Navi-Folge 1) und am nächsten Tag deren Test. Am Ende jeder Folge „Wie war das Tempo?“ antippen. Danach entscheidet der Nutzer über die Machart (GL4, Harms fragt zurück, Länge), dann wird **eine Szene** vertont (nicht vorher, T5: Credit-Deckel 25.000).

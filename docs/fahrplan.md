@@ -3,6 +3,20 @@
 > Gesamtbild vom Stand v5.83 bis zur Veröffentlichung. Die Vision (`VISION.md` §12, H0–H10) bleibt der Anker. Dieser Fahrplan ordnet, was davon übrig ist, und ergänzt, was sich seitdem ergeben hat (Film, Glasbühne, Baukasten, Lektorat).
 > Phasen **F0–F8**. Die Zahl der Läufe ist eine grobe Schätzung, kein Versprechen. Der Nutzer entscheidet die Reihenfolge, Claude pflegt die Datei.
 
+## Stand 04.12.2026 (v5.87): neue Reihenfolge nach dem Umbau (E38)
+> Grundlage: Rückmeldung vom 04.12.2026 (`docs/rueckmeldungen/2026-12-04.md`), alle Anweisungen mit Stand in `docs/auftraege.md`. Die Phasen F0–F8 unten bleiben als Hintergrund; diese Reihenfolge geht vor.
+
+| Schritt | Was | Aufträge | Läufe (grob) |
+|---|---|---|---|
+| **G0** ✓ | **Grundlagen umgebaut:** Auto zuerst, drei Stufen, Wissens-Blöcke, neue Crew (Skipperin Smilla, Legende Hinnerk), wenige Running Gags, Rahmen „Boot gewonnen“, Kajüte als Schnitt, Deck startet „Leinen los“, Auftragsliste | A1–A59 | 1 (dieser Lauf) |
+| **G1** | **Grafik-Tests in der App**, in dieser Reihenfolge: 2D, das räumlich wirkt (FK22) · Boot und Wellen im Stil der Figuren (FK24) · Startbild mit fahrendem Boot (A33) · Figuren laufen frei, Smilla löst Hinnerk am Steuer ab (FK23, A13) · Kajüte als Schnitt mit neuer Ordnung (FK25) · Leiste ohne „Frei üben“ · Messung der Vertonung mit einer kurzen Szene (A43) | A7, A13–A15, A24b, A25b, A33, A43, A53, A57 | 2–3 |
+| **G2** | **Reiseplan neu** mit Wissens-Bausteinen je Thema, Hörtagen von 20–30 Minuten, chronologisch ab dem Anmelden des Boots, Harms ab Tag 2, Strecke von Ort zu Ort; Mechanismus fürs Wiederholen über die Reise | A38, A60, A61, A70 | 2–3 |
+| **G3** | **Tag 1 neu** mit der neuen Crew und den neuen Regeln, dann Hörtest des Nutzers in der Stufe „Nur hören“ | A62, A63 | 1–2 |
+| **G4** | **Serie:** die übrigen Reisetage (F3 unten), je Hörtag ein Block mit Lektorat | A64 | 6–10 |
+| **G5** | **Erster Start und Folge 0:** Name, gemütliche Begrüßung, Rummel mit Dosenwerfen und gewonnenem Boot, Upgrade-Spiel, Harms; Rundgang in 30 Sekunden | A26, A27, A40, A58 | 2 |
+| **G6** | **Vertonung** (F5): erst, wenn alle Regeln fest sind (Nutzer, 04.12.2026); dann je Hörtag | A16 | 2–3 plus Credits |
+| danach | F4 (Lernen ohne Geschichte im Stil), F6 (Box), F7 (Test und Veröffentlichung), F8 (Binnen, SKS mit noch mehr Piesacken, Funk, Pyro, Knoten-Quiz mit Stoppuhr) | A9, A29 | wie unten |
+
 ## Wo wir stehen (v5.83)
 - **Fertig:**
   - Fragen, Lernkartei und Probeprüfung für SBF See, SBF Binnen und SKS.
