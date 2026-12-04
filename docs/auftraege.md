@@ -63,6 +63,17 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ☐ **A25b** Leiste unten ohne „Frei üben“ einbauen; Deck startet die Folge.
 - ☐ **A43** Eine kurze Szene von etwa 3 Minuten aus einer bestehenden Folge vertonen, um Credits pro Minute und den Klang zu messen; der Nutzer prüft den Verbrauch. Die echte Vertonung erst nach dem Umbau (A16).
 
+## B2. Rückmeldung zu den Grafik-Tests (04.12.2026, nach v5.88; Wortlaut Nachricht 5)
+- ✓ **A80** „Der Bildschirm flackert.“ → v5.89: Ursache gefunden und behoben (beim Gehen wurde der ganze Figuren-Vorrat bei jedem neuen Schritt neu geschrieben, dann blitzten alle Figuren kurz weg; jetzt werden neue Figuren nur angehängt). ❓ Bitte am Handy prüfen, ob es weg ist; sonst Stil „💧 Weich“ testen (ohne Tusche-Filter).
+- ✓ **A81** Die Seitenansicht grafisch anpassen. → v5.89: Seite kommt jetzt aus demselben 3D-Boot (Ansicht „↔️ Seite“), Licht von vorn.
+- ✓ **A82** Daraus auch die Heckansicht und die Unterwasseransicht des Boots; beide braucht man für Erklärungen. → v5.89: „⬆️ Heck“ und „↔️ Seite“ zeigen das Unterwasserschiff mit Kiel, Skeg, Motorschaft und Schraube durchs Wasser.
+- ✓ **A83** Hinnerk verschwindet vorn unterm Deck; prüfen, ob so ein Fehler öfter auftritt. → v5.89: Ursache war die Reihenfolge beim Zeichnen (Figur weiter weg als die Bootsmitte wurde vor dem Deck gezeichnet). Jetzt wird jedes Boot als Ganzes sortiert: Rumpf und Deck immer zuerst, alles an Bord danach. Geprüft an Vorschiff, Bug, Gangbord, Cockpit, Steuer, Wasser (schräg, Seite, Heck).
+- ☐ **A84** Mit diesen Ansichten (schräg, Seite, Heck) und dem 3D bauen wir die Geschichte. → nächster Lauf: Filmbühne auf die Raum-Bühne umstellen (Orte und Ansichten als Bühnenbilder, Marke `[[GEH]]`).
+- ✓ **A85** Das neue Bild kommt auf den Startbildschirm. → v5.89: Startbild „Leinen los“ ist Standard; aus in den Grafik-Tests (Reiter Startbild) oder mit „Deck wie bisher“.
+- ✓ **A86** Die Kajüten-Tests nicht gefunden. → v5.89: Die Reiter brechen jetzt um, „Kajüte“ ist auf jedem Handy sichtbar (vorher rutschte der Reiter auf schmalen Bildschirmen aus dem Bild).
+- ☐ **A87** Kajüte: den Hauptraum kaum verkleinern, aber die Seiten umstrukturieren und tiefer setzen, wie anfangs beschrieben (Schnitt durchs Boot: in der Mitte die Kajüte in voller Höhe, vorn und hinten tiefer unter Deck, darüber das Deck). → nächster Lauf, in der echten Kajüte der App.
+- ☐ **A88** Den Rest so wie vorgeschlagen; den nächsten Lauf so planen, dass vom ganzen Input am meisten ankommt. → Plan in `CLAUDE.md` §8 „Jetzt dran“ und `docs/fahrplan.md`.
+
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).
 - ☐ **A61** Mechanismus fürs Wiederholen über die ganze Reise: genug Neues je Tag, Älteres gezielt dazumischen, so effizient wie möglich. Grundlage: Lernkartei mit Fälligkeit und `harmsRunde` in `kurs.js` (A41).
