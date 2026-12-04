@@ -90,7 +90,8 @@ const lage = p => p.evaluate(() => Object.fromEntries([...document.querySelector
   /* v5.83 Tag 1 als Film (E36, FK17): die Kajüte ist Szenenbild; Klabauter fehlt bis 1-6 (TU klab), in 1-3 steht Hinnerk oben am Ruder (TU hin),
      die Kamera fährt an die Kombüse (1-2) und ans Manöverbrett (1-3); an Deck schaut man in 1-1 über die Bordwand aufs Charterboot gegenüber (Lektorat 22.11.2026) */
   for (const [id, ab, will] of [['reise-1-1', 'Kaffee ohne Papagei', {ort: 'kajuete', klab: 0, hin: 1}], ['reise-1-1', 'Hafenkino', {ort: 'gegenueber'}],
-    ['reise-1-2', 'Der Gashahn', {ort: 'kajuete', klab: 0, hin: 1, blick: 'kombuese'}], ['gold-1', 'Kalter Kaffee', {ort: 'kajuete', klab: 0, hin: 0, blick: 'telefon'}], ['gold-2', 'Kalter Kaffee', {ort: 'ausfahrt'}], ['gold-3', 'Rechtsdreher', {ort: 'motor'}]]) {
+    ['reise-1-2', 'Der Gashahn', {ort: 'kajuete', klab: 0, hin: 1, blick: 'kombuese'}], ['gold-1', 'Kalter Kaffee', {ort: 'kajuete', klab: 0, hin: 0, blick: 'telefon'}], ['gold-2', 'Kalter Kaffee', {ort: 'ausfahrt'}], ['gold-3', 'Rechtsdreher', {ort: 'motor'}],
+    ['reise-1-4', 'Gegenverkehr', {ort: 'fluss'}], ['reise-1-6', 'Nicht ins Schilf', {ort: 'bucht'}], ['reise-1-7', 'Es riecht', {ort: 'kajuete', klab: 1, hin: 1}]]) {
     const {p, ctx, errs} = await oeffne(b, id, ab); let z = null;
     for (let i = 0; i < 60; i++) { await sleep(250);
       z = await p.evaluate(() => { const st = FILMB.zustand, k = document.getElementById('fk-klabauter'), h = document.getElementById('fk-hinnerk'), a = document.getElementById('fk-hinnerk-arme');
@@ -107,6 +108,13 @@ const lage = p => p.evaluate(() => Object.fromEntries([...document.querySelector
      die Animation erscheint im Filmrahmen (Szene ausgeblendet, Bild etwa so groß wie die Szene), bei der Frage ist nur die Frage zu sehen, danach läuft der Film weiter */
   { const vorher = STAND.cfg.kurs.stufe; STAND.cfg.kurs.stufe = 'sprechen';
     const {p, ctx, errs} = await oeffne(b, 'gold-2', 'Der Raser'); STAND.cfg.kurs.stufe = vorher;
+    /* v5.85 Vollbild (Nutzer 04.12.2026): die Bühne füllt den ganzen Bildschirm, Kopf und Leiste verschwinden nach ein paar Sekunden ohne Tippen */
+    { await sleep(800); const v = await p.evaluate(() => { const g = document.getElementById('kges').getBoundingClientRect(); return {w: g.width, h: g.height, W: innerWidth, H: innerHeight}; });
+      v.w >= v.W - 2 && v.h >= v.H - 2 ? ok(`Film im Vollbild (${Math.round(v.w)}×${Math.round(v.h)})`) : schlecht('Film nicht im Vollbild: ' + JSON.stringify(v));
+      await sleep(4500); const r = await p.evaluate(() => { const k = document.getElementById('kursplayer'); return {ruhig: k.classList.contains('ruhig'), weg: !!document.querySelector('#kursplayer .kfuss.weg')}; });
+      r.ruhig && r.weg ? ok('Kopf und Leiste verschwinden ohne Tippen') : schlecht('Kopf/Leiste bleiben stehen: ' + JSON.stringify(r));
+      await p.mouse.click(200, 400); await sleep(300); const z = await p.evaluate(() => !document.getElementById('kursplayer').classList.contains('ruhig'));
+      z ? ok('Antippen holt Kopf und Leiste zurück') : schlecht('Antippen holt die Leiste nicht zurück'); }
     let bild = null, wahl = null, nach = null;
     for (let i = 0; i < 220 && !(bild && wahl && nach); i++) { await sleep(500);
       const k = await p.evaluate(() => { const r = document.getElementById('kursplayer'), g = document.getElementById('kges'), bb = document.getElementById('kbild'), q = bb.getBoundingClientRect();

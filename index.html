@@ -563,7 +563,7 @@ html[data-motion="less"] *{animation:none!important;transition:none!important}
 </div></nav>
 <script>
 (function () {
-  window.__ver = '5.84';
+  window.__ver = '5.85';
   function bar(msg) {
     var b = document.getElementById('errbar');
     if (!b) { b = document.createElement('div'); b.id = 'errbar'; b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;background:#8a1f17;color:#fff;padding:10px 12px;font:14px/1.4 sans-serif;max-height:45vh;overflow:auto'; b.innerHTML = '<b>Skipper v4.2 hat ein Problem. Mach bitte einen Screenshot davon.</b>'; (document.body || document.documentElement).appendChild(b); }
@@ -5192,7 +5192,9 @@ function praxisBald() { const z = S.ziele && S.ziele.scheine && S.ziele.scheine[
 const HOERREISE = [['reise-1-1', 'Erster Morgen', 'Film · Kaffee in der Kajüte, Hafenkino: wer das Sagen hat · etwa 8 Minuten', 'schoen'], ['reise-1-2', 'Gas, Sprit und Streichholz', 'Film · Tanken mit der Hafenmeisterin, Gashahn in der Kajüte · etwa 9 Minuten', 'schoen', 'hafen'],
   /* v5.66 neue Machart zum Testen (docs/plan-hoerspiel-neu.md): die alte 1-3 als drei Folgen, ohne Harms-Abschnitt; die alte Fassung liegt unter „Alte Folgen und Tests“ */
   /* v5.83 (E36): 1-1 bis 1-3 als Film mit der Kajüte als Szenenbild (podcast/folgen/film-1-*.md); die Fassungen ohne Film unter „Alte Folgen und Tests“ */
-  ['gold-1', 'Leise raus', 'Film · Ablegen, Radeffekt, Harms ruft an, Manöverbrett · etwa 7 Minuten', 'schoen', 'hafen'], ['gold-2', 'Dicke Pötte', 'Film · der Raser und die Fähre · etwa 8 Minuten', 'schoen', 'hafen'], ['gold-3', 'Ohne Gas kein Ruder', 'Film · Kaffeepause, Propeller und Außenborder · etwa 7 Minuten', 'schoen', 'hafen']];
+  ['gold-1', 'Leise raus', 'Film · Ablegen, Radeffekt, Harms ruft an, Manöverbrett · etwa 7 Minuten', 'schoen', 'hafen'], ['gold-2', 'Dicke Pötte', 'Film · der Raser und die Fähre · etwa 8 Minuten', 'schoen', 'hafen'], ['gold-3', 'Ohne Gas kein Ruder', 'Film · Kaffeepause, Propeller und Außenborder · etwa 7 Minuten', 'schoen', 'hafen'],
+  ['reise-1-4', 'Rechts halten', 'Film · Luv und Lee, Gegenverkehr, von rechts · etwa 7 Minuten', 'schoen', 'fluss'], ['reise-1-5', 'Der Motor, der kochte', 'Film · Hinnerks Garn, Kühlwasser, Motor aus · etwa 6 Minuten', 'schoen', 'fluss'],
+  ['reise-1-6', 'Schilfwinkel', 'Film · Ankern, Schilf, Klabauter ist zurück · etwa 6 Minuten', 'schoen', 'fluss'], ['reise-1-7', 'Erster Abend', 'Film · Lichter, Gasgeruch, Feuerlöscher, Harms · etwa 8 Minuten', 'schoen', 'fluss']];
 /* v5.71 Filmprobe (E27, docs/film-regeln.md): „Leise raus“ in drei Fassungen auf der Filmbühne (film.js) */
 function werftOeffnen(tab) { return nachladen('werft.js').then(() => WERFT.oeffnen(tab)).catch(() => toast('Die Werft ließ sich nicht laden. Bitte mit Internet erneut versuchen.')); }
 function filmWahl() {
@@ -5203,7 +5205,7 @@ function hoerreiseOeffnen(id) { lernHeim = null; returnTo = 'cabin'; return nach
 /* nächste Folge, die noch nicht ganz durchgehört ist (S.hoerreise.gehoert, Standard leer) */
 /* Gast der nächsten Folge (fünftes Feld in HOERREISE): sitzt vorher schon in der Kajüte (GU5), sonst niemand */
 /* Nummer zum Anzeigen: reise-0-1 → 0, reise-1-2 → 1-2 */
-function hoerreiseNr(id) { const n = String(id).replace(/^reise-/, ''); return n === '0-1' ? '0' : ({'gold-1': '1-3', 'gold-2': '1-4', 'gold-3': '1-5'})[n] || n; }
+function hoerreiseNr(id) { const n = String(id).replace(/^reise-/, ''); return n === '0-1' ? '0' : ({'gold-1': '1-3', 'gold-2': '1-4', 'gold-3': '1-5', '1-4': '1-6', '1-5': '1-7', '1-6': '1-8', '1-7': '1-9'})[n] || n; }
 function hoerreiseGast() { const e = HOERREISE[hoerreiseNaechste()]; return (e && e[4]) || null; }
 function hoerreiseNaechste() { const g = (S.hoerreise && S.hoerreise.gehoert) || {}; const i = HOERREISE.findIndex(([id]) => !g[id]); return i < 0 ? HOERREISE.length - 1 : i; }
 function hoerreiseKnoepfe() { return HOERREISE.map(([id, t, u], i) => menuBtn('kurs:' + id, `🎧 Folge ${hoerreiseNr(id)} „${t}“`, u + (S.hoerreise && S.hoerreise.gehoert && S.hoerreise.gehoert[id] ? ' · ✓ gehört' : ''))).join(''); }

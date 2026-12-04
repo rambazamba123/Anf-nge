@@ -155,6 +155,9 @@ function ctx(o) {
   const st = (teil, w, extra = '') => fest && o.farbe[teil] ? `stroke="${c[teil]}" stroke-width="${w}" fill="none"${extra ? ` class="${extra}"` : ''}` : `class="frs-${teil}${extra ? ' ' + extra : ''}" stroke-width="${w}" fill="none"`;
   return {c, f, st, fremd};
 }
+/* v5.85 (Lektorat 26.11.2026: „Der Außenborder verdeckt das E: FRI▮DA“): Am Heck steht der Name in zwei Hälften links und rechts vom Motorschaft, wie bei echten Booten mit Außenborder */
+function geteilt(t, y, attr, luft) { const n = Math.ceil(t.length / 2), a = t.slice(0, n).trim(), b = t.slice(n).trim();
+  return `<text x="${-luft}" y="${y}" text-anchor="end" ${attr} class="fr-schrift">${a}</text><text x="${luft}" y="${y}" text-anchor="start" ${attr} class="fr-schrift">${b}</text>`; }
 function name() { try { const n = (window.S && ((S.boat && S.boat.name) || (S.cfg && S.cfg.look && S.cfg.look.name))) || '';   /* ein Name für alle: S.boat.name (Einstellungen, Werft) */ return String(n || 'FRIEDA').toUpperCase().replace(/[^A-ZÄÖÜ0-9 \-]/g, '').slice(0, 12) || 'FRIEDA'; } catch (e) { return 'FRIEDA'; } }
 const up = (u, inner, fremd) => fremd ? '' : `<g class="up up-${u}">${inner}</g>`;
 const ohne = (u, inner, fremd) => fremd ? inner : `<g class="ohne-${u}">${inner}</g>`;
@@ -235,8 +238,7 @@ function heck(o = {}) {
     <path d="M-2.6 41 L2.6 41 L2 55 L-2 55Z" ${f('unterwasser', 'bl')}/><rect x="-3.5" y="7" width="7" height="30" ${f('motor', 'bl')}/><path d="M-9 33 H9 V35.6 H-9Z" ${f('motor', 'bl')}/><ellipse cx="0" cy="40" rx="4.6" ry="3.2" ${f('motor', 'bl')}/>
     ${o.ohneSchraube ? '' : `<g class="fr-prop">${[0, 120, 240].map(w => `<path d="M0 40 Q-5.4 31 0 27.6 Q5.4 31 0 40Z" fill="#c9a24a" stroke="#7a5a1e" stroke-width=".7" transform="rotate(${w} 0 40)"/>`).join('')}<circle cx="0" cy="40" r="2" fill="#8a6a2a"/></g>`}` : ''}
   <path d="M-62 -40 L-56 0 Q-40 9 -22 13 L-30 -40Z" class="bsch" style="opacity:.08"/>
-  <text x="0" y="-9" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="12" letter-spacing="1" class="fr-schrift">${fremd ? '' : name()}</text>
-  <text x="0" y="-1.5" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="5.2" letter-spacing="1.2" class="fr-schrift">${fremd ? '' : 'KUTTERSHAVEN'}</text>
+  ${fremd ? '' : geteilt(name(), -9, 'font-family="Baloo 2,sans-serif" font-weight="800" font-size="12" letter-spacing="1"', 6.5) + geteilt('KUTTERSHAVEN', -1.5, 'font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="5.2" letter-spacing="1.2"', 5.5)}
   ${[-50, -36].map(y => `<ellipse cx="64" cy="${y + 22}" rx="5" ry="9" ${f('fender', 'bl')} style="stroke-width:.8"/>`).join('')}
   <rect x="-10" y="-60" width="20" height="24" rx="5" ${f('motor', 'bl')}/><path d="M-6 -56 H6" stroke="#fff" stroke-width="1" opacity=".4"/><rect x="-3.5" y="-37" width="7" height="44" ${f('motor')}/>
   ${ohne('steuerrad', `<path d="M0 -50 L-14 -44" stroke="#5f5446" stroke-width="2.6" stroke-linecap="round"/>`, fremd)}

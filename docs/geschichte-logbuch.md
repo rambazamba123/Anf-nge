@@ -54,6 +54,59 @@
 | Harms fragt am Ende zurück (bis zu zwei Fragen) | – | – | – |
 | Haken: „Rein in die Brede. Da ist Gegenverkehr.“ – „Dann halten wir rechts.“ | – | 1 | nächste Folge „Rechts halten“ |
 
+### 1-6 „Rechts halten“ (Brede flussaufwärts, früher Nachmittag, Wind kommt; Film, ID reise-1-4)
+| Fakt | Anker | Nennungen | Echo geplant |
+|---|---|---|---|
+| sbf:8, 9 Luv und Lee | Hinnerks Kaffeesatz nach Luv, auf der Jacke | 3 | 1-8 „Kaffee nach Lee“ als Hinnerks dritte goldene Regel; später beim Segeln |
+| sbf:14 entgegen: beide nach Steuerbord | Kurve, Motorboot Bug auf Bug, von oben gezeigt, „Wie auf der Landstraße“ | 4 | Tag 2 Elv (2-4) |
+| sbf:15 kreuzend: wer den anderen an Steuerbord hat, weicht aus | Boot aus dem Seitenarm, „Nie vorne rum. Hinten rum.“ | 4 | 2-4 „Wer muss weg?“ |
+| sbf:3 in Fahrt, auch beim Treiben | Hinnerk lässt die Pinne los (Hilke am Handy) | 2 | 1-8 „Dann nich mehr.“ |
+| sbf:6 Segler mit Motor = Maschinenfahrzeug | Segler auf der Brede | 2 | 1-9 Lichter des Seglers |
+| Wiederholung sbf:1 | „Bestimmt ist bestimmt. Auch wenn ein anderer gerade steuert.“ | 1 | – |
+| Hilke ruft wegen der 42 Euro an | „Funkloch. Fluss. Morgen.“ | 1 | Klüverhafen: Hilke ruft wieder an? Bezahlt er je? |
+| Haken: „Pinkelt der noch?“ | Kühlwasserstrahl | 1 | 1-7 |
+
+### 1-7 „Der Motor, der kochte“ (Brede, Nachmittag, Zeitraffer; Film, ID reise-1-5)
+| Fakt | Anker | Nennungen | Echo geplant |
+|---|---|---|---|
+| Kühlwasser-Kontrollstrahl (kein Katalog) | „Er pinkelt.“ | 3 | jedes Anlassen: „Pinkelt er?“ |
+| sbf:52 Temperatur, Öldruck, Ladekontrolle | Hinnerk machte das Radio lauter | 3 | – |
+| sbf:53 Überhitzung: Seeventil zu, Impeller, Thermostat, Kühlwasser | die „Möwe“ 1989 auf der Elv, Dampf wie ein Teekessel | 2 | – |
+| sbf:60 länger verlassen: Seeventile zu, Hauptschalter aus | warum das Seeventil der Möwe zu war | 1 | Tag 7: Frieda wird verlassen? |
+| sbf:54, 55 Lampen bleiben an | „Die Möwe war 'n ehrliches Boot.“ | 2 | – |
+| sbf:57 Tank voll, Motor aus: Belüftungsschraube zu | „Wegen Hilke. Die guckt so.“ | 3 | – |
+| sbf:42 Quickstopp-Leine | Leine ans Handgelenk, „Die stört.“ | 1 | jedes Ablegen ein Blick aufs Handgelenk |
+| sbf:56 Motor bleibt beim Einkuppeln stehen: Propeller blockiert | „Leine, Tüte.“ | 1 | – |
+| Wiederholung sbf:43 | „Lappen liegt bereit.“ – „Kosten extra.“ | 1 | – |
+
+### 1-8 „Schilfwinkel“ (Einfahrt und Ankerbucht, Abendsonne; Film, ID reise-1-6)
+| Fakt | Anker | Nennungen | Echo geplant |
+|---|---|---|---|
+| Wiederholung sbf:61 (Lage) | zwei Angler am Ufer, du sagst „Gas weg“ | 2 | – |
+| sbf:33 Abstand zum Schilf: Brut- und Laichplätze | „Kinderstube vom Fluss“, Vögel hören | 3 | jede Ankerbucht ein Satz |
+| sbf:31, 32 zehn goldene Regeln | „Zehn? Ich kenn drei.“ | 1 | – |
+| sbf:38 Umweltbundesamt (Antifouling) | Smilla hat nachgeguckt | 1 | – |
+| sbf:35 gegen Wind und Strom: sicherer manövrieren | Bug in den Wind beim Ankern | 1 | 2-6 Anlegen in Klüverhafen |
+| sbf:39 Anker hält: kein Rucken, Peilung bleibt | Hand auf der Kette, Weide hinter dem Pfahl | 4 | Tag 4 Ankerwache |
+| sbf:71 Wetter aus Luftdruck, Feuchtigkeit, Temperatur | „Dat Buch hat dat von mir.“ | 1 | Tag 2 morgens diesig |
+| **Klabauter ist zurück** | landet in der Abendsonne auf dem Kajütdach: „Moin! Moin!“, „Zwieback!“, „Bleibt! Bleibt!“ | – | ab jetzt an Bord (App: sichtbar, O172) |
+| Offener Faden „vor Dunkelwerden“ | „Damit der Klabauter uns findet. Und wegen der Mücken.“ | – | Tag 5 (HR53) |
+
+### 1-9 „Erster Abend“ (Schilfwinkel vor Anker, es wird dunkel; Film, ID reise-1-7)
+| Fakt | Anker | Nennungen | Echo geplant |
+|---|---|---|---|
+| sbf:10 Lichter von Sonnenuntergang bis Sonnenaufgang und bei schlechter Sicht | Hinnerk: „Is doch noch hell.“, Klabauter „Licht! Licht!“ | 3 | jede Abendszene |
+| sbf:11 Lichter zeigen Fahrtrichtung und Lage | „Man sieht, wo vorne is.“ | 1 | Tag 5 Nachtfahrt |
+| sbf:12, 13, 7 Segler unter Motor (Lichter, Kegel) | **herausgenommen** (zu dicht), kommt mit einer Nachtfahrt | – | Reiseplan neu (Etappe 5) |
+| Ernstfall Gas (Wiederholung sbf:64, HR28) | Backbord dreht mit dem Hintern den Herdknopf auf; Hinnerk will den Lichtschalter drücken | 3 | – |
+| Wiederholung sbf:2 | Bier erst, weil sie liegen bleiben; „Null Komma fünf. Ich weiß.“ | 1 | – |
+| sbf:68, 69 Feuerlöscher: ABC-Pulver oder Schaum, alle zwei Jahre; von unten, erst am Brandherd | „Wie beim Grill.“ | 3 | – |
+| sbf:67 Westen mindestens alle zwei Jahre warten | Hinnerks Weste von 2019 | 2 | Klüverhafen: Weste zur Wartung? |
+| sbf:58 Hefte „Sicherheit auf dem Wasser“, „Sicher auf See“ | „Die sind noch eingeschweißt.“ | 1 | – |
+| sbf:70, 72 nach einem Zusammenstoß; Notsignale nur bei Gefahr für Menschen | **„Wir hatten mal 'n Rempler. Auf der Elv.“** Hinnerk blieb und tauschte die Papiere | 2 | 4-5 die ganze Geschichte |
+| Harms ruft an (Rückfragen am Telefon) | „Schilfwinkel. Vor Dunkelwerden.“ – „Typisch.“ | – | – |
+| Übergang zur Abendwache (Navi-Folge 1) | „Wir rechnen nach, wie weit wir heute gefahren sind.“ | – | Navi-Folge 1 |
+
 ### 0-1 „Anheuern“ (entfallen am 16.11.2026, GL8; Skript in `podcast/archiv/folgen/`)
 | Fakt | Anker | Nennungen | Echo geplant |
 |---|---|---|---|

@@ -120,7 +120,9 @@ const VARIANTEN = {hinnerk: {
   zwirbel: {name: 'Zwirbelbart', kurz: 'H6', bart: 'zwirbel', typ: {k: 1.12, bw: 1.26, bh: .95, auge: 'glanz', wange: 1.5}},
   knuddel: {name: 'Knuddel-Hinnerk', kurz: 'H7', typ: {k: 1.28, bw: 1.32, bh: .86, auge: 'perle', wange: 1.9}}
 }};
-function variante(id, o) { const V = VARIANTEN[id]; if (!V) return null; const w = (o && o.var) || (look().var || {})[id]; return w && V[w] && w !== 'bisher' ? V[w] : null; }
+/* v5.85 (O175, Nutzer 22.11.2026): Hinnerk mit Walross-Schnauzer ist Standard; „Wie bisher“ (H1) bleibt in der Werft wählbar */
+const VAR_STD = {hinnerk: 'walross'};
+function variante(id, o) { const V = VARIANTEN[id]; if (!V) return null; const w = (o && o.var) || (look().var || {})[id] || VAR_STD[id]; return w && V[w] && w !== 'bisher' ? V[w] : null; }
 function mitVariante(f, V) { return V ? {...f, ...V, farben: {...f.farben, ...(V.farben || {})}} : f; }
 /* Körperbau, der wirklich gilt: Aufruf (o.typ) vor Werft je Figur vor Variante vor „alle“ vor Standard der Figur */
 function typVon(id, o = {}) {
@@ -946,7 +948,8 @@ function figur(id, o = {}) {
   const f0 = FIG[id]; if (!f0) return '';
   const k = kleidVon(id, o.kleid ? o : {kleid: (look().kleid || {})[id]});
   const L0 = look(), V = variante(id, o), f = mitVariante(f0, V), T = typVon(id, o);
-  o = {...o, _t: T, auge: o.auge || L0.auge || null};
+  /* v5.85 (Nutzer 22.11.2026: „die Figuren außer den Tieren mit den Punktaugen“): Menschen haben Punktaugen, solange in der Werft keine andere Augenart gewählt ist */
+  o = {...o, _t: T, auge: o.auge || L0.auge || (f.tier ? null : 'punkt')};
   let inner;
   if (o.blick === 'oben') inner = f.tier === 'katze' ? katzeOben(f, k) : f.tier === 'papagei' ? papageiOben() : menschOben(id, f, k, o);
   else if (f.tier === 'maus') inner = maus(f, k, o);

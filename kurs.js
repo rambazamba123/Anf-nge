@@ -20,6 +20,11 @@
     /* v5.84: 1-4 und 1-5 als Film und neu geordnet (O178: erst die Fähre, dann der Motor); IDs bleiben (R7), die alten Fassungen unter alt-gold-2 und alt-gold-3 */
     'gold-2': {datei: 'podcast/folgen/film-1-4.md', titel: 'Dicke Pötte', unter: 'Hörreise, Tag 1, Folge 4 (Film): der Raser und die Fähre', design: 'f', film: true, wetter: 'schoen'},
     'gold-3': {datei: 'podcast/folgen/film-1-5.md', titel: 'Ohne Gas kein Ruder', unter: 'Hörreise, Tag 1, Folge 5 (Film): Propeller und Außenborder', design: 'f', film: true, wetter: 'schoen'},
+    /* v5.85 Tag 1 weiter: Brede, Garn, Schilfwinkel, erster Abend (IDs = Reiseplan 1-4 bis 1-7, angezeigt als 1-6 bis 1-9) */
+    'reise-1-4': {datei: 'podcast/folgen/film-1-6.md', titel: 'Rechts halten', unter: 'Hörreise, Tag 1, Folge 6 (Film): Luv und Lee, Gegenverkehr, von rechts', design: 'f', film: true, wetter: 'schoen'},
+    'reise-1-5': {datei: 'podcast/folgen/film-1-7.md', titel: 'Der Motor, der kochte', unter: 'Hörreise, Tag 1, Folge 7 (Film): Hinnerks Garn, Kühlwasser, Motor aus', design: 'f', film: true, wetter: 'schoen'},
+    'reise-1-6': {datei: 'podcast/folgen/film-1-8.md', titel: 'Schilfwinkel', unter: 'Hörreise, Tag 1, Folge 8 (Film): Ankern, Schilf, Klabauter ist zurück', design: 'f', film: true, wetter: 'schoen'},
+    'reise-1-7': {datei: 'podcast/folgen/film-1-9.md', titel: 'Erster Abend', unter: 'Hörreise, Tag 1, Folge 9 (Film): Lichter, Gasgeruch, Feuerlöscher, Harms', design: 'f', film: true, wetter: 'schoen'},
     'alt-gold-2': {datei: 'podcast/skripte/gold-motor.md', titel: 'Warten auf die Fähre (ohne Film)', unter: 'Folge 1-4 wie bis v5.83: Propeller und Außenborder vor der Fähre', wetter: 'schoen'},
     'alt-gold-3': {datei: 'podcast/skripte/gold-faehre.md', titel: 'Dicke Pötte (ohne Film)', unter: 'Folge 1-5 wie bis v5.83: der Raser und die Fähre', wetter: 'schoen'},
     'reise-1-1': {datei: 'podcast/folgen/film-1-1.md', titel: 'Erster Morgen', unter: 'Hörreise, Tag 1, Folge 1 (Film): Kajüte, Hafenkino, wer das Sagen hat', design: 'f', film: true, wetter: 'schoen'},
@@ -702,7 +707,7 @@
     aussehenAkt = AUSSEHEN[d] ? d : 's'; const r = document.getElementById('kursplayer'); if (!r) return;
     r.classList.remove('d-a', 'd-b', 'd-s', 'd-f'); r.classList.add('d-' + aussehenAkt);
     const g = ui('#kges'); if (g) { g.innerHTML = ''; g.dataset.w = ''; g.dataset.gast = ''; }
-    if (aussehenAkt === 'f' && g && window.FILMB) { filmLicht(filmFolge); FILMB.mount(g); }
+    if (aussehenAkt === 'f' && g && window.FILMB) { filmLicht(filmFolge); FILMB.mount(g, {voll: true}); }
     gesichter(null);
   }
   /* v5.71 Filmbühne: Harms von außen („frage“, das Bild friert ein) oder am Telefon („anruf“) */
@@ -745,7 +750,7 @@
     harmsArt = null; b.hidden = true; b.innerHTML = '';
     if (window.FILMB) { FILMB.einfrieren(false); FILMB.medaillon(null); }
   }
-  const mitBild = an => document.getElementById('kursplayer')?.classList.toggle('mitbild', !!an);
+  const mitBild = an => { document.getElementById('kursplayer')?.classList.toggle('mitbild', !!an); if (!an) { const bb = document.getElementById('kbild'); if (bb) bb.style.background = ''; } };
   async function rede(st, it, me, vorBild) {
     me.redeAbbruch = false;
     const b = await blobVon(st, it); if (me.redeAbbruch) return; if (!b) { if (me.gratis && !me.aus) await redeGratis(it, me, vorBild); return; }
@@ -821,6 +826,8 @@
       let sv = box.querySelector(`svg[data-anim="${id}"]`);
       if (!sv) { box.innerHTML = `<div class="anstage kanim">${A.html(id)}</div>`; sv = A.start(box); }
       mitBild(true); schriftGross(sv);
+      /* v5.85 Vollbild: die Ränder über und unter der Animation in ihrer eigenen Hintergrundfarbe (meist Wasser), statt dunkler Balken */
+      if (aussehenAkt === 'f' && sv) { try { const r = [...sv.querySelectorAll('rect')].find(x => { const b = x.getBBox(); return b.width > 300 && b.height > 300; }), fl = r && getComputedStyle(r).fill; if (fl && fl !== 'none' && !/url/.test(fl)) box.style.background = fl; } catch (e) {} }
       if (sv && it.p) { A.phase(sv, it.p); schriftGross(sv); }
       if (sv && allein && d.phasen && d.phasen.length > 1) (async () => {
         for (let q = 1; q < d.phasen.length; q++) {
@@ -1310,8 +1317,9 @@
   function vollAn() { try { if (!document.fullscreenElement && document.documentElement.requestFullscreen && cfgK().vollbild !== false) document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} }
   let fussT = 0;
   function fussZeigen() {
-    const f = ui('.kfuss'); if (!f) return; f.classList.remove('weg'); clearTimeout(fussT);
-    fussT = setTimeout(() => { const g = ui('.kfuss'), pn = ui('#kpanel'); if (g && lauf && !lauf.pause && (!pn || pn.hidden)) g.classList.add('weg'); }, 15000);
+    const f = ui('.kfuss'); if (!f) return; f.classList.remove('weg'); document.getElementById('kursplayer')?.classList.remove('ruhig'); clearTimeout(fussT);
+    /* v5.85: im Film verschwinden Kopf und Leiste schon nach 3,5 Sekunden (Vollbild), sonst nach 15 */
+    fussT = setTimeout(() => { const g = ui('.kfuss'), pn = ui('#kpanel'), ke = ui('#keinst'); if (g && lauf && !lauf.pause && (!pn || pn.hidden) && (!ke || ke.hidden)) { g.classList.add('weg'); if (aussehenAkt === 'f') document.getElementById('kursplayer')?.classList.add('ruhig'); } }, aussehenAkt === 'f' ? 3500 : 15000);
   }
   /* v5.61 (Nutzer 11.11.2026): „Wenn eine Frage kommt, so groß wie möglich. Die mit dem längsten Text bestimmt die Größe.“
      Alle Fragen der Folge werden unsichtbar in voller Breite gesetzt; die Schrift wächst, bis die längste gerade noch auf den Bildschirm passt. */
@@ -1532,7 +1540,20 @@
         #kursplayer.d-f #kbild:empty{display:none}#kursplayer.d-f .kfrage{background:transparent;color:#f3e7c9;box-shadow:none;transform:none;padding:0}#kursplayer.d-f .kfrage::before{display:none}
         #kursplayer.d-f .kopt{background:rgba(255,255,255,.07);color:#f3e7c9;border:1.5px solid rgba(243,231,201,.22);border-radius:14px}#kursplayer.d-f .kopt .kabc{color:#e8a33c}
         #kursplayer.d-f .kopt.ok{background:rgba(70,160,90,.35);border-color:#6fcf8a}#kursplayer.d-f .kopt.no{background:rgba(200,70,60,.35);border-color:#e0786c}#kursplayer.d-f .kfkopf{color:#e8a33c}
-        #kursplayer.d-f #kblatt{top:auto;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-height:62dvh}#kursplayer #kblatt .btn.ghost{color:#f3e7c9;border-color:rgba(243,231,201,.5)}</style>`;
+        #kursplayer.d-f #kblatt{top:auto;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-height:62dvh}#kursplayer #kblatt .btn.ghost{color:#f3e7c9;border-color:rgba(243,231,201,.5)}
+        /* v5.85 Film im echten Vollbild (Nutzer 04.12.2026: „Wir hatten es mal Vollbild mit den Mini-Einstellungen unten, die verschwinden, wenn man nichts tippt“):
+           Die Bühne füllt den ganzen Bildschirm, Kopf und Leiste liegen darüber und verschwinden nach 3,5 Sekunden ohne Tippen (Klasse ruhig); Antippen holt sie zurück.
+           Animationen und Fragen liegen ebenfalls über dem ganzen Bildschirm (PL1–PL4). */
+        #kursplayer.d-f .kkopf{position:absolute;top:0;left:0;right:0;z-index:4;background:linear-gradient(rgba(8,18,24,.72),rgba(8,18,24,0));padding-bottom:22px;transition:opacity .6s}
+        #kursplayer.d-f #kbuehne{padding:0;overflow:visible}#kursplayer.d-f #kstage{flex:1 0 auto}
+        #kursplayer.d-f #kges{position:fixed;inset:0;width:auto;height:auto;aspect-ratio:auto;margin:0;z-index:0;transition:none}
+        #kursplayer.d-f .kfuss{position:fixed;left:0;right:0;bottom:0;z-index:4;background:linear-gradient(rgba(8,18,24,0),rgba(8,18,24,.72));padding-top:26px}
+        #kursplayer.d-f.ruhig .kkopf,#kursplayer.d-f.ruhig #kkap{opacity:0;pointer-events:none}#kursplayer.d-f #kkap{transition:opacity .6s}
+        #kursplayer.d-f.mitbild #kbild{position:fixed;inset:0;z-index:1;width:auto;aspect-ratio:auto;margin:0;border-radius:0;background:#0f1d24;display:flex;align-items:center;justify-content:center}
+        #kursplayer.d-f.mitbild .kanim{width:min(100vw,calc(100dvh * .8));height:auto;aspect-ratio:4/5}#kursplayer.d-f.mitbild.mitwahl #kbild{display:none}
+        #kursplayer.d-f.mitwahl #kwahl{position:fixed;inset:0;z-index:2;background:#1c2a30;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 66px) 16px calc(env(safe-area-inset-bottom,0px) + 96px);display:flex;flex-direction:column;justify-content:center}
+        #kursplayer.d-f #kspr{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
+        #kursplayer.d-f #kdenk{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 72px);z-index:3;text-align:center}</style>`;
     const vollAus = () => { try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} };
     $('#back').onclick = () => { stop(); vollAus(); setTab('cabin'); };
     /* Zahnrad: Einstellungen, Abschnitte und Erzeugen; ✕ oder die Zurück-Taste schließt (BACKS in index.html) */
@@ -1575,7 +1596,7 @@
     };
     $('#kkarte').onclick = () => { stop(); vollAus(); if (typeof hoerreiseWahl === 'function') hoerreiseWahl(); else setTab('cabin'); };
     /* Leiste unten verschwindet nach 15 Sekunden ohne Berühren; ein Finger im unteren Viertel holt sie zurück. Nur Verschieben, kein neues Layout: die Bühne springt nicht */
-    $('#kursplayer').addEventListener('pointerdown', e => { const f = ui('.kfuss'); if (!f) return; if (!f.classList.contains('weg') || e.clientY > window.innerHeight * .75) fussZeigen(); }, true);
+    $('#kursplayer').addEventListener('pointerdown', e => { const f = ui('.kfuss'); if (!f) return; if (aussehenAkt === 'f' || !f.classList.contains('weg') || e.clientY > window.innerHeight * .75) fussZeigen(); }, true);   /* im Film holt jedes Antippen Kopf und Leiste zurück */
     fussZeigen();
     /* Frage so groß wie möglich: die längste Frage der Folge bestimmt die Schrift für alle */
     window.addEventListener('resize', () => { if (st && document.getElementById('kursplayer')) frageGroesse(st); });
@@ -1650,7 +1671,7 @@
     { let hr = null; try { hr = typeof HOERREISE !== 'undefined' ? HOERREISE.find(x => x[0] === st.id) : null; } catch (e) {} folgeWetter = (FOLGEN[st.id] && FOLGEN[st.id].wetter) || (hr && hr[3]) || null; szeneWetter = null; szeneZeit = null; szeneProps = {}; szeneArt = 'deck'; }
     buehnenCrew = (st.anBord || ['HINNERK', 'SMILLA']).slice(); if (aussehenAkt === 'a') buehnenCrew = buehnenCrew.filter(w => w !== 'BACKBORD');
     /* v5.71: Die Filmbühne nicht leeren, sonst hält ihre Zeichenschleife an; neu aufbauen und das Anfangsbild wieder setzen */
-    { const g = ui('#kges'); if (g) { g.innerHTML = ''; g.dataset.w = ''; g.dataset.gast = ''; if (aussehenAkt === 'f' && window.FILMB) { filmLicht(filmFolge); FILMB.mount(g); FILMB.reset(); const o = st.film && st.items.find(x => x.t === 'ort'); if (o) FILMB.ort(o.name, 'sofort', o.blick); } } gesichter(null); }
+    { const g = ui('#kges'); if (g) { g.innerHTML = ''; g.dataset.w = ''; g.dataset.gast = ''; if (aussehenAkt === 'f' && window.FILMB) { filmLicht(filmFolge); FILMB.mount(g, {voll: true}); FILMB.reset(); const o = st.film && st.items.find(x => x.t === 'ort'); if (o) FILMB.ort(o.name, 'sofort', o.blick); } } gesichter(null); }
     await neu();
     /* Design-Test: beide Folgen mit einem Knopf vertonen (oben in der Bühne, nur mit Schlüssel) */
     const paar = async () => {
