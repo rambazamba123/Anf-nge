@@ -102,9 +102,13 @@ const B = () => window.BOOT || null;
 function friedaSeite(id) {
   const bo = B(); if (!bo) return `<g id="${id}"></g>`;
   /* Bug-rechts-Koordinaten (boot.js spiegelt mit bugLinks): Hinnerk achtern schaut zum Bug, Smilla vorn schaut nach achtern */
-  const hinter = `<g class="nicht-steuerrad"><g transform="translate(-74 -14) scale(.4)">${hinnerk({pose: 'pinne'})}</g></g>
-    <g class="nur-up nur-steuerrad"><g transform="translate(-50 -8) scale(.4)">${hinnerk({pose: 'steuern', pfeife: false})}</g></g>`;
-  const vor = `<g transform="translate(52 -26) scale(-.37 .37)">${smilla()}</g><g id="${id}-katze" data-fest="" transform="translate(-6 -56) scale(-.46 .46)">${katze()}</g><g id="${id}-akt" data-fest=""></g>`;
+  /* v5.86 (Nutzer 04.12.2026: „Wenn Smilla die Pinne nimmt, ist Hinnerk in der Grafik immer noch am Steuer … Wenn sie wechseln, müssen sie auch optisch wechseln“):
+     TU pinne = 0 Hinnerk steuert, Smilla vorn; pinne = 1 Smilla steuert, Hinnerk steht im Cockpit (data-pinne, blendet über) */
+  const hinter = `<g data-pinne="0"><g class="nicht-steuerrad"><g transform="translate(-74 -14) scale(.4)">${hinnerk({pose: 'pinne'})}</g></g>
+    <g class="nur-up nur-steuerrad"><g transform="translate(-50 -8) scale(.4)">${hinnerk({pose: 'steuern', pfeife: false})}</g></g></g>
+    <g data-pinne="1" opacity="0"><g class="nicht-steuerrad"><g transform="translate(-74 -14) scale(.38)">${smilla({pose: 'pinne'})}</g><g transform="translate(-54 -12) scale(.4)">${hinnerk()}</g></g>
+    <g class="nur-up nur-steuerrad"><g transform="translate(-50 -8) scale(.38)">${smilla({pose: 'steuern'})}</g><g transform="translate(-76 -12) scale(.4)">${hinnerk()}</g></g></g>`;
+  const vor = `<g data-pinne="0"><g transform="translate(52 -26) scale(-.37 .37)">${smilla()}</g></g><g id="${id}-katze" data-fest="" transform="translate(-6 -56) scale(-.46 .46)">${katze()}</g><g id="${id}-akt" data-fest=""></g>`;
   return `<g id="${id}"><g class="fb-bob">
     <g id="${id}-blasen" opacity="0">${[0, 1, 2, 3].map(i => `<circle class="fb-blase" data-i="${i}" cx="90" cy="6" r="2.4" fill="${P.glanz}" opacity=".8"/>`).join('')}</g>
     ${bo.seite({bugLinks: true, hinter, vor})}
@@ -129,21 +133,27 @@ function leihboot() {
 function seglerSeite() {
   return `<g class="fb-bob"><path d="M-46 -6 H44 Q52 -6 46 4 Q40 12 30 12 H-38 Q-48 10 -46 -6Z" fill="#f4f1ea" stroke="#5f5446" stroke-width="1.6"/><path d="M-45 0 H48" stroke="#b4473b" stroke-width="2.6"/>
     <path d="M-2 -6 V-96" stroke="#5f5446" stroke-width="2.2"/><path d="M0 -92 L0 -10 L-36 -10Z" fill="#fbf8ef" stroke="#8a7a62" stroke-width="1.2"/><path d="M3 -86 L3 -10 L32 -10Z" fill="#f2ede0" stroke="#8a7a62" stroke-width="1.2"/>
-    <g class="fl-kegel" opacity="0"><path d="M-2 -60 L-24 -60" stroke="#5f5446" stroke-width=".8"/><path d="M-30 -66 H-18 L-24 -54Z" fill="#141414"/></g>
+    <g class="fl-kegel" opacity="0"><path d="M-1 -70 L13 -70" stroke="#5f5446" stroke-width=".8"/><path d="M5 -76 H21 L13 -60Z" fill="#141414"/></g>
     <rect x="-52" y="-12" width="6" height="12" rx="2" fill="#3b3f44"/><path d="M-49 0 V12" stroke="#3b3f44" stroke-width="2"/></g>`;
 }
+/* v5.86 Crew von achtern (Nutzer 04.12.2026: „Hinnerk sollte man hier sehen, er dreht den Kopf her, wenn er spricht“; „Smilla ist zweimal zu sehen“):
+   Der Steuermann sitzt an Backbord an der Pinne (Rücken zu uns, dreht beim Sprechen den Kopf), der andere steht an Steuerbord im Cockpit und schaut nach achtern.
+   TU pinne tauscht die beiden wie in der Seitenansicht. Mit Steuerrad steht der Steuermann an Steuerbord am Rad, der andere an Backbord. */
 function friedaHeck(id, uo) {
   const bo = B(); if (!bo) return `<g id="${id}"></g>`;
-  const mitte = `<g transform="translate(40 -40) scale(.36)">${C('smilla', {blick: 'vorn'})}</g>
-    <g class="nicht-steuerrad"><g transform="translate(-24 -12) scale(.42)">${C('hinnerk', {blick: 'ruecken', pose: 'pinne'})}</g></g>
-    <g class="nur-up nur-steuerrad"><g transform="translate(26 -14) scale(.42)">${C('hinnerk', {blick: 'ruecken', pose: 'steuern'})}</g></g>`;
+  const R = (wer, o) => C(wer, {blick: 'ruecken', wende: true, ...o}), V = (wer, o) => C(wer, {blick: 'vorn', ...o});
+  const sk = () => .44;
+  const paar = (st, an) => `<g class="nicht-steuerrad"><g transform="translate(-26 -31) scale(${sk(st)})">${R(st, {pose: 'pinne'})}</g><g transform="translate(25 -24) scale(${sk(an)})">${V(an)}</g></g>
+    <g class="nur-up nur-steuerrad"><g transform="translate(27 -22) scale(${sk(st)})">${R(st, {pose: 'steuern'})}</g><g transform="translate(-25 -24) scale(${sk(an)})">${V(an)}</g></g>`;
+  const mitte = `<g data-pinne="0">${paar('hinnerk', 'smilla')}</g><g data-pinne="1" opacity="0">${paar('smilla', 'hinnerk')}</g>`;
   return `<g id="${id}"><g class="fb-bob">${bo.heck({mitte, unterWasser: !!(uo && uo.unter), ohneSchraube: !!(uo && uo.ohneSchraube)})}
     <g id="${id}-blasen" opacity="0">${[0, 1, 2, 3].map(i => `<circle class="fb-blase" data-i="${i}" cx="0" cy="8" r="3" fill="${P.glanz}" opacity=".8"/>`).join('')}</g>
   </g></g>`;
 }
 function friedaD34H() {
   const bo = B(); if (!bo) return '';
-  const vor = `<g transform="translate(-64 -24) scale(.36)">${smilla()}</g><g transform="translate(40 -26) scale(.4)">${C('hinnerk', {blick: 'ruecken', pose: 'pinne'})}</g>`;
+  const vor = `<g data-pinne="0"><g transform="translate(-64 -24) scale(.36)">${smilla()}</g><g transform="translate(40 -26) scale(.4)">${C('hinnerk', {blick: 'ruecken', pose: 'pinne', wende: true})}</g></g>
+    <g data-pinne="1" opacity="0"><g transform="translate(20 -28) scale(.4)">${hinnerk()}</g><g transform="translate(40 -26) scale(.36)">${C('smilla', {blick: 'ruecken', pose: 'pinne', wende: true})}</g></g>`;
   return `<g class="fb-bob">${bo.d34({vor})}</g>`;
 }
 const RUMPF_OBEN = 'M0 -50 C17 -36 20 -6 19 22 L18 46 Q18 50 14 50 L-14 50 Q-18 50 -18 46 L-19 22 C-20 -6 -17 -36 0 -50Z';
@@ -154,9 +164,10 @@ function friedaOben3D() {
   /* Köpfe und Schultern von oben in den Farben des Baukastens */
   const v = (n, std) => `style="fill:var(--${n},${std})"`;
   return bo.oben({hs: (h, inner) => HS(h, inner)}) +
-    HS(.42, `<g class="nicht-steuerrad"><ellipse cx="0" cy="36" rx="8.5" ry="5.5" ${v('hinnerk-jacke', '#34465f')}/></g><g class="nur-up nur-steuerrad"><ellipse cx="6" cy="30" rx="8.5" ry="5.5" ${v('hinnerk-jacke', '#34465f')}/></g>`) +
-    HS(.58, `<g class="nicht-steuerrad"><circle cx="0" cy="37" r="5" ${v('hinnerk-hut', '#25304a')}/></g><g class="nur-up nur-steuerrad"><circle cx="6" cy="31" r="5" ${v('hinnerk-hut', '#25304a')}/></g>`) +
-    HS(.4, `<ellipse cx="0" cy="-27" rx="6.5" ry="4.5" ${v('smilla-jacke', '#c8503c')}/>`) + HS(.52, `<circle cx="0" cy="-28" r="4.2" ${v('smilla-hut', '#2f6f8f')}/>`) +
+    HS(.42, `<g data-pinne="0"><g class="nicht-steuerrad"><ellipse cx="0" cy="36" rx="8.5" ry="5.5" ${v('hinnerk-jacke', '#34465f')}/></g><g class="nur-up nur-steuerrad"><ellipse cx="6" cy="30" rx="8.5" ry="5.5" ${v('hinnerk-jacke', '#34465f')}/></g></g><g data-pinne="1" opacity="0"><ellipse cx="8" cy="30" rx="8.5" ry="5.5" ${v('hinnerk-jacke', '#34465f')}/></g>`) +
+    HS(.58, `<g data-pinne="0"><g class="nicht-steuerrad"><circle cx="0" cy="37" r="5" ${v('hinnerk-hut', '#25304a')}/></g><g class="nur-up nur-steuerrad"><circle cx="6" cy="31" r="5" ${v('hinnerk-hut', '#25304a')}/></g></g><g data-pinne="1" opacity="0"><circle cx="8" cy="31" r="5" ${v('hinnerk-hut', '#25304a')}/></g>`) +
+    HS(.4, `<g data-pinne="0"><ellipse cx="0" cy="-27" rx="6.5" ry="4.5" ${v('smilla-jacke', '#c8503c')}/></g><g data-pinne="1" opacity="0"><ellipse cx="-6" cy="38" rx="6.5" ry="4.5" ${v('smilla-jacke', '#c8503c')}/></g>`) +
+    HS(.52, `<g data-pinne="0"><circle cx="0" cy="-28" r="4.2" ${v('smilla-hut', '#2f6f8f')}/></g><g data-pinne="1" opacity="0"><circle cx="-6" cy="39" r="4.2" ${v('smilla-hut', '#2f6f8f')}/></g>`) +
     [.62, .68, .74, .8, .86, .92, .97].map(h => HS(h, `<circle cx="0" cy="14" r="1.5" fill="${P.motor}"/>`)).join('') + HS(1, `<rect x="-1.8" y="12.2" width="3.6" height="3.6" fill="${P.motor}"/>`);
 }
 
@@ -616,7 +627,7 @@ const ORTE = {
       {d: .22, svg: nebelband(200, 290, 600, 26, .75)},
       {d: .28, svg: `<path d="M-160 288 H560 V298 H-160Z" fill="${P.sand}"/>` + schilf(-160, 560, 298, 18, 40, 70, 5)},
       {d: .34, svg: `<rect x="-160" y="296" width="720" height="320" fill="url(#fb-wg)"/>` + streifen(302, 2, 32, P.w[0], 4) + streifen(322, 3, 44, mix(P.w[0], P.w[1], .35), 6)},
-      {d: .42, svg: `<g id="bu-segler" opacity="0" transform="translate(470 312) scale(-.66 .66)">${seglerSeite()}</g>`},
+      {d: .42, svg: `<g id="bu-segler" opacity="0" transform="translate(-150 312) scale(.66 .66)">${seglerSeite()}</g>`},
       {d: .55, svg: `<g id="bu-kette" opacity="0"><path d="M100 352 Q86 380 70 420" stroke="#3a3530" stroke-width="2.4" fill="none" stroke-dasharray="4 2"/></g>
           <g id="bu-pos" transform="translate(210 352) scale(1.4)">${friedaSeite('bu-boot')}</g>
           <g id="bu-ball" opacity="0"><path d="M150 252 V286" stroke="#3a3530" stroke-width="1"/><circle cx="150" cy="250" r="6" fill="#141414"/></g>
@@ -675,13 +686,12 @@ const ORTE = {
         <g id="fm-ccw" opacity="0"><path d="M200 332 A60 60 0 0 0 142 406" fill="none" stroke="#ffd2c4" stroke-width="4" stroke-linecap="round"/><path d="M150 396 l-9 14 l-7 -15" fill="none" stroke="#ffd2c4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
           <text x="200" y="476" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#ffd2c4" stroke="rgba(30,50,60,.6)" stroke-width="3" paint-order="stroke">zurück: gegen den Uhrzeigersinn</text></g>
         <text id="fm-titel" opacity="0" x="200" y="30" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="15" fill="#1f3b63" stroke="rgba(255,255,255,.7)" stroke-width="3" paint-order="stroke">von achtern gesehen</text>`},
-      {d: .85, svg: `<g transform="translate(352 300) scale(.95)">${C('smilla', {blick: 'vorn', pose: 'zeigen'})}</g>`}
     ]
   }
 };
 /* Einstellungen je Blick (Kamera: z Zoom, fx/fy Blickpunkt, oy Höhe, df Schärfeebene, kipp Neigung) */
 const EINST = {
-  seite: {totale: {}, deck: {z: 1, fx: 214, fy: 318, pan: 26}, liege: {z: 1.18, fx: 254, fy: 302}, halbnah: {z: 1.55, fx: 205, fy: 318}, hinnerk: {z: 2.5, fx: 272, fy: 300}, smilla: {z: 2.5, fx: 125, fy: 302}, heck: {z: 1.9, fx: 300, fy: 330}, hilke: {z: 2.1, fx: 160, fy: 236, df: .28}, tief: {z: 1.1, oy: -30, fy: 330}, charter: {z: 2.15, fx: 196, fy: 278, df: .4}},
+  seite: {totale: {}, deck: {z: 1, fx: 214, fy: 318, pan: 26}, liege: {z: 1.18, fx: 254, fy: 302}, halbnah: {z: 1.55, fx: 205, fy: 318}, hinnerk: {z: 2.5, fx: 272, fy: 300}, smilla: {z: 2.5, fx: 125, fy: 302}, heck: {z: 1.9, fx: 300, fy: 330}, hilke: {z: 2.1, fx: 160, fy: 236, df: .28}, tief: {z: 1.1, oy: -30, fy: 330}, charter: {z: 2.15, fx: 196, fy: 278, df: .4}, nachbar: {z: 2.2, fx: 110, fy: 276, df: .42}},
   heck: {totale: {}, nah: {z: 1.7, fx: 230, fy: 330}, fender: {z: 2.2, fx: 158, fy: 352, df: .55}},
   schnitt: {totale: {}, nah: {z: 1.3, fx: 200, fy: 300}},
   oben: {totale: {}, nah: {z: 1.5, fx: 170, fy: 280}, schraeg: {kipp: 32, z: 1.45, fy: 290}},
@@ -718,7 +728,7 @@ function ausrichten(key) {
     }
   }
 }
-const NULLS = {p: 0, a: 0, go: 0, motor: 0, hx: 150, winken: 0, fender: 0, rad: 0, dreh: 0, pfeil: 0, fahrt: 0, k: 0, stopp: 0, pier: 0, mann: 0, faehre: 0, hilkeB: 1, klab: 1, hin: 1, dose: 0, eboot: 0, weg: 0, kessel: 1, dampf: 1, kk: 0, block: 1, leer: 0, rums: 0, ch: 1, krach: 0, traum: 0, schwell: 0, tonne: 0, geg: 0, segler: 0, kegel: 0, obx: 0, obr: 0, gy: 0, gx: 0, ky: 0, anker: 0, ball: 0, papagei: 0, strahl: 0, qualm: 0, angler: 0, fl: 1};
+const NULLS = {p: 0, a: 0, go: 0, motor: 0, hx: 150, winken: 0, fender: 0, rad: 0, dreh: 0, pfeil: 0, fahrt: 0, k: 0, stopp: 0, pier: 0, mann: 0, faehre: 0, hilkeB: 1, klab: 1, hin: 1, dose: 0, eboot: 0, weg: 0, kessel: 1, dampf: 1, kk: 0, block: 1, leer: 0, rums: 0, ch: 1, krach: 0, traum: 0, schwell: 0, tonne: 0, geg: 0, segler: 0, kegel: 0, obx: 0, obr: 0, gy: 0, gx: 0, ky: 0, anker: 0, ball: 0, papagei: 0, strahl: 0, qualm: 0, angler: 0, fl: 1, pinne: 0};
 let einstAkt = 'totale', uhrMin = null;   /* uhrMin: Uhr in der Kajüte fest auf diese Minute des Tages (Film), null = Uhr des Geräts (App) */   /* v5.83: zuletzt gewählte Einstellung (für Tests und Werkzeuge) */
 let leicht = false, root = null, welt = null, ort = null, blick = 'seite', s = {...NULLS}, tweens = [], SETS = {}, EB = {}, CAM = {}, K = 1, extraBlur = 0, sprecher = '', laeuft = false, scrollOff = 0, pegel = null;
 /* v5.84+ Vollbild im Player: der Ausschnitt (viewBox) folgt dem Bildschirm, siehe messen() */
@@ -840,7 +850,7 @@ function orbitEbenen() {
     {d: .7, svg: streifen(360, 6, 56, mix(P.w[0], P.w[1], .6), 0, true, -1300, 1700) + streifen(420, 8, 72, P.w[1], 0, true, -1300, 1700)}
   ];
 }
-let HOEHE = [], WELLEN = [], FLUSS = [], MOEWEN = [], DRIFT = [], TEILE = [], BOBS = [], BLASEN = [], WENDE = [];
+let HOEHE = [], WELLEN = [], FLUSS = [], MOEWEN = [], DRIFT = [], TEILE = [], BOBS = [], BLASEN = [], WENDE = [], PINNE = [];
 function sammeln() {
   const q = x => [...welt.querySelectorAll(x)];
   HOEHE = q('[data-h]').map(el => ({el, h: +el.dataset.h, cx: +el.dataset.cx, cy: +el.dataset.cy, s: +el.dataset.s}));
@@ -850,6 +860,7 @@ function sammeln() {
   DRIFT = q('[data-drift]').map(el => { const [sp, ph] = el.dataset.drift.split(',').map(Number); return {el, sp, ph, cx: +el.getAttribute('cx')}; });
   TEILE = q('[data-dreh]').map(el => ({el, art: el.dataset.dreh, wer: el.dataset.wer, px: +el.dataset.px, py: +el.dataset.py, ph: Math.random() * 6, auf: el.querySelector(':scope > .m-auf'), zu: el.querySelector(':scope > .m-zu'), o: 0, oz: -1}));
   WENDE = q('[data-wende]').map(el => ({el, wer: el.dataset.wende, sv: el.querySelector(':scope > .kw-s'), vv: el.querySelector(':scope > .kw-v'), hx: +el.dataset.hx, hy: +el.dataset.hy, u: 0, zuletzt: -9}));
+  PINNE = q('[data-pinne]').map(el => ({el, v: +el.dataset.pinne, o: -1}));
   BOBS = q('.fb-bob').filter(el => !el.closest('[data-ohne-bob]'));
   BLASEN = q('.fb-blase');
 }
@@ -928,14 +939,16 @@ function zeichne(now) {
   /* v5.83 Hafenkino: Bierdose, Leihboot fährt vorbei, die vier gehen; Kessel- und Becherdampf (kalter Kaffee, kalter Herd); Backbord auf dem Kocher; Hilke mit oder ohne Quittungsblock */
   /* v5.85 Fluss und Bucht */
   /* v5.85 Rückblende 1-7: Frieda ausblenden (TU fl), Dampf aus dem Gegenkommer (die „Möwe“, TU qualm) */
+  /* v5.86 Wer an der Pinne sitzt (TU pinne): beide Besetzungen liegen übereinander und blenden über */
+  for (const w of PINNE) { const o = w.v ? s.pinne : 1 - s.pinne; if (Math.abs(o - w.o) > .004) { w.o = o; w.el.setAttribute('opacity', o.toFixed(3)); w.el.style.display = o < .01 ? 'none' : ''; } }
   e = $id('fl-pos'); if (e && e._fl !== s.fl) { e._fl = s.fl; e.style.opacity = s.fl.toFixed(2); }
   /* In der Rückblende ist der Gegenkommer die „Möwe“: Holzboot mit Einbaumotor statt Außenborder (Lektorat 04.12.2026) */
   e = document.querySelector('#fl-geg .fl-moewe'); if (e && e._m !== (s.fl < .5)) { e._m = s.fl < .5; e.setAttribute('opacity', e._m ? '1' : '0'); const g0 = e.previousElementSibling; if (g0) g0.setAttribute('opacity', e._m ? '0' : '1'); }
   e = document.querySelector('#fl-geg .fl-qg'); if (e) { e.setAttribute('opacity', s.qualm.toFixed(2)); if (s.qualm > 0) e.querySelectorAll('.fl-q').forEach(c => { const i = +c.dataset.i, u = ((t * .35 + i / 5) % 1); c.setAttribute('cy', (-60 - u * 150).toFixed(1)); c.setAttribute('cx', (-20 + Math.sin(u * 5 + i) * 18).toFixed(1)); c.setAttribute('r', (10 + u * 24).toFixed(1)); c.setAttribute('opacity', (.8 * (1 - u)).toFixed(2)); }); }
   e = $id('fl-angler'); if (e) e.setAttribute('opacity', s.angler.toFixed(2));
   e = $id('fl-geg'); if (e) e.setAttribute('transform', `translate(${(-140 + s.geg * 700).toFixed(1)} 312) scale(.62)`);
-  for (const id of ['fl-segler', 'bu-segler']) { e = $id(id); if (e) { e.setAttribute('opacity', s.segler > 0 ? '1' : '0'); const x = id === 'fl-segler' ? -140 + s.segler * 700 : 470 - s.segler * 200;
-    e.setAttribute('transform', `translate(${x.toFixed(1)} ${id === 'fl-segler' ? 306 : 312}) scale(${id === 'fl-segler' ? .7 : -.66} ${id === 'fl-segler' ? .7 : .66})`); const k = e.querySelector('.fl-kegel'); if (k) k.setAttribute('opacity', s.kegel.toFixed(2)); } }
+  for (const id of ['fl-segler', 'bu-segler']) { e = $id(id); if (e) { e.setAttribute('opacity', s.segler > 0 ? '1' : '0'); const x = id === 'fl-segler' ? -140 + s.segler * 700 : -150 + s.segler * 306;   /* v5.86 Bucht: der Segler kommt von links und ankert mit Abstand vor dem Bug der Frieda (Lektorat 1-9) */
+    e.setAttribute('transform', `translate(${x.toFixed(1)} ${id === 'fl-segler' ? 306 : 298}) scale(${id === 'fl-segler' ? .7 : .52} ${id === 'fl-segler' ? .7 : .52})`); const k = e.querySelector('.fl-kegel'); if (k) k.setAttribute('opacity', s.kegel.toFixed(2)); } }
   e = $id('fo2-pos'); if (e) e.setAttribute('transform', `translate(${(200 + s.obx).toFixed(1)} 380) rotate(${s.obr.toFixed(1)})`);
   e = $id('fo2-geg'); if (e) e.setAttribute('transform', `translate(${(200 + s.gx).toFixed(1)} ${(-140 + s.gy * 760).toFixed(1)}) rotate(${(180 + s.gx * -.25).toFixed(1)})`);
   e = $id('fo2-kreuz'); if (e) e.setAttribute('transform', `translate(${(520 - s.ky * 720).toFixed(1)} 210) rotate(-90)`);

@@ -3,6 +3,14 @@
 > Ausgelagert aus `CLAUDE.md` §7 am 17.11.2026 (GL7: verschlanken). **Der Code ist die Wahrheit**; diese Karte hilft beim Finden. Claude pflegt sie am Ende jedes Laufs: neue Einträge oben, mit Version. Vor Arbeit an einem Bereich den passenden Eintrag lesen (mit Suche nach dem Dateinamen), nicht die ganze Datei.
 
 ## Einträge
+- **Grafik zuerst, Stoff vor Garn (v5.86):**
+  - `boot.js`: `heck()` neu gezeichnet (runder Spiegel, Scheuerleiste, Reling, gewölbtes Dach, schlanker Außenborder, Name links und Heimathafen rechts vom Schaft, Topp- und Hecklicht); Mast der Seitenansicht steht auf dem Kajütdach (Platz `mast` seite `[6, -84]`).
+  - `figuren.js`: `menschRuecken` mit `o.wende` (Profil über die Schulter beim Sprechen) und Kragen; Haarkranz von hinten neu.
+  - `film.js`: TU `pinne` (`data-pinne`, Liste `PINNE`, blendet die Besetzungen über) in `friedaSeite`, `friedaHeck`, `friedaD34H`, `friedaOben3D`; `friedaHeck` mit Crew im Cockpit (Steuermann an Backbord, Rücken zu uns); Motorbühne ohne zweite Smilla; Segler der Bucht links vor dem Bug, Kegel vorn am Mast; Kamera `seite.nachbar`.
+  - `kurs.js`: `szeneLicht` dreht das Licht einer Filmfolge mit späteren Szenen nur vorwärts (`filmLichtAkt`, `LICHT_FOLGE`); beim Abspielen zuerst `filmLicht`.
+  - `anim-hoch.js` `sog`: eine Vorbeifahrt ohne Halt (`FAHRT`, `HALT`, weiches Abbremsen bis zur nächsten Phase), Lieger mit Wasserkräuseln und Dalben.
+  - `tools/bild-pruefen.js` (neu, pre-commit): Platzwechsel im Text ohne TU; `--buehne`: jede Figur höchstens einmal im Bild. `tools/film-bilder.js` folgt dem Licht späterer Szenen.
+  - Folgen: `film-1-6.md` (TU pinne), `film-1-7.md` (ohne Rückblende), `film-1-8.md` (sbf:40), `film-1-9.md` (Segler, sbf:7, 12, 13, 58).
 - **Vollbild, grafische Anpassungen, Folgen 1-6 bis 1-9 (v5.85):**
   - `film.js`: `mount(el, {voll})` und `messen()` mit eigenem Ausschnitt (`VB`, `vollModus`; K höchstens 1,3-mal „alles zeigen“), `ResizeObserver`, `.fb.voll`; Himmel nach oben verlängert; wandernde Ebenen (`scroll`) zeichnen über den Ausschnitt hinaus. Neue Orte `fluss` (seite, oben) und `bucht` (seite), `seglerSeite()`, Angler, „Möwe“ mit Einbaumotor in `#fl-geg .fl-moewe`, Dampf `.fl-q`; Motor: `#fm-strahl`, `#fm-qualm`, `#fm-titel`; Ausfahrt `#fa-tonne`. NULLS: `geg, segler, kegel, obx, obr, gy, gx, ky, anker, ball, papagei, strahl, qualm, angler, fl, tonne`.
   - `kurs.js`: CSS „Film im echten Vollbild“ (`#kursplayer.d-f`: `#kges` fixed, Kopf und `.kfuss` darüber, Klasse `ruhig`), `fussZeigen()` 3,5 s im Film, Antippen holt alles zurück; Animationsränder in der Farbe der Animation (`animZeigen`); `FOLGEN` `reise-1-4` bis `reise-1-7` → `film-1-6.md` bis `film-1-9.md`.

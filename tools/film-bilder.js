@@ -28,7 +28,7 @@ const aus = R('podcast/lektorat/pakete'); fs.mkdirSync(aus, {recursive: true});
       const g = document.getElementById('fbtest'); FILMB.mount(g); FILMB.reset();
       /* Licht wie im Player: aus der ersten Szene */
       const sz = st.items.find(x => x.t === 'szene'), t = String(sz ? sz.text : '').toLowerCase();
-      FILMB.licht(/nebel|diesig/.test(t) ? 'nebel' : /regen|schauer/.test(t) ? 'regen' : /nacht|dunkel/.test(t) ? 'nacht' : /abend|dämmer/.test(t) ? 'abend' : /früh|morgen/.test(t) ? 'morgen' : 'mittag');
+      window.__fbStart = /nebel|diesig/.test(t) ? 'nebel' : /regen|schauer/.test(t) ? 'regen' : /nacht|dunkel/.test(t) ? 'nacht' : /abend|dämmer/.test(t) ? 'abend' : /früh|morgen/.test(t) ? 'morgen' : 'mittag'; FILMB.licht(window.__fbStart);
       window.__fb = {st, k: 0, kap: ''};
       return {n: st.items.length};
     }, id);
@@ -41,6 +41,9 @@ const aus = R('podcast/lektorat/pakete'); fs.mkdirSync(aus, {recursive: true});
         if (x.t === 'ort') { FILMB.ort(x.name, 'sofort', x.blick); await FILMB.warte(); }
         else if (x.t === 'kamera') { FILMB.kamera(x.blick, x.einst, 'sofort'); await FILMB.warte(); }
         else if (x.t === 'tu') FILMB.sofort(x.werte);
+        /* v5.86: wie im Player dreht eine spätere Szene das Licht nur vorwärts (Morgen → Mittag → Abend → Nacht) */
+        else if (x.t === 'szene') { const F = ['morgen', 'mittag', 'abend', 'nacht'], t = String(x.text || '').toLowerCase(), l = /nacht|dunkel/.test(t) ? 'nacht' : /abend|dämmer|sonnenuntergang/.test(t) ? 'abend' : null;
+          if (__fb.licht == null) __fb.licht = window.__fbStart; if (l && F.indexOf(l) > F.indexOf(__fb.licht)) { __fb.licht = l; FILMB.licht(l); } }
         return {t: x.t, titel: x.titel || x.text || '', name: x.name || x.id || '', blick: x.blick, einst: x.einst, werte: x.werte ? Object.keys(x.werte).map(w => w + '=' + x.werte[w][0]).join(' ') : '',
           zeile: x.t === 'rede' ? x.zeilen.map(z => z.wer + ': ' + z.text).join(' / ') : '', frage: x.t === 'wahl' ? (x.frage || x.text || x.id || '') : ''};
       }, k);

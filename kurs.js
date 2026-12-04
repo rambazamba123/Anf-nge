@@ -699,9 +699,20 @@
     if (!window.FILMB || !FILMB.licht) return;
     const sz = f && f.items ? f.items.find(x => x.t === 'szene') : null, t = String(sz ? sz.text : '').toLowerCase();
     const l = /nebel|diesig/.test(t) ? 'nebel' : /regen|schauer|niesel|sturm/.test(t) ? 'regen' : /nacht|dunkel/.test(t) ? 'nacht' : /abend|dämmer/.test(t) ? 'abend' : /früh|morgen/.test(t) ? 'morgen' : 'mittag';
-    FILMB.licht(l);
+    FILMB.licht(l); filmLichtAkt = l;
     /* die Uhr in der Kajüte zeigt die Zeit der Szene, nicht die des Handys (Lektorat 22.11.2026) */
     if (FILMB.uhr) FILMB.uhr({morgen: 8 * 60 + 10, mittag: 10 * 60 + 20, abend: 19 * 60 + 30, nacht: 23 * 60 + 10, nebel: 8 * 60 + 40, regen: 15 * 60 + 5}[l]);
+  }
+  /* v5.86 (1-9: der Segler kommt in der Abendsonne, danach wird es dunkel): Eine spätere Szene darf das Licht weiterdrehen, aber nur vorwärts
+     (Morgen → Mittag → Abend → Nacht) und nur, wenn sie die Tageszeit ausdrücklich nennt. „Kajüte, Abend“ nach „es wird dunkel“ dreht also nicht zurück. */
+  const LICHT_FOLGE = ['morgen', 'mittag', 'abend', 'nacht'];
+  let filmLichtAkt = null;
+  function szeneLicht(text) {
+    if (!window.FILMB || !FILMB.licht || !filmLichtAkt) return;
+    const t = String(text || '').toLowerCase(), l = /nacht|dunkel/.test(t) ? 'nacht' : /abend|dämmer|sonnenuntergang/.test(t) ? 'abend' : null;
+    if (!l || LICHT_FOLGE.indexOf(l) <= LICHT_FOLGE.indexOf(filmLichtAkt)) return;
+    filmLichtAkt = l; FILMB.licht(l);
+    if (FILMB.uhr) FILMB.uhr({abend: 19 * 60 + 30, nacht: 22 * 60 + 40}[l]);
   }
   function aussehenSetzen(d) {
     aussehenAkt = AUSSEHEN[d] ? d : 's'; const r = document.getElementById('kursplayer'); if (!r) return;
@@ -1014,7 +1025,8 @@
     if (st.film) {
       st.items = st.items.filter(x => !x.tmp); st.items.forEach(x => { if (x.t === 'harmsfrage-erledigt') x.t = 'harmsfrage'; });
       harmsArt = null;
-      if (window.FILMB) { FILMB.reset(); if (ab > 0) { for (let j = 0; j < ab; j++) { const x = st.items[j]; if (x.t === 'ort') FILMB.ort(x.name, 'sofort', x.blick); else if (x.t === 'kamera') FILMB.kamera(x.blick, x.einst, 'sofort'); else if (x.t === 'tu') FILMB.sofort(x.werte); } await FILMB.warte(); } }
+      if (aussehenAkt === 'f') filmLicht(filmFolge);   /* v5.86: Licht wieder auf die erste Szene, bevor spätere Szenen es weiterdrehen */
+      if (window.FILMB) { FILMB.reset(); if (ab > 0) { for (let j = 0; j < ab; j++) { const x = st.items[j]; if (x.t === 'ort') FILMB.ort(x.name, 'sofort', x.blick); else if (x.t === 'kamera') FILMB.kamera(x.blick, x.einst, 'sofort'); else if (x.t === 'tu') FILMB.sofort(x.werte); else if (x.t === 'szene' && aussehenAkt === 'f') szeneLicht(x.text); } await FILMB.warte(); } }
     }
     for (let k = ab; k < st.items.length && !me.aus; k++) {
       const it = st.items[k];
@@ -1051,7 +1063,7 @@
       else if (it.t === 'tipp') { if (interaktiv()) tipp(it, me); }
       else if (it.t === 'ton' && it.gen) await geraeusch(st, it, me);
       else if (it.t === 'ton') { if (it.name === 'glocke' && !glockeFuerFrage(st, k)) continue; if (it.name === 'glocke' && !(me.vorWahl && me.vorWahl.w.getippt)) await warten(me, luft(600)); if (it.name === 'streichholz') pfeifeAn(me); await AUD.sfx(it.name, {vol: .8, dur: TON_DAUER[it.name] || 3}); }
-      else if (it.t === 'szene') szeneSetzen(it.text);
+      else if (it.t === 'szene') { szeneSetzen(it.text); if (st.film && aussehenAkt === 'f') szeneLicht(it.text); }
       /* v5.84 (PL2): Im Film endet ein Lehrbild, sobald der Film mit einem neuen Ort oder einer neuen Einstellung weitergeht */
       else if ((it.t === 'ort' || it.t === 'kamera') && aussehenAkt === 'f' && ui('#kbild') && ui('#kbild').innerHTML && (ui('#kbild').innerHTML = '', mitBild(false), false)) {}
       else if (it.t === 'ort') { if (window.FILMB) await FILMB.ort(it.name, k === 0 || !st.items.slice(0, k).some(x => x.t === 'ort') ? 'platten' : it.ueb, it.blick, sprungDanach(st, k)); }

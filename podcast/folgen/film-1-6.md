@@ -123,7 +123,7 @@ HINNERK: Doch. Ich.
 [[REVIER: fluss]]
 [[STOFF: sbf:3, sbf:6]]
 [[ORT: fluss, nebel, seite]]
-[[TU: fahrt=.5/10, geg=0/10, segler=0/10, kegel=0/10]]
+[[TU: fahrt=.5/10, geg=0/10, segler=0/10, kegel=0/10, pinne=0/10]]
 [[AUDIO: Telefon]]
 [[KAMERA: seite, hinnerk, fahrt]]
 HINNERK: Moment. Hinnerk.
@@ -131,6 +131,7 @@ HAFENMEISTER: [[INTENTION: trocken]] Hinnerk. Hilke. Zweiundvierzig Euro. Für d
 SMILLA: Käpt'n, die Pinne!
 [[TU: fahrt=.25/2500]]
 SMILLA: Ich hab sie. Ich steuer.
+[[TU: pinne=1/1800]]
 HINNERK: [[INTENTION: flüsternd]] Danke.
 HAFENMEISTER: Hinnerk? Bist du noch da?
 HINNERK: Funkloch. Fluss. Morgen.
@@ -154,6 +155,7 @@ SMILLA: Sobald er mit Maschine fährt, gilt er als Maschinenfahrzeug. Auch mit S
 HINNERK: So. Pinne her.
 SMILLA: Erst sagst du dem Ausguck Danke.
 HINNERK: [[PAUSE: kurz]] Ausguck. Gut gemacht.
+[[TU: pinne=0/1800]]
 SMILLA: Oha.
 [[KAMERA: seite, smilla, fahrt]]
 SMILLA: Käpt'n. Pinkelt der noch?

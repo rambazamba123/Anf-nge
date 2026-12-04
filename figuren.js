@@ -430,13 +430,14 @@ function kopfVorn(id, f, k, o, hx, hy) {
 function kopfRuecken(id, f, k, o, hx, hy) {
   let s = `<path d="M${hx - 9} ${hy - 1} Q${hx - 9.4} ${hy - 11} ${hx} ${hy - 11.2} Q${hx + 9.4} ${hy - 11} ${hx + 9} ${hy - 1} Q${hx + 9} ${hy + 9.4} ${hx} ${hy + 10.4} Q${hx - 9} ${hy + 9.4} ${hx - 9} ${hy - 1}Z" class="f-haut ln"/>`;
   s += [-1, 1].map(sd => `<path d="M${hx + sd * 8.4} ${hy - 2.4} Q${hx + sd * 11.2} ${hy - 2.4} ${hx + sd * 10.8} ${hy + 1} Q${hx + sd * 10.4} ${hy + 4} ${hx + sd * 8} ${hy + 3.4}" class="f-haut ln"/>`).join('');
-  if (f.haar === 'kranz' || f.haar === 'grau') s += `<path d="M${hx - 8.8} ${hy - 4} Q${hx - 9.4} ${hy + 4} ${hx - 6} ${hy + 5} Q${hx} ${hy + 3} ${hx + 6} ${hy + 5} Q${hx + 9.4} ${hy + 4} ${hx + 8.8} ${hy - 4} Q${hx + 6} ${hy - 1} ${hx} ${hy - 1.4} Q${hx - 6} ${hy - 1} ${hx - 8.8} ${hy - 4}Z" class="f-haar ln"/><path d="M${hx - 5} ${hy + 1} Q${hx - 4} ${hy + 3} ${hx - 2} ${hy + 2.6} M${hx + 5} ${hy + 1} Q${hx + 4} ${hy + 3} ${hx + 2} ${hy + 2.6}" class="det"/>`;
+  /* v5.86: Haarkranz von hinten als volles Band über dem Nacken (vorher zwei Striche, die wie geschlossene Augen aussahen) */
+  if (f.haar === 'kranz' || f.haar === 'grau') s += `<path d="M${hx - 9} ${hy - 6} Q${hx - 9.6} ${hy + 5} ${hx - 5} ${hy + 7.4} Q${hx} ${hy + 8.6} ${hx + 5} ${hy + 7.4} Q${hx + 9.6} ${hy + 5} ${hx + 9} ${hy - 6} Q${hx} ${hy - 8} ${hx - 9} ${hy - 6}Z" class="f-haar ln"/><path d="M${hx - 5} ${hy + 1} Q${hx - 4.4} ${hy + 4.6} ${hx - 3} ${hy + 6.4} M${hx + 1} ${hy} Q${hx + 1.4} ${hy + 4} ${hx + 2} ${hy + 7} M${hx + 5.6} ${hy - 1} Q${hx + 6} ${hy + 3} ${hx + 5} ${hy + 6}" class="det" style="opacity:.35"/>`;
   if (['voll', 'krause', 'rausche', 'gestutzt'].includes(f.bart)) { const b = f.bart === 'rausche' ? 1.35 : 1; s += [-1, 1].map(sd => `<path d="M${hx + sd * 8.6} ${hy + 3} Q${r1(hx + sd * 10 * b)} ${r1(hy + 9 * b)} ${r1(hx + sd * 6 * b)} ${r1(hy + 12 * b)}" class="s-bart" stroke-width="${r1(3 * b)}" fill="none" stroke-linecap="round"/>`).join(''); }
   if (id === 'smilla' || id === 'hilke') s += `<path d="M${hx - 9.6} ${hy + 4} Q${hx - 11} ${hy - 12} ${hx} ${hy - 12} Q${hx + 11} ${hy - 12} ${hx + 9.6} ${hy + 4} Q${hx} ${hy + 7} ${hx - 9.6} ${hy + 4}Z" class="f-haar ln"/>`;
   if (id === 'smilla' && k.haar === 'zopf') s += `<g${dreh(o, 'zopf', f.wer, hx, hy + 4)}><path d="M${hx - 3} ${hy + 4} Q${hx - 4} ${hy + 18} ${hx - 1} ${hy + 28} Q${hx + 3} ${hy + 18} ${hx + 3} ${hy + 4}Z" class="f-haar ln"/>${[10, 16, 22].map(dy => `<path d="M${hx - 3} ${hy + dy} Q${hx} ${hy + dy + 2} ${hx + 2.6} ${hy + dy}" class="det"/>`).join('')}</g>`;
   if (id === 'smilla' && k.haar === 'dutt') s += `<circle cx="${hx}" cy="${hy - 9}" r="5" class="f-haar ln"/>`;
   if (id === 'hilke') s += `<circle cx="${hx}" cy="${hy - 6}" r="5" class="f-haar ln"/>`;
-  if (id === 'hinnerk' && k.hut === 'elbsegler') s += `<path d="M${hx - 10.6} ${hy - 5} Q${hx - 11} ${hy - 16} ${hx} ${hy - 16.2} Q${hx + 11} ${hy - 16} ${hx + 10.6} ${hy - 5}Z" class="f-hut ln"/><path d="M${hx - 10.6} ${hy - 8} Q${hx} ${hy - 9} ${hx + 10.6} ${hy - 8} V${hy - 5} Q${hx} ${hy - 6} ${hx - 10.6} ${hy - 5}Z" class="tinte" opacity=".7"/>`;
+  if (id === 'hinnerk' && k.hut === 'elbsegler') s += `<path d="M${hx - 10.6} ${hy - 3} Q${hx - 11} ${hy - 16} ${hx} ${hy - 16.2} Q${hx + 11} ${hy - 16} ${hx + 10.6} ${hy - 3} Q${hx} ${hy - 5} ${hx - 10.6} ${hy - 3}Z" class="f-hut ln"/><path d="M${hx - 10.6} ${hy - 6.4} Q${hx} ${hy - 8.4} ${hx + 10.6} ${hy - 6.4} V${hy - 3} Q${hx} ${hy - 5} ${hx - 10.6} ${hy - 3}Z" class="tinte" opacity=".7"/>`;
   if (id === 'hinnerk' && k.hut === 'fischer') s += `<path d="M${hx - 10.6} ${hy - 4} Q${hx - 11} ${hy - 18} ${hx} ${hy - 18} Q${hx + 11} ${hy - 18} ${hx + 10.6} ${hy - 4}Z" fill="#b8402f" class="ln"/><path d="M${hx - 11} ${hy - 8.4} H${hx + 11} V${hy - 4} H${hx - 11}Z" fill="#9c3426" class="ln"/>`;
   if (id === 'hinnerk' && k.hut === 'suedwester') s += `<path d="M${hx - 8.6} ${hy - 6} Q${hx - 8} ${hy - 16.4} ${hx} ${hy - 16.4} Q${hx + 8} ${hy - 16.4} ${hx + 8.6} ${hy - 6}Z" fill="#e7b730" class="ln"/><path d="M${hx - 14} ${hy - 3} Q${hx} ${hy - 7} ${hx + 14} ${hy - 3} Q${hx + 14} ${hy + 6} ${hx} ${hy + 7} Q${hx - 14} ${hy + 6} ${hx - 14} ${hy - 3}Z" fill="#e7b730" class="ln"/>`;
   if (id === 'smilla' && k.jacke !== 'ringel') s += `<path d="M${hx - 9.8} ${hy - 6.4} Q${hx - 10} ${hy - 15} ${hx} ${hy - 15.2} Q${hx + 10} ${hy - 15} ${hx + 9.8} ${hy - 6.4}Z" class="f-hut ln"/><circle cx="${hx}" cy="${hy - 16.4}" r="2.6" class="f-akzent ln"/>`;
@@ -596,7 +597,12 @@ function menschRuecken(id, f, k, o) {
   if (id === 'smilla' && k.jacke === 'ringel') s += Array.from({length: 6}, (_, i) => `<path d="M${-10.6 * w} ${-70 + dy + i * 4.2} H${10.6 * w}" stroke="#f2efe6" stroke-width="2.1"/>`).join('');
   s += armR(-1, PP[0], '') + armR(1, PP[1], 'arm');
   s += `<path d="M-3 ${-79 + dy} V${-75 + dy} H3 V${-79 + dy}" class="f-haut ln"/>`;
-  return mitKopf(s, kopfRuecken(id, f, k, o, 0, -86.6 + dy), '', o._t || TYPEN.klassisch, 0, -86.6 + dy);
+  const kragen = `<path d="M${-8.4 * w} ${-74 + dy} Q${-8 * w} ${-80 + dy} -4.6 ${-81.4 + dy} Q0 ${-80 + dy} 4.6 ${-81.4 + dy} Q${8 * w} ${-80 + dy} ${8.4 * w} ${-74 + dy} Q0 ${-76 + dy} ${-8.4 * w} ${-74 + dy}Z" class="f-jacke ln" ${jackenFarbe(id, k)}/>`;   /* v5.86: Kragen hinten, damit der Hinterkopf nicht wie ein Gesicht wirkt */
+  /* v5.86 (Nutzer 04.12.2026: „Bei der Ansicht von hinten: Hinnerk sollte man sehen, er dreht dann den Kopf her, wenn er spricht“):
+     o.wende legt hinter den Hinterkopf ein Profil über die Schulter (Gesicht nach rechts); die Filmbühne schaltet beim Sprechen um wie bei „seite“ */
+  let kr = kopfRuecken(id, f, k, o, 0, -86.6 + dy);
+  if (o.wende) kr = `<g data-wende="${f.wer}" data-hx="0" data-hy="${r1(-86.6 + dy)}"><g class="kw-s">${kr}</g><g class="kw-v" style="display:none">${kopfSeite(id, f, k, o, 0, -86.6 + dy)}</g></g>`;
+  return mitKopf(s, kr, kragen, o._t || TYPEN.klassisch, 0, -86.6 + dy);
 }
 
 /* ---------- Mäusefamilie (v5.79; Nutzer 23.11.2026: „Maus-Familie mit mehreren Animationen“) ----------

@@ -14,7 +14,7 @@ machart: neu
 # Szene vor Stoff: An der Einfahrt liegen zwei Angelboote am Ufer, Hinnerk will mit voller Fahrt vorbei. Dann will er dicht ans Schilf, „da is es ruhig“. Smilla nicht.
 #   Der Anker fällt, du legst die Hand auf die Kette. In der Abendsonne landet ein Papagei auf dem Kajütdach: Klabauter ist zurück.
 # Lernlast (HR56): Szene: 33 (Abstand zum Schilf: Brut- und Laichplätze). Szene: 39 (Anker hält: kein Rucken an der Kette, Peilung bleibt gleich).
-#   Nebenbei: 31 und 32 (die zehn goldenen Regeln), 38 (Umweltbundesamt, Antifouling), 35 (gegen Wind und Strom: lässt sich sicherer manövrieren), 71 (Luftdruck, Feuchtigkeit, Temperatur machen das Wetter).
+#   Nebenbei: 31 und 32 (die zehn goldenen Regeln), 38 (Umweltbundesamt, Antifouling), 35 (gegen Wind und Strom: lässt sich sicherer manövrieren), 40 (Anlaufwinkel: möglichst spitz; v5.86 nach HR62 nachgetragen, fehlte in Tag 1), 71 (Luftdruck, Feuchtigkeit, Temperatur machen das Wetter).
 #   Wiederholung (Reiseplan „wieder“): 61 als Lage (Lieger am Ufer: Gas weg; du sagst es).
 #   Was war neu? Kapitel 1: nichts Neues, du wendest 61 an. Kapitel 2: Im Schilf brüten Vögel und laichen Fische, darum Abstand. Kapitel 3: Ob der Anker hält, fühlst und peilst du. Kapitel 4: Klabauter ist zurück.
 # Fragen: zwei echte (33, 39) als Entweder-oder. Kein Harms.
@@ -22,7 +22,7 @@ machart: neu
 # Offener Faden: „Warum immer vor Dunkelwerden?“ Hinnerk weicht wieder aus (Auflösung Tag 5, HR53: er sieht nachts schlecht). Hier nur eine Spur: Er will keine Lampe anmachen und blinzelt.
 # Bilder: Fluss von der Seite (Einfahrt), Ankerbucht in der Abendsonne (Bühnenbild bucht): TU anker (Kette), papagei (Klabauter fliegt ein und setzt sich aufs Kajütdach).
 # Luft: „Zehn? Ich kenn drei.“, Hand auf der Kette, Klabauter („Bleibt! Bleibt!“, „Zwieback!“), Backbord faucht.
-# Fachlich: Fragen 31, 32, 33, 35, 38, 39, 61, 71 nach data/sbf.json. Ankern mit dem Bug gegen den Wind ist Seemannschaft; Frage 35 spricht vom Anlegen, der Grund (sicherer manövrieren) gilt genauso. Ohne quellen/ geprüft (R8).
+# Fachlich: Fragen 31, 32, 33, 35, 38, 39, 40, 61, 71 nach data/sbf.json. Ankern mit dem Bug gegen den Wind ist Seemannschaft; Frage 35 spricht vom Anlegen, der Grund (sicherer manövrieren) gilt genauso. Ohne quellen/ geprüft (R8).
 # Länge: etwa fünf Minuten Sprechtext, mit Denkpausen etwa sechs.
 
 [[HEUTE: Langsam an Liegern vorbei | Was am Schilf los ist | Ob der Anker hält]]
@@ -77,10 +77,12 @@ HINNERK: Dat auch noch.
 [[ABSCHNITT: Fällt der Anker]]
 [[SZENE: Mitten in der Bucht Schilfwinkel, Abendsonne. Die Frieda dreht mit dem Bug gegen den Wind und steht fast still. Smilla vorn am Anker, die Kette rasselt ins Wasser. Du kniest neben ihr.]]
 [[REVIER: fluss]]
-[[STOFF: sbf:39, sbf:35]]
+[[STOFF: sbf:39, sbf:35, sbf:40]]
 HINNERK: Bug in den Wind. Fahrt raus.
 SMILLA: Erklär's dem Ausguck. Warum immer gegen den Wind?
 HINNERK: Weil sie sich dann besser steuern lässt. Wie beim Anlegen. Gegen Wind und Strom, dann hast du sie in der Hand.
+SMILLA: Und beim Anlegen, wie fährst du da an den Steg?
+HINNERK: Langsam. Und spitz, der Bug schräg auf den Steg. Nich quer drauf zu.
 SMILLA: Fallen lassen?
 HINNERK: Fallen lassen.
 [[TU: anker=1/2500]]
