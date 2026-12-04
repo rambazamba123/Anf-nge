@@ -1,0 +1,424 @@
+/* ==========================================================================
+   Skipper – Raum-Bühne (v5.88, docs/film-regeln.md FK22–FK24, Auftrag A57/A7/A14/A33)
+   Nutzer 04.12.2026: „Grafisch brauchen wir eine geschickte Methode, wie wir eine 2D-Welt dreidimensional aussehen
+   lassen. Vogelperspektive, bisschen schräg.“
+   So funktioniert es:
+   - Eine Kamera schaut schräg von oben (Neigung K.e, leicht gedreht K.yaw) mit milder Perspektive. P() rechnet jeden
+     Weltpunkt (x rechts, y zum Betrachter, z hoch) auf den Bildschirm.
+   - Boote, Kaimauern, Häuser und Stege sind echte Körper: Grundriss plus Höhe. Sichtbare Seitenwände werden mit Licht
+     schattiert (Sonne von links hinten), weit Entferntes zuerst gezeichnet.
+   - Die Figuren kommen aus dem Baukasten (figuren.js) und stehen aufrecht auf ihrem Platz an Bord; je nach Blickrichtung
+     von der Seite, von vorn oder von hinten. Sie laufen über Wegpunkte (geh), auch über Bord.
+   - Zwei Zeichenweisen: „laviert“ (Tusche-Umriss und Wasserfarbe wie die Figuren) und „weich“ (wie die Glasbühne heute).
+   RAUM.buehne(el, o) → {stop, stil, geh, ding, kamera, szene}
+   ========================================================================== */
+(() => {
+'use strict';
+if (window.RAUM) return;
+const r1 = n => Math.round(n * 10) / 10;
+const TINTE = '#4a2f1c';
+const LICHT = (() => { const v = [-.45, -.55, .7], l = Math.hypot(...v); return v.map(a => a / l); })();
+
+/* ---------- Kamera und Projektion ---------- */
+function P(K, x, y, z = 0) {
+  const dx = x - K.x, dy = y - K.y, c = Math.cos(K.yaw), s = Math.sin(K.yaw);
+  const xr = dx * c - dy * s, yr = dx * s + dy * c, se = Math.sin(K.e), ce = Math.cos(K.e);
+  const tiefe = K.D - yr * ce - z * se, f = K.s * K.D / Math.max(40, tiefe);
+  return [K.W / 2 + f * xr, K.cy + f * (yr * se - z * ce), tiefe, f];
+}
+/* Blickrichtung der Kamera in Weltkoordinaten (für die Frage: zeigt eine Wand zu uns?) */
+function blick(K) { const c = Math.cos(K.yaw), s = Math.sin(K.yaw), ce = Math.cos(K.e), se = Math.sin(K.e); return [-ce * s, -ce * c, -se]; }
+const pfad = pts => 'M' + pts.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L') + 'Z';
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function hell(n) { return Math.max(0, dot(n, LICHT)); }
+/* Füllung mit Licht: Grundfarbe plus dunkle Lasur je nach Lichteinfall */
+function flaeche(pts, farbe, n, st, extra = '') {
+  const d = pfad(pts), sch = n ? (1 - hell(n)) * .5 : 0;
+  const strich = st.laviert ? ` stroke="${TINTE}" stroke-width="${st.w}" stroke-linejoin="round"` : '';
+  return `<path d="${d}" fill="${farbe}"${strich}${extra}/>` + (sch > .02 ? `<path d="${d}" fill="#1b1209" opacity="${r1(sch * 100) / 100}"/>` : '');
+}
+
+/* ---------- Körper: Prisma und Loft ---------- */
+/* Seitenwände zwischen zwei Ringen (unten, oben) mit gleicher Punktzahl; nur die zu uns zeigenden Wände */
+function loft(K, unten, oben, farbe, st, mitte, wandDeko) {
+  const b = blick(K), out = [];
+  for (let i = 0; i < unten.length; i++) {
+    const j = (i + 1) % unten.length, a = oben[i], c = oben[j];
+    const ex = c[0] - a[0], ey = c[1] - a[1];
+    let n = [ey, -ex, 0]; const l = Math.hypot(n[0], n[1]) || 1; n = [n[0] / l, n[1] / l, 0];
+    const mx = (a[0] + c[0]) / 2 - mitte[0], my = (a[1] + c[1]) / 2 - mitte[1];
+    if (n[0] * mx + n[1] * my < 0) n = [-n[0], -n[1], 0];
+    if (dot(n, b) >= 0) continue;
+    const q = [unten[i], unten[j], oben[j], oben[i]].map(p => P(K, p[0], p[1], p[2]));
+    const t = (q[0][2] + q[1][2] + q[2][2] + q[3][2]) / 4;
+    out.push({t, s: flaeche(q, farbe, n, st) + (wandDeko ? wandDeko(unten[i], unten[j], oben[j], oben[i], n) : '')});
+  }
+  return out.sort((u, v) => v.t - u.t).map(o => o.s).join('');
+}
+function deckel(K, ring, farbe, st, extra) { return flaeche(ring.map(p => P(K, p[0], p[1], p[2])), farbe, [0, 0, 1], st, extra); }
+const ringZ = (pts, z) => pts.map(p => [p[0], p[1], typeof z === 'function' ? z(p) : z]);
+/* einfacher Quader mit Satteldach (Häuser) */
+function haus(K, x, y, w, t, h, dach, farbe, dachFarbe, st, dreh = 0) {
+  const c = Math.cos(dreh), s = Math.sin(dreh), L = (u, v) => [x + u * c - v * s, y + u * s + v * c];
+  const g = [L(-w / 2, -t / 2), L(w / 2, -t / 2), L(w / 2, t / 2), L(-w / 2, t / 2)];
+  let o = loft(K, ringZ(g, 0), ringZ(g, h), farbe, st, [x, y]);
+  /* Satteldach: First in der langen Richtung */
+  const f1 = L(-w / 2, 0), f2 = L(w / 2, 0), b = blick(K);
+  const seiten = [[g[0], g[1], f2, f1, [-s, -c]], [g[3], g[2], f2, f1, [s, c]]];
+  const giebel = [[g[0], g[3], f1, [-c, -s]], [g[1], g[2], f2, [c, s]]];
+  const teile = [];
+  for (const [a, bb, p2, p1, nn] of seiten) { const n = [nn[0] * .7, nn[1] * .7, .7]; teile.push({t: P(K, (a[0] + bb[0]) / 2, (a[1] + bb[1]) / 2, h)[2], s: flaeche([P(K, a[0], a[1], h), P(K, bb[0], bb[1], h), P(K, p2[0], p2[1], h + dach), P(K, p1[0], p1[1], h + dach)], dachFarbe, n, st)}); }
+  for (const [a, bb, p, nn] of giebel) { const n = [nn[0], nn[1], 0]; if (dot(n, b) < 0) teile.push({t: P(K, a[0], a[1], h)[2] + 1, s: flaeche([P(K, a[0], a[1], h), P(K, bb[0], bb[1], h), P(K, p[0], p[1], h + dach)], farbe, n, st)}); }
+  /* Fenster auf der zu uns zeigenden Längsseite */
+  const vorn = dot([s, c, 0].map(v => -v), b) < 0 ? [g[0], g[1]] : [g[3], g[2]];
+  let fen = '';
+  for (let i = 1; i < 4; i++) { const u = i / 4, px = vorn[0][0] + (vorn[1][0] - vorn[0][0]) * u, py = vorn[0][1] + (vorn[1][1] - vorn[0][1]) * u, p = P(K, px, py, h * .55), ff = p[3];
+    fen += `<rect x="${r1(p[0] - 2.4 * ff)}" y="${r1(p[1] - 3 * ff)}" width="${r1(4.8 * ff)}" height="${r1(5 * ff)}" fill="#3d4f5f" opacity=".75"${st.laviert ? ` stroke="${TINTE}" stroke-width="${st.w * .6}"` : ''}/>`; }
+  return o + fen + teile.sort((u, v) => v.t - u.t).map(q => q.s).join('');
+}
+
+/* ---------- Die Frieda als Körper (Maße wie die Draufsicht in boot.js: Länge 100, Bug y -50) ---------- */
+const SB = [[0, -50], [6, -44], [11, -36], [15, -26], [17.5, -14], [18.8, -2], [19, 10], [18.8, 22], [18.3, 34], [18, 46], [14, 50]];
+const RING = [...SB, ...SB.slice(1).reverse().map(([x, y]) => [-x, y])].slice(0, -1);
+const SPRUNG = y => 12.5 + 6 * Math.pow(Math.max(0, (-y - 8) / 42), 1.6);
+const KAB = {y0: -4, y1: 20, x: 11, z1: 27};
+const PLAETZE = {
+  steuer: {p: [-7, 41], tief: -4.5, pose: 'pinne'}, cockpit: {p: [6, 32], tief: -4.5}, niedergang: {p: [0, 23.5], tief: -4.5},
+  gangbb: {p: [-15.2, 8]}, gangsb: {p: [15.2, 8]}, vorschiff: {p: [0, -33]}, bug: {p: [0, -42]},
+  bordbb: {p: [-18.6, 30], tief: -1}, bordsb: {p: [18.6, 30], tief: -1}, wasser: {p: [34, 26], wasser: true}, wasserbb: {p: [-34, 26], wasser: true}
+};
+const WEGE = [['steuer', 'cockpit'], ['cockpit', 'niedergang'], ['cockpit', 'gangsb'], ['cockpit', 'gangbb'], ['gangsb', 'vorschiff'], ['gangbb', 'vorschiff'], ['vorschiff', 'bug'], ['cockpit', 'bordsb'], ['cockpit', 'bordbb'], ['bordsb', 'wasser'], ['bordbb', 'wasserbb'], ['steuer', 'bordbb']];
+function weg(von, nach) {
+  const nb = {}; WEGE.forEach(([a, b]) => { (nb[a] = nb[a] || []).push(b); (nb[b] = nb[b] || []).push(a); });
+  const vor = {[von]: null}, q = [von];
+  while (q.length) { const k = q.shift(); if (k === nach) break; (nb[k] || []).forEach(n => { if (!(n in vor)) { vor[n] = k; q.push(n); } }); }
+  if (!(nach in vor)) return [von, nach];
+  const w = []; for (let k = nach; k; k = vor[k]) w.unshift(k); return w;
+}
+function deckZ(x, y) { const z = SPRUNG(y); return (y > 21 && y < 47 && Math.abs(x) < 14) ? z - 4.5 : z; }
+const FARBE = n => `var(--frieda-${n},${({rumpf: '#fbf8f2', streifen: '#c0392b', unterwasser: '#1f3b63', dach: '#cfd6db', fenster: '#7fa6c2', deck: '#e9dcc0', motor: '#3b3f44', holz: '#a9754b', fender: '#2f6f8f'})[n]})`;
+
+/* Boot zeichnen. b = {x, y, kurs (Bug-Richtung, rad; 0 = nach Norden, also -y), farbe:{…} für fremde Boote, crew:[…], t} */
+function boot(K, b, st, t, figuren) {
+  const c = Math.cos(b.kurs), s = Math.sin(b.kurs);
+  const nick = Math.sin(t * 1.25 + (b.ph || 0)) * (b.fahrt ? 1.1 : .5), roll = Math.sin(t * .9 + 1 + (b.ph || 0)) * .5, hub = Math.sin(t * 1.6 + (b.ph || 0)) * .5;
+  /* lokal (u quer, v längs, Bug bei v -50) → Welt; Bug zeigt in Richtung kurs */
+  const W = (u, v, z) => [b.x + u * c - v * s, b.y + u * s + v * c, z + hub + nick * (-v / 50) + roll * (u / 19)];
+  const F = (k, std) => b.farbe && b.farbe[k] ? b.farbe[k] : FARBE(k) || std;
+  const mitte = [b.x, b.y], teile = [];
+  /* Schatten auf dem Wasser */
+  const sch = RING.map(([u, v]) => { const w = W(u * 1.02, v * 1.02, 0); return P(K, w[0] + 5, w[1] + 7, 0); });
+  let unten = `<path d="${pfad(sch)}" fill="#0d2233" opacity=".2"/>`;
+  /* Rumpf: Loft von der Wasserlinie (schmaler) zum Deck (Sprung) */
+  const ru = RING.map(([u, v]) => W(u * .9, v * .97, -.5)), ro = RING.map(([u, v]) => W(u, v, SPRUNG(v)));
+  const streifen = (a, bb, c2, d, n) => { /* Zierstreifen knapp unter der Deckskante */
+    const m = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k];
+    const q = [m(a, d, .72), m(bb, c2, .72), m(bb, c2, .84), m(a, d, .84)].map(p => P(K, p[0], p[1], p[2]));
+    return `<path d="${pfad(q)}" fill="${F('streifen')}"/>`; };
+  unten += loft(K, ru, ro, F('rumpf'), st, mitte, streifen);
+  /* Deck mit Cockpit */
+  unten += deckel(K, ro, F('deck'), st);
+  const ck = [[-13, 22], [13, 22], [13, 45], [-13, 45]];
+  const ckO = ck.map(([u, v]) => W(u, v, SPRUNG(v))), ckU = ck.map(([u, v]) => W(u, v, SPRUNG(v) - 4.5));
+  /* Innenwände des Cockpits: nur die, die von uns weg zeigen (die nahen verdeckt das Deck) */
+  const bl = blick(K);
+  ck.forEach((_, i) => { const j = (i + 1) % 4, ex = ckO[j][0] - ckO[i][0], ey = ckO[j][1] - ckO[i][1]; let n = [ey, -ex, 0]; const l = Math.hypot(n[0], n[1]); n = [n[0] / l, n[1] / l, 0];
+    const mx = (ckO[i][0] + ckO[j][0]) / 2 - b.x, my = (ckO[i][1] + ckO[j][1]) / 2 - b.y; const cx = (ckO[0][0] + ckO[2][0]) / 2 - b.x, cy = (ckO[0][1] + ckO[2][1]) / 2 - b.y;
+    if (n[0] * (mx - cx) + n[1] * (my - cy) > 0) n = [-n[0], -n[1], 0]; /* nach innen */
+    if (dot(n, bl) < 0) unten += flaeche([ckU[i], ckU[j], ckO[j], ckO[i]].map(p => P(K, p[0], p[1], p[2])), F('holz'), n, st); });
+  unten += flaeche(ckU.map(p => P(K, p[0], p[1], p[2])), '#b88a5f', [0, 0, 1], st);
+  /* Bänke im Cockpit */
+  for (const sd of [-1, 1]) { const bk = [[sd * 13, 26], [sd * 8.5, 26], [sd * 8.5, 44], [sd * 13, 44]].map(([u, v]) => W(u, v, SPRUNG(v) - 2)); unten += flaeche(bk.map(p => P(K, p[0], p[1], p[2])), F('holz'), [0, 0, 1], st); }
+  teile.push({t: P(K, ...W(0, 30, 10))[2] + 30, s: unten});
+  /* Kajüte mit Frontscheibe und Dach */
+  const kab = [[-KAB.x, KAB.y0 + 3], [KAB.x, KAB.y0 + 3], [KAB.x, KAB.y1], [-KAB.x, KAB.y1]];
+  const kabU = [[-KAB.x, KAB.y0], [KAB.x, KAB.y0], [KAB.x, KAB.y1], [-KAB.x, KAB.y1]].map(([u, v]) => W(u, v, SPRUNG(v)));
+  const kabO = kab.map(([u, v]) => W(u * .96, v, KAB.z1));
+  const fenster = (a, bb, c2, d, n) => { const m = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k];
+    const lang = Math.hypot(bb[0] - a[0], bb[1] - a[1]) > 15;
+    const fs = lang ? [[.12, .44], [.56, .88]] : [[.16, .84]];
+    return fs.map(([u0, u1]) => { const q = [m(m(a, bb, u0), m(d, c2, u0), .3), m(m(a, bb, u1), m(d, c2, u1), .3), m(m(a, bb, u1), m(d, c2, u1), .75), m(m(a, bb, u0), m(d, c2, u0), .75)].map(p => P(K, p[0], p[1], p[2]));
+      return `<path d="${pfad(q)}" fill="${F('fenster')}"${st.laviert ? ` stroke="${TINTE}" stroke-width="${st.w * .7}"` : ''}/><path d="${pfad([q[0], q[1], q[2]].map((p, i) => i === 2 ? [p[0], p[1] + (q[3][1] - p[1]) * .4] : p))}" fill="#fff" opacity=".22"/>`; }).join(''); };
+  let kajuete = loft(K, kabU, kabO, F('rumpf'), st, [b.x + (-s) * 8, b.y + c * 8], fenster);
+  const dach = [[-12.5, KAB.y0 + 2], [12.5, KAB.y0 + 2], [12.5, KAB.y1 + 1.5], [-12.5, KAB.y1 + 1.5]];
+  const dU = dach.map(([u, v]) => W(u, v, KAB.z1)), dO = dach.map(([u, v]) => W(u, v, KAB.z1 + 1.6));
+  kajuete += loft(K, dU, dO, F('dach'), st, [b.x - s * 9, b.y + c * 9]) + deckel(K, dO, F('dach'), st);
+  /* Handlauf auf dem Dach, Mast mit Topplicht */
+  for (const sd of [-1, 1]) { const a = P(K, ...W(sd * 9, 0, KAB.z1 + 3.4)), e = P(K, ...W(sd * 9, 17, KAB.z1 + 3.4)); kajuete += `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(e[0])} ${r1(e[1])}" stroke="${F('holz')}" stroke-width="${r1(1.6 * a[3])}" stroke-linecap="round"/>`; }
+  const m0 = P(K, ...W(0, 12, KAB.z1 + 1.6)), m1 = P(K, ...W(0, 12, KAB.z1 + 25));
+  kajuete += `<path d="M${r1(m0[0])} ${r1(m0[1])}L${r1(m1[0])} ${r1(m1[1])}" stroke="${F('motor')}" stroke-width="${r1(1.5 * m0[3])}" stroke-linecap="round"/><circle cx="${r1(m1[0])}" cy="${r1(m1[1])}" r="${r1(1.6 * m1[3])}" fill="#fffbe6"${st.laviert ? ` stroke="${TINTE}" stroke-width="${st.w * .6}"` : ''}/>`;
+  teile.push({t: P(K, ...W(0, 8, 14))[2], s: kajuete});
+  /* Bugkorb */
+  const korb = [[-9, -36], [-4, -45], [0, -49], [4, -45], [9, -36]].map(([u, v]) => P(K, ...W(u, v, SPRUNG(v) + 5)));
+  teile.push({t: P(K, ...W(0, -44, 18))[2], s: `<path d="M${korb.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L')}" fill="none" stroke="#8d969c" stroke-width="${r1(1.1 * korb[2][3])}" stroke-linejoin="round"/>`});
+  /* Außenborder am Heck */
+  const mo = [[-4, 50], [4, 50], [4, 57], [-4, 57]];
+  const moU = mo.map(([u, v]) => W(u, v, 4)), moO = mo.map(([u, v]) => W(u, v, 15));
+  teile.push({t: P(K, ...W(0, 54, 8))[2], s: loft(K, moU, moO, F('motor'), st, [b.x - s * 53.5, b.y + c * 53.5]) + deckel(K, moO, F('motor'), st) + (() => { const a = P(K, ...W(0, 53, 4)), e = P(K, ...W(0, 53, -3)); return `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(e[0])} ${r1(e[1])}" stroke="${F('motor')}" stroke-width="${r1(2.2 * a[3])}"/>`; })()});
+  /* Fender an der Seite, die zu uns zeigt */
+  for (const [u, v] of [[19.6, -6], [19.6, 18], [-19.6, -6], [-19.6, 18]]) { const n = [c * Math.sign(u), s * Math.sign(u), 0]; if (dot(n, bl) >= 0 || !b.fender) continue; const p = P(K, ...W(u, v, SPRUNG(v) - 6));
+    teile.push({t: p[2] - 2, s: `<ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1(2.3 * p[3])}" ry="${r1(4.2 * p[3])}" fill="${F('fender')}"${st.laviert ? ` stroke="${TINTE}" stroke-width="${st.w * .6}"` : ''}/>`}); }
+  /* Crew als aufrechte Figuren */
+  for (const m of (b.crew || [])) {
+    const z = m.wasser ? -16 + Math.sin(t * 2.2) * .8 : (m.z != null ? m.z : deckZ(m.u, m.v)) + (m.sprung || 0);
+    const w = W(m.u, m.v, z), p = P(K, w[0], w[1], w[2]);
+    if (m.weg) continue;
+    /* Blickrichtung auf dem Bildschirm: Richtung der Figur (lokal) → Welt → Bildschirm */
+    const rh = m.richt != null ? m.richt : 0, gx = Math.cos(b.kurs + rh), gy = Math.sin(b.kurs + rh);
+    const vx = -gy * 0 + Math.sin(b.kurs + rh), vy = -Math.cos(b.kurs + rh);
+    const a = P(K, w[0], w[1], w[2]), e2 = P(K, w[0] + vx * 10, w[1] + vy * 10, w[2]), sx = e2[0] - a[0], sy = e2[1] - a[1];
+    let bl2 = 'seite', spiegel = sx < 0;
+    if (Math.abs(sy) > Math.abs(sx) * 1.15) { bl2 = sy > 0 ? 'vorn' : 'ruecken'; spiegel = false; }
+    if (m.blick) bl2 = m.blick;
+    const id = figurenId(figuren, m.id, bl2, m.pose || 'stehen', m.gang);
+    const sc = p[3] * .245 * (m.gross || 1);
+    let use = `<use href="#${id}" transform="translate(${r1(p[0])} ${r1(p[1])}) scale(${r1((spiegel ? -sc : sc) * 1000) / 1000} ${r1(sc * 1000) / 1000})"/>`;
+    if (m.wasser) { const wl = P(K, w[0], w[1], 0)[1] + 1, cid = 'rclip' + m.id; use = `<clipPath id="${cid}"><rect x="${r1(p[0] - 60 * sc)}" y="${r1(p[1] - 130 * sc)}" width="${r1(120 * sc)}" height="${r1(wl - (p[1] - 130 * sc))}"/></clipPath><g clip-path="url(#${cid})">${use}</g><ellipse cx="${r1(a[0])}" cy="${r1(P(K, w[0], w[1], 0)[1])}" rx="${r1(9 * p[3])}" ry="${r1(9 * p[3] * Math.sin(K.e) * .5)}" fill="none" stroke="#fff" stroke-width="${r1(.9 * p[3])}" opacity=".7"/>`; }
+    teile.push({t: p[2] + (m.vorn || 0), s: use});
+  }
+  return teile;
+}
+/* Figuren einmal als <g> in <defs> anlegen, dann nur noch mit <use> zeigen (schnell) */
+function figurenId(figuren, id, blick2, pose, gang) {
+  const ph = gang ? Math.round((gang.t % 1) * 12) % 12 : -1, key = `rf-${id}-${blick2}-${pose}-${gang ? gang.art + ph : 'x'}`;
+  if (!figuren.has(key) && window.FIGUREN) {
+    const o = {blick: blick2, pose, dreh: false}; if (gang) o.gang = {art: gang.art, t: ph / 12};
+    figuren.set(key, `<g id="${key}">${FIGUREN.figur(id, o)}</g>`); figuren.neu = true;
+  }
+  return key;
+}
+
+/* ---------- Wasser ---------- */
+const zufall = (a, b) => { const h = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return h - Math.floor(h); };
+/* große, ruhige Farbflecken auf dem Wasser (wie lasierte Wasserfarbe) und lange Dünungsbänder */
+function wasserFlecken(K, t, st) {
+  const g = 150, out = [], R = 640 / K.s;
+  for (let gy = Math.floor((K.y - R * 1.4) / g); gy <= Math.ceil((K.y + R) / g); gy++) for (let gx = Math.floor((K.x - R) / g); gx <= Math.ceil((K.x + R) / g); gx++) {
+    const r = zufall(gx, gy), x = gx * g + r * g, y = gy * g + zufall(gy, gx) * g, p = P(K, x, y, 0); if (p[1] < -200 || p[1] > K.H + 200) continue;
+    const hell = r > .5, rx = (60 + r * 90) * p[3], ry = rx * Math.sin(K.e) * (.5 + zufall(gx + 3, gy) * .4);
+    out.push(`<ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1(rx)}" ry="${r1(ry)}" fill="${hell ? '#b4d6da' : '#2f6a84'}" opacity="${hell ? .16 : .11}"/>`);
+  }
+  /* Dünung: lange, leicht gebogene Bänder quer zur Windrichtung, wandern langsam */
+  const dg = 70;
+  for (let i = Math.floor((K.y - R * 1.4) / dg); i <= Math.ceil((K.y + R) / dg); i++) {
+    const y = i * dg + ((t * 9) % dg), a = P(K, K.x - R, y + 25, 0), m = P(K, K.x, y + Math.sin(i) * 12, 0), e = P(K, K.x + R, y - 25, 0);
+    out.push(`<path d="M${r1(a[0])} ${r1(a[1])}Q${r1(m[0])} ${r1(m[1])} ${r1(e[0])} ${r1(e[1])}" fill="none" stroke="#21566f" stroke-width="${r1(2.2 * m[3])}" opacity=".07" stroke-linecap="round"/>`);
+  }
+  return `<g filter="url(#raum-fleck)">${out.join('')}</g>`;
+}
+function wellen(K, t, st, fahrtV) {
+  const g = 30, out = [wasserFlecken(K, t, st)], ux = K.x, uy = K.y, R = 520 / K.s;
+  for (let gy = Math.floor((uy - R * 1.3) / g); gy <= Math.ceil((uy + R * .9) / g); gy++) {
+    for (let gx = Math.floor((ux - R) / g); gx <= Math.ceil((ux + R) / g); gx++) {
+      const h = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453, rnd = h - Math.floor(h);
+      const x = gx * g + rnd * g * .8 + Math.sin(t * .6 + gy) * 3, y = gy * g + ((rnd * 7) % 1) * g * .7;
+      const p = P(K, x, y, 0); if (p[0] < -30 || p[0] > K.W + 30 || p[1] < -30 || p[1] > K.H + 30) continue;
+      const f = p[3], a = .5 + .5 * Math.sin(t * 1.3 + rnd * 9);
+      if (rnd < .18) continue;   /* Lücken, damit es kein Muster wird */
+      const w = (3 + rnd * rnd * 11) * f, schief = (zufall(gy, gx + 7) - .5) * 2.4 * f;
+      if (rnd > .93) { /* kleine Schaumkrone */ out.push(`<path d="M${r1(p[0] - w)} ${r1(p[1])}q${r1(w)} ${r1(-3.2 * f)} ${r1(w * 2)} ${r1(schief)}" fill="#fbfaf3" opacity="${r1((.35 + a * .4) * 100) / 100}"/>`); continue; }
+      out.push(`<path d="M${r1(p[0] - w)} ${r1(p[1])}q${r1(w * .5)} ${r1(-2.2 * f * (.6 + a * .4))} ${r1(w)} ${r1(schief * .5)}${rnd > .6 ? `q${r1(w * .5)} ${r1(1.4 * f)} ${r1(w)} ${r1(schief * .5)}` : ''}" fill="none" stroke="${st.laviert ? '#f4f0e2' : '#e9f4f7'}" stroke-width="${r1(Math.max(.5, (.6 + rnd * .7) * f))}" stroke-linecap="round" opacity="${r1((.18 + a * .32) * Math.min(1, f) * 100) / 100}"/>`);
+      if (st.laviert && rnd > .72) out.push(`<path d="M${r1(p[0] - w * .8)} ${r1(p[1] + 3 * f)}q${r1(w * .8)} ${r1(-2 * f)} ${r1(w * 1.6)} 0" fill="none" stroke="#2c5f78" stroke-width="${r1(.7 * f)}" opacity=".35"/>`);
+    }
+  }
+  return out.join('');
+}
+/* Kielwasser: Spur der letzten Heckpositionen als weißer, breiter werdender Streifen; Bugwelle als zwei Striche */
+function kielwasser(K, b, spur, st) {
+  if (!b.fahrt || spur.length < 3) return '';
+  let s = '';
+  const n = spur.length;
+  for (let i = 1; i < n; i++) {
+    const p0 = spur[i - 1], p1 = spur[i], k = i / n, alt = 1 - k, o = .7 * k;
+    const dx = p1[0] - p0[0], dy = p1[1] - p0[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+    /* Propellerwasser: heller Streifen in der Mitte, hinten breiter und blasser */
+    const br = 5 + alt * 12, a = P(K, p0[0] + nx * br, p0[1] + ny * br), c = P(K, p1[0] + nx * br, p1[1] + ny * br), d = P(K, p1[0] - nx * br, p1[1] - ny * br), e = P(K, p0[0] - nx * br, p0[1] - ny * br);
+    s += `<path d="${pfad([a, c, d, e])}" fill="#d9eef0" opacity="${r1(o * 45) / 100}"/>`;
+    /* Heckwellen: zwei Schaumkanten, die schräg auseinanderlaufen, aus losen Flecken */
+    for (const sd of [-1, 1]) for (let j = 0; j < 2; j++) {
+      const r = zufall(i * 3 + j, sd + p1[0] * .01), w = 10 + alt * 34 + r * 4, q = P(K, p1[0] + nx * sd * w + (r - .5) * 5, p1[1] + ny * sd * w + (zufall(j, i) - .5) * 5, 0);
+      s += `<ellipse cx="${r1(q[0])}" cy="${r1(q[1])}" rx="${r1((1.6 + r * 2.4) * q[3])}" ry="${r1((1 + r) * q[3] * .6)}" fill="#fff" opacity="${r1(o * (.6 + r * .4) * 100) / 100}"/>`;
+    }
+  }
+  const c = Math.cos(b.kurs), sn = Math.sin(b.kurs), W = (u, v) => [b.x + u * c - v * sn, b.y + u * sn + v * c];
+  /* Bugwelle: schäumt am Bug auf und läuft gebogen nach achtern aus */
+  for (const sd of [-1, 1]) {
+    const a = P(K, ...W(sd * 2, -49)), m = P(K, ...W(sd * 21, -30)), e = P(K, ...W(sd * 36, 6));
+    s += `<path d="M${r1(a[0])} ${r1(a[1])}Q${r1(m[0])} ${r1(m[1])} ${r1(e[0])} ${r1(e[1])}" fill="none" stroke="#fff" stroke-width="${r1(1.6 * a[3])}" opacity=".55" stroke-linecap="round"/>`;
+    for (let i = 0; i < 7; i++) { const k = i / 7, u = sd * (3 + k * 30 + Math.sin(i * 7.1) * 1.5), v = -48 + k * 50, q = P(K, ...W(u + sd * 2, v)); s += `<ellipse cx="${r1(q[0])}" cy="${r1(q[1])}" rx="${r1((2.6 - k * 1.4) * q[3])}" ry="${r1((1.4 - k * .6) * q[3])}" fill="#fff" opacity="${r1((.75 - k * .5) * 100) / 100}"/>`; }
+  }
+  return s;
+}
+
+/* ---------- Szenen ---------- */
+const PAUL = {rumpf: '#3f6b55', streifen: '#f3efe6', deck: '#d8cfb8', dach: '#e9e4d8', motor: '#2a2a2a'};
+const CHARTER = {rumpf: '#f6f6f2', streifen: '#2f5f9a', deck: '#d9d4c8', dach: '#f0f0ec', motor: '#555'};
+function hafenWelt(K, st, t) {
+  /* Kai im Norden mit Häusern, Steg nach Süden, Molen mit Einfahrt im Süden */
+  const obj = [];
+  const kai = [[-420, -460], [420, -460], [420, -250], [-420, -250]];
+  obj.push({t: P(K, 0, -250, 0)[2] + 400, s: loft(K, ringZ(kai, -2), ringZ(kai, 9), '#9e8f78', st, [0, -400]) + deckel(K, ringZ(kai, 9), '#cdbb98', st)
+    + (() => { let p = ''; for (let x = -400; x <= 400; x += 26) { const a = P(K, x, -250, 9), e = P(K, x, -250, -1); p += `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(e[0])} ${r1(e[1])}" stroke="#6e604c" stroke-width="${r1(.6 * a[3])}" opacity=".5"/>`; } return p; })()});
+  const haeuser = [[-230, -330, 70, 46, 34, 22, '#c96f4a', '#7a3b2c'], [-140, -340, 60, 44, 40, 24, '#e8d9b5', '#5d4a3a'], [-55, -335, 54, 42, 30, 20, '#7fa0b5', '#3f4f5f'],
+    [40, -345, 80, 48, 36, 24, '#d9b25c', '#6e4a2c'], [150, -330, 58, 40, 30, 22, '#f2ece0', '#8a3b30'], [240, -340, 66, 44, 38, 22, '#9fb38a', '#4d5a3c']];
+  for (const [x, y, w, tt, h, d, f, df] of haeuser) obj.push({t: P(K, x, y + tt / 2, 0)[2], s: haus(K, x, y, w, tt, h, d, f, df, st)});
+  /* Hafenmeisterei mit Fahne */
+  obj.push({t: P(K, 300, -285, 0)[2], s: haus(K, 300, -300, 40, 30, 24, 14, '#f4efe6', '#2f5f9a', st) + (() => { const a = P(K, 322, -282, 9), e = P(K, 322, -282, 52); return `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(e[0])} ${r1(e[1])}" stroke="#555" stroke-width="${r1(a[3])}"/><path d="M${r1(e[0])} ${r1(e[1])}l${r1(14 * e[3])} ${r1((2 + Math.sin(t * 3) * 2) * e[3])}l${r1(-14 * e[3])} ${r1(7 * e[3])}z" fill="#c0392b"/>`; })()});
+  /* Bäume (aufrecht) */
+  for (const [x, y] of [[-300, -300], [-100, -290], [100, -295], [200, -290], [380, -320], [-380, -330]]) { const p = P(K, x, y, 9), f = p[3];
+    obj.push({t: p[2], s: `<path d="M${r1(p[0])} ${r1(p[1])}v${r1(-10 * f)}" stroke="#6b4b2e" stroke-width="${r1(2.4 * f)}"/><ellipse cx="${r1(p[0])}" cy="${r1(p[1] - 20 * f)}" rx="${r1(11 * f)}" ry="${r1(14 * f)}" fill="#5f8a4e"${st.laviert ? ` stroke="${TINTE}" stroke-width="${st.w}"` : ''}/><ellipse cx="${r1(p[0] - 3 * f)}" cy="${r1(p[1] - 24 * f)}" rx="${r1(5 * f)}" ry="${r1(6 * f)}" fill="#86ad6a" opacity=".7"/>`}); }
+  /* Steg vom Kai nach Süden, Dalben */
+  const steg = [[-46, -250], [-34, -250], [-34, -70], [-46, -70]];
+  obj.push({t: 1e5, s: loft(K, ringZ(steg, 2), ringZ(steg, 4.5), '#8a6a45', st, [-40, -160]) + deckel(K, ringZ(steg, 4.5), '#b8915f', st)
+    + (() => { let p = ''; for (let y = -244; y < -70; y += 7) { const a = P(K, -46, y, 4.6), e = P(K, -34, y, 4.6); p += `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(e[0])} ${r1(e[1])}" stroke="#7a5a38" stroke-width="${r1(.5 * a[3])}" opacity=".6"/>`; } return p; })()});
+  for (const y of [-230, -180, -130, -80]) for (const x of [-48, -32]) { const a = P(K, x, y, 7), e = P(K, x, y, -2);
+    obj.push({t: a[2] - 1, s: `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(e[0])} ${r1(e[1])}" stroke="#5a412a" stroke-width="${r1(2.6 * a[3])}" stroke-linecap="round"/>`}); }
+  /* Molen mit Leuchtfeuern: Einfahrt im Süden (von See kommend rot an Backbord = Westen, grün an Steuerbord = Osten) */
+  for (const [x0, x1, farbe] of [[-420, -70, '#c0392b'], [70, 420, '#2e8b57']]) {
+    const m = [[x0, 230], [x1, 230], [x1, 262], [x0, 262]];
+    obj.push({t: 1e5 - 1, s: loft(K, ringZ(m, -2), ringZ(m, 7), '#8f8a80', st, [(x0 + x1) / 2, 246]) + deckel(K, ringZ(m, 7), '#b9b3a6', st)});
+    const tx = x0 < 0 ? x1 - 10 : x0 + 10, tw = [[tx - 6, 240], [tx + 6, 240], [tx + 6, 252], [tx - 6, 252]];
+    obj.push({t: P(K, tx, 252, 0)[2] - 5, s: loft(K, ringZ(tw, 7), ringZ(tw, 34), farbe, st, [tx, 246]) + deckel(K, ringZ(tw, 34), '#f4efe6', st)});
+  }
+  return obj;
+}
+function offeneSeeWelt(K, st, t) {
+  /* Küste weit hinten, zieht langsam mit (Parallaxe) */
+  const obj = [], fern = K.y - 640, vx = K.x * .82;
+  const kueste = [];
+  for (let i = -12; i <= 12; i++) kueste.push([vx + i * 90, fern + Math.sin(i * 1.7) * 18]);
+  const land = [...kueste.map(([x, y]) => [x, y]), [vx + 12 * 90, fern - 400], [vx - 12 * 90, fern - 400]];
+  obj.push({t: 1e6, s: deckel(K, ringZ(land, 4), '#d9c79a', st) + (() => { let p = ''; for (let i = -10; i <= 10; i += 1) { const [x, y] = kueste[i + 12]; const a = P(K, x, y - 40, 4); const f = a[3]; p += `<ellipse cx="${r1(a[0])}" cy="${r1(a[1])}" rx="${r1(30 * f)}" ry="${r1(9 * f)}" fill="#8fae79" opacity=".8"/>`; } return p; })()
+    + (() => { const a = P(K, vx + 140, fern - 30, 4), e = P(K, vx + 140, fern - 30, 70), f = a[3]; return `<path d="M${r1(a[0] - 5 * f)} ${r1(a[1])}L${r1(e[0] - 2.5 * f)} ${r1(e[1])}L${r1(e[0] + 2.5 * f)} ${r1(e[1])}L${r1(a[0] + 5 * f)} ${r1(a[1])}Z" fill="#f4efe6"${st.laviert ? ` stroke="${TINTE}" stroke-width="${st.w * .6}"` : ''}/><path d="M${r1(a[0] - 4.2 * f)} ${r1(a[1] - 20 * f)}h${r1(8.4 * f)}v${r1(-9 * f)}h${r1(-8.4 * f)}z" fill="#c0392b"/>`; })()});
+  /* Tonnen am Fahrwasser, ziehen vorbei */
+  const g = 260, base = Math.floor(K.y / g);
+  for (let i = base - 4; i <= base + 3; i++) for (const sd of [-1, 1]) {
+    const x = K.x * 0 + sd * 120 + Math.sin(i) * 10 + (K.x - (K.x % 1)), y = i * g;
+    const p = P(K, x, y, 0), f = p[3], fb = sd < 0 ? '#c0392b' : '#2e8b57', hub = Math.sin(t * 1.4 + i) * 1.2 * f;
+    obj.push({t: p[2], s: `<ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1(7 * f)}" ry="${r1(7 * f * Math.sin(K.e))}" fill="#0d2233" opacity=".15"/>${sd < 0
+      ? `<path d="M${r1(p[0] - 5 * f)} ${r1(p[1] + hub)}l${r1(1 * f)} ${r1(-16 * f)}h${r1(8 * f)}l${r1(1 * f)} ${r1(16 * f)}z" fill="${fb}"${st.laviert ? ` stroke="${TINTE}" stroke-width="${st.w * .7}"` : ''}/>`
+      : `<path d="M${r1(p[0] - 5 * f)} ${r1(p[1] + hub)}L${r1(p[0])} ${r1(p[1] - 18 * f + hub)}L${r1(p[0] + 5 * f)} ${r1(p[1] + hub)}z" fill="${fb}"${st.laviert ? ` stroke="${TINTE}" stroke-width="${st.w * .7}"` : ''}/>`}`});
+  }
+  return obj;
+}
+
+/* ---------- Bühne ---------- */
+function buehne(el, o = {}) {
+  if (window.FIGUREN) FIGUREN.css();
+  const W = o.breite || 400, H = o.hoehe || 860;
+  el.innerHTML = `<svg class="raum" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;touch-action:manipulation">
+    <defs><filter id="raum-lav" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.6"/></filter>
+      <filter id="raum-papier" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .14  0 0 0 -.9 .5"/></filter>
+      <filter id="raum-weich"><feGaussianBlur stdDeviation="1.4"/></filter><filter id="raum-fleck" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+      <linearGradient id="raum-see" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f9fb4"/><stop offset=".5" stop-color="#4f8aa6"/><stop offset="1" stop-color="#3b7591"/></linearGradient>
+      <linearGradient id="raum-see-lav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db3bd"/><stop offset=".55" stop-color="#6b9fae"/><stop offset="1" stop-color="#55889a"/></linearGradient>
+      <g id="raum-fig"></g></defs>
+    <rect class="r-see" width="${W}" height="${H}"/><g class="r-welt"></g><rect class="r-papier" width="${W}" height="${H}" filter="url(#raum-papier)" pointer-events="none"/></svg>`;
+  const svg = el.querySelector('svg'), welt = svg.querySelector('.r-welt'), defsFig = svg.querySelector('#raum-fig'), see = svg.querySelector('.r-see'), papier = svg.querySelector('.r-papier');
+  const figuren = new Map();
+  const K = {x: 0, y: 0, yaw: o.yaw != null ? o.yaw : -.22, e: o.neigung || .86, D: 1400, s: o.zoom || 1.35, W, H, cy: H * (o.mitte || .5)};
+  let stil = o.stil || 'laviert', szene = o.szene || 'hafen', lauf = true, t0 = performance.now(), letzt = 0, spur = [], msSumme = 0, msN = 0, dtSumme = 0, dtN = 0, leicht = !!o.leicht;
+  const frieda = {x: -13, y: -170, kurs: 0, fahrt: 0, fender: true, crew: [
+    {id: 'smilla', ort: 'cockpit', u: 6, v: 32, richt: 0}, {id: 'hinnerk', ort: 'steuer', u: -7, v: 41, pose: 'pinne', richt: 0}]};
+  const andere = [{x: -66, y: -150, kurs: .02, farbe: PAUL, ph: 2, fender: true}, {x: 70, y: -204, kurs: -Math.PI / 2 + .03, farbe: CHARTER, ph: 4, fender: true}];
+  /* Fahrt im Hafen: aus der Box rückwärts, drehen, zur Einfahrt und eine Runde zurück (Schleife) */
+  const ROUTE = [[-13, -170], [-10, -60], [40, 30], [130, 80], [160, 170], [80, 200], [-60, 180], [-140, 90], [-120, -10], [-60, -60], [-18, -120], [-13, -170]];
+  let routeT = 0;
+  const leute = () => frieda.crew;
+  /* Gehen: Weg über die Wegpunkte, Figur dreht sich in Laufrichtung */
+  function geh(id, ziel, fertig) {
+    const m = leute().find(x => x.id === id); if (!m || !PLAETZE[ziel]) return;
+    const w = weg(m.ort || 'cockpit', ziel); m.gehWeg = w.map(k => PLAETZE[k]); m.gehI = 1; m.ort = ziel; m.weg = false; m.wasser = false; m.fertig = fertig; m.pose = 'stehen';
+  }
+  function ding(art, an) { frieda.dinge = frieda.dinge || []; frieda.dinge.push({art, an, t: 0}); if (art === 'fender') frieda.fender = !frieda.fender; }
+  function schritt(dt, t) {
+    for (const m of leute()) {
+      if (!m.gehWeg) continue;
+      const z = m.gehWeg[m.gehI]; if (!z) { m.gehWeg = null; continue; }
+      const dx = z.p[0] - m.u, dy = z.p[1] - m.v, l = Math.hypot(dx, dy), v = 18 * dt;
+      if (z.wasser) { /* Sprung über Bord */
+        m.sprungT = (m.sprungT || 0) + dt; const k = Math.min(1, m.sprungT / .9);
+        m.u += dx * Math.min(1, dt * 3); m.v += dy * Math.min(1, dt * 3); m.sprung = Math.sin(k * Math.PI) * 10 - k * 6; m.gang = null; m.pose = 'stehen';
+        if (k >= 1) { m.wasser = true; m.sprung = 0; m.sprungT = 0; m.u = z.p[0]; m.v = z.p[1]; m.gehWeg = null; m.platsch = t; m.blick = 'vorn'; if (m.fertig) m.fertig(); }
+        continue;
+      }
+      if (l < v) { m.u = z.p[0]; m.v = z.p[1]; m.gehI++; if (m.gehI >= m.gehWeg.length) { m.gehWeg = null; m.gang = null; const pl = PLAETZE[m.ort]; m.pose = pl.pose || 'stehen'; m.richt = 0; m.blick = null; if (m.ort === 'niedergang' && m.runter) m.weg = true; if (m.fertig) m.fertig(); } continue; }
+      m.u += dx / l * v; m.v += dy / l * v; m.richt = Math.atan2(dx, -dy); m.blick = null;
+      const art = (window.FIGUREN && FIGUREN.FIG[m.id] && FIGUREN.FIG[m.id].gang) || (m.id === 'hinnerk' ? 'seemann' : 'flott');
+      m.gang = {art, t: ((m.gang && m.gang.t) || 0) + v / 22};
+    }
+  }
+  function bild(t) {
+    const st = {laviert: stil === 'laviert', w: .9};
+    see.setAttribute('fill', st.laviert ? 'url(#raum-see-lav)' : 'url(#raum-see)');
+    papier.style.display = st.laviert ? '' : 'none';
+    let teile = [];
+    if (szene === 'hafen') teile = hafenWelt(K, st, t); else teile = offeneSeeWelt(K, st, t);
+    if (szene === 'hafen') for (const b of andere) teile.push(...boot(K, b, st, t, figuren).map((q, i) => ({t: q.t, s: q.s})));
+    teile.push(...boot(K, frieda, st, t, figuren));
+    /* Platscher, Rettungsring */
+    for (const m of leute()) if (m.platsch && t - m.platsch < 1.6) { const c = Math.cos(frieda.kurs), s = Math.sin(frieda.kurs), wx = frieda.x + m.u * c - m.v * s, wy = frieda.y + m.u * s + m.v * c, p = P(K, wx, wy, 0), k = (t - m.platsch) / 1.6;
+      teile.push({t: p[2] - 3, s: [0, .25].map(d => { const kk = Math.max(0, k - d); return `<ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1((6 + kk * 26) * p[3])}" ry="${r1((6 + kk * 26) * p[3] * Math.sin(K.e) * .55)}" fill="none" stroke="#fff" stroke-width="${r1(1.6 * p[3] * (1 - kk))}" opacity="${r1((1 - kk) * 80) / 100}"/>`; }).join('')}); }
+    for (const d of (frieda.dinge || [])) if (d.art === 'ring') { const c = Math.cos(frieda.kurs), s = Math.sin(frieda.kurs), u = 30, v = 34, p = P(K, frieda.x + u * c - v * s, frieda.y + u * s + v * c, Math.sin(t * 2) * .6), f = p[3];
+      teile.push({t: p[2] - 2, s: `<ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1(7 * f)}" ry="${r1(7 * f * Math.sin(K.e) * .8)}" fill="none" stroke="#e8662c" stroke-width="${r1(3.2 * f)}"/><ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1(7 * f)}" ry="${r1(7 * f * Math.sin(K.e) * .8)}" fill="none" stroke="#fff" stroke-width="${r1(3.2 * f)}" stroke-dasharray="${r1(4 * f)} ${r1(7 * f)}"/>`}); }
+    teile.sort((a, b) => b.t - a.t);
+    const wl = wellen(K, t, st, frieda.fahrt) + kielwasser(K, frieda, spur, st);
+    if (figuren.neu) { defsFig.innerHTML = [...figuren.values()].join(''); figuren.neu = false; }
+    welt.innerHTML = `<g>${wl}</g><g${st.laviert && !leicht ? ' filter="url(#raum-lav)"' : ''}>${teile.map(q => q.s).join('')}</g>`;
+  }
+  function tick(now) {
+    if (!lauf) return;
+    const t = (now - t0) / 1000, dt = Math.min(.1, t - letzt);
+    if (leicht && t - letzt < 1 / 30) { requestAnimationFrame(tick); return; }
+    letzt = t;
+    /* Leichte Stufe von selbst: Sind die Bilder im Mittel langsamer als 40 je Sekunde, nur noch 30 je Sekunde und ohne Wackel-Filter */
+    if (!leicht && t > 1.5) { dtSumme += dt; dtN++; if (dtN >= 45) { if (dtSumme / dtN > 1 / 40) leicht = true; dtSumme = 0; dtN = 0; } }
+    if (szene === 'hafen' && frieda.fahrt) {
+      routeT = (routeT + dt * 22 / 120) % (ROUTE.length - 1);
+      const i = Math.floor(routeT), k = routeT - i, a = ROUTE[Math.max(0, i - 1)], b0 = ROUTE[i], b1 = ROUTE[i + 1], c = ROUTE[Math.min(ROUTE.length - 1, i + 2)];
+      const cr = (p0, p1, p2, p3, u) => .5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u * u * u);
+      const nx = cr(a[0], b0[0], b1[0], c[0], k), ny = cr(a[1], b0[1], b1[1], c[1], k);
+      const dx = nx - frieda.x, dy = ny - frieda.y; if (Math.hypot(dx, dy) > .01) { const rueck = routeT < .9, ziel = Math.atan2(dx, -dy) + (rueck ? Math.PI : 0);   /* aus der Box rückwärts heraus, dann vorwärts */ let d = ziel - frieda.kurs; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; frieda.kurs += d * Math.min(1, dt * 4); }
+      frieda.x = nx; frieda.y = ny;
+    }
+    if (szene === 'fahrt') { frieda.fahrt = 1; const v = 64; frieda.x += Math.sin(frieda.kurs) * v * dt; frieda.y += -Math.cos(frieda.kurs) * v * dt; }
+    if (frieda.fahrt) { const c = Math.cos(frieda.kurs), s = Math.sin(frieda.kurs); spur.push([frieda.x - 52 * s, frieda.y + 52 * c]); if (spur.length > 34) spur.shift(); }
+    /* Kamera folgt weich */
+    if (o.folgen !== false) { const zx = frieda.x + (o.vor ? Math.sin(frieda.kurs) * o.vor : 0), zy = frieda.y - (o.vor ? Math.cos(frieda.kurs) * o.vor : 0); K.x += (zx - K.x) * Math.min(1, dt * (szene === 'fahrt' ? 8 : 1.6)); K.y += (zy - K.y) * Math.min(1, dt * (szene === 'fahrt' ? 8 : 1.6)); }
+    schritt(dt, t);
+    const m0 = performance.now(); bild(t); msSumme += performance.now() - m0; msN++;
+    requestAnimationFrame(tick);
+  }
+  function setSzene(n) {
+    szene = n; spur = [];
+    if (n === 'fahrt') { Object.assign(frieda, {x: 0, y: 0, kurs: .42, fahrt: 1, fender: false}); K.yaw = o.yaw != null ? o.yaw : -.22; K.x = 0; K.y = 0; }
+    else { Object.assign(frieda, {x: -13, y: -170, kurs: 0, fahrt: o.fahrt ? 1 : 0, fender: !o.fahrt}); K.x = o.folgen === false ? 0 : frieda.x; K.y = o.folgen === false ? -60 : frieda.y; routeT = 0; }
+  }
+  setSzene(szene);
+  if (o.kamera) Object.assign(K, o.kamera);
+  /* Antippen des Boots: Rahmen aus den projizierten Rumpfpunkten */
+  svg.addEventListener('click', e => {
+    if (!o.tippBoot) return;
+    const r = svg.getBoundingClientRect(), sc = Math.max(r.width / W, r.height / H), ox = (r.width - W * sc) / 2, oy = (r.height - H * sc) / 2;
+    const x = (e.clientX - r.left - ox) / sc, y = (e.clientY - r.top - oy) / sc;
+    const c = Math.cos(frieda.kurs), s = Math.sin(frieda.kurs), pts = RING.map(([u, v]) => P(K, frieda.x + u * c - v * s, frieda.y + u * s + v * c, 10));
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    if (x > Math.min(...xs) - 20 && x < Math.max(...xs) + 20 && y > Math.min(...ys) - 60 && y < Math.max(...ys) + 20) o.tippBoot();
+  });
+  requestAnimationFrame(tick);
+  return {
+    stop() { lauf = false; },
+    stil(v) { if (v) stil = v; return stil; },
+    szene: setSzene,
+    fahrt(v) { frieda.fahrt = v ? 1 : 0; if (v) frieda.fender = false; },
+    kamera(v) { if (v) Object.assign(K, v); return K; },
+    geh, ding,
+    crew(id) { return leute().find(x => x.id === id); },
+    ms() { return msN ? msSumme / msN : 0; },
+    leicht(v) { if (v !== undefined) leicht = !!v; return leicht; },
+    frieda
+  };
+}
+
+window.RAUM = {buehne, P, PLAETZE, weg};
+})();

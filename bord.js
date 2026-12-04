@@ -677,6 +677,7 @@
   .harmsspiegel{transform:scaleX(-1)}
   .bdeck .dgear,.bkaj .dgear{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(21,33,44,.8);color:#f1ead8;display:grid;place-items:center;z-index:9}
   .bdeck .dwerft{right:60px;font-size:20px;line-height:42px;padding:0}
+  .bdeck .dtest{right:108px;font-size:19px;line-height:42px;padding:0}
   .bkaj{position:relative;margin:0 -16px -86px;height:calc(100dvh - 66px);background:#2c1c11;overflow:hidden}
   .bkaj .bbuehne{position:absolute;inset:0;overflow:hidden}
   .bpano{position:absolute;inset:0;z-index:5;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
