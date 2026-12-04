@@ -20,7 +20,7 @@ machart: neu
 # Harms (v5.84): kein Rückblick am Anfang (den hatte 1-4), am Ende eine Rückfrage mit Abstand (HARMS: frage, bis zu zwei Fragen aus früheren Folgen). Mit „Harms aus“ entfällt sie.
 # Wer irrt: Smilla („von vorne gesehen“), Hinnerk berichtigt aus der Praxis.
 # Zeigen, dann benennen: Hinnerk dreht den Motor erst ohne Gas (nichts passiert), dann mit Gas (das Heck schwenkt); das Wort Schraubenstrom fällt erst danach.
-# Bilder (PL2): Kapitel 2 und 3 am Motor von achtern (ORT motor, TU dreh, pfeil), Animation „ruder“ einmal im Filmrahmen. Kapitel 4 zurück zur Seite; die Fähre liegt hinter uns im Hafen und ist nicht im Bild (TU faehre=-1).
+# Bilder (PL2): Kapitel 2 und 3 am Motor von achtern (ORT motor, TU dreh, pfeil), Animation „ruder“ im Filmrahmen: Phase 1 ohne Gas, Phase 0 mit Gas, Phase 2 und 3 Einbaumotor vorwärts und rückwärts (v5.85, Lektorat). Kapitel 4 zurück zur Seite; die Fähre liegt hinter uns im Hafen und ist nicht im Bild (TU faehre=-1).
 # Seemannschaft: Zum Treiben gehen sie aus dem Fahrwasser („Raus aus'm Fahrwasser“), der Ausguck bleibt (Smilla schickt dich nach vorn, als Hinnerk wieder Gas gibt).
 # Luft: Thermoskanne, der Mann mit dem Linksdreher, Hinnerks achtunddreißig Jahre, „Dat war jeden Tag 'ne Andacht.“
 # Karte (HR51): grüne Tonne Ka eins, danach nach Westen in die Brede (Haken für „Rechts halten“).
@@ -34,7 +34,7 @@ machart: neu
 [[SZENE: Kurz hinter der grünen Tonne vor Kuttershaven, außerhalb des Fahrwassers, Mittag, Sonne, leichter Wind. Die Frieda treibt mit dem Motor im Leerlauf. Smilla kommt mit der Thermoskanne aus der Kajüte, Hinnerk hält ihr den leeren Becher hin.]]
 [[REVIER: hafen]]
 [[ORT: ausfahrt, nebel, seite]]
-[[TU: motor=1/10, faehre=-1/10, fahrt=0/10]]
+[[TU: motor=1/10, faehre=-1/10, fahrt=0/10, tonne=1/10]]
 [[AUDIO: Möwen]]
 HINNERK: Raus aus'm Fahrwasser. Leerlauf.
 SMILLA: Parken wir?
@@ -93,11 +93,12 @@ SMILLA: Frage an dich, bevor er dreht. Wir treiben, kein Gas, und er schwenkt de
 SMILLA: Es passiert nichts. Die Frieda hat kein Ruderblatt. Sie lenkt mit dem Wasserstrahl, den der Propeller nach hinten bläst, dem Schraubenstrom. Zeigt der Motor zur Seite, drückt der Strahl das Heck herum. Ohne Gas gibt es keinen Strahl, also auch keine Lenkung.
 [[VERTIEFUNG: ende]]
 HINNERK: Bitte. Motor ganz nach links.
+[[ANIM: ruder, 1]]
 SMILLA: Und die Frieda? Macht gar nichts.
 HINNERK: Und jetzt Gang rein und 'n büschen Gas.
 [[AUDIO: Motor]]
 [[TU: dreh=1/600]]
-[[ANIM: ruder]]
+[[ANIM: ruder, 0]]
 SMILLA: Da. Jetzt schwenkt das Heck.
 HINNERK: Wir haben kein Ruder. Bei uns is der Propeller dat Ruder. Der pustet Wasser nach hinten. Und wohin er pustet, von da drückt er dat Heck weg.
 SMILLA: Strahl nach links, Heck nach rechts.
@@ -115,8 +116,10 @@ HINNERK: Dat hast du gemerkt? Nach zwei Jahren.
 SMILLA: Die Fähre legt jetzt hinten im Hafen an. Die hat ein richtiges Ruder.
 HINNERK: So eine bin ich früher achtunddreißig Jahre gefahren.
 SMILLA: Weiß ich. Hast du erwähnt. Ein-, zweimal.
+[[ANIM: ruder, 2]]
 HINNERK: Die hat 'n Einbaumotor mit Welle. Da sitzt dat Ruderblatt hinterm Propeller. Vorwärts pustet der Propeller genau drauf. Die lenkt sofort.
 SMILLA: Und rückwärts?
+[[ANIM: ruder, 3]]
 HINNERK: Rückwärts pustet er vom Ruder weg. Dann merkt dat Ruder erst wat, wenn dat ganze Schiff rückwärts läuft und Wasser dran vorbeikommt.
 SMILLA: Also lenkt sie rückwärts erst mal gar nicht.
 HINNERK: Jeden Tag rückwärts an den Anleger. Mit zweihundert Leuten an Bord, die alle zugucken.

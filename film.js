@@ -125,6 +125,13 @@ function leihboot() {
   return `<g class="fb-bob"><path d="M-34 -6 H32 Q38 -6 34 2 Q30 8 22 8 H-28 Q-36 6 -34 -6Z" fill="#fbf8f2" stroke="#5f5446" stroke-width="1.6"/><path d="M-33 -1 H35" stroke="#3c8a5a" stroke-width="2.4"/>
     <path d="M-34 -6 H32" stroke="#5f5446" stroke-width="1.2"/>${kopf(-12, 1)}${kopf(8, 2)}<rect x="-38" y="-10" width="6" height="12" rx="2" fill="#3b3f44"/><path d="M-35 2 V12" stroke="#3b3f44" stroke-width="2"/></g>`;
 }
+/* v5.85 Segelboot von der Seite (Bug rechts): Großsegel und Fock gesetzt, Außenborder läuft; TU kegel zeigt den schwarzen Kegel, Spitze unten (Segler unter Motor, sbf:7) */
+function seglerSeite() {
+  return `<g class="fb-bob"><path d="M-46 -6 H44 Q52 -6 46 4 Q40 12 30 12 H-38 Q-48 10 -46 -6Z" fill="#f4f1ea" stroke="#5f5446" stroke-width="1.6"/><path d="M-45 0 H48" stroke="#b4473b" stroke-width="2.6"/>
+    <path d="M-2 -6 V-96" stroke="#5f5446" stroke-width="2.2"/><path d="M0 -92 L0 -10 L-36 -10Z" fill="#fbf8ef" stroke="#8a7a62" stroke-width="1.2"/><path d="M3 -86 L3 -10 L32 -10Z" fill="#f2ede0" stroke="#8a7a62" stroke-width="1.2"/>
+    <g class="fl-kegel" opacity="0"><path d="M-2 -60 L-24 -60" stroke="#5f5446" stroke-width=".8"/><path d="M-30 -66 H-18 L-24 -54Z" fill="#141414"/></g>
+    <rect x="-52" y="-12" width="6" height="12" rx="2" fill="#3b3f44"/><path d="M-49 0 V12" stroke="#3b3f44" stroke-width="2"/></g>`;
+}
 function friedaHeck(id, uo) {
   const bo = B(); if (!bo) return `<g id="${id}"></g>`;
   const mitte = `<g transform="translate(40 -40) scale(.36)">${C('smilla', {blick: 'vorn'})}</g>
@@ -155,7 +162,7 @@ function friedaOben3D() {
 
 /* ---------- 4. Bausteine der Welt ---------- */
 function himmel(blickAz) {
-  let s = `<rect x="-60" y="-60" width="520" height="640" fill="url(#fb-hg)"/>`;
+  let s = `<rect x="-160" y="-420" width="720" height="362" fill="${P.h[0]}"/><rect x="-160" y="-60" width="720" height="640" fill="url(#fb-hg)"/>`;   /* v5.85: oben verlängert, damit das Vollbild im Hochformat keinen Rand zeigt */
   const k = P.sonne, rel = ((k.az - blickAz + 540) % 360) - 180;
   if (Math.abs(rel) < 58) { const x = 200 + rel / 58 * 250, y = 260 - k.el * 230; s += `<circle cx="${x}" cy="${y}" r="110" fill="url(#fb-sg)"/><circle cx="${x}" cy="${y}" r="20" fill="${k.farbe}" opacity=".9"/>`; }
   else if (Math.abs(rel) < 140) s += `<circle cx="${rel > 0 ? 470 : -70}" cy="${230 - k.el * 120}" r="230" fill="url(#fb-sg)" opacity=".6"/>`;
@@ -552,7 +559,10 @@ const ORTE = {
           ${[-50, -30, -10, 10, 30].map(x => `<rect x="${x}" y="-26" width="12" height="9" fill="${P.fenster}"/>`).join('')}<rect x="-6" y="-58" width="16" height="24" fill="#c0463a"/><path d="M2 -60 q10 -14 2 -26 q-8 -12 6 -24" stroke="#bfc4c2" stroke-width="7" fill="none" opacity=".6"/></g>`},
       {d: .2, svg: `<path d="M240 286 L470 280 L470 300 L240 304Z" fill="${P.mole}"/><rect x="250" y="250" width="12" height="36" fill="#b4473b"/><rect x="246" y="244" width="20" height="8" fill="${P.motor}"/>` + nebelband(120, 290, 420, 30, .8)},
       {d: .36, svg: `<rect x="-60" y="290" width="520" height="300" fill="url(#fb-wg)"/>` + streifen(296, 3, 30, P.w[0], 6) + streifen(314, 4, 40, mix(P.w[0], P.w[1], .35), 9)},
-      {d: .45, svg: moewe(-60, 120, 470, 150, 19, 8, .8)},
+      {d: .45, svg: moewe(-60, 120, 470, 150, 19, 8, .8) +
+          /* v5.85 grüne Tonne (Lektorat 26.11.2026: „die grüne Tonne voraus ist nicht zu sehen“): Spitztonne, Steuerbordseite des Fahrwassers, bleibt beim Auslaufen links; TU tonne */
+          `<g id="fa-tonne" opacity="0" transform="translate(338 312)"><ellipse cx="0" cy="5" rx="13" ry="3" fill="#1d3a40" opacity=".35"/><path d="M-9 3 Q0 8 9 3 L7.5 -5 L-7.5 -5Z" fill="#256b3c" stroke="#173f25" stroke-width="1"/>
+          <path d="M-7.5 -5 L0 -30 L7.5 -5Z" fill="#3b9a57" stroke="#173f25" stroke-width="1.2" stroke-linejoin="round"/><path d="M-2 -24 L0 -30 L1.6 -25" fill="none" stroke="#bfe8c9" stroke-width="1" opacity=".7"/></g>`},
       {d: .55, svg: `<g id="fa-pos" transform="translate(220 346) scale(1.4)">${friedaSeite('fa-boot')}</g>`},
       {d: .7, svg: streifen(362, 6, 54, mix(P.w[0], P.w[1], .6), 14) + streifen(410, 8, 70, P.w[1], 20)},
       {d: .95, svg: `<path d="M-60 430 L120 420 L150 520 L-60 520Z" fill="${P.mole}"/>` + Array.from({length: 9}, (_, i) => `<ellipse cx="${-40 + i * 20}" cy="${430 + (i % 3) * 6}" rx="14" ry="9" fill="${dunkel(P.mole, .15 + (i % 2) * .1)}"/>`).join('') + `<rect x="96" y="352" width="14" height="74" fill="#3c8c5a"/><rect x="92" y="344" width="22" height="9" fill="${P.motor}"/>`}
@@ -560,6 +570,61 @@ const ORTE = {
   },
   /* v5.72 Motor aus der Nähe, von achtern (für „Rechtsdreher“, sbf:44: von achtern gesehen dreht er in Vorausfahrt im Uhrzeigersinn).
      TU: dreh (+1 voraus, −1 zurück; Schraube dreht), pfeil (Drehrichtung als Bogen mit Text). Die Frieda kommt aus boot.js (Farbe, Name, Ausbau). */
+  /* v5.85 Fluss Brede (Folgen 1-6, 1-7): von der Seite (Ufer mit Bäumen und Schilf, Gegenverkehr in der fernen Spur, Segler unter Motor)
+     und von oben (Ausweichregeln: Gegenkommer, Kreuzer von Steuerbord). TU fahrt (Ufer ziehen vorbei), geg (Gegenkommer 0 links … 1 rechts), segler (0 aus, 0…1 fährt durch),
+     oben: obx/obr (Frieda versetzt/gedreht), gy/gx (Gegenkommer von oben, weicht nach seiner Steuerbordseite aus), ky (Kreuzer von Steuerbord) */
+  fluss: {
+    seite: () => [
+      {d: 0, svg: himmel(270)},
+      {d: .1, svg: [-480, 0, 480].map(o => `<g transform="translate(${o} 0)"><path d="M-20 286 Q40 250 100 262 T220 254 T340 258 T480 250 V292 H-20Z" fill="${P.ferne2}" opacity=".8"/>` +
+          Array.from({length: 9}, (_, i) => { const x = i * 55 + (i % 2) * 12, h = 22 + (i * 37) % 18; return `<ellipse cx="${x}" cy="${272 - h * .4}" rx="${14 + i % 3 * 4}" ry="${h * .6}" fill="${P.ferne}"/><rect x="${x - 1.5}" y="${272 - h * .2}" width="3" height="${h * .4}" fill="${P.ferne2}"/>`; }).join('') + `</g>`).join(''), scroll: true},
+      {d: .2, svg: nebelband(200, 286, 560, 24, .7)},
+      {d: .28, svg: [-480, 0, 480].map(o => `<g transform="translate(${o} 0)"><path d="M-20 284 H500 V294 H-20Z" fill="${P.sand}"/>${schilf(-20, 480, 292, 12, 26, 46, 3)}</g>`).join(''), scroll: true},
+      {d: .34, svg: `<rect x="-160" y="292" width="720" height="320" fill="url(#fb-wg)"/>` + streifen(298, 2.5, 28, P.w[0], 6) + streifen(318, 3.5, 40, mix(P.w[0], P.w[1], .35), 10)},
+      {d: .42, svg: `<g id="fl-geg" transform="translate(-140 312) scale(.62)">${B() ? `<g class="fb-bob">${B().seite({farbe: {rumpf: '#efe3c4', streifen: '#2f6a9a', unterwasser: '#2b3b4a', dach: '#e8e2d6', schrift: '#2f6a9a', deck: '#e6e0d2'}})}</g>` : ''}
+          <g class="fl-moewe" opacity="0">${B() ? `<g class="fb-bob">${B().seite({antrieb: 'einbau', farbe: {rumpf: '#c9a77a', streifen: '#7a4a2a', unterwasser: '#4a3a2a', dach: '#e6dccb', schrift: '#7a4a2a', deck: '#d8c8a8'}})}</g>` : ''}</g>
+          <g class="fl-qg" opacity="0">${[0, 1, 2, 3, 4].map(i => `<circle class="fl-q" data-i="${i}" cx="-20" cy="-60" r="12" fill="#d8d3ca" opacity=".85"/>`).join('')}</g></g>
+          <g id="fl-segler" opacity="0" transform="translate(-140 306) scale(.7)">${seglerSeite()}</g>
+          <g id="fl-angler" opacity="0">${[[96, 296], [150, 299]].map(([x, y], i) => `<g transform="translate(${x} ${y}) scale(.55)"><g class="fb-bob"><path d="M-26 -4 H24 Q30 -4 26 4 Q22 9 14 9 H-20 Q-28 7 -26 -4Z" fill="${i ? '#d9c79a' : '#9ab7c4'}" stroke="#5f5446" stroke-width="1.8"/>
+            <rect x="-6" y="-20" width="12" height="16" rx="5" fill="${i ? '#3c6a4a' : '#b4473b'}"/><circle cx="0" cy="-25" r="5.4" fill="#f0c8a6"/><ellipse cx="0" cy="-29" rx="7" ry="2.4" fill="#5a4a3a"/><path d="M4 -16 L40 -52" stroke="#5f5446" stroke-width="1.6"/><path d="M40 -52 Q46 -20 44 6" stroke="#5f5446" stroke-width=".7" fill="none"/>
+            <path d="M-26 0 L-40 -6" stroke="#5f5446" stroke-width="1.2"/></g></g>`).join('')}</g>`},
+      {d: .5, svg: moewe(470, 110, -60, 160, 23, 2, .8)},
+      {d: .55, svg: `<g id="fl-pos" transform="translate(210 350) scale(1.4)">${friedaSeite('fl-boot')}</g>`},
+      {d: .7, svg: streifen(368, 6, 54, mix(P.w[0], P.w[1], .6), 14) + streifen(414, 8, 70, P.w[1], 20)},
+      {d: .93, svg: [-480, 0, 480].map(o => `<g transform="translate(${o} 0)">${schilf(-30, 70, 560, 70, 130, 12, 7)}${schilf(330, 440, 566, 60, 120, 11, 9)}</g>`).join(''), scroll: true}
+    ],
+    oben: () => {
+      const ufer = (x0, w, sd) => `<rect x="${x0}" y="-200" width="${w}" height="900" fill="${P.sand}"/><rect x="${sd < 0 ? x0 + w - 16 : x0}" y="-200" width="16" height="900" fill="${P.tang}" opacity=".55"/>` +
+        Array.from({length: 26}, (_, i) => { const y = -180 + i * 34, x = sd < 0 ? x0 + w - 8 - (i % 3) * 7 : x0 + 8 + (i % 3) * 7; return HS(.25, `<circle cx="${x}" cy="${y}" r="${6 + i % 3 * 2}" fill="${i % 2 ? P.schilf : P.schilfD}"/>`, x, y, 1); }).join('');
+      const boot = (id, farbe) => `<g id="${id}"><g transform="scale(1.15)">${B() ? B().oben({farbe: {rumpf: farbe}}) : ''}</g></g>`;
+      return [
+        {d: 0, svg: `<rect x="-200" y="-200" width="800" height="900" fill="url(#fb-wg)"/>` + Array.from({length: 40}, (_, i) => `<path d="M${(i * 71) % 520 - 60} ${(i * 113) % 760 - 120} q9 -5 18 0" stroke="${P.glanz}" stroke-width="1.5" fill="none" opacity=".5" data-welle="${2 + i % 3},0,${i},0"/>`).join('')},
+        {d: .3, svg: ufer(-200, 272, -1) + ufer(328, 272, 1)},
+        {d: .5, svg: boot('fo2-geg', '#efe3c4') + boot('fo2-kreuz', '#d9e6ee')},
+        {d: .55, svg: `<g id="fo2-pos" transform="translate(200 380)"><g transform="scale(1.45)">${friedaOben3D()}</g></g>`},
+        {d: .85, svg: nebelband(120, 120, 380, 90, .35)}
+      ];
+    }
+  },
+  /* v5.85 Ankerbucht Schilfwinkel (Folge 1-8): Abendsonne, Schilf ringsum, die Frieda vor Anker. TU anker (Kette geht ins Wasser), papagei (Klabauter fliegt ein: 0 draußen, 1 sitzt auf dem Kajütdach),
+     segler (fährt in die Bucht). Tagsüber zeigt die Frieda vor Anker den schwarzen Ankerball (TU ball) */
+  bucht: {
+    seite: () => [
+      {d: 0, svg: himmel(250)},
+      {d: .1, svg: `<path d="M-160 282 Q-40 238 80 256 T300 246 T560 254 V296 H-160Z" fill="${P.ferne2}" opacity=".85"/>` +
+          Array.from({length: 12}, (_, i) => { const x = -120 + i * 58, h = 26 + (i * 29) % 20; return `<ellipse cx="${x}" cy="${266 - h * .4}" rx="${16 + i % 3 * 5}" ry="${h * .62}" fill="${P.ferne}"/>`; }).join('')},
+      {d: .22, svg: nebelband(200, 290, 600, 26, .75)},
+      {d: .28, svg: `<path d="M-160 288 H560 V298 H-160Z" fill="${P.sand}"/>` + schilf(-160, 560, 298, 18, 40, 70, 5)},
+      {d: .34, svg: `<rect x="-160" y="296" width="720" height="320" fill="url(#fb-wg)"/>` + streifen(302, 2, 32, P.w[0], 4) + streifen(322, 3, 44, mix(P.w[0], P.w[1], .35), 6)},
+      {d: .42, svg: `<g id="bu-segler" opacity="0" transform="translate(470 312) scale(-.66 .66)">${seglerSeite()}</g>`},
+      {d: .55, svg: `<g id="bu-kette" opacity="0"><path d="M100 352 Q86 380 70 420" stroke="#3a3530" stroke-width="2.4" fill="none" stroke-dasharray="4 2"/></g>
+          <g id="bu-pos" transform="translate(210 352) scale(1.4)">${friedaSeite('bu-boot')}</g>
+          <g id="bu-ball" opacity="0"><path d="M150 252 V286" stroke="#3a3530" stroke-width="1"/><circle cx="150" cy="250" r="6" fill="#141414"/></g>
+          <g id="bu-papagei" opacity="0" transform="translate(470 110)"><g id="bu-pfl" transform="scale(.5)">${C('klabauter', {pose: 'fliegen'})}</g><g id="bu-psitz" opacity="0" transform="scale(.5)">${C('klabauter', {pose: 'sitzen'})}</g></g>`},
+      {d: .7, svg: streifen(372, 5, 56, mix(P.w[0], P.w[1], .6), 10) + streifen(420, 7, 72, P.w[1], 14)},
+      {d: .93, svg: schilf(-60, 90, 566, 90, 170, 16, 11) + schilf(300, 460, 570, 80, 150, 15, 13)}
+    ]
+  },
   kajuete: {innen: kajueteEbenen},
   /* v5.82 (E36): Liegeplatz für das Deck der App: die Frieda am Steg im Heimathafen, ohne Zapfsäule (Hilke tankt in der Geschichte).
      Darsteller (bord.js): Möwen auf den Pfählen und in der Luft, Muschelwichte am Steg, Klabauter und Backbord im Boot */
@@ -602,6 +667,8 @@ const ORTE = {
       {d: .4, svg: `<rect x="-60" y="256" width="520" height="400" fill="url(#fb-wg)"/>` + streifen(262, 3, 34, P.w[0], 7)},
       {d: .55, svg: `<g transform="translate(200 300) scale(2.3)">${friedaHeck('fm-boot', {unter: true, ohneSchraube: true}).replace('id="fm-boot"', 'id="fm-boot" data-ohne-bob="1"')}</g>
         <rect x="-60" y="300" width="520" height="260" fill="#2f5d66" opacity=".55"/>
+        <g id="fm-strahl" opacity="0"><path d="M214 238 Q250 240 264 300" stroke="#4f7f8c" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/><path data-fluss="-12" d="M214 238 Q250 240 264 300" stroke="#dff1f6" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-dasharray="7 4"/><circle cx="264" cy="302" r="5" fill="#dff1f6" opacity=".7"/></g>
+        <g id="fm-qualm" opacity="0">${[0, 1, 2, 3, 4].map(i => `<circle class="fm-q" data-i="${i}" cx="200" cy="150" r="9" fill="#d8d3ca" opacity=".85"/>`).join('')}</g>
         <g id="fm-prop">${[0, 120, 240].map(w => `<path d="M200 392 Q188 371 200 363 Q212 371 200 392Z" fill="#c9a24a" stroke="#7a5a1e" stroke-width="1.4" transform="rotate(${w} 200 392)"/>`).join('')}<circle cx="200" cy="392" r="5" fill="#8a6a2a"/></g>
         <g id="fm-cw" opacity="0"><path d="M200 332 A60 60 0 0 1 258 406" fill="none" stroke="#fff6dc" stroke-width="4" stroke-linecap="round"/><path d="M250 396 l9 14 l7 -15" fill="none" stroke="#fff6dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
           <text x="200" y="476" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#fff6dc" stroke="rgba(30,50,60,.6)" stroke-width="3" paint-order="stroke">voraus: im Uhrzeigersinn</text></g>
@@ -651,15 +718,17 @@ function ausrichten(key) {
     }
   }
 }
-const NULLS = {p: 0, a: 0, go: 0, motor: 0, hx: 150, winken: 0, fender: 0, rad: 0, dreh: 0, pfeil: 0, fahrt: 0, k: 0, stopp: 0, pier: 0, mann: 0, faehre: 0, hilkeB: 1, klab: 1, hin: 1, dose: 0, eboot: 0, weg: 0, kessel: 1, dampf: 1, kk: 0, block: 1, leer: 0, rums: 0, ch: 1, krach: 0, traum: 0, schwell: 0};
+const NULLS = {p: 0, a: 0, go: 0, motor: 0, hx: 150, winken: 0, fender: 0, rad: 0, dreh: 0, pfeil: 0, fahrt: 0, k: 0, stopp: 0, pier: 0, mann: 0, faehre: 0, hilkeB: 1, klab: 1, hin: 1, dose: 0, eboot: 0, weg: 0, kessel: 1, dampf: 1, kk: 0, block: 1, leer: 0, rums: 0, ch: 1, krach: 0, traum: 0, schwell: 0, tonne: 0, geg: 0, segler: 0, kegel: 0, obx: 0, obr: 0, gy: 0, gx: 0, ky: 0, anker: 0, ball: 0, papagei: 0, strahl: 0, qualm: 0, angler: 0, fl: 1};
 let einstAkt = 'totale', uhrMin = null;   /* uhrMin: Uhr in der Kajüte fest auf diese Minute des Tages (Film), null = Uhr des Geräts (App) */   /* v5.83: zuletzt gewählte Einstellung (für Tests und Werkzeuge) */
 let leicht = false, root = null, welt = null, ort = null, blick = 'seite', s = {...NULLS}, tweens = [], SETS = {}, EB = {}, CAM = {}, K = 1, extraBlur = 0, sprecher = '', laeuft = false, scrollOff = 0, pegel = null;
-const SV = (x, weit) => `<svg viewBox="-40 -50 480 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"${weit ? ' style="overflow:visible"' : ''}>${x}</svg>`;
+/* v5.84+ Vollbild im Player: der Ausschnitt (viewBox) folgt dem Bildschirm, siehe messen() */
+let VB = '-40 -50 480 600', vollModus = false;
+const SV = (x, weit) => `<svg viewBox="${VB}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"${weit ? ' style="overflow:visible"' : ''}>${x}</svg>`;
 function css() {
   if (document.getElementById('fb-css')) return;
   const st = document.createElement('style'); st.id = 'fb-css';
   st.textContent = `.fb{position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px;background:#5b513f;isolation:isolate}
-  .fb-innen{position:absolute;inset:0;overflow:hidden;transition:filter .8s}.fb.kalt .fb-innen{filter:blur(5px) saturate(.45) brightness(.94)}
+  .fb-innen{position:absolute;inset:0;overflow:hidden;transition:filter .8s}.fb.kalt .fb-innen{filter:blur(5px) saturate(.45) brightness(.94)}.fb.voll{border-radius:0;background:linear-gradient(#b9cfd6 0%,#b9cfd6 40%,#3d6b73 60%,#2c5560 100%)}
   .fb.traum .fb-innen{filter:sepia(.62) saturate(.75) brightness(1.04) contrast(.92)}.fb-traumrand{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s;z-index:3;
     background:radial-gradient(ellipse at 50% 50%,rgba(255,248,230,0) 52%,rgba(250,240,215,.55) 78%,rgba(245,232,200,.92) 100%)}.fb.traum .fb-traumrand{opacity:1}
   .fb-welt{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#f6eedb 0%,#cdbf9f 55%,#5b513f 100%)}
@@ -721,18 +790,26 @@ function defs() {
       <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tinte"/></feMerge></filter>
     <filter id="fbg-krakel" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="8" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.4"/></filter></defs></svg>`;
 }
-function mount(el) {
-  css();
+function mount(el, opt) {
+  css(); vollModus = !!(opt && opt.voll);
   el.innerHTML = `<div class="fb">${defs()}<div class="fb-innen"><div class="fb-welt"></div></div><div class="fb-ue fb-kasch"></div>
     <svg class="fb-ue fb-papier" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="500" filter="url(#fb-papierf)"/></svg>
     <svg class="fb-ue fb-korn" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="500" filter="url(#fb-korn)"/></svg><div class="fb-ue fb-ton"></div><div class="fb-ue fb-atmo"></div>
     <div class="fb-traumrand"></div><div class="fb-ue fb-wasser"></div><div class="fb-ue fb-blende"></div><div class="fb-ue fb-flare"></div>
     <div class="fb-med"><svg viewBox="0 0 122 122">${harmsBuste()}</svg><span class="fb-tel" hidden>☎️</span></div></div>`;
-  root = el.querySelector('.fb'); welt = el.querySelector('.fb-welt'); SETS = {}; EB = {}; CAM = {}; ort = null; glasName = ''; glasJetzt(); atmoBauen();
-  messen(); if (!laeuft) { laeuft = true; requestAnimationFrame(zeichne); }
+  root = el.querySelector('.fb'); root.classList.toggle('voll', vollModus); welt = el.querySelector('.fb-welt'); SETS = {}; EB = {}; CAM = {}; ort = null; glasName = ''; glasJetzt(); atmoBauen();
+  messen(); try { if (window.ResizeObserver) { if (mount._ro) mount._ro.disconnect(); mount._ro = new ResizeObserver(() => messen()); mount._ro.observe(root); } } catch (e) {}
+  if (!laeuft) { laeuft = true; requestAnimationFrame(zeichne); }
 }
 /* Pixel je Bühnen-Einheit: die Bühne füllt den Rahmen (slice), bei hohen Rahmen zählt die Höhe (v5.80; vorher nur die Breite, dann fuhr die Kamera im Hochformat am Ziel vorbei) */
-function messen() { if (root) K = Math.max((root.clientWidth || 400) / 400, (root.clientHeight || 0) / 500) || 1; }
+function messen() {
+  if (!root || !root.clientWidth) return; const w = root.clientWidth, h = root.clientHeight || 500, a = w / 400, b = h / 500;
+  /* v5.85 Vollbild (Nutzer 04.12.2026: „Das Video ist immer noch nicht Vollbild“): Im Player füllt die Bühne den ganzen Bildschirm.
+     Reines Füllen (slice) schnitte im Hochformat fast die Hälfte der Breite ab; darum höchstens 1,3-mal so nah wie „alles zeigen“, oben und unten zeigt die Bühne mehr Himmel und Wasser */
+  K = vollModus ? Math.min(Math.max(a, b), 1.3 * Math.min(a, b)) : Math.max(a, b) || 1;
+  const vw = 1.2 * w / K, vh = 1.2 * h / K, nv = vollModus ? `${(200 - vw / 2).toFixed(1)} ${(250 - vh / 2).toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}` : '-40 -50 480 600';
+  if (nv !== VB) { VB = nv; root.querySelectorAll('.fb-cam > svg').forEach(s => s.setAttribute('viewBox', VB)); }
+}
 addEventListener('resize', messen);
 function setBauen(o, b) {
   const key = o + ':' + b; if (SETS[key]) return SETS[key];
@@ -745,7 +822,7 @@ function setBauen(o, b) {
     const eb = document.createElement('div'); eb.className = 'fb-eb'; eb.dataset.d = e.d;
     const cam = document.createElement('div'); cam.className = 'fb-cam';
     if (o === 'orbit' && e.d > 0 && !e.slot) { cam.style.inset = '-10% -160%'; cam.innerHTML = `<svg viewBox="-640 -50 1680 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${e.svg}</svg>`; }
-    else cam.innerHTML = SV(e.svg, (ORT_OPT[o] || {}).weit);
+    else cam.innerHTML = SV(e.svg, (ORT_OPT[o] || {}).weit || e.scroll);   /* v5.85: wandernde Ebenen dürfen über den Ausschnitt hinaus zeichnen, sonst fehlt nach dem Verschieben eine Seite */
     eb.appendChild(cam); rig.appendChild(eb);
     EB[key].push({d: e.d, eb, cam, scroll: !!e.scroll, last: '', pm: e.pm});
   }
@@ -844,11 +921,32 @@ function zeichne(now) {
   /* Hafenbecken: die Frieda fährt, die Welt zieht vorbei */
   /* v5.84 Schwell an der Ausfahrt (1-4, Fähre und Raser): die Frieda schaukelt stärker */
   e = $id('fa-pos'); if (e) e.setAttribute('transform', `translate(220 ${(346 + Math.sin(t * 2.6) * 5 * s.schwell).toFixed(1)}) rotate(${(Math.sin(t * 2.1) * 5 * s.schwell).toFixed(2)}) scale(1.4)`);
-  for (const id of ['fb-boot', 'fa-boot', 'fs-boot']) { const g = $id(id + '-gischt'); if (g) g.setAttribute('opacity', (Math.min(1, (id === 'fs-boot' ? s.go : s.fahrt)) * (.7 + Math.sin(t * 6) * .3)).toFixed(2)); }
+  for (const id of ['fb-boot', 'fa-boot', 'fs-boot', 'fl-boot']) { const g = $id(id + '-gischt'); if (g) g.setAttribute('opacity', (Math.min(1, (id === 'fs-boot' ? s.go : s.fahrt)) * (.7 + Math.sin(t * 6) * .3)).toFixed(2)); }
   e = $id('fb-hilke'); if (e) e.setAttribute('opacity', s.hilkeB.toFixed(2));
   /* Klabauter in der Kajüte ein- und ausblenden (TU klab; in der Geschichte ist er erst ab Folge 1-6 an Bord) */
   e = $id('fk-klabauter'); if (e && e._k !== s.klab) { e.style.opacity = s.klab.toFixed(2); e._k = s.klab; }
   /* v5.83 Hafenkino: Bierdose, Leihboot fährt vorbei, die vier gehen; Kessel- und Becherdampf (kalter Kaffee, kalter Herd); Backbord auf dem Kocher; Hilke mit oder ohne Quittungsblock */
+  /* v5.85 Fluss und Bucht */
+  /* v5.85 Rückblende 1-7: Frieda ausblenden (TU fl), Dampf aus dem Gegenkommer (die „Möwe“, TU qualm) */
+  e = $id('fl-pos'); if (e && e._fl !== s.fl) { e._fl = s.fl; e.style.opacity = s.fl.toFixed(2); }
+  /* In der Rückblende ist der Gegenkommer die „Möwe“: Holzboot mit Einbaumotor statt Außenborder (Lektorat 04.12.2026) */
+  e = document.querySelector('#fl-geg .fl-moewe'); if (e && e._m !== (s.fl < .5)) { e._m = s.fl < .5; e.setAttribute('opacity', e._m ? '1' : '0'); const g0 = e.previousElementSibling; if (g0) g0.setAttribute('opacity', e._m ? '0' : '1'); }
+  e = document.querySelector('#fl-geg .fl-qg'); if (e) { e.setAttribute('opacity', s.qualm.toFixed(2)); if (s.qualm > 0) e.querySelectorAll('.fl-q').forEach(c => { const i = +c.dataset.i, u = ((t * .35 + i / 5) % 1); c.setAttribute('cy', (-60 - u * 150).toFixed(1)); c.setAttribute('cx', (-20 + Math.sin(u * 5 + i) * 18).toFixed(1)); c.setAttribute('r', (10 + u * 24).toFixed(1)); c.setAttribute('opacity', (.8 * (1 - u)).toFixed(2)); }); }
+  e = $id('fl-angler'); if (e) e.setAttribute('opacity', s.angler.toFixed(2));
+  e = $id('fl-geg'); if (e) e.setAttribute('transform', `translate(${(-140 + s.geg * 700).toFixed(1)} 312) scale(.62)`);
+  for (const id of ['fl-segler', 'bu-segler']) { e = $id(id); if (e) { e.setAttribute('opacity', s.segler > 0 ? '1' : '0'); const x = id === 'fl-segler' ? -140 + s.segler * 700 : 470 - s.segler * 200;
+    e.setAttribute('transform', `translate(${x.toFixed(1)} ${id === 'fl-segler' ? 306 : 312}) scale(${id === 'fl-segler' ? .7 : -.66} ${id === 'fl-segler' ? .7 : .66})`); const k = e.querySelector('.fl-kegel'); if (k) k.setAttribute('opacity', s.kegel.toFixed(2)); } }
+  e = $id('fo2-pos'); if (e) e.setAttribute('transform', `translate(${(200 + s.obx).toFixed(1)} 380) rotate(${s.obr.toFixed(1)})`);
+  e = $id('fo2-geg'); if (e) e.setAttribute('transform', `translate(${(200 + s.gx).toFixed(1)} ${(-140 + s.gy * 760).toFixed(1)}) rotate(${(180 + s.gx * -.25).toFixed(1)})`);
+  e = $id('fo2-kreuz'); if (e) e.setAttribute('transform', `translate(${(520 - s.ky * 720).toFixed(1)} 210) rotate(-90)`);
+  e = $id('bu-kette'); if (e) e.setAttribute('opacity', s.anker.toFixed(2));
+  e = $id('bu-ball'); if (e) e.setAttribute('opacity', s.ball.toFixed(2));
+  e = $id('bu-papagei'); if (e) { const p = s.papagei; e.setAttribute('opacity', p > 0 ? '1' : '0');
+    if (p > 0) { const x = 470 - p * 268, y = 110 + p * 148 - Math.sin(p * Math.PI) * 40 + (p < 1 ? Math.sin(t * 9) * 2 : 0); e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      const sitzt = p >= .98, f1 = $id('bu-pfl'), f2 = $id('bu-psitz'); if (f1) f1.setAttribute('opacity', sitzt ? '0' : '1'); if (f2) f2.setAttribute('opacity', sitzt ? '1' : '0'); } }
+  e = $id('fm-strahl'); if (e) e.setAttribute('opacity', (s.strahl * (.75 + Math.sin(t * 11) * .25)).toFixed(2));
+  e = $id('fm-qualm'); if (e) { e.setAttribute('opacity', s.qualm.toFixed(2)); if (s.qualm > 0) e.querySelectorAll('.fm-q').forEach(c => { const i = +c.dataset.i, u = ((t * .35 + i / 5) % 1); c.setAttribute('cy', (150 - u * 120).toFixed(1)); c.setAttribute('cx', (200 + Math.sin(u * 5 + i) * 14).toFixed(1)); c.setAttribute('r', (8 + u * 18).toFixed(1)); c.setAttribute('opacity', (.8 * (1 - u)).toFixed(2)); }); }
+  e = $id('fa-tonne'); if (e) { e.setAttribute('opacity', s.tonne.toFixed(2)); if (s.tonne > 0) e.setAttribute('transform', `translate(338 ${(312 + Math.sin(t * 1.7) * 2).toFixed(1)}) rotate(${(Math.sin(t * 1.3) * 4).toFixed(1)})`); }
   /* v5.84 Vorstellung (O178): TU traum=1 zeigt, dass ein Bild nur gedacht ist (Sepia, heller Rand wie eine Erinnerung), z. B. Klüverhafen vom Manöverbrett aus */
   if (root && root._traum !== (s.traum > .5)) { root._traum = s.traum > .5; root.classList.toggle('traum', root._traum); }
   /* v5.84 Hafenkino bewegt (O173): ch 0 = noch draußen rechts, 1 = liegt am Steg; krach = Rumms gegen den Steg */

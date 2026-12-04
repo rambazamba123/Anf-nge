@@ -65,13 +65,13 @@ function themenBauen() {
   for (const id of Object.keys(KN)) T.push({id: 'typ-' + id, ic: IC[id], name: `Körperbau: ${KN[id]}`, kurzname: 'Bau ' + KN[id], blick: 'crew', fig: id, neu: true,
     opts: [{w: '', name: 'wie alle', text: '='}].concat(TYP.map(([w, t]) => ({w, name: t.name, kopf: {typ: w}, fig: id}))), akt: () => (look().typ || {})[id] || '',
     setz: w => { const l = look(); l.typ = l.typ || {}; if (w) l.typ[id] = w; else delete l.typ[id]; }});
-  T.push({id: 'auge', ic: '👀', name: 'Augen', blick: 'crew', neu: true, opts: [{w: '', name: 'passend zum Körperbau', text: '='}].concat(Object.entries(F.AUGEN).map(([w, n]) => ({w, name: n, kopf: {typ: 'suess', auge: w}, fig: 'smilla'}))), akt: () => look().auge || '',
+  T.push({id: 'auge', ic: '👀', name: 'Augen', blick: 'crew', neu: true, opts: [{w: '', name: 'Punktaugen (Standard für Menschen)', text: '='}].concat(Object.entries(F.AUGEN).map(([w, n]) => ({w, name: n, kopf: {typ: 'suess', auge: w}, fig: 'smilla'}))), akt: () => look().auge || '',
     setz: w => { const l = look(); if (w) l.auge = w; else delete l.auge; }});
   /* v5.82 (E36): Hinnerk zur Auswahl, ähnlich wie bisher, süßer, Bart anders (Entwurfsseite docs/entwuerfe/hinnerk-varianten.html) */
   const VH = F.VARIANTEN && F.VARIANTEN.hinnerk;
   if (VH) T.push({id: 'var-hinnerk', ic: '🧔', name: 'Hinnerk: Bart und Gesicht', kurzname: 'Hinnerk', blick: 'crew', fig: 'hinnerk', neu: true,
-    opts: Object.entries(VH).map(([w, v]) => ({w: w === 'bisher' ? '' : w, name: `${v.kurz} ${v.name}`, kopf: {var: w}, fig: 'hinnerk'})),
-    akt: () => (look().var || {}).hinnerk || '', setz: w => { const l = look(); l.var = {...(l.var || {})}; if (w) l.var.hinnerk = w; else delete l.var.hinnerk; }});
+    opts: Object.entries(VH).map(([w, v]) => ({w, name: `${v.kurz} ${v.name}${w === 'walross' ? ' (Standard)' : ''}`, kopf: {var: w}, fig: 'hinnerk'})),
+    akt: () => (look().var || {}).hinnerk || 'walross', setz: w => { const l = look(); l.var = {...(l.var || {})}; if (w) l.var.hinnerk = w; else delete l.var.hinnerk; }});
   const KL = [['hinnerk', 'hut', '🧢'], ['hinnerk', 'jacke', '🧥'], ['smilla', 'haar', '💇'], ['smilla', 'jacke', '🧥'], ['hilke', 'weste', '🦺'], ['harms', 'hut', '🎩'], ['backbord', 'fell', '🐈']];
   for (const [fid, teil, ic] of KL) {
     const f = F.FIG[fid];
@@ -262,7 +262,7 @@ function exportText() {
   z.push('Laternen: ' + (l.up.includes('laternen') ? 'ja' : 'nein'));
   z.push(`Körperbau: alle ${l.typAlle || 'Standard je Figur'}${l.typ && Object.keys(l.typ).length ? '; einzeln ' + Object.entries(l.typ).map(([k, v]) => k + ' ' + v).join(', ') : ''}   Augen: ${l.auge || 'passend zum Körperbau'}   Licht: ${l.licht || 'mittag'}   Testmodus: ${testmodus() ? 'an' : 'aus'}   Rad: ${l.werftVoll ? 'alles' : 'einfach'}`);
   z.push('Kleidung: ' + Object.entries(F.FIG).filter(([, f]) => Object.keys(f.kleid).length).map(([id, f]) => { const k = F.kleidVon(id, {kleid: l.kleid[id] || {}}); return `${f.name.split(',')[0]} (${Object.entries(k).map(([t, w]) => `${t} ${f.kleid[t][w]}`).join(', ')})`; }).join('; '));
-  { const VH = F.VARIANTEN && F.VARIANTEN.hinnerk, w = (l.var || {}).hinnerk; z.push('Hinnerk: ' + (w && VH && VH[w] ? `${VH[w].kurz} ${VH[w].name}` : 'H1 wie bisher')); }
+  { const VH = F.VARIANTEN && F.VARIANTEN.hinnerk, w = (l.var || {}).hinnerk; const ww = w || 'walross'; z.push('Hinnerk: ' + (VH && VH[ww] ? `${VH[ww].kurz} ${VH[ww].name}` : 'H1 wie bisher')); }
   const fz = Object.entries(l.farben).filter(([k]) => !k.startsWith('--frieda-')); if (fz.length) z.push('Figurenfarben: ' + fz.map(([k, v]) => `${k} ${v}`).join(', '));
   z.push('Rohdaten: ' + JSON.stringify({name: (S.boat && S.boat.name) || '', look: l}));
   return z.join('\n');

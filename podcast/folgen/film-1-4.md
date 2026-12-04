@@ -142,7 +142,7 @@ HINNERK: Nee. Von unten nich.
 [[REVIER: hafen]]
 [[STOFF: sbf:37]]
 [[KAMERA: seite, totale, fahrt]]
-[[TU: faehre=-1/10, fahrt=.6/3000]]
+[[TU: faehre=-1/10, fahrt=.6/3000, tonne=1/1500]]
 HINNERK: So. Frei. Kurs null-vier-null.
 SMILLA: Null-vier-null Grad. Ungefähr Nordost.
 HINNERK: Bis zur grünen Tonne. Die bleibt links. Dann rum nach Westen, in die Brede.

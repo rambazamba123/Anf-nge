@@ -375,7 +375,7 @@ const fit = (e, max = 370) => { if (!e) return; e.removeAttribute('textLength');
      Lektorat 19.11.2026: wie in „Dicke Pötte“ kommt die weiße Fähre entgegen, beide halten sich rechts (Backbord an Backbord), links die Mole.
      Die Phasen geben nur das Ziel der Fahrt vor; was mit der Frieda passiert, ergibt sich aus der Lage zum Schiff. Phase 4 und 5: Lieger am Steg, zu schnell und langsam. */
   const ARM = Math.tan(30 * Math.PI / 180);   /* Wellenarme stehen steil nach außen (Zeichnung, nicht maßstäblich) */
-  const SX = 272, BY = 260, BX0 = 150, NAH = SX - 70, L2 = 150;
+  const SX = 272, BY = 260, BX0 = 150, NAH = SX - 56, L2 = 150;
   const ZIEL = [420, 320, 140, -80], DAUER = [3.5, 3.5, 5, 5];
   const FAEHRE = `<g><path d="M0 -150 C22 -128 28 -80 28 0 V138 Q28 150 16 150 H-16 Q-28 150 -28 138 V0 C-28 -80 -22 -128 0 -150Z" fill="#f7f7f4" stroke="#4a525c" stroke-width="3"/>
     <path d="M-28 10 H28 M-28 18 H28" stroke="#1f5f99" stroke-width="4"/><rect x="-20" y="-70" width="40" height="150" rx="6" fill="#e3e8ee" stroke="#4a525c" stroke-width="2"/>
@@ -422,7 +422,7 @@ const fit = (e, max = 370) => { if (!e) return; e.removeAttribute('textLength');
         if (!st.trifft.heck && Math.abs(BY - yHeck) < 18) { st.trifft.heck = 1; st.roll = Math.max(st.roll, 1.5); st.lab = 'Heckwelle!'; st.labT = 2.6; }
         /* Der Sog zieht erst, wenn die Bugwelle durch ist (Reihenfolge: Welle, Sog, Heckwelle) */
         const neben = st.trifft.bug && BY > bow + 10 && BY < stern - 10;
-        if (neben) { st.bx += (NAH - st.bx) * Math.min(1, dt * 1.5); if (st.labT <= 0) st.lab = 'Sog'; }
+        if (neben) { st.bx += (NAH - st.bx) * Math.min(1, dt * 2.4); if (st.labT <= 0) st.lab = 'Sog'; }
         else if (st.lab === 'Sog') st.lab = '';
         st.roll = Math.max(0, st.roll - dt * .55); st.labT -= dt;
         if (st.labT <= 0 && st.lab !== 'Sog') st.lab = '';

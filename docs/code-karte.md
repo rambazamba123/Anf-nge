@@ -3,6 +3,14 @@
 > Ausgelagert aus `CLAUDE.md` §7 am 17.11.2026 (GL7: verschlanken). **Der Code ist die Wahrheit**; diese Karte hilft beim Finden. Claude pflegt sie am Ende jedes Laufs: neue Einträge oben, mit Version. Vor Arbeit an einem Bereich den passenden Eintrag lesen (mit Suche nach dem Dateinamen), nicht die ganze Datei.
 
 ## Einträge
+- **Vollbild, grafische Anpassungen, Folgen 1-6 bis 1-9 (v5.85):**
+  - `film.js`: `mount(el, {voll})` und `messen()` mit eigenem Ausschnitt (`VB`, `vollModus`; K höchstens 1,3-mal „alles zeigen“), `ResizeObserver`, `.fb.voll`; Himmel nach oben verlängert; wandernde Ebenen (`scroll`) zeichnen über den Ausschnitt hinaus. Neue Orte `fluss` (seite, oben) und `bucht` (seite), `seglerSeite()`, Angler, „Möwe“ mit Einbaumotor in `#fl-geg .fl-moewe`, Dampf `.fl-q`; Motor: `#fm-strahl`, `#fm-qualm`, `#fm-titel`; Ausfahrt `#fa-tonne`. NULLS: `geg, segler, kegel, obx, obr, gy, gx, ky, anker, ball, papagei, strahl, qualm, angler, fl, tonne`.
+  - `kurs.js`: CSS „Film im echten Vollbild“ (`#kursplayer.d-f`: `#kges` fixed, Kopf und `.kfuss` darüber, Klasse `ruhig`), `fussZeigen()` 3,5 s im Film, Antippen holt alles zurück; Animationsränder in der Farbe der Animation (`animZeigen`); `FOLGEN` `reise-1-4` bis `reise-1-7` → `film-1-6.md` bis `film-1-9.md`.
+  - `figuren.js`: `VAR_STD` (Hinnerk Walross als Standard), Menschen mit Punktaugen (`figur()`); `werft.js`: „Wie bisher“ (H1) wählbar, Walross als Standard angezeigt.
+  - `boot.js`: `geteilt()` (Name am Heck links und rechts vom Motorschaft).
+  - `anim-hoch.js`: „sog“ Phase 2 mit deutlicherer Drift (`NAH`).
+  - `index.html`: `HOERREISE` um 1-6 bis 1-9, `hoerreiseNr` (reise-1-4 → 1-6 …); `deck.js`: Abendwache nach `reise-1-7`.
+  - Skripte `podcast/folgen/film-1-6.md` bis `film-1-9.md` (neu); `tests/buehne-pruefen.js` mit Vollbild-Prüfung und den neuen Folgen.
 - **Tag 1 fertig, Player-Regeln (v5.84, plan-lauf8 P1/P4/P5):**
   - `kurs.js`: CSS für `#kursplayer.d-f` (PL1–PL4): `.mitbild` blendet `#kges` aus und zeigt `#kbild` im Filmrahmen (4:5, `order:-1`), `.mitwahl` blendet Szene und Bild aus; nach der Frage und bei `[[ORT]]`/`[[KAMERA]]` endet ein Lehrbild im Film (`mitBild(false)`); Chip und „Weiter ohne Antwort“ in fester Größe. `FOLGEN`: `gold-2` → `film-1-4.md`, `gold-3` → `film-1-5.md` (Film), alte Fassungen `alt-gold-2`, `alt-gold-3`. Startblatt-Text zu Harms.
   - `film.js`: Tankstelle von achtern: Pauls Boot `#fh-else` in derselben Ebene wie die Frieda (vorher vorderste Ebene), Fender `#fh-fender` daran; neue TU `rums`, `ch`, `krach`, `traum` (Klasse `.fb.traum`, Rand `.fb-traumrand`), `schwell` (`#fa-pos`), `faehre < 0` blendet die Fähre aus; `EINST.heck.fender` mit `df .55`; Motor von achtern: `#fm-titel` erst mit `pfeil`.
