@@ -221,7 +221,14 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Raum-Bühne** `raum.js` (FK22): die Welt schräg von oben, Boote, Steg und Häuser als Körper mit Licht und Schatten, Wasser mit Flecken, Dünung, Kiel- und Bugwelle; Hafen Kuttershaven (Frieda fährt rückwärts aus der Box und eine Runde) und offene See; Zeichenweise Feder laviert oder weich (FK24); regelt sich auf langsamen Handys selbst herunter.
   - **Testseite** `grafiktest.js` (Werkstatt „🧪 Grafik-Tests“ und 🧪 an Deck), vier Reiter mit **Vorher/Nachher**: Räumlich · Startbild „Leinen los“ (fahrendes Boot, Motor, Tipp aufs Boot → Stufe wählen → nächste Folge; Schalter „Als Startbild der App“, „Deck wie bisher“) · Crew läuft (Smilla ans Steuer, Hinnerk nach vorn oder in die Kajüte, Mann über Bord mit Rettungsring, Fender; schräg und von der Seite) · Kajüte als Schnitt (Bug mit SKS-Ecke grau, Spiele, Lern-Mitte mit echten Funktionen, Funk und Pyro grau mit „Quak“, Motor im Heck).
 
+- [x] v5.89 (04.12.2026) Rückmeldung zu den Grafik-Tests: Flackern behoben (Figuren-Vorrat wird nur noch ergänzt), Figuren nie mehr unter dem Deck (jedes Boot als Ganzes sortiert, Rumpf zuerst), Seite und Heck aus demselben 3D-Boot mit Unterwasserschiff (Kiel, Skeg, Motorschaft, Schraube) und Licht von vorn, Startbild „Leinen los“ als Standard (aus nur per Schalter; automatische Tests sehen es nicht), Reiter der Grafik-Tests brechen um.
+
 ### Jetzt dran
+- **Nächster Lauf (Plan, damit am meisten ankommt; Reihenfolge):**
+  1. **Kajüte der App als Schnitt** (A87, A15, A24b, A53): Hauptraum etwa wie heute, Seiten neu geordnet und tiefer unter Deck, Deck darüber; Ordnung SKS · Spiele · Lern-Mitte · Spiele · Funk/Pyro · Motor; alles in `bord.js` mit Schalter zurück.
+  2. **Filmbühne auf die Raum-Bühne** (A84, A13, A14): Bühnenbilder schräg, Seite, Heck aus `raum.js`; Marke `[[GEH: wer > platz]]` im Player; erste Szene Smilla übernimmt das Steuer.
+  3. **Leiste ohne „Frei üben“** (A25b) und **Messung der Vertonung** mit einer kurzen Szene (A43).
+  4. Danach G2 Reiseplan neu mit Wissens-Blöcken, dann Tag 1 neu.
 - **Nach v5.88:** Urteil des Nutzers zu den vier Grafik-Tests (was bleibt, was anders), dann in Filmfolgen und App übernehmen; offen aus G1: Leiste ohne „Frei üben“ (A25b), Messung der Vertonung (A43).
 - **Nach v5.87:** Antworten auf F1–F12 (Überblick Fassung 2) und die Moin-Wahl abwarten; dann **G1 Grafik-Tests** (`docs/fahrplan.md`, Aufträge A57, A7, A33, A13/A14, A15, A43 in `docs/auftraege.md`). Alles Offene steht in `docs/auftraege.md`; die Einträge unten sind älter und teils überholt.
 - **Überblick zum Drucken (04.12.2026):** `docs/ueberblick/regelwerk-ueberblick.pdf` (A4, 577 nummerierte Punkte aus allen Regel-Dateien; dieselben Nummern in der `.md`). Der Nutzer liest es und meldet Änderungen mit Nummer („Nr. 245 …“); Claude ordnet sie über die `.md` zu und trägt sie an der Quelle ein.

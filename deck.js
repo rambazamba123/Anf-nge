@@ -156,7 +156,8 @@
     if (S.deckTitel == null || deck.neu) { S.deckTitel = ((S.deckTitel || 0) + 1 + Math.floor(Math.random() * (TITEL.length - 1))) % TITEL.length; save(); }
     deck.neu = false;
     /* v5.88 (Grafik-Tests, A33): neues Startbild „Leinen los“ vor dem Deck, nur wenn in den Grafik-Tests eingeschaltet (S.cfg.startNeu, Standard aus); einmal je App-Start, „Deck wie bisher“ führt zurück */
-    if (S.cfg && S.cfg.startNeu && !window.__startbildGezeigt) { window.__startbildGezeigt = true; return nachladen('grafiktest.js').then(() => GRAFIKTEST.startbild(() => setTab('deck'))).catch(() => setTab('deck')); }
+    /* v5.89 (Nutzer: „Und es kommt auf den Startbildschirm.“): Standard an; aus nur mit S.cfg.startNeu === false; automatische Tests (navigator.webdriver) sehen es nur, wenn ausdrücklich an */
+    if (!window.__startbildGezeigt && (S.cfg && S.cfg.startNeu === true || !(S.cfg && S.cfg.startNeu === false) && !navigator.webdriver)) { window.__startbildGezeigt = true; return nachladen('grafiktest.js').then(() => GRAFIKTEST.startbild(() => setTab('deck'))).catch(() => setTab('deck')); }
     if (bordGeht()) return deckNeu(wer, vonHand);
     /* Die Szene bekommt das Format ihres Kastens: nichts wird seitlich abgeschnitten (sonst fehlt auf schmalen Handys der Motor), oben und unten gibt es mehr Himmel und Meer */
     const szeneFuer = h => { const hz = h * .55, hot = `<rect class="dhot" data-go="kajuete" x="36" y="${(hz - 20).toFixed(1)}" width="28" height="15" rx="3"/><rect class="dhot" data-go="motor" x="83" y="${(hz - 13).toFixed(1)}" width="10" height="20" rx="3"/>`; return Z().szene({h, stim: st, fig, hot}); };

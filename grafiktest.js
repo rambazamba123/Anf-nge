@@ -154,7 +154,7 @@ const TABS = [['raum', 'Räumlich'], ['start', 'Startbild'], ['crew', 'Crew läu
 const INFO = {
   raum: 'Neu: Die Welt schräg von oben. Boote, Steg und Häuser sind Körper mit Seitenwänden, Licht und Schatten; die Figuren aus dem Baukasten stehen darauf. „Ablegen“ lässt die Frieda eine Runde fahren.',
   start: 'Neu: Das Startbild. Die Frieda fährt, die Wellen ziehen vorbei, leiser Motor. Tipp auf das Boot: „Leinen los“ mit der Wahl, wie du heute hörst.',
-  crew: 'Neu: Die Crew läuft über das Boot, auch über Bord. Probier die Knöpfe; „Seite“ zeigt dasselbe in der Ansicht der Filmfolgen.',
+  crew: 'Neu: Die Crew läuft über das Boot, auch über Bord. „Ansicht“ wechselt zwischen schräg von oben, von der Seite und von achtern; Seite und Heck zeigen auch das Unterwasserschiff (für Erklärungen).',
   kaj: 'Neu: Die Kajüte als Schnitt durchs Boot. Wisch nach links (Bug, SKS) und rechts (Funk, Pyro, Motor). In der Mitte alles zum Lernen; die Dinge führen zu den echten Funktionen.'
 };
 let zurueck = null;
@@ -162,7 +162,7 @@ function seite(start, zu) {
   subScreen(); aufraeumen(); if (start) tab = start; vorher = false; zurueck = zu || null;
   app.innerHTML = `<style>
     .gt{display:flex;flex-direction:column;height:calc(100vh - 8px)}.gt-kopf{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}.gt-kopf h1{margin:0;font-size:1.25rem;flex:1}
-    .gt-tabs{display:flex;gap:6px;padding:0 12px 6px;overflow-x:auto}.gt-tabs button{flex:0 0 auto;border:1px solid #d8cdb5;background:#fbf7ee;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem}.gt-tabs button.an{background:#2f5f6e;color:#fff;border-color:#2f5f6e}
+    .gt-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 6px}.gt-tabs button{flex:0 0 auto;border:1px solid #d8cdb5;background:#fbf7ee;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem}.gt-tabs button.an{background:#2f5f6e;color:#fff;border-color:#2f5f6e}
     .gt-buehne{position:relative;flex:1;min-height:300px;margin:0 8px;border-radius:14px;overflow:hidden;background:#3b7591}.gt-buehne.scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;background:#f1e6cf}
     .gt-vn{position:absolute;top:8px;left:8px;display:flex;background:rgba(251,247,238,.92);border-radius:999px;padding:3px;z-index:3;box-shadow:0 1px 4px rgba(0,0,0,.2)}.gt-vn button{border:0;background:none;border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem}.gt-vn button.an{background:#e8a33c;color:#1d1a14;font-weight:700}
     .gt-info{font-size:.82rem;color:#5b5346;padding:6px 14px 0;margin:0}.gt-knoepfe{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 12px}.gt-knoepfe .btn{padding:8px 12px;font-size:.88rem}
@@ -198,11 +198,13 @@ function zeigen() {
     B = RAUM.buehne(box, {szene: 'fahrt', stil: stil(), zoom: 2.3, mitte: .66, neigung: .6, tippBoot: () => { AUD.click(); leinenLos(); }});
     el.insertAdjacentHTML('beforeend', `<div class="gt-titel">Leinen los</div><div class="gt-tipp">Tipp auf die Frieda</div>`);
     knoepfe([['ton', '🔊 Motor an', true, b => { if (ton) { ton.pause(); ton = null; b.textContent = '🔊 Motor an'; return; } ton = new Audio('audio/motor-lauf.mp3'); ton.loop = true; ton.volume = .12; ton.play().catch(() => {}); b.textContent = '🔈 Motor aus'; }],
-      ['app', cfg().startNeu ? '✅ Startbild der App: an' : '◻️ Als Startbild der App', true, b => { cfg().startNeu = !cfg().startNeu; save(); b.textContent = cfg().startNeu ? '✅ Startbild der App: an' : '◻️ Als Startbild der App'; toast(cfg().startNeu ? 'Beim Öffnen des Decks kommt jetzt das neue Startbild. „⚓ Deck wie bisher“ führt zurück.' : 'Das Deck ist wieder wie vorher.'); }], stilKnopf()]);
+      ['app', cfg().startNeu !== false ? '✅ Startbild der App: an' : '◻️ Startbild der App: aus', true, b => { cfg().startNeu = cfg().startNeu === false; save(); const an = cfg().startNeu !== false; b.textContent = an ? '✅ Startbild der App: an' : '◻️ Startbild der App: aus'; toast(an ? 'Beim Öffnen kommt das neue Startbild. „Deck wie bisher“ führt zurück.' : 'Das Deck ist wieder wie vorher.'); }], stilKnopf()]);
   } else if (tab === 'crew') {
     if (vorher) { nachladen('film.js').then(() => { FILMB.mount(box, {voll: true}); FILMB.ort('liegeplatz'); }).catch(() => {}); knoepfe([]); $('#gtinfo').textContent = 'Vorher: In den Filmfolgen stehen die Figuren fest an ihrem Platz; Wechsel gibt es nur als Überblendung an der Pinne.'; return; }
-    let seitlich = false;
-    const neu = () => { aufraeumen(); box.innerHTML = ''; if (seitlich) { const sb = seitenBuehne(box); sideStop = () => sb.stop(); B = null; box._sb = sb; } else { B = RAUM.buehne(box, {szene: 'hafen', stil: stil(), zoom: 3, mitte: .52}); box._sb = null; } };
+    /* v5.89: Seite und achtern kommen aus demselben 3D-Boot (raum.js, Szene „ansicht“, mit Unterwasserschiff); die alte Seitenbühne bleibt als „Seite alt“ */
+    const ANS = ['schraeg', 'seite', 'heck', 'alt'], ANS_N = {schraeg: '↗️ Schräg', seite: '↔️ Seite', heck: '⬆️ Heck', alt: '🗂️ Seite alt'};
+    let ansicht = 'schraeg';
+    const neu = () => { aufraeumen(); box.innerHTML = ''; box._sb = null; if (ansicht === 'alt') { const sb = seitenBuehne(box); sideStop = () => sb.stop(); B = null; box._sb = sb; } else if (ansicht === 'schraeg') B = RAUM.buehne(box, {szene: 'hafen', stil: stil(), zoom: 3, mitte: .52}); else B = RAUM.buehne(box, {szene: 'ansicht', blick: ansicht, stil: stil()}); };
     neu();
     const tu = (schraeg, seite2) => () => { if (box._sb) seite2(box._sb); else if (B) schraeg(B); };
     knoepfe([
@@ -212,7 +214,7 @@ function zeigen() {
       ['mob', '🛟 Mann über Bord', true, tu(b => { b.geh('smilla', 'wasser', () => setTimeout(() => b.ding('ring'), 500)); }, s => { s.geh('smilla', 'wasser'); setTimeout(() => s.ring(true), 2200); })],
       ['fender', '🎈 Fender rein/raus', true, tu(b => b.ding('fender'), () => toast('In der Seitenansicht hängen die Fender fest am Boot.'))],
       ['neu', '↺ Von vorn', true, () => neu()],
-      ['ansicht', '↔️ Seite', true, b => { seitlich = !seitlich; b.textContent = seitlich ? '↗️ Schräg' : '↔️ Seite'; neu(); }], stilKnopf()]);
+      ['ansicht', 'Ansicht: ↗️ Schräg', true, b => { ansicht = ANS[(ANS.indexOf(ansicht) + 1) % ANS.length]; b.textContent = 'Ansicht: ' + ANS_N[ansicht]; neu(); }], stilKnopf()]);
   } else if (tab === 'kaj') {
     if (vorher) { el.insertAdjacentHTML('beforeend', '<p style="position:absolute;top:60px;left:16px;right:16px;color:#fff">Vorher ist die bisherige Kajüte zum Wischen.</p>'); knoepfe([['kaj', '🛋️ Bisherige Kajüte öffnen', false, () => { aufraeumen(); setTab('cabin'); }]]); return; }
     el.style.background = '#f1e6cf'; const k = schnittSvg(); box.style.cssText = 'position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch'; box.innerHTML = k.svg; const sc = box;
