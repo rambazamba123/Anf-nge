@@ -5,6 +5,21 @@
 > **Erledigt in v5.84:** P1 (PL1–PL4 im Film, Bühnentest), P4 (Tag 1: Harms ab 1-3, Pauls Fender, neuer Witz, Klüverhafen als Vorstellung, 1-4/1-5 als Film und neu geordnet, Hafenkino bewegt), P5 (Klabauter), aus P3 die Standbilder (`tools/film-bilder.js`) und das Lektorat je Folge gleichzeitig ohne Code. Offen: P2, P6, P7, P8, P9, P10 (Rest).
 > Nach einem Abbruch hier weiterlesen. Erledigtes wird abgehakt, Nummern bleiben.
 
+## 0. Rückmeldung vom 04.12.2026 (nach v5.85, Folgen 1-6 und 1-7 gesehen) – noch umzusetzen
+> Der Nutzer: „Behalte die Infos bei, sodass wir das nicht vergessen, dass wir diese Sachen ändern müssen.“ Erst klären: Grafik jetzt perfektionieren oder später (Frage G1 unten). Bis dahin keine weitere Arbeit.
+- **RM1 Vollbild:** funktioniert, Leiste und Kopf so beibehalten (PL5 bestätigt).
+- **RM2 Länge:** passt so.
+- **RM3 Weniger Garn, mehr Infos.** Garn-Folgen wie 1-7 kürzer, mehr Prüfungsstoff.
+- **RM4 Rückblende:** Die Sepia-Rückblende („komische Rückblende“) grafisch nicht gut. Viel seltener einsetzen; Erinnerungen lieber durch Kommentare im laufenden Bild erzählen.
+- **RM5 Lichter und Kegel** (Fragen 7, 12, 13) hätten in 1-9 noch gepasst. Regel klären: Der Dichte-Messer zeigt nur Hinweise; herausgenommen hat Claude sie aus eigenem Ermessen. Vorschlag: Regel anpassen (siehe Antwort an den Nutzer), dann wieder einbauen.
+- **RM6 Antenne schwebt:** Die kleine Antenne (vermutlich Topplicht) zwischen Kajüte und Smilla hängt in der Luft; ebenso an der „Möwe“ und am Segelboot. Ursache: dasselbe Teil aus `boot.js` (Seitenansicht) an allen Booten.
+- **RM7 Wechsel an der Pinne sichtbar machen:** Nimmt Smilla die Pinne (1-6 „Wer fährt?“), muss sie im Bild ans Heck und Hinnerk weg vom Steuer. Wer in der Geschichte den Platz wechselt, wechselt ihn auch im Bild.
+- **RM8 Heck von hinten:** Smilla ist in 1-7 „Pinkelt er?“ zweimal zu sehen (auf dem Boot und daneben). Das Boot sieht von hinten noch nicht gut aus.
+- **RM9 Hinnerk von hinten:** In der Ansicht von achtern sollte man Hinnerk sehen; er dreht den Kopf her, wenn er spricht.
+- **RM10 Animation „sog“** (Notiz 17.11.2026, weiter offen): eine einzige Durchfahrt, erst wackelt das Boot in der Bugwelle, dann wird es herangezogen, dann wackelt es in der Heckwelle. **Lieger-Animation:** die festgemachten Boote sehen aus, als lägen sie an Land.
+- **RM11 1-8 und 1-9 nicht gefunden:** Sie stehen in der Liste am Hocker (Kajüte → Hocker → Hörreise, ganz unten: „Folge 1-8 Schilfwinkel“, „Folge 1-9 Erster Abend“); „Weiter mit der Crew“ an Deck zeigt immer nur die nächste ungehörte Folge.
+- **G1 Frage des Nutzers:** Wie einfach lassen sich Figuren, Boot und Grafik später ändern? Jetzt perfektionieren oder erst alles animieren und später nachbessern? (Antwort von Claude im Chat, Entscheidung offen.)
+
 ## 1. Schon entschieden (Nutzer, 22.11.2026)
 - **O172 ja:** Klabauter fehlt in der App-Kajüte, bis Folge 1-6 gehört ist. Eigene Ergänzung: Im Testmodus (E29) ist er da.
 - **O173 ja:** Das Charterboot im Hafenkino manövriert sichtbar.
