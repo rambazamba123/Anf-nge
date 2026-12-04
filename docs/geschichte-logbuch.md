@@ -67,6 +67,7 @@
 | Haken: „Pinkelt der noch?“ | Kühlwasserstrahl | 1 | 1-7 |
 
 ### 1-7 „Der Motor, der kochte“ (Brede, Nachmittag, Zeitraffer; Film, ID reise-1-5)
+> v5.86: ohne Rückblende (HR63). Die „Möwe“ ist nur noch Hinnerks Kommentar in drei Sätzen, das Bild bleibt auf der Brede.
 | Fakt | Anker | Nennungen | Echo geplant |
 |---|---|---|---|
 | Kühlwasser-Kontrollstrahl (kein Katalog) | „Er pinkelt.“ | 3 | jedes Anlassen: „Pinkelt er?“ |
@@ -93,6 +94,7 @@
 | Offener Faden „vor Dunkelwerden“ | „Damit der Klabauter uns findet. Und wegen der Mücken.“ | – | Tag 5 (HR53) |
 
 ### 1-9 „Erster Abend“ (Schilfwinkel vor Anker, es wird dunkel; Film, ID reise-1-7)
+> v5.86 (HR62): neues erstes Kapitel „Noch einer“: ein Segler tuckert mit Segeln, Außenborder und schwarzem Kegel in die Bucht und ankert vor dem Bug (sbf:13 Frage, 7 und 12 nebenbei; Echo auf den Segler ohne Kegel aus 1-6). Am Schluss gibt Hinnerk dir die Hefte „Sicherheit auf dem Wasser“ und „Sicher auf See“, noch eingeschweißt (sbf:58). Hinnerks Weste: „Alle zwei Jahre, nicht alle sieben.“
 | Fakt | Anker | Nennungen | Echo geplant |
 |---|---|---|---|
 | sbf:10 Lichter von Sonnenuntergang bis Sonnenaufgang und bei schlechter Sicht | Hinnerk: „Is doch noch hell.“, Klabauter „Licht! Licht!“ | 3 | jede Abendszene |

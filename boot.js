@@ -20,7 +20,7 @@ const L = {r: '#ff4a3d', g: '#3ddc6a', w: '#fff7d6'};
 const PLAETZE = {
   bug:      {name: 'Vorschiff', r: 9, hs: .32, seite: [70, -26], heck: null, oben: [0, -36], d34: [-74, -24]},
   dach:     {name: 'Kajütdach', r: 10, hs: .7, seite: [-30, -56], heck: [-16, -72], oben: [0, 2], d34: [-24, -56]},
-  mast:     {name: 'Mast', r: 7, hs: .95, seite: [36, -80], heck: [0, -94], oben: [0, 14], d34: [12, -77]},
+  mast:     {name: 'Mast', r: 7, hs: .95, seite: [6, -84], heck: [0, -94], oben: [0, 14], d34: [12, -77]},
   ueber:    {name: 'Über dem Cockpit', r: 18, hs: .66, seite: [-62, -66], heck: [0, -82], oben: [0, 30], d34: [42, -64]},
   steuer:   {name: 'Steuerstand', r: 9, hs: .34, seite: [-59, -26], heck: [28, -40], oben: [8, 27], d34: [32, -28]},
   heck:     {name: 'Heckkorb', r: 9, hs: .34, seite: [-84, -26], heck: [48, -40], oben: [-12, 48], d34: [64, -27]},
@@ -209,41 +209,51 @@ function seite(o = {}) {
   <path d="M40 -26 V-36 H78 L80 -26" fill="none" stroke="#5f5446" stroke-width="1.6"/><path d="M60 -26 V-36" stroke="#5f5446" stroke-width="1.2"/>
   <path d="M-78 -26 V-34 H-50" fill="none" stroke="#5f5446" stroke-width="1.4"/>
   <path d="M74 -24 l4 -3 M-70 -24 l-3 -3" stroke="#5f5446" stroke-width="2" stroke-linecap="round"/>
-  <path d="M36 -56 V-78" stroke="#5f5446" stroke-width="1.6"/><rect x="34" y="-82" width="4" height="4" fill="#5f5446"/>
+  <path d="M6 -58 V-82" stroke="#5f5446" stroke-width="1.6"/><path d="M2 -58.4 H10" stroke="#5f5446" stroke-width="2.2" stroke-linecap="round"/><rect x="4" y="-86" width="4" height="4" fill="#5f5446"/>
   ${ein ? `<path d="M-50 8 L-70 14" stroke="#777" stroke-width="2.5"/><rect x="-76" y="10" width="5" height="12" fill="#999"/><path d="M-80 2 L-86 2 L-86 20 L-80 18Z" fill="#666"/>`
         : `<rect x="-92" y="-34" width="12" height="18" rx="3" ${f('motor', 'bl')}/><path d="M-90 -30 H-82" stroke="#fff" stroke-width="1" opacity=".4"/><rect x="-88" y="-16" width="4" height="26" ${f('motor')}/><rect x="-94" y="8" width="10" height="6" rx="2" ${f('motor')}/>` + ohne('steuerrad', `<path d="M-86 -27 L-62 -33" stroke="#5f5446" stroke-width="2.6" stroke-linecap="round"/>`, fremd)}
   ${plaetze('seite', f, fremd, pn => pn !== 'heck')}
-  ${o.lichter ? licht(28, -30, lat) + `<path d="M-40 -56 V-74" stroke="#5f5446" stroke-width="2"/>` + licht(36, -80, L.w) + licht(-80, -26, L.w, 2.6)
-    : up('laternen', `<rect x="25" y="-33" width="6" height="5" rx="1" fill="${lat}" class="bl" style="stroke-width:.6"/><circle cx="36" cy="-80" r="1.8" fill="${L.w}" class="bl" style="stroke-width:.5"/><rect x="-82" y="-30" width="4" height="4" fill="${L.w}" class="bl" style="stroke-width:.5"/>`, fremd)}
+  ${o.lichter ? licht(28, -30, lat) + licht(6, -84, L.w) + licht(-80, -26, L.w, 2.6)
+    : up('laternen', `<rect x="25" y="-33" width="6" height="5" rx="1" fill="${lat}" class="bl" style="stroke-width:.6"/><circle cx="6" cy="-84" r="1.8" fill="${L.w}" class="bl" style="stroke-width:.5"/><rect x="-82" y="-30" width="4" height="4" fill="${L.w}" class="bl" style="stroke-width:.5"/>`, fremd)}
   ${o.vor || ''}`;
   /* der Name wird nicht mitgespiegelt */
   const nm = `<text x="${links ? 30 : -30}" y="-16.6" text-anchor="${links ? 'end' : 'start'}" font-family="Baloo 2,Trebuchet MS,sans-serif" font-weight="800" font-size="7" letter-spacing=".6" ${fremd ? 'fill="#1f3b63"' : 'class="fr-schrift"'}>${fremd ? '' : name()}</text>`;
   return wrap(o, 'boot-seite', `<g${links ? ' transform="scale(-1 1)"' : ''}>${inner}</g>${o.ohneName ? '' : nm}`);
 }
 
-/* ---------- von achtern (Backbord links), Wasserlinie y ≈ 0 ---------- */
+/* ---------- von achtern (Backbord links), Wasserlinie y ≈ 0 ----------
+   v5.86 neu gezeichnet (Nutzer 04.12.2026: „Das Boot sieht von hinten noch nicht so gut aus“): runder Spiegel mit Scheuerleiste aus Holz, Reling am Heck,
+   gewölbtes Kajütdach, schlanker Außenborder (die Haube verdeckt nicht mehr die Kajütentür), Cockpit so tief, dass die Crew von der Brust an zu sehen ist (o.mitte) */
 function heck(o = {}) {
   const {f, st, fremd} = ctx(o);
+  const SP = 'M-61 -40 Q-62 -20 -55 -1 Q-30 14 0 16 Q30 14 55 -1 Q62 -20 61 -40 Q0 -44 -61 -40Z';
   const s = `
-  <path d="M0 -72 V-92" stroke="#5f5446" stroke-width="1.6"/><rect x="-2" y="-96" width="4" height="4" fill="#5f5446"/>
-  <path d="M-34 -40 L-30 -68 L30 -68 L34 -40Z" ${f('rumpf', 'bl')}/><path d="M-31 -66 L31 -66 L33 -72 L-33 -72Z" ${f('dach', 'bl')}/>
-  <rect x="-9" y="-62" width="18" height="22" rx="2" ${f('holz', 'bl')}/><path d="M-6 -58 H6 M-6 -52 H6 M-6 -46 H6" class="bd"/><circle cx="5" cy="-50" r=".9" fill="#5f5446"/>
-  ${[-22, 22].map(x => `<rect x="${x - 5}" y="-62" width="10" height="7" rx="2" ${f('fenster', 'bl')}/>`).join('')}
+  <path d="M0 -70 V-92" stroke="#5f5446" stroke-width="1.6"/><rect x="-2" y="-96" width="4" height="4" fill="#5f5446"/>
+  <path d="M-32 -40 L-29.5 -64 Q0 -67.5 29.5 -64 L32 -40Z" ${f('rumpf', 'bl')}/><path d="M-32 -40 L-31.2 -48 Q0 -50 31.2 -48 L32 -40Z" class="bsch" style="opacity:.1"/>
+  <path d="M-33 -63 Q0 -67 33 -63 Q34 -66 31 -69 Q0 -73 -31 -69 Q-34 -66 -33 -63Z" ${f('dach', 'bl')}/><path d="M-26 -68.4 Q0 -71.6 26 -68.4" stroke="#fff" stroke-width="1" opacity=".5" fill="none"/>
+  <path d="M-8.5 -40 V-58 Q0 -61 8.5 -58 V-40Z" ${f('holz', 'bl')}/><circle cx="0" cy="-53" r="2.6" ${f('fenster', 'bl')} style="stroke-width:.8"/><path d="M-6 -46 H6 M-6 -43 H6" class="bd"/><circle cx="5.4" cy="-47.6" r=".9" fill="#5f5446"/>
+  ${[-21, 21].map(x => `<rect x="${x - 6}" y="-61" width="12" height="8" rx="3.4" ${f('fenster', 'bl')}/><path d="M${x - 3.6} -58.6 l3 -1.4" stroke="#fff" stroke-width="1" opacity=".7"/>`).join('')}
   ${plaetze('heck', f, fremd, pn => !!HECK_HINTEN[pn] || pn === 'dach' || pn === 'mast')}
   ${o.mitte || ''}
-  <path d="M-62 -40 L62 -40 L56 0 Q30 15 0 17 Q-30 15 -56 0 Z" ${f('rumpf', 'bl')}/><path d="M-62 -40 L62 -40 L61.4 -37 L-61.4 -37Z" fill="#8a6a48"/>
-  <path d="M-60.5 -30 L60.5 -30 L59.6 -24.5 L-59.6 -24.5Z" ${f('streifen')}/>
-  <path d="M-56 0 Q-30 15 0 17 Q30 15 56 0 L54.6 8 Q30 22 0 24 Q-30 22 -54.6 8Z" ${f('unterwasser', 'bl')}/>
-  ${o.unterWasser ? `<path d="M-54.6 8 Q-30 22 0 24 Q30 22 54.6 8 Q51 25 28 35 Q12 41 0 42 Q-12 41 -28 35 Q-51 25 -54.6 8Z" ${f('unterwasser', 'bl')}/><path d="M-54.6 8 Q-51 25 -28 35 Q-12 41 0 42 L-6 26 Q-30 22 -54.6 8Z" class="bsch" style="opacity:.14"/>
-    <path d="M-2.6 41 L2.6 41 L2 55 L-2 55Z" ${f('unterwasser', 'bl')}/><rect x="-3.5" y="7" width="7" height="30" ${f('motor', 'bl')}/><path d="M-9 33 H9 V35.6 H-9Z" ${f('motor', 'bl')}/><ellipse cx="0" cy="40" rx="4.6" ry="3.2" ${f('motor', 'bl')}/>
-    ${o.ohneSchraube ? '' : `<g class="fr-prop">${[0, 120, 240].map(w => `<path d="M0 40 Q-5.4 31 0 27.6 Q5.4 31 0 40Z" fill="#c9a24a" stroke="#7a5a1e" stroke-width=".7" transform="rotate(${w} 0 40)"/>`).join('')}<circle cx="0" cy="40" r="2" fill="#8a6a2a"/></g>`}` : ''}
-  <path d="M-62 -40 L-56 0 Q-40 9 -22 13 L-30 -40Z" class="bsch" style="opacity:.08"/>
-  ${fremd ? '' : geteilt(name(), -9, 'font-family="Baloo 2,sans-serif" font-weight="800" font-size="12" letter-spacing="1"', 6.5) + geteilt('KUTTERSHAVEN', -1.5, 'font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="5.2" letter-spacing="1.2"', 5.5)}
-  ${[-50, -36].map(y => `<ellipse cx="64" cy="${y + 22}" rx="5" ry="9" ${f('fender', 'bl')} style="stroke-width:.8"/>`).join('')}
-  <rect x="-10" y="-60" width="20" height="24" rx="5" ${f('motor', 'bl')}/><path d="M-6 -56 H6" stroke="#fff" stroke-width="1" opacity=".4"/><rect x="-3.5" y="-37" width="7" height="44" ${f('motor')}/>
-  ${ohne('steuerrad', `<path d="M0 -50 L-14 -44" stroke="#5f5446" stroke-width="2.6" stroke-linecap="round"/>`, fremd)}
+  <path d="${SP}" ${f('rumpf', 'bl')}/>
+  <path d="M-61.4 -33 Q0 -37 61.4 -33 L61 -27 Q0 -31 -61 -27Z" ${f('streifen')}/>
+  <path d="M-55 -1 Q-30 14 0 16 Q30 14 55 -1 L53.6 7 Q30 21 0 23 Q-30 21 -53.6 7Z" ${f('unterwasser', 'bl')}/>
+  <path d="M-55 -1 Q-30 14 0 16 Q30 14 55 -1" stroke="#fff" stroke-width="1.1" opacity=".6" fill="none"/>
+  ${o.unterWasser ? `<path d="M-53.6 7 Q-30 21 0 23 Q30 21 53.6 7 Q51 25 28 35 Q12 41 0 42 Q-12 41 -28 35 Q-51 25 -53.6 7Z" ${f('unterwasser', 'bl')}/><path d="M-53.6 7 Q-51 25 -28 35 Q-12 41 0 42 L-6 26 Q-30 21 -53.6 7Z" class="bsch" style="opacity:.14"/>
+    <path d="M-2.6 41 L2.6 41 L2 55 L-2 55Z" ${f('unterwasser', 'bl')}/><rect x="-3" y="7" width="6" height="30" ${f('motor', 'bl')}/><path d="M-9 31 H9 V33.4 H-9Z" ${f('motor', 'bl')}/><ellipse cx="0" cy="39" rx="4.4" ry="3" ${f('motor', 'bl')}/>
+    ${o.ohneSchraube ? '' : `<g class="fr-prop">${[0, 120, 240].map(w => `<path d="M0 39 Q-5.4 30 0 26.6 Q5.4 30 0 39Z" fill="#c9a24a" stroke="#7a5a1e" stroke-width=".7" transform="rotate(${w} 0 39)"/>`).join('')}<circle cx="0" cy="39" r="2" fill="#8a6a2a"/></g>`}` : ''}
+  <path d="M-61 -40 Q-62 -20 -55 -1 Q-44 6 -30 10 Q-40 -12 -40 -40Z" class="bsch" style="opacity:.09"/><path d="M40 -38 Q44 -16 38 6 Q48 2 55 -1 Q61 -18 60.6 -38Z" class="bhl" style="opacity:.18"/>
+  <path d="M-63 -40 Q0 -45 63 -40 L62.6 -37 Q0 -42 -62.6 -37Z" ${f('holz', 'bl')} style="stroke-width:1"/>
+  ${fremd ? '' : (() => { const n = name(), fs = Math.min(11.5, 46 / (n.length * .66)).toFixed(1);   /* Name links, Heimathafen rechts vom Motorschaft: kein Buchstabe verdeckt, kein Wort zerrissen */
+    return `<text x="-7" y="-9" text-anchor="end" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${fs}" letter-spacing=".6" class="fr-schrift">${n}</text>
+    <text x="7" y="-13" text-anchor="start" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="5" letter-spacing=".9" class="fr-schrift">KUTTERS-</text><text x="7" y="-7" text-anchor="start" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="5" letter-spacing=".9" class="fr-schrift">HAVEN</text>`; })()}
+  <path d="M-56 -41 V-52 Q-56 -55 -52 -55 H-36 M56 -41 V-52 Q56 -55 52 -55 H36 M-46 -42 V-55 M46 -42 V-55" stroke="#aeb6bb" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  ${[-44, -30].map(y => `<path d="M60 ${y - 9} V${y - 12}" stroke="#5f5446" stroke-width=".8"/><ellipse cx="63" cy="${y + 20}" rx="4.6" ry="8.4" ${f('fender', 'bl')} style="stroke-width:.8"/>`).join('')}
+  <path d="M-3 -36 V7 H3 V-36Z" ${f('motor')}/><path d="M-5 -39 H5 V-35 H-5Z" ${f('motor', 'bl')} style="stroke-width:.8"/>
+  <path d="M-7.4 -38 Q-8.2 -46 -5.2 -49.4 Q0 -51.6 5.2 -49.4 Q8.2 -46 7.4 -38 Q0 -36 -7.4 -38Z" ${f('motor', 'bl')}/><path d="M-4.6 -47.6 Q0 -49.6 4.6 -47.6" stroke="#fff" stroke-width="1.1" opacity=".45" fill="none"/><path d="M-7.2 -41.4 Q0 -39.6 7.2 -41.4" stroke="#c0392b" stroke-width="1.3" fill="none" opacity=".8"/>
+  ${ohne('steuerrad', `<path d="M-4.6 -43 L-19 -45.6" stroke="#5f5446" stroke-width="2.3" stroke-linecap="round"/><circle cx="-19" cy="-45.6" r="1.5" fill="#3b3f44"/>`, fremd)}
   ${plaetze('heck', f, fremd, pn => !HECK_HINTEN[pn] && pn !== 'dach' && pn !== 'mast')}
-  ${o.lichter ? licht(0, -70, L.w, 3) : up('laternen', `<rect x="-2" y="-74" width="4" height="4" fill="${L.w}" class="bl" style="stroke-width:.5"/>`, fremd)}
+  ${o.lichter ? licht(0, -94, L.w, 3) + licht(-46, -57, L.w, 2.4) : up('laternen', `<circle cx="0" cy="-94" r="1.8" fill="${L.w}" class="bl" style="stroke-width:.5"/><rect x="-48" y="-59.4" width="4" height="4" fill="${L.w}" class="bl" style="stroke-width:.5"/>`, fremd)}
   ${o.vor || ''}`;
   return wrap(o, 'boot-heck', s);
 }

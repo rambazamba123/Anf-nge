@@ -13,11 +13,14 @@
 - ⚙ `node tools/film-bilder.js <folgen-id> […]` (v5.84, Server wie unten): Standbilder einer Filmfolge vor jeder Sprechzeile mit Bildwechsel, als Bogen mit dem Text dazu. Für Bild gegen Text und fürs Lektorat.
 - ⚙ `node tests/buehne-pruefen.js` (vorher `python3 -m http.server 8765`): Bühne der Hörreise am Handy-Maß. **Nach jeder Änderung an `kurs.js`, am Player-CSS oder an Folgen von Hand laufen lassen** (dauert etwa zwei Minuten, darum nicht im pre-commit).
 - ⚙ `BREITE=320 ZEIT=4000 node tools/anim-bilder.js bild.png 0 9 =<id>`: alle Phasen einer Animation als Kontaktabzug. Nach jeder Änderung an einer Animation ansehen.
+- ⚙ `node tools/bild-pruefen.js` (v5.86, FK19–FK21): Platzwechsel im Text ohne TU im Bild (läuft im pre-commit); mit `--buehne` (Server wie unten) zeigt jede Bühne jede Figur höchstens einmal.
 - ⚙ `node --check <datei>.js` nach jeder Bearbeitung mit Python oder sed (v5.55, v5.56: kaputte Zeile nach mehrzeiligem Ersetzen).
 
 ## Teil A: Folgen schreiben
 | Fehler (Version) | Woran erkennen | Prüfen |
 |---|---|---|
+| **Garn verdrängt Stoff** (v5.85, Nutzer 04.12.2026: „Lieber weniger Garn und mehr Infos“; „Lichter und Kegel hätte man schon unterbekommen“) | Eine Folge hat ein Garn-Kapitel oder eine Rückblende, aber Fragen aus dem Reiseplan wurden „wegen Dichte“ gestrichen | HR62/HR63: erst Garn kürzen, dann Stoff; Rückblende nie als eigenes Bild |
+| **Platzwechsel nur im Text** (v5.85, Nutzer 04.12.2026: „Smilla nimmt die Pinne, Hinnerk ist in der Grafik immer noch am Steuer“) | Jemand übernimmt die Pinne, steht auf oder geht, das Bild bleibt gleich | FK19, ⚙ `node tools/bild-pruefen.js` (pre-commit) und Standbilder |
 | Bild zeigt den falschen Antrieb (v5.85, Lektorat: die „Möwe“ mit Einbaumotor hatte im Bild einen Außenborder) | Rückblende nahm das vorhandene Motorboot aus dem Baukasten | ✋ Standbild der Rückblende ansehen; Baukasten `antrieb: 'einbau'` |
 | Richtige Antwort immer an erster Stelle (v5.85, Lektorat 1-6 bis 1-9) | Entweder-oder-Fragen geschrieben, wie man denkt: Richtiges zuerst | ✋ in jeder Folge mindestens eine Frage mit der richtigen Antwort hinten |
 | Fakt fünf- bis siebenmal in wenigen Minuten (v5.56) | zweites „Genau, …“, zwei Merksätze in einer Szene, Auflösung und Merksatz fast gleich | ⚙ HR46; ✋ je Fakt zählen und im Logbuch eintragen |
@@ -142,6 +145,10 @@
 - **Überzug auf der Filmbühne (v5.79):** `FILMB.mount(el)` ersetzt den Inhalt von `el`. Knöpfe und Hinweise gehören in eine Schwester-Ebene darüber, nie in den Bühnen-Kasten.
 
 ## Teil E: Arbeitsweise
+- **Grafik-Tor: erst die Grafik, dann die Serie (v5.86, Nutzer 04.12.2026: „Das ist schon lang ganz wichtig auf der Prioritätenliste, dass die Grafik zuerst passt und wir die Szenen überall wiederverwenden können. Dass das noch nicht passiert ist, kreide ich dir an.“).**
+  - *Was schiefging:* Die Regel stand schon da: `docs/fahrplan.md` F1 „Stil-Freeze“ vor F3 „Serie“ („der wichtigste Schritt überhaupt“), `docs/plan-lauf8.md` §1 „Grafisch muss alles zusammenpassen“, E28 Baukasten, Teil B „Dasselbe Ding nur einmal zeichnen“. Trotzdem hat Claude in v5.84/v5.85 auf „lege die neuen Folgen an“ hin vier Folgen geschrieben, ohne zu sagen, dass F1 noch offen war. Folgen: Pinnenwechsel nur im Text, Smilla doppelt, schwebende Antenne, Heck unfertig. Ursache: Der Fahrplan wurde beim Start des Laufs nicht gelesen, und der Auftrag des Nutzers wurde wörtlich genommen statt gegen den Plan gehalten (R3 verlangt erst die eigene Meinung).
+  - *Regel:* Vor jeder neuen Folge prüft Claude das **Grafik-Tor**: Gibt es im Baukasten jede Haltung, jeden Platz und jede Ansicht, die die Folge braucht (Pinne wechseln, aufstehen, von achtern mit Crew, Bühnenbild des Reviers)? Fehlt etwas, wird es zuerst gebaut und im Standbild angesehen (`node tools/film-bilder.js`), dann wird geschrieben. Bittet der Nutzer um Folgen, während das Tor offen ist, sagt Claude das in einem Satz und schlägt die Reihenfolge vor (R3), statt still loszuschreiben.
+  - *Prüfen:* `node tools/bild-pruefen.js` im pre-commit (Platzwechsel), `--buehne` und `node tools/film-bilder.js <id>` vor dem Bericht; beim Start jedes Laufs `docs/fahrplan.md` und `docs/plan-lauf8.md` §0 lesen.
 - Vor dem Commit `node --check` auf jede geänderte JS-Datei; nach mehrzeiligem Ersetzen die Stelle ansehen.
 - Shell-Befehle mit Platzhaltern wie `h*.png` werden manchmal geblockt: Dateien lieber mit dem Werkzeug schreiben. Ebenso Heredocs mit `$$` oder `&` im Text (v5.65): dann das Edit-Werkzeug nehmen.
 - Was der Nutzer meldet und ich nicht nachstellen kann: messen (Position, Zeit), mehrere Ursachen ausschließen, dann die wahrscheinlichste beheben und offen sagen, dass es eine Vermutung ist (v5.56 „Springen“).

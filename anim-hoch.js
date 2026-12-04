@@ -376,7 +376,7 @@ const fit = (e, max = 370) => { if (!e) return; e.removeAttribute('textLength');
      Die Phasen geben nur das Ziel der Fahrt vor; was mit der Frieda passiert, ergibt sich aus der Lage zum Schiff. Phase 4 und 5: Lieger am Steg, zu schnell und langsam. */
   const ARM = Math.tan(30 * Math.PI / 180);   /* Wellenarme stehen steil nach außen (Zeichnung, nicht maßstäblich) */
   const SX = 272, BY = 260, BX0 = 150, NAH = SX - 56, L2 = 150;
-  const ZIEL = [420, 320, 140, -80], DAUER = [3.5, 3.5, 5, 5];
+  const FAHRT = 90, HALT = [372, 300, 200, -600];   /* v5.86: Fahrt der Fähre in Bildpunkten je Sekunde; HALT = bis wohin sie in Phase 0, 1, 2 zügig fährt */
   const FAEHRE = `<g><path d="M0 -150 C22 -128 28 -80 28 0 V138 Q28 150 16 150 H-16 Q-28 150 -28 138 V0 C-28 -80 -22 -128 0 -150Z" fill="#f7f7f4" stroke="#4a525c" stroke-width="3"/>
     <path d="M-28 10 H28 M-28 18 H28" stroke="#1f5f99" stroke-width="4"/><rect x="-20" y="-70" width="40" height="150" rx="6" fill="#e3e8ee" stroke="#4a525c" stroke-width="2"/>
     ${[-56, -36, -16, 4, 24, 44, 64].map(y => `<rect x="-14" y="${y}" width="28" height="10" rx="2" fill="#4a6a8a"/>`).join('')}<rect x="-24" y="-96" width="48" height="20" rx="4" fill="#fff" stroke="#4a525c" stroke-width="2"/><rect x="-18" y="-92" width="36" height="7" fill="#1d2630"/>
@@ -389,6 +389,7 @@ const fit = (e, max = 370) => { if (!e) return; e.removeAttribute('textLength');
     svg: `<rect width="400" height="500" fill="#4f9cc6"/><g id="sgg" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"></g><g id="swv" fill="none" stroke="#fff" stroke-linecap="round"></g>
       <g id="smole"><rect x="0" y="0" width="46" height="500" fill="#9aa1a8" stroke="#5e636b" stroke-width="3"/>${Array.from({length: 14}, (_, i) => `<ellipse cx="${46 + (i % 2) * 4}" cy="${i * 38 + 12}" rx="10" ry="8" fill="#8a9098" stroke="#5e636b" stroke-width="1.5"/>`).join('')}${T(24, 488, 'Mole', 'middle', 14)}</g>
       <g id="spier" opacity="0"><rect x="364" y="0" width="36" height="500" fill="#b98750" stroke="#7a5a3a" stroke-width="3"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<path d="M364 ${i * 50 + 25}H400" stroke="#8a6a44" stroke-width="2"/>`).join('')}
+        ${LY.map(y => `<g transform="translate(334 ${y})"><ellipse rx="24" ry="40" fill="#2f6f95" opacity=".35"/><ellipse rx="22" ry="38" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 9"/></g>`).join('')}${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => `<circle cx="366" cy="${i * 50}" r="6" fill="#7a5a3a"/>`).join('')}
         ${LY.map((y, i) => `<g class="slieg" data-y="${y}">${BO.oben({farbe: {rumpf: ['#f3e3c3', '#e6eef5', '#f6d9d0'][i]}})}<g fill="#2e86c1"><rect x="19" y="-24" width="7" height="16" rx="3"/><rect x="19" y="10" width="7" height="16" rx="3"/></g><path d="M18 -40 L46 -52 M18 40 L46 52" stroke="#e8c46a" stroke-width="3"/></g>`).join('')}</g>
       <g id="sship">${FAEHRE}</g><g id="ssp" fill="#fff"></g><g id="sklein">${BO.oben({})}</g><g id="sraser" opacity="0">${BO.oben({farbe: {rumpf: '#d6372b'}})}</g>
       <g id="sar" fill="#f08a1c" stroke="#f08a1c" stroke-width="4"></g><g id="sx" opacity="0"><circle r="16" fill="#fff" stroke="#c0392b" stroke-width="3"/><path d="M-7 -7 L7 7 M7 -7 L-7 7" stroke="#c0392b" stroke-width="3.5"/></g>
@@ -401,7 +402,12 @@ const fit = (e, max = 370) => { if (!e) return; e.removeAttribute('textLength');
       {wer: H, t: 'Wer zu schnell an festgemachten Booten vorbeifährt, wirft sie mit seiner Welle gegen den Steg.', min: 6, cap: 'Zu schnell an Liegern vorbei'},
       {wer: M, t: 'Langsam vorbei: Die Welle ist klein, die Boote liegen ruhig.', min: 6, cap: 'Langsam an Liegern vorbei'}],
     enter(s, p, st) {
-      if (p === 0 || st.sy == null) { st.sy = 780; st.bx = BX0; st.roll = 0; st.trifft = {}; }
+      /* v5.86 (Nutzer: „in einem Durchlauf“): Phasen 0 bis 3 sind eine einzige Vorbeifahrt mit gleichmäßiger Fahrt; spätere Phasen ändern nur die Beschriftung.
+         Wer mitten hinein springt, beginnt an der passenden Stelle der Fahrt (T0) */
+      const START = [780, 420, 330, 200, 780, 780];
+      if (p === 0 || st.sy == null) { st.sy = START[p]; st.bx = BX0; st.roll = 0; st.trifft = {}; st.v = null; }
+      if (p > 0 && p < 4 && st.sy > START[p]) st.sy = START[p];   /* kommt die nächste Phase früher als die Fähre, springt sie nach vorn */
+      if (p >= 2 && p < 4) st.trifft.bug = 1;
       st.von = st.sy; st.lab = ''; st.labT = 0;
       const lieger = p >= 4; put(q(s, '#spier'), {opacity: lieger ? 1 : 0}); put(q(s, '#smole'), {opacity: lieger ? 0 : 1}); put(q(s, '#sship'), {opacity: lieger ? 0 : 1});
       put(q(s, '#sraser'), {opacity: p === 4 ? 1 : 0}); put(q(s, '#sklein'), {opacity: p === 4 ? 0 : 1}); q(s, '#ssp').innerHTML = '';
@@ -412,7 +418,9 @@ const fit = (e, max = 370) => { if (!e) return; e.removeAttribute('textLength');
       const sl = q(s, '.slab');
       if (p < 4) {
         /* Fahrt der Fähre: in der Phasendauer zum Ziel, danach langsam weiter (sie hält nie an) */
-        const u = Math.min(1, tp / DAUER[p]); st.sy = u < 1 ? lp(st.von, ZIEL[p], u) : ZIEL[p] - (tp - DAUER[p]) * 6;
+        /* Fahrt ohne Halt: vor der Stelle, an der die nächste Phase beginnt (HALT), wird die Fähre weich langsamer (nie unter 10), mit der nächsten Phase wieder schneller */
+        const vz = st.sy > HALT[p] + 60 ? FAHRT : 10 + (FAHRT - 10) * Math.max(0, (st.sy - HALT[p]) / 60);
+        st.v = st.v == null ? vz : st.v + (vz - st.v) * Math.min(1, dt * 1.8); st.sy -= st.v * dt;
         const bow = st.sy - L2, stern = st.sy + L2, dx = Math.abs(st.bx - SX);
         put(q(s, '#sship'), {transform: `translate(${SX} ${st.sy.toFixed(1)})`});
         q(s, '#swv').innerHTML = arme(SX, bow + 8, .95, 3, 3) + arme(SX, stern - 4, 1, 4.5, 4);
@@ -423,7 +431,7 @@ const fit = (e, max = 370) => { if (!e) return; e.removeAttribute('textLength');
         /* Der Sog zieht erst, wenn die Bugwelle durch ist (Reihenfolge: Welle, Sog, Heckwelle) */
         const neben = st.trifft.bug && BY > bow + 10 && BY < stern - 10;
         if (neben) { st.bx += (NAH - st.bx) * Math.min(1, dt * 2.4); if (st.labT <= 0) st.lab = 'Sog'; }
-        else if (st.lab === 'Sog') st.lab = '';
+        else { if (st.lab === 'Sog') st.lab = ''; if (st.trifft.bug && BY >= stern - 10) st.bx += (BX0 - st.bx) * Math.min(1, dt * .5); }   /* danach steuert Hinnerk zurück an den Rand */
         st.roll = Math.max(0, st.roll - dt * .55); st.labT -= dt;
         if (st.labT <= 0 && st.lab !== 'Sog') st.lab = '';
         const r1 = Math.min(1, st.roll), wack = r1 * Math.sin(tp * 11) * (st.roll > 1 ? 28 : 18), quer = r1 * Math.sin(tp * 11 + 1) * (st.roll > 1 ? 9 : 6), hoch = 1 + r1 * .08 * Math.sin(tp * 11 + 2);

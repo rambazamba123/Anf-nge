@@ -15,7 +15,7 @@
 | FK5 | Lehrbild: Radeffekt, Ausweichen, Kurs, Abstand | **Aus dem Blick, in dem die Sache Sinn ergibt** (Nutzer, 20.11.2026: „Lehrbild je nachdem, was gebraucht wird … die Perspektive, aus der auch die Animation Sinn machen würde“). Radeffekt und „Rad am Grund“: von achtern, abgetaucht unter die Wasserlinie (Übergang *tauchen*), danach wieder auftauchen. Anlegeseite, Ausweichen, Kurs, Abstand: von oben (Kranfahrt nach oben und zurück, immer mit Tiefe: Kajüte, Köpfe und Mast neigen sich). Seitenlichter, Schallsignal, Tiefgang: von der Seite. Nie ein Blick, aus dem man das Gezeigte nicht sieht (beim Radeffekt von oben sieht man das Rad nicht) |
 | FK6 | Manöver oder Begegnung | Orbit: zum Heck („wohin fährt sie“), zum Bug („was kommt uns entgegen“), danach zurück zur Seite |
 | FK7 | Du tust etwas (steuern, Ausguck, Aufgabe) | Über die Schulter |
-| FK8 | Hinnerk erzählt von früher (Garn, Rückblende) | Atemzug hinein und wieder heraus |
+| FK8 | Hinnerk erzählt von früher (Garn) | **Seit 04.12.2026 (HR63): keine Rückblende als eigenes Bild.** Das Bild bleibt in der Gegenwart, Erinnerungen kommen als Kommentar dazu; höchstens eine Zufahrt (FK3). Eine Vorstellung (`traum`, z. B. Klüverhafen vom Manöverbrett) nur, wenn man das Gezeigte sonst nicht sehen kann |
 | FK9 | Schreckmoment | Hitchcock-Zoom, höchstens einmal je Folge |
 | FK10 | Ortswechsel oder Zeitsprung in der Folge | Nebelblende |
 | FK11 | Anfang einer Folge (neues Bühnenbild) | Glasplatten |
@@ -42,6 +42,11 @@ Gilt für jedes Aussehen des Players, nicht nur für den Film (seit v5.84; vorhe
 ## Harms im Film (Nutzer, 22.11.2026: „erst ab Folge 3 oder so“, „nicht während der Folge einfach abfragen, sondern an geeigneten Stellen oder am Anfang/Ende“)
 - **FK18** Harms tritt in Tag 1 erst in 1-3 auf (Anruf in der Kajüte). Seine Rückfragen kommen am Anfang, am Ende oder an einer Stelle, an der die Geschichte ohnehin Pause macht (Anruf, Warten), nie mitten in einer Szene. Eine Folge hat höchstens einen Harms-Teil vorn und einen hinten.
 
+## Bild gleich Geschichte (Nutzer, 04.12.2026: „Wenn sie wechseln, müssen sie auch optisch wechseln“, „Smilla ist hier zweimal zu sehen“)
+- **FK19 Wer im Text den Platz wechselt, wechselt ihn im Bild.** Nimmt Smilla die Pinne, sitzt sie im Bild an der Pinne und Hinnerk steht daneben: `[[TU: pinne=1/1800]]`, zurück mit `pinne=0`. Gilt in allen Ansichten (Seite, achtern, schräg, oben). Steht jemand in der Geschichte auf, geht weg oder kommt dazu, braucht es ein TU dafür; fehlt die Haltung im Baukasten, wird sie dort gebaut, bevor die Folge geschrieben wird (Grafik-Tor, `docs/fehler-katalog.md` Teil B).
+- **FK20 Jede Figur nur einmal im Bild.** Eine Bühne zeichnet keine Figur extra, die das Boot schon mitbringt (die Crew kommt mit `friedaSeite`/`friedaHeck`).
+- **FK21 Von achtern sieht man die Crew.** Der Steuermann sitzt an Backbord an der Pinne, Rücken zu uns, und dreht beim Sprechen den Kopf her; der andere steht an Steuerbord im Cockpit.
+
 ## Nicht
 - **FK13** Kein Vordergrund-Wischer (Nutzer, 20.11.2026). Kein harter Schnitt, außer zum Vergleich.
 - **FK14** Keine Wechsel nur, damit sich etwas bewegt. Wenn nichts passiert, bleibt das Bild stehen und die Welt lebt (Wellen, Möwen, Nebel).
@@ -54,6 +59,7 @@ Gilt für jedes Aussehen des Players, nicht nur für den Film (seit v5.84; vorhe
 - `[[ORT: name, übergang, blick]]` neues Bühnenbild (`tankstelle`, `becken`, `kluever`, `ausfahrt`, seit v5.72 `motor` mit Blick `heck`: Außenborder von achtern, `[[TU: dreh=1, pfeil=1]]` zeigt „voraus: im Uhrzeigersinn“, `dreh=-1` „zurück“; seit v5.83 `kajuete` mit Blick `innen` (FK17) und `liegeplatz` mit Blick `seite`, die Frieda am Liegeplatz in Kuttershaven). Boot und Figuren kommen aus dem Baukasten (`docs/baukasten.md`). Das erste ORT einer Folge kommt immer mit Glasplatten (FK11).
 - `[[KAMERA: blick, einstellung, übergang]]` im selben Ort, z. B. `[[KAMERA: heck, totale, orbit]]`, `[[KAMERA: seite, hilke, schaerfe]]`, `[[KAMERA: schnitt, totale, tauchen]]`. Übergänge: `fahrt`, `schaerfe`, `orbit`, `kran`, `tauchen`, `atem`, `nebel`, `licht`, `platten`, `schnitt`.
 - `[[TU: name=wert/ms, …]]` Handlung im Bild (z. B. `p=.7/5000` Frieda fährt zurück, `fender=1/600`; in der Kajüte `klab=0` Klabauter weg, `hin=0` Hinnerk oben am Ruder). Ein TU nur mit Sprüngen (0 bis 10 ms) direkt nach ORT oder KAMERA gilt genau im Moment des Bildwechsels, man sieht den Sprung nicht.
+- v5.86 neue TU: `pinne` (0 Hinnerk steuert, 1 Smilla steuert; FK19). Das Heck der Frieda ist neu gezeichnet (`boot.js` `heck`), der Mast steht auf dem Kajütdach.
 - v5.85 neue Orte und TU: `fluss` (Blicke `seite` und `oben`; TU `geg` Gegenkommer, `segler`, `kegel`, `angler`, `fl` Frieda ein/aus für Rückblenden, oben `obx`/`obr`/`gy`/`gx`/`ky`), `bucht` (Schilfwinkel; TU `anker`, `papagei` Klabauter fliegt ein, `ball`, `segler`), am Motor `strahl` (Kühlwasser-Kontrollstrahl) und `qualm` (Dampf, auch an der „Möwe“ in der Rückblende), Ausfahrt `tonne` (grüne Tonne).
 - v5.84 neue TU: `rums` (Stoß an Pauls Fender: Fender flach, beide Boote schaukeln; Tankstelle von achtern, Pauls Boot liegt jetzt neben der Frieda), `ch` und `krach` (Hafenkino: Charterboot fährt ein, 0 = draußen, 1 = am Steg; Rumms gegen den Steg), `traum` (Vorstellung: Sepia und heller Rand, z. B. Klüverhafen vom Manöverbrett), `schwell` (die Frieda schaukelt an der Ausfahrt), `faehre=-1` (keine Fähre im Bild).
 - `[[VERTIGO: an]]` Hitchcock-Zoom (FK9).

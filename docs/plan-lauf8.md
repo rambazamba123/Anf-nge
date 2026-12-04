@@ -6,7 +6,7 @@
 > Nach einem Abbruch hier weiterlesen. Erledigtes wird abgehakt, Nummern bleiben.
 
 ## 0. Rückmeldung vom 04.12.2026 (nach v5.85, Folgen 1-6 und 1-7 gesehen) – noch umzusetzen
-> Der Nutzer: „Behalte die Infos bei, sodass wir das nicht vergessen, dass wir diese Sachen ändern müssen.“ Erst klären: Grafik jetzt perfektionieren oder später (Frage G1 unten). Bis dahin keine weitere Arbeit.
+> Der Nutzer: „Behalte die Infos bei, sodass wir das nicht vergessen, dass wir diese Sachen ändern müssen.“ **G1 entschieden (04.12.2026): Grafik zuerst** („dass die Grafik zuerst passt und wir die Szenen überall wiederverwenden können“), Stoff vor Garn (HR62). **Stand v5.86:** RM3–RM9 erledigt, RM10 verbessert (Sog ohne Halt, Lieger im Wasser), RM5 Lichter und Kegel wieder in 1-9. Offen: Vertonung (Bericht v5.86), weitere Haltungen (Smilla steht in der Kajüte, Gäste) vor der Serie.
 - **RM1 Vollbild:** funktioniert, Leiste und Kopf so beibehalten (PL5 bestätigt).
 - **RM2 Länge:** passt so.
 - **RM3 Weniger Garn, mehr Infos.** Garn-Folgen wie 1-7 kürzer, mehr Prüfungsstoff.
