@@ -86,7 +86,7 @@ const TABS = [['raum', 'Räumlich'], ['start', 'Startbild'], ['crew', 'Crew läu
 const INFO = {
   raum: 'Neu: Die Welt schräg von oben. Boote, Steg und Häuser sind Körper mit Seitenwänden, Licht und Schatten; die Figuren aus dem Baukasten stehen darauf. „Ablegen“ lässt die Frieda eine Runde fahren.',
   start: 'Neu: Das Startbild. Die Frieda fährt, die Wellen ziehen vorbei, leiser Motor. Tipp auf das Boot: „Leinen los“ mit der Wahl, wie du heute hörst.',
-  crew: 'Neu: Die Crew läuft über das Boot, auch über Bord. „Ansicht“ wechselt: schräg von oben, Seite und Heck aufs Wasser geschaut (wie früher) und Seite und Heck im Schnitt mit Unterwasserschiff (für Erklärungen wie den Radeffekt). 🔍 zieht in zwei Stufen näher ans Boot.',
+  crew: 'Neu: Die Crew läuft über das Boot, auch über Bord. „Ansicht“ wechselt: schräg von oben, Seite und Heck aufs Wasser geschaut (wie früher) und Seite und Heck im Schnitt mit Unterwasserschiff (für Erklärungen wie den Radeffekt). 🔍 zieht in zwei Stufen näher ans Boot. 🎨 und 🧰 zeigen, dass das Boot anpassbar ist (Farben und Extras; fest einstellen in der Werft ⚓).',
   kaj: 'Neu (v5.90): Die Kajüte als Schnitt durchs Boot, jetzt auch in der App. Der Hauptraum bleibt groß, die Seiten liegen tiefer unter Vordeck und Cockpit, darüber das Deck. Wisch nach links (Spiele, SKS) und rechts (Spiele, Funk, Pyro, Motor). Die Dinge führen zu den echten Funktionen.'
 };
 let zurueck = null;
@@ -137,10 +137,18 @@ function zeigen() {
     /* v5.90 (A89, A90): Seite und Heck je „aufs Wasser“ (wie früher) und „als Schnitt“ (Unterwasserschiff), dazu Total/Halbnah/Nah */
     const ANS = ['schraeg', 'seite', 'seite-schnitt', 'heck', 'heck-schnitt', 'alt'], ANS_N = {schraeg: '↗️ Schräg', seite: '↔️ Seite', 'seite-schnitt': '↔️ Seite im Schnitt', heck: '⬆️ Heck', 'heck-schnitt': '⬆️ Heck im Schnitt', alt: '🗂️ Seite alt'};
     let ansicht = 'schraeg', nahStufe = 0;
+    /* v5.91 (A94): Boot anpassen zum Ausprobieren: Farben der Werft (nur Vorschau, auf dieser Bühne) und Sätze von Extras (sonst gilt die Wahl in der Werft) */
+    const FB = Object.entries((window.BOOT && BOOT.FARBEN) || {}), EXS = [null, ['anker', 'kajak', 'antenne', 'bimini', 'steuerrad', 'flagge', 'badeleiter', 'rettungsring', 'laternen'],
+      ['glocke', 'solar', 'wimpel', 'angel', 'fenderset', 'laternen'], ['bordkanone', 'radar', 'grill', 'laternen']];
+    const anpassen = () => { FB.forEach(([, f]) => Object.keys(f).forEach(k => box.style.removeProperty('--frieda-' + k)));
+      if (farbI >= 0 && FB[farbI]) Object.entries(FB[farbI][1]).forEach(([k, v]) => { if (k !== 'name') box.style.setProperty('--frieda-' + k, v); });
+      if (B && B.extras) B.extras(EXS[exI] || null); };
     const neu = () => { aufraeumen(); box.innerHTML = ''; box._sb = null;
       if (ansicht === 'alt') { const sb = seitenBuehne(box); sideStop = () => sb.stop(); B = null; box._sb = sb; }
       else if (ansicht === 'schraeg') { B = RAUM.buehne(box, {szene: 'hafen', stil: stil(), zoom: 3, mitte: .52}); B.nah(nahStufe); }
-      else B = RAUM.buehne(box, {szene: 'ansicht', blick: ansicht.startsWith('heck') ? 'heck' : 'seite', schnitt: ansicht.endsWith('schnitt'), nah: nahStufe, stil: stil()}); };
+      else B = RAUM.buehne(box, {szene: 'ansicht', blick: ansicht.startsWith('heck') ? 'heck' : 'seite', schnitt: ansicht.endsWith('schnitt'), nah: nahStufe, stil: stil()});
+      anpassen(); };
+    let farbI = -1, exI = 0;
     neu();
     const tu = (schraeg, seite2) => () => { if (box._sb) seite2(box._sb); else if (B) schraeg(B); };
     knoepfe([
@@ -151,7 +159,9 @@ function zeigen() {
       ['fender', '🎈 Fender rein/raus', true, tu(b => b.ding('fender'), () => toast('In der Seitenansicht hängen die Fender fest am Boot.'))],
       ['neu', '↺ Von vorn', true, () => neu()],
       ['ansicht', 'Ansicht: ↗️ Schräg', true, b => { ansicht = ANS[(ANS.indexOf(ansicht) + 1) % ANS.length]; b.textContent = 'Ansicht: ' + ANS_N[ansicht]; neu(); }],
-      ['nah', '🔍 Total', true, b => { nahStufe = (nahStufe + 1) % 3; b.textContent = ['🔍 Total', '🔍 Halbnah', '🔍 Nah'][nahStufe]; if (B && B.nah) B.nah(nahStufe); }], stilKnopf()]);
+      ['nah', '🔍 Total', true, b => { nahStufe = (nahStufe + 1) % 3; b.textContent = ['🔍 Total', '🔍 Halbnah', '🔍 Nah'][nahStufe]; if (B && B.nah) B.nah(nahStufe); }],
+      ['farbe', '🎨 Farbe: wie Werft', true, b => { farbI = farbI + 1 >= FB.length ? -1 : farbI + 1; b.textContent = '🎨 Farbe: ' + (farbI < 0 ? 'wie Werft' : FB[farbI][1].name); anpassen(); }],
+      ['extras', '🧰 Extras: wie Werft', true, b => { exI = (exI + 1) % EXS.length; b.textContent = '🧰 Extras: ' + (exI ? 'Satz ' + exI : 'wie Werft'); anpassen(); }], stilKnopf()]);
   } else if (tab === 'kaj') {
     if (vorher) { el.insertAdjacentHTML('beforeend', '<p style="position:absolute;top:60px;left:16px;right:16px;color:#fff">Vorher ist die bisherige Kajüte zum Wischen.</p>'); knoepfe([['kaj', '🛋️ Bisherige Kajüte öffnen', false, () => { aufraeumen(); setTab('cabin'); }]]); return; }
     el.style.background = '#2c1c11';

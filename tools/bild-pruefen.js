@@ -23,6 +23,7 @@ for (const f of dateien) {
     const tu = z.match(/^\[\[TU:(.*)\]\]/);
     if (tu) tu[1].split(',').forEach(x => { const m = x.trim().match(/^(\w+)=(-?[\d.]+)/); if (m && m[1] in st) st[m[1]] = +m[2]; });
     if (/^\[\[ORT:/.test(z)) st.pinne = st.pinne;   /* ein neuer Ort behält die Besetzung */
+    if (/^\[\[GEH:.*>\s*steuer/.test(z)) st.pinne = 1;   /* v5.91: [[GEH: smilla > steuer]] auf der Raum-Bühne zeigt den Wechsel an der Pinne wie TU pinne */
     const sp = z.match(/^([A-ZÄÖÜ]+):\s*(.*)$/);
     for (let k = offen.length - 1; k >= 0; k--) { const o = offen[k];
       if (st[o.tu] === o.wert) { offen.splice(k, 1); continue; }

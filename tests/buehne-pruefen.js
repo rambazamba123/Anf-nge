@@ -87,6 +87,12 @@ const lage = p => p.evaluate(() => Object.fromEntries([...document.querySelector
     r.da ? ok('Filmbühne steht im Player') : schlecht('Filmbühne fehlt im Player (#kges .fb)');
     Math.abs(r.fender - .5) < .01 ? ok(`Filmbühne läuft (Ort ${r.ort})`) : schlecht('Filmbühne steht still: Handlung kommt nicht an (' + r.fender + ')');
     errs.length ? schlecht('Konsole (Filmprobe A): ' + errs.slice(0, 3).join(' | ')) : ok('Konsole fehlerfrei (Filmprobe A)'); await ctx.close(); }
+  /* v5.91 (A84, A14): Bühnenprobe mit der Raum-Bühne im Film: Ort raum-see, Smilla geht mit [[GEH]] ans Steuer */
+  { const {p, ctx, errs} = await oeffne(b, 'film-raum', 'Ablösung'); let z = null;
+    for (let i = 0; i < 100; i++) { await sleep(250); z = await p.evaluate(() => { const r = window.FILMB && FILMB.raum, m = r && r.crew('smilla'); return {ort: window.FILMB && FILMB.zustand.ort, raum: !!r, sichtbar: !!document.querySelector('#kges .fb-raum.an svg'), smilla: m ? m.ort : null}; }); if (z.smilla === 'steuer') break; }
+    z && z.raum && z.sichtbar ? ok('Raum-Bühne im Film zu sehen (Ort ' + z.ort + ')') : schlecht('Raum-Bühne fehlt im Film ' + JSON.stringify(z));
+    z && z.smilla === 'steuer' ? ok('[[GEH]]: Smilla geht ans Steuer') : schlecht('[[GEH]] kommt nicht an ' + JSON.stringify(z));
+    errs.length ? schlecht('Konsole (Bühnenprobe Raum): ' + errs.slice(0, 3).join(' | ')) : ok('Konsole fehlerfrei (Bühnenprobe Raum)'); await ctx.close(); }
   /* v5.83 Tag 1 als Film (E36, FK17): die Kajüte ist Szenenbild; Klabauter fehlt bis 1-6 (TU klab), in 1-3 steht Hinnerk oben am Ruder (TU hin),
      die Kamera fährt an die Kombüse (1-2) und ans Manöverbrett (1-3); an Deck schaut man in 1-1 über die Bordwand aufs Charterboot gegenüber (Lektorat 22.11.2026) */
   for (const [id, ab, will] of [['reise-1-1', 'Kaffee ohne Papagei', {ort: 'kajuete', klab: 0, hin: 1}], ['reise-1-1', 'Hafenkino', {ort: 'gegenueber'}],

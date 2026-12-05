@@ -58,7 +58,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   /* V42: Scheine, Termine, Lernzeit mit Kommentar der Crew */
   /* v5.90 (A87): Kajüte als Schnitt (kajschnitt.js; Tests sehen sie nur mit S.cfg.kajSchnitt === true): zeichnet, Knotenbrett und Funk antippbar, zurück zur bisherigen */
   await schritt('03h-kajuete-schnitt', page, async () => { await ev(page, () => { S.cfg.kajSchnitt = true; save(); setTab('cabin'); }); await sleep(1800);
-    if (!await page.$('.ksch .ks-svg [data-was="knoten"]')) throw new Error('Schnitt-Kajüte zeichnet nicht');
+    if (!await page.$('.ksch .ks-inhalt [data-was="knoten"]') || !await page.$('.ksch .ks-raum')) throw new Error('Schnitt-Kajüte zeichnet nicht');
     if ((await page.$$('nav.tabs button')).length !== 2) throw new Error('Leiste hat nicht zwei Knöpfe (A25b)');
     await ev(page, () => document.querySelector('[data-was="funk"] rect[fill="transparent"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await sleep(300);
     await ev(page, () => document.querySelector('[data-was="knoten"] rect[fill="transparent"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await sleep(1500);
