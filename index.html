@@ -559,11 +559,11 @@ html[data-motion="less"] *{animation:none!important;transition:none!important}
 <nav class="tabs hidden" id="tabs" aria-label="Hauptbereiche"><div class="in">
   <button data-tab="deck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c3 2 6 2 9 0s6-2 9 0M12 3v11M12 4l6 8h-6"/></svg>Deck</button>
   <button data-tab="cabin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="6"/><circle cx="12" cy="11" r="3"/><path d="M12 2v3M12 17v5"/></svg>Kajüte</button>
-  <button data-tab="frei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Frei üben</button>
+  <!-- v5.90 (A25b, Nutzer 04.12.2026 [83]): „Frei üben“ entfällt in der Leiste; man übt frei in der Bibliothek der Kajüte -->
 </div></nav>
 <script>
 (function () {
-  window.__ver = "5.89";
+  window.__ver = "5.90";
   function bar(msg) {
     var b = document.getElementById('errbar');
     if (!b) { b = document.createElement('div'); b.id = 'errbar'; b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;background:#8a1f17;color:#fff;padding:10px 12px;font:14px/1.4 sans-serif;max-height:45vh;overflow:auto'; b.innerHTML = '<b>Skipper v4.2 hat ein Problem. Mach bitte einen Screenshot davon.</b>'; (document.body || document.documentElement).appendChild(b); }
@@ -2809,11 +2809,11 @@ function setTab(t) {
   if (t === 'deck' && from !== 'deck' && window.DECK) DECK.neuerBesuch();
   if (t === 'cabin' && from !== 'cabin' && AUD.ready) AUD.sfx('schritte', {vol: .55});
   if (t === 'log' && from !== 'log' && AUD.ready) AUD.sfx('buchAuf', {vol: .6});
-  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false'));
+  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === (t === 'frei' ? 'cabin' : t) ? 'page' : 'false'));   /* Frei üben gehört zur Kajüte (A25b) */
   $('#composer').classList.add('hidden'); $('#tabs').classList.add('hidden');
   const c = $('#coach'); if (c) c.remove(); closeSheetSafe();
   ({deck: renderBoat, cabin: renderCabin, log: renderLog, talk: renderTalk, funk: renderFunk, frei: renderFrei})[t]();
-  /* O90: Leiste unten „Deck · Kajüte · Frei üben“ nur auf den drei Hauptseiten */
+  /* O90, A25b: Leiste unten „Deck · Kajüte“ auf den Hauptseiten (auch bei Frei üben, das in der Kajüte liegt) */
   const leiste = ['deck', 'cabin', 'frei'].includes(t); $('#tabs').classList.toggle('hidden', !leiste); document.body.classList.toggle('mittabs', leiste);
   window.scrollTo(0, 0);
 }

@@ -223,11 +223,17 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
 
 - [x] v5.89 (04.12.2026) Rückmeldung zu den Grafik-Tests: Flackern behoben (Figuren-Vorrat wird nur noch ergänzt), Figuren nie mehr unter dem Deck (jedes Boot als Ganzes sortiert, Rumpf zuerst), Seite und Heck aus demselben 3D-Boot mit Unterwasserschiff (Kiel, Skeg, Motorschaft, Schraube) und Licht von vorn, Startbild „Leinen los“ als Standard (aus nur per Schalter; automatische Tests sehen es nicht), Reiter der Grafik-Tests brechen um.
 
+- [x] v5.90 (05.12.2026) Rückmeldung zu v5.89 (A89–A92) und Plan weiter:
+  - **Ansichten aufs Wasser** (A89): Seite und Heck wie früher, ohne Unterwasserschiff, mit Himmel, Küste und Wellen; die Schnitte bleiben für Erklärungen. **Nah-Stufen** (A90): 🔍 Total, Halbnah, Nah. Dazu am Boot: Name und Heimathafen am Spiegel, Heckkorb, Klampen, Rumpf ohne Nähte, schlankerer Mast.
+  - **Flackern** (A91): Alle SVG-Filter aus dem bewegten Bild genommen (Vermutung, headless nicht nachzustellen).
+  - **Kajüte als Schnitt in der App** (A87, A15, A24b, A53; `kajschnitt.js`): Hauptraum groß, Vorschiff und Räume unter dem Cockpit niedriger, darüber das Deck; Ordnung SKS · Spiele · Lern-Mitte · Spiele · Funk/Pyro · Motor; Standard an, Knopf „↩ Kajüte wie bisher“ (und zurück „🧪 Kajüte als Schnitt“).
+  - **Leiste „Deck · Kajüte“** (A25b): Frei üben über die Bibliothek der Kajüte.
+
 ### Jetzt dran
 - **Nächster Lauf (Plan, damit am meisten ankommt; Reihenfolge):**
-  1. **Kajüte der App als Schnitt** (A87, A15, A24b, A53): Hauptraum etwa wie heute, Seiten neu geordnet und tiefer unter Deck, Deck darüber; Ordnung SKS · Spiele · Lern-Mitte · Spiele · Funk/Pyro · Motor; alles in `bord.js` mit Schalter zurück.
+  1. **Urteil zur Schnitt-Kajüte** einarbeiten (was bleibt, was fehlt: Leben an Bord wie Mäuse und Sprechblasen der bisherigen Kajüte, Abendwache, Motorkunde).
   2. **Filmbühne auf die Raum-Bühne** (A84, A13, A14): Bühnenbilder schräg, Seite, Heck aus `raum.js`; Marke `[[GEH: wer > platz]]` im Player; erste Szene Smilla übernimmt das Steuer.
-  3. **Leiste ohne „Frei üben“** (A25b) und **Messung der Vertonung** mit einer kurzen Szene (A43).
+  3. **Messung der Vertonung** mit einer kurzen Szene (A43).
   4. Danach G2 Reiseplan neu mit Wissens-Blöcken, dann Tag 1 neu.
 - **Nach v5.88:** Urteil des Nutzers zu den vier Grafik-Tests (was bleibt, was anders), dann in Filmfolgen und App übernehmen; offen aus G1: Leiste ohne „Frei üben“ (A25b), Messung der Vertonung (A43).
 - **Nach v5.87:** Antworten auf F1–F12 (Überblick Fassung 2) und die Moin-Wahl abwarten; dann **G1 Grafik-Tests** (`docs/fahrplan.md`, Aufträge A57, A7, A33, A13/A14, A15, A43 in `docs/auftraege.md`). Alles Offene steht in `docs/auftraege.md`; die Einträge unten sind älter und teils überholt.

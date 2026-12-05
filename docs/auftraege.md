@@ -57,10 +57,10 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ◐ **A33** (Test v5.88: Reiter „Startbild“, Schalter „Als Startbild der App“, „Deck wie bisher“ führt zurück) Startbild: Das Boot fährt, die Wellen ziehen schnell vorbei, ganz leises Motorgeräusch; Antippen des Boots startet „Leinen los“.
 - ◐ **A13** (Test v5.88: Knopf „Smilla ans Steuer“, schräg und von der Seite; in die Filmfolgen kommt es mit dem neuen Tag 1) In der ersten Szene geht Smilla ans Steuer und löst Hinnerk ab (schon beim letzten Mal gesagt!).
 - ◐ **A14** (Test v5.88: Reiter „Crew läuft“ mit Wegpunkten, über Bord mit Rettungsring, Fender; als Marke `[[GEH]]` im Film nach deinem Urteil) Figuren laufen frei übers Boot: feste Punkte an Bord (Niedergang, Vorschiff, Mitte, Steuer, Heck), im Skript eine Marke wie „Smilla geht ans Steuer“; auch „über Bord gehen“; Gegenstände lassen sich leicht animieren; die Leute bewegen sich, während der Film läuft (flexibel gebaut statt fester Animationen). Plan: `docs/film-regeln.md` FK23.
-- ◐ **A15** (Test v5.88: Reiter „Kajüte“, die Dinge führen zu den echten Funktionen) Kajüte als Schnitt durchs Boot: unten der Kajütboden, etwa auf Kniehöhe abgeschnitten; steht Hinnerk, ist über ihm nicht mehr viel Platz, darüber das Deck mit allem, was dort passiert. Beim Wischen nach links und rechts sieht man den Schnitt durchs ganze Boot. Die Kajüte wird dadurch kleiner, weniger Einzelheiten.
-- ◐ **A53** (Test v5.88: Schnitt-Kajüte im Stil Feder laviert) Die Kajüte im neuen Stil.
-- ◐ **A24b** (im Test v5.88 schon so geordnet; in die App nach deinem Urteil) Neue Ordnung der Kajüte einbauen (Konzept aus A24), Funk/Pyro ausgegraut mit „Quak“.
-- ☐ **A25b** Leiste unten ohne „Frei üben“ einbauen; Deck startet die Folge.
+- ◐ **A15** (v5.90: als Kajüte der App eingebaut, Standard an, Knopf „↩ Kajüte wie bisher“; wartet auf dein Urteil) Kajüte als Schnitt durchs Boot: unten der Kajütboden, etwa auf Kniehöhe abgeschnitten; steht Hinnerk, ist über ihm nicht mehr viel Platz, darüber das Deck mit allem, was dort passiert. Beim Wischen nach links und rechts sieht man den Schnitt durchs ganze Boot. Die Kajüte wird dadurch kleiner, weniger Einzelheiten.
+- ◐ **A53** (v5.90: Schnitt-Kajüte im Stil Feder laviert, neu gezeichnet, Knotenbrett mit den echten Knotenbildern; wartet auf dein Urteil) Die Kajüte im neuen Stil.
+- ◐ **A24b** (v5.90 in der App: SKS · Spiele · Lern-Mitte · Spiele · Funk/Pyro · Motor; Funk, Pyro und gesperrter SKS machen „Quak“; die Motorkunde selbst fehlt noch) Neue Ordnung der Kajüte einbauen (Konzept aus A24), Funk/Pyro ausgegraut mit „Quak“.
+- ✓ **A25b** Leiste unten ohne „Frei üben“ einbauen; Deck startet die Folge. → v5.90: Leiste „Deck · Kajüte“; Frei üben über die Bibliothek der Kajüte (in der bisherigen Kajüte über die Seekiste); auf der Seite „Frei üben“ leuchtet „Kajüte“.
 - ☐ **A43** Eine kurze Szene von etwa 3 Minuten aus einer bestehenden Folge vertonen, um Credits pro Minute und den Klang zu messen; der Nutzer prüft den Verbrauch. Die echte Vertonung erst nach dem Umbau (A16).
 
 ## B2. Rückmeldung zu den Grafik-Tests (04.12.2026, nach v5.88; Wortlaut Nachricht 5)
@@ -71,8 +71,14 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ☐ **A84** Mit diesen Ansichten (schräg, Seite, Heck) und dem 3D bauen wir die Geschichte. → nächster Lauf: Filmbühne auf die Raum-Bühne umstellen (Orte und Ansichten als Bühnenbilder, Marke `[[GEH]]`).
 - ✓ **A85** Das neue Bild kommt auf den Startbildschirm. → v5.89: Startbild „Leinen los“ ist Standard; aus in den Grafik-Tests (Reiter Startbild) oder mit „Deck wie bisher“.
 - ✓ **A86** Die Kajüten-Tests nicht gefunden. → v5.89: Die Reiter brechen jetzt um, „Kajüte“ ist auf jedem Handy sichtbar (vorher rutschte der Reiter auf schmalen Bildschirmen aus dem Bild).
-- ☐ **A87** Kajüte: den Hauptraum kaum verkleinern, aber die Seiten umstrukturieren und tiefer setzen, wie anfangs beschrieben (Schnitt durchs Boot: in der Mitte die Kajüte in voller Höhe, vorn und hinten tiefer unter Deck, darüber das Deck). → nächster Lauf, in der echten Kajüte der App.
+- ◐ **A87** (v5.90: `kajschnitt.js`, Hauptraum füllt am Handy den Bildschirm, Vorschiff und Räume unter dem Cockpit niedriger, darüber Vordeck und Cockpit mit Reling, Steuer, Rettungsring, Flagge; wartet auf dein Urteil) Kajüte: den Hauptraum kaum verkleinern, aber die Seiten umstrukturieren und tiefer setzen, wie anfangs beschrieben (Schnitt durchs Boot: in der Mitte die Kajüte in voller Höhe, vorn und hinten tiefer unter Deck, darüber das Deck). → nächster Lauf, in der echten Kajüte der App.
 - ☐ **A88** Den Rest so wie vorgeschlagen; den nächsten Lauf so planen, dass vom ganzen Input am meisten ankommt. → Plan in `CLAUDE.md` §8 „Jetzt dran“ und `docs/fahrplan.md`.
+
+## B3. Rückmeldung 05.12.2026 (nach v5.89; Wortlaut Nachricht 6)
+- ✓ **A89** (v5.90: Grafik-Tests → Crew läuft → „Ansicht“: Seite und Heck aufs Wasser, Seite und Heck im Schnitt) Seite und Heck als Schnitt sind gut für Erklärungen (Radeffekt usw.). Zusätzlich dieselben Ansichten „aufs Wasser“ wie früher: Das Unterwasserschiff sieht man nicht oder kaum.
+- ✓ **A90** (v5.90: Knopf 🔍 Total · Halbnah · Nah in allen Ansichten; dazu Name und Heimathafen am Spiegel, Heckkorb, Klampen, Rumpf ohne Nähte, schlankerer Mast) Näher ans Boot herangezogene Einstellungen als Test, damit man sieht, welche Details am Boot noch fehlen.
+- ◐ **A91** (v5.90: alle SVG-Filter aus dem bewegten Bild genommen; bitte am Handy prüfen, ob es noch flackert) Das Flackern ist noch leicht.
+- ◐ **A92** (v5.90: Kajüte als Schnitt und Leiste erledigt; offen: Filmbühne auf die Raum-Bühne, Messung der Vertonung) „Mach jetzt weiter“ mit dem Plan (Kajüte als Schnitt, Leiste ohne „Frei üben“, Filmbühne auf die Raum-Bühne, Messung der Vertonung).
 
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).

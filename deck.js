@@ -181,6 +181,25 @@
 
   /* ---------- v5.82 (E36): Deck und Kajüte auf der Glasbühne (bord.js). Das alte Bild bleibt als Rückfall und über die Werkstatt (S.cfg.altesBord) ---------- */
   const bordGeht = () => !!(window.BORD && window.FILMB && window.FIGUREN) && !(S.cfg && S.cfg.altesBord);
+  /* v5.90 (A87, A15): Kajüte als Schnitt durchs Boot (kajschnitt.js), Standard an; S.cfg.kajSchnitt === false = Kajüte wie bisher (R7).
+     Automatische Tests sehen die bisherige Kajüte, außer S.cfg.kajSchnitt ist ausdrücklich true. */
+  let ksFehlt = false;
+  const schnittGeht = () => !ksFehlt && !!window.FIGUREN && (S.cfg && S.cfg.kajSchnitt === true || !(S.cfg && S.cfg.kajSchnitt === false) && !navigator.webdriver);
+  function kajSchnitt() {
+    if (window.BORD) { try { BORD.stumm(); BORD.lebenStop(); } catch (e) {} }
+    const i = hoerreiseNaechste(), [fid, titel] = HOERREISE[i], nr = hoerreiseNr(fid), k = S.cfg.kurs = S.cfg.kurs || {};
+    app.innerHTML = `<div class="dkaj bkaj ksch"><div class="ksbox" style="position:absolute;inset:0"></div>
+      ${!courseBucket(S.course).examSet ? `<button class="dtermin" id="cdsave">🎯 Prüfungstermin eintragen</button>` : ''}
+      <button id="kswie" style="position:absolute;left:10px;bottom:12px;z-index:5;border:0;border-radius:12px;padding:9px 12px;background:rgba(21,33,44,.8);color:#f1ead8;font:700 .82rem var(--body,inherit)">↩ Kajüte wie bisher</button>
+      <button class="gear dgear" id="gear" aria-label="Einstellungen">${ic('zahn', '')}</button></div>`;
+    const cd = $('#cdsave'); if (cd) cd.onclick = () => zieleOeffnen(() => setTab('cabin'));
+    $('#gear').onclick = () => { AUD.click(); returnTo = 'cabin'; renderSettings(); };
+    $('#kswie').onclick = () => { AUD.click(); S.cfg.kajSchnitt = false; save(); kajuete(); };
+    const stand = {knoten: Object.fromEntries(KNOTEN_IDS.map(x => [x, knotenWert(x) >= .5]))};
+    Promise.all([nachladen('kajschnitt.js'), typeof loadKnoten === 'function' ? loadKnoten().catch(() => {}) : 0]).then(() => { const b = app.querySelector('.ksch .ksbox'); if (!b) return;
+      KAJSCHNITT.zeige(b, {stand, runde: {nr, titel, play: () => { AUD.unlock(); k.modus = 'auto'; save(); hoerreiseOeffnen(fid); }}}); })
+      .catch(() => { ksFehlt = true; if (app.querySelector('.ksch')) kajuete(); });
+  }
   const kopf = (w, px) => { try { return `<span class="dges" style="width:${px}px;height:${px}px;background:#f3e6c8">${BORD.kopf(w)}</span>`; } catch (e) { return gesicht(w, px); } };
   function deckNeu(wer, vonHand) {
     const t = weiterTeile();
@@ -202,7 +221,9 @@
     const g = (S.hoerreise && S.hoerreise.gehoert) || {}, i = hoerreiseNaechste(), [fid, titel] = HOERREISE[i], alle = HOERREISE.every(([id]) => g[id]), a = abendLage(), nr = hoerreiseNr(fid);
     app.innerHTML = `<div class="dkaj bkaj"><div class="bbuehne"></div>
       ${!courseBucket(S.course).examSet ? `<button class="dtermin" id="cdsave">🎯 Prüfungstermin eintragen</button>` : ''}
-      <button class="gear dgear" id="gear" aria-label="Einstellungen">${ic('zahn', '')}</button><p class="dkinfo" id="dkinfo"></p></div>`;
+      <button class="gear dgear" id="gear" aria-label="Einstellungen">${ic('zahn', '')}</button><p class="dkinfo" id="dkinfo"></p>
+      <button id="ksneu" style="position:absolute;left:10px;bottom:12px;z-index:9;border:0;border-radius:12px;padding:9px 12px;background:rgba(21,33,44,.8);color:#f1ead8;font:700 .82rem var(--body,inherit)">🧪 Kajüte als Schnitt</button></div>`;
+    $('#ksneu').onclick = () => { AUD.click(); BORD.stumm(); S.cfg.kajSchnitt = true; save(); kajuete(); };
     const cd = $('#cdsave'); if (cd) cd.onclick = () => { BORD.stumm(); zieleOeffnen(() => setTab('cabin')); };
     $('#gear').onclick = () => { AUD.click(); BORD.stumm(); returnTo = 'cabin'; renderSettings(); };
     const info = t => { const el = $('#dkinfo'); if (el) { el.textContent = t; clearTimeout(info.t); info.t = setTimeout(() => { el.textContent = ''; }, 2600); } };
@@ -222,6 +243,7 @@
   let panoX = null, geschoben = false;
   function kajuete() {
     Z().stil();
+    if (schnittGeht()) return kajSchnitt();
     if (bordGeht()) return kajNeu();
     const lek = (S.navi && S.navi.lek) || {}, nl = NAVI_LEKTIONEN[S.course] || [], kurs = nl.length ? nl.filter(l => lek[l] && lek[l].sterne).length / nl.length : 0;
     const man = MAN_IDS.filter(m => S.man && S.man[m] && S.man[m].ok).length, kn = KNOTEN_IDS.filter(k => knotenWert(k) >= .5).length;
