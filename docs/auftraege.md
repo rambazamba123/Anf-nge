@@ -96,6 +96,15 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ◐ **A103** (v5.92: vier Wasser-Stile Feder laviert, Glasplatten, Kinderbuch, Aquarell neben „Jetzt“; Wetter Morgendunst, Nebel, Abendgold, Nacht mit Lichtern, Regen; in den Grafik-Tests 🌊 und 🌦, gilt auch fürs Startbild und die Filmprobe; wartet auf deine Wahl) Boot draußen mit mehr Liebe, besonders Wellen, Nebel usw.: herumexperimentieren, mehrere Vorschläge, am bisher gewünschten Stil orientiert (wieder etwas zurück zum Stil), alles zum Testen umschaltbar.
 - ✓ **A104** (im Bericht v5.92 beantwortet) Frage: Was sind danach die nächsten Schritte? (im Bericht beantworten)
 
+## B6. Rückmeldung 05.12.2026 (nach v5.92; Wortlaut Nachricht 9) – Grafik hat höchste Priorität
+- ◐ **A105** Umschalter praktischer: ohne Scrollen, als Kombination umschaltbar: Perspektiven, Wetterlagen, Wellenlagen, Tageszeiten. → v5.93: Leiste oben auf der Bühne (📷 Blick, 🔍 Nähe, 🌊 Wellen, ☁️ Wetter, 🕒 Tageszeit, 🎨 Stil, 🖋️ Zeichnung, 🚤 Boot), Seite scrollt nicht mehr; wartet auf den Handy-Test.
+- ◐ **A106** Glasplatten-Stil richtig herausarbeiten (mehr Mühe). → v5.93: Wasser auf der Grafikkarte, Licht in weichen Stufen mit Scheibenkanten, Dunst in Stufen, Lichtpunkte, Glanz auf der vordersten Scheibe; Urteil des Nutzers offen.
+- ◐ **A107** Fehler: Die Lichtbahn (vom Mond bzw. der Sonne) geht bis in den Himmel hinauf. → v5.93: Glitzerpfad wird je Bildpunkt auf dem Wasser berechnet (nie im Himmel), ohne WebGL nur unterhalb des Horizonts; Handy-Test offen.
+- ◐ **A108** Nachts spiegelt sich das Boot leicht im Wasser. → v5.93: Spiegelbild der Frieda (umgedrehte Höhe, in Streifen gebrochen; nachts und bei ruhigem Wasser deutlicher), Lichter spiegeln sich als Bahn; Handy-Test offen.
+- ◐ **A109** Wellen überarbeiten; das Boot schaukelt in den Wellen. → v5.93: sechs Wellen je Seegang (Spiegelglatt, Leicht, Mittel, Rau), Boot hebt, nickt und rollt auf denselben Wellen, Tonnen tanzen, in der Seitenansicht schneidet die Wasserlinie den Rumpf; Handy-Test offen.
+- ◐ **A110** Richtig viel Mühe, Grundlage für alle weiteren Animationen; im Internet nach geeigneten Methoden recherchieren und sie sich aneignen. → v5.93: Recherche (Toon-Wasser, Sonnenglitzer, Mehrebenen-Kamera) umgesetzt in `wasser.js`; Quellen im Bericht und in `docs/code-karte.md`.
+- ◐ **A111** Kajüte: Aufteilung nach Schnitten echter Boote dieser Größe (Pantry, Funkstand bzw. Navigation, Salon …) wahrheitsgetreuer; einfache Skizzen mit Aufteilungen zum Entscheiden. → v5.93: Skizzen A–D in `docs/entwuerfe/kajuete-aufteilung.html`, Fragen K1–K4; Entscheidung des Nutzers offen, dann Umbau von `kajschnitt.js`.
+
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).
 - ☐ **A61** Mechanismus fürs Wiederholen über die ganze Reise: genug Neues je Tag, Älteres gezielt dazumischen, so effizient wie möglich. Grundlage: Lernkartei mit Fälligkeit und `harmsRunde` in `kurs.js` (A41).
