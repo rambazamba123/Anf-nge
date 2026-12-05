@@ -73,6 +73,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const r = await ev(page, () => { const l = WASSERGL.lage(3, {x: 0, y: 0, kurs: .4}, 7.5), gl = document.querySelector('.raum-gl'); return {zeit: S.cfg.raumZeit, see: S.cfg.raumSee, wetter: S.cfg.raumWetter, lage: [l.hub, l.nick, l.roll].every(Number.isFinite), gl: gl && gl.style.display, scroll: document.documentElement.scrollHeight - innerHeight}; });
     if (r.zeit !== 'abend' || r.see !== 3 || r.wetter !== 'klar' || !r.lage) throw new Error('Umschalter speichert nicht: ' + JSON.stringify(r));
     if (r.scroll > 2) throw new Error('Grafik-Tests scrollen (A105): ' + r.scroll);
+    /* v5.94 (A116): Gehen auch von hinten und von vorn sichtbar (zwei Phasen des Schritts sind verschieden); Bücken und Hand an der Pinne */
+    const g = await ev(page, () => ['ruecken', 'vorn'].map(bl => FIGUREN.figur('hinnerk', {blick: bl, gang: {art: 'normal', t: .25}}) !== FIGUREN.figur('hinnerk', {blick: bl, gang: {art: 'normal', t: .75}}))
+      .concat([FIGUREN.figur('smilla', {blick: 'ruecken', pose: 'buecken'}) !== FIGUREN.figur('smilla', {blick: 'ruecken'}), !!FIGUREN.handPinne('hinnerk', {blick: 'seite'})]));
+    if (g.some(x => !x)) throw new Error('Gehen, Bücken oder Pinnenhand fehlt: ' + g);
     await ev(page, () => { delete S.cfg.raumZeit; delete S.cfg.raumSee; delete S.cfg.raumWetter; save(); GRAFIKTEST.aufraeumen(); setTab('cabin'); }); await sleep(600); });
   await schritt('03d-ziele', page, async () => { await ev(page, () => zieleOeffnen()); await sleep(1200); if (!await page.$('#zform [data-s]')) throw new Error('Ziele öffnen nicht'); await ev(page, () => document.querySelector('[data-m="45"]').click()); await sleep(300); if (!/Theorie|Termin/.test(await page.textContent('#zlage'))) throw new Error('keine Lage'); await ev(page, () => { VOX.stop(); setTab('cabin'); }); await sleep(400); });
   /* V41: Hocker → Kajütenfunk-Probefolge (ohne Erzeugen, kostet nichts) */

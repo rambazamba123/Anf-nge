@@ -11,7 +11,7 @@
 'use strict';
 if (window.GRAFIKTEST) return;
 const r1 = n => Math.round(n * 10) / 10;
-let B = null, tab = 'raum', vorher = false, sideStop = null, ton = null, blick = 'hafen', nahStufe = 0;
+let B = null, tab = 'raum', vorher = false, sideStop = null, ton = null, blick = 'hafen', nahStufe = 0, gangWahl = '';
 const cfg = () => { if (!S.cfg) S.cfg = {}; return S.cfg; };
 const stil = () => cfg().raumStil === 'weich' ? 'weich' : 'laviert';
 const laden = () => Promise.all(['figuren.js', 'boot.js', 'wasser.js'].map(nachladen)).then(() => nachladen('raum.js'));
@@ -84,7 +84,7 @@ function seitenBuehne(el) {
 /* ---------- Seite ---------- */
 const TABS = [['raum', 'Boot und Wasser'], ['start', 'Startbild'], ['kaj', 'Kajüte']];
 const INFO = {
-  raum: 'Neu (v5.93): Oben auf dem Bild schaltest du um: 📷 Blick, 🔍 Nähe, 🌊 Wellen, ☁️ Wetter, 🕒 Tageszeit, 🎨 Stil des Wassers. Alles lässt sich kombinieren und gilt sofort, auch fürs Startbild und die Filmbühne. Das Wasser rechnet jetzt die Grafikkarte; das Boot schaukelt auf denselben Wellen und spiegelt sich. Unten läuft die Crew.',
+  raum: 'Neu (v5.94): 🎨 Stil hat drei neue Glas-Varianten im Comic-Stil (Scheiben, Comic, Bänder) und wieder die gezeichneten Wellen von früher (Glasplatten, Feder, Kinderbuch, Aquarell, Bisher). Der Rumpf ist aus einem Stück, die weiße Strichlinie ist weg. Die Crew geht in jeder Richtung, hält die Pinne in der Hand, bückt sich an der Kajüte; 🚶 wählt die Gangart. Oben schaltest du um: 📷 Blick, 🔍 Nähe, 🌊 Wellen, ☁️ Wetter, 🕒 Tageszeit.',
   start: 'Neu: Das Startbild. Die Frieda fährt, die Wellen ziehen vorbei, leiser Motor. Tipp auf das Boot: „Leinen los“ mit der Wahl, wie du heute hörst.',
   kaj: 'Neu (v5.90): Die Kajüte als Schnitt durchs Boot, jetzt auch in der App. Der Hauptraum bleibt groß, die Seiten liegen tiefer unter Vordeck und Cockpit, darüber das Deck. Wisch nach links (Spiele, SKS) und rechts (Spiele, Funk, Pyro, Motor). Die Dinge führen zu den echten Funktionen.'
 };
@@ -121,7 +121,7 @@ function knoepfe(liste) {
    der jetzigen Wahl, darunter klappt die Auswahl auf; alles gilt sofort und lässt sich frei kombinieren. Gespeichert (neu, mit Standard, R7):
    S.cfg.raumWasser (Stil, Standard Glasplatten), raumSee (Seegang, Standard 1 = leicht), raumWetter (klar), raumZeit (tag). */
 const look = () => { const c = cfg(), alt = c.raumWetter === 'abend' || c.raumWetter === 'nacht';
-  return {wasser: c.raumWasser || 'glas', see: c.raumSee != null ? c.raumSee : 1, wetter: alt ? 'klar' : (c.raumWetter || 'klar'), zeit: c.raumZeit || (alt ? c.raumWetter : 'tag')}; };
+  return {wasser: c.raumWasser || 'scheiben', see: c.raumSee != null ? c.raumSee : 1, wetter: alt ? 'klar' : (c.raumWetter || 'klar'), zeit: c.raumZeit || (alt ? c.raumWetter : 'tag')}; };
 const stilKnopf = () => ['stil', stil() === 'laviert' ? '🖋️ Feder laviert' : '💧 Weich', true, b => { cfg().raumStil = stil() === 'laviert' ? 'weich' : 'laviert'; save(); if (B) B.stil(stil()); b.textContent = stil() === 'laviert' ? '🖋️ Feder laviert' : '💧 Weich'; }];
 let umOffen = null;
 /* themen: [{id, icon, name, wahl: [[wert, text]], jetzt(), setzen(wert)}] */
@@ -145,7 +145,7 @@ function lookThemen() {
     {id: 'see', icon: '🌊', name: 'Wellen', wahl: RAUM.SEE.map((n, i) => [i, n]), jetzt: () => look().see, setzen: setz('raumSee', 'see')},
     {id: 'wetter', icon: '☁️', name: 'Wetter', wahl: Object.entries(RAUM.WETTER), jetzt: () => look().wetter, setzen: v => { if (!cfg().raumZeit) cfg().raumZeit = look().zeit; setz('raumWetter', 'wetter')(v); }},
     {id: 'zeit', icon: '🕒', name: 'Tageszeit', wahl: Object.entries(RAUM.ZEIT), jetzt: () => look().zeit, setzen: v => { if (cfg().raumWetter === 'abend' || cfg().raumWetter === 'nacht') cfg().raumWetter = 'klar'; setz('raumZeit', 'zeit')(v); }},
-    {id: 'stil', icon: '🎨', name: 'Stil des Wassers', wahl: Object.entries(RAUM.WASSER), jetzt: () => look().wasser, setzen: setz('raumWasser', 'wasser'), kurz: v => ({glas: 'Glas', feder: 'Feder', aqua: 'Aquarell', kind: 'Kinderbuch', natur: 'Natur', jetzt: 'Bisher'})[v] || v},
+    {id: 'stil', icon: '🎨', name: 'Stil des Wassers', wahl: Object.entries(RAUM.WASSER), jetzt: () => look().wasser, setzen: setz('raumWasser', 'wasser'), kurz: v => ({scheiben: 'Scheiben', comic: 'Comic', baender: 'Bänder', glas: 'Glas alt', feder: 'Feder', aqua: 'Aquarell', kind: 'Kinderbuch', natur: 'Realist.', jetzt: 'Bisher'})[v] || v},
     {id: 'zeichnung', icon: '🖋️', name: 'Boot und Figuren gezeichnet', wahl: [['laviert', 'mit Tusche-Umriss'], ['weich', 'weich, ohne Umriss']], jetzt: () => stil(), setzen: v => { cfg().raumStil = v; save(); if (B) B.stil(v); }, kurz: v => v === 'laviert' ? 'Tusche' : 'weich'}
   ];
 }
@@ -170,10 +170,11 @@ function zeigen() {
       else if (blick === 'hafen' || blick === 'totale') { B = RAUM.buehne(box, {szene: 'hafen', stil: stil(), ...look(), zoom: blick === 'hafen' ? 3 : 1.7, mitte: .52}); B.nah(nahStufe); }
       else if (blick === 'see') { B = RAUM.buehne(box, {szene: 'fahrt', stil: stil(), ...look(), zoom: 2.3, mitte: .62, neigung: .6}); B.nah(nahStufe); }
       else B = RAUM.buehne(box, {szene: 'ansicht', blick: blick.startsWith('heck') ? 'heck' : 'seite', schnitt: blick.endsWith('schnitt'), nah: nahStufe, stil: stil(), ...look()});
-      anpassen(); };
+      if (B && B.gang && gangWahl) B.gang(gangWahl); anpassen(); };
     neu();
     umschalter(el, [
       {id: 'blick', icon: '📷', name: 'Blick', wahl: BLICK.map(([v, n]) => [v, n]), jetzt: () => blick, setzen: v => { blick = v; neu(); }, kurz: v => (BLICK.find(x => x[0] === v) || ['', ''])[1].replace(/^\S+\s/, '')},
+      {id: 'gang', icon: '🚶', name: 'Gangart der Crew', wahl: [['', 'Wie die Figur'], ...Object.entries((window.FIGUREN && FIGUREN.GANG) || {}).map(([k, g]) => [k, g.name])], jetzt: () => gangWahl, setzen: v => { gangWahl = v; if (B && B.gang) B.gang(v); }, kurz: v => v ? ((FIGUREN.GANG[v] || {}).name || v) : 'Gang'},
       {id: 'nah', icon: '🔍', name: 'Nähe', wahl: [[0, 'Total'], [1, 'Halbnah'], [2, 'Nah']], jetzt: () => nahStufe, setzen: v => { nahStufe = v; if (B && B.nah) B.nah(v); }},
       ...lookThemen(),
       {id: 'boot', icon: '🚤', name: 'Boot zum Ausprobieren (fest einstellen in der Werft ⚓)', wahl: [['f-1', 'Farbe wie Werft'], ...FB.map(([, f], i) => ['f' + i, f.name]), ['e0', 'Extras wie Werft'], ['e1', 'Extras Satz 1'], ['e2', 'Extras Satz 2'], ['e3', 'Extras Satz 3']],
@@ -183,7 +184,8 @@ function zeigen() {
     knoepfe([
       ['steuer', '🧭 Smilla steuert', false, tu(b => { b.geh('hinnerk', 'cockpit'); setTimeout(() => b.geh('smilla', 'steuer'), 700); }, s => { s.geh('hinnerk', 'cockpit'); setTimeout(() => s.geh('smilla', 'steuer'), 900); })],
       ['vorn', '👣 Hinnerk vor', false, tu(b => b.geh('hinnerk', 'vorschiff'), s => s.geh('hinnerk', 'vorschiff'))],
-      ['kaj', '🚪 Kajüte', true, tu(b => { const m = b.crew('hinnerk'); if (m) m.runter = true; b.geh('hinnerk', 'niedergang'); }, s => s.geh('hinnerk', 'niedergang'))],
+      ['kaj', '🚪 Kajüte rein/raus', true, tu(b => { const m = b.crew('hinnerk'); if (!m) return; if (m.weg) b.rauf('hinnerk', 'cockpit'); else { m.runter = true; b.geh('hinnerk', 'niedergang'); } }, s => s.geh('hinnerk', 'niedergang'))],
+      ['wink', '👋 Winken', true, tu(b => b.pose('smilla', 'winken', 2.5), () => toast('In „Seite alt“ gibt es kein Winken.'))],
       ['mob', '🛟 Über Bord', true, tu(b => { b.geh('smilla', 'wasser', () => setTimeout(() => b.ding('ring'), 500)); }, s => { s.geh('smilla', 'wasser'); setTimeout(() => s.ring(true), 2200); })],
       ['fender', '🎈 Fender', true, tu(b => b.ding('fender'), () => toast('In der Seitenansicht hängen die Fender fest am Boot.'))],
       ['ablegen', '⛵ Ablegen', true, b => { if (!B || (blick !== 'hafen' && blick !== 'totale')) { toast('Ablegen geht im Blick „Hafen“.'); return; } fahrt = !fahrt; B.fahrt(fahrt); b.textContent = fahrt ? '⚓ Anhalten' : '⛵ Ablegen'; }],
