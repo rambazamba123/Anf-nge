@@ -51,7 +51,7 @@ BK.neuesBoot({
   idee: 'Das schnelle Spaßboot: Gleitfahrt, Wasserski und Angeln, aber Achtung bei Wellen und Sog.',
   laenge: 82, breite: 30,
   farben: {rumpf: '#f7f3ea', streifen: '#e8642c', unterwasser: '#263142', deck: '#e2d4b4', dach: '#2f6f8f', polster: '#efe2c6', motor: '#2b2f36',
-    innen: '#f6f1e6', metall: '#b4bcc2', dunkel: '#3b3f44', fenster: '#6f93ab', holz: '#b07a4b'},
+    innen: '#f6f1e6', metall: '#b4bcc2', dunkel: '#3b3f44', fenster: '#8fb3c8', holz: '#b07a4b'},
   farbNamen: {rumpf: 'Rumpf', streifen: 'Streifen', unterwasser: 'Unterwasser', deck: 'Deck', dach: 'Sonnendach', polster: 'Polster', motor: 'Motor'},
   upgrades: {
     motor: {name: 'Motor', wahl: {klein: '1 × 60 PS', gross: '1 × 150 PS', zwei: '2 × 150 PS'}, std: 'klein'},
@@ -85,7 +85,7 @@ BK.neuesBoot({
   crew: {
     steuer: {u: -2, v: 8.6, z: BODEN, pose: 'rad'},
     beifahrer: {u: 2.8, v: 8.8, z: BODEN},
-    konsole: {u: 0, v: -9.6, z: 8, pose: 'sitzen'},
+    konsole: {u: 0, v: -9.6, z: BANK + 1.1, pose: 'sitzen'},
     bug: {u: 0, v: -27, z: BUGDECK, pose: 'sitzen'},
     heck: {u: -5.5, v: 35.6, z: BANK + 1.1, pose: 'sitzen'}
   },
@@ -115,7 +115,11 @@ BK.neuesBoot({
       /* ohne Tuschelinie zwischen den Stücken (sonst Facetten); Kanten zeichnen Schandeck und Boden */
       wand.push({t: q.reduce((s, p) => s + c.Pw(...p)[2], 0) / 4, s: `<path d="${d}" fill="${F('innen')}" stroke="${F('innen')}" stroke-width=".6"/>` + (dd > .02 ? `<path d="${d}" fill="#1b1209" opacity="${dd}" stroke="#1b1209" stroke-opacity="${dd}" stroke-width=".3"/>` : '')});
     }
-    const boden = c.deckel(BODENRING, F('deck')) + [20, 26, 32].map(v => c.zug([[-bIv(v) * .9, v, BODEN + .02], [bIv(v) * .9, v, BODEN + .02]], 'rgba(60,40,20,.18)', .25)).join('');
+    /* Boden mit Bodenluken (Tank, Stauraum) und Lenzrinne */
+    const luke = (u0, v0, v1) => { const z = BODEN + .03, q = [[-u0, v0, z], [u0, v0, z], [u0, v1, z], [-u0, v1, z]];
+      return c.flaeche(q, F('deck'), [0, 0, 1]) + c.zug(q.map(([u, v]) => [u * .86, (v0 + v1) / 2 + (v - (v0 + v1) / 2) * .86, z + .01]), 'rgba(60,40,20,.3)', .2, true) + c.scheibe([0, v1 - .9, z + .02], [1, 0, 0], [0, 1, 0], .45, MET, 10); };
+    const boden = c.deckel(BODENRING, F('deck')) + luke(3.4, 17.4, 25.2) + luke(2.6, -18.4, -13.6)
+      + c.zug([[-bIv(32) * .92, 32, BODEN + .02], [bIv(32) * .92, 32, BODEN + .02]], 'rgba(60,40,20,.25)', .35);
 
     /* ===== 2. Bugdeck mit Ankerkasten oder Sonnenliege ===== */
     {
@@ -153,7 +157,8 @@ BK.neuesBoot({
           + [.58, .66, .74, .82].map(k => { const m = P(k, .62); return c.box(m[0] - .25, m[0] + .25, m[1], m[1] + .15, m[2] - .3, m[2] + .3, '#26292d'); }).join('');
         return '';
       };
-      const koerper = c.loft(kU, kO, F('innen'), deko) + c.deckel(kO, F('innen'));
+      const band = (a, e, o2, d) => { const P = (k, h) => c.mix(c.mix(a, e, k), c.mix(d, o2, k), h); return `<path d="${BK.pfad([P(0, .84), P(1, .84), P(1, .9), P(0, .9)].map(p => c.Pw(...p)))}" fill="${F('streifen')}"/>`; };
+      const koerper = c.loft(kU, kO, F('innen'), (a, e, o2, d, n) => band(a, e, o2, d) + deko(a, e, o2, d, n)) + c.deckel(kO, F('innen'));
       const brett = c.deckel([[-4.7, -2.3], [4.7, -2.3], [4.7, 4.1], [-4.7, 4.1]].map(([u, v]) => [u, v, KZ + .05]), DUN);
       /* Windschutzscheibe (getönt) mit Haltegriff aus Edelstahl */
       const zg = KZ + 5.4, gF = [[-5.3, -2.6, KZ], [5.3, -2.6, KZ], [4.5, .4, zg], [-4.5, .4, zg]];
@@ -248,7 +253,7 @@ BK.neuesBoot({
       /* Wakeboard im Halter am Steuerbord-Bein */
       const bu = 11.6, bv0 = 26.2, bv1 = 29.4, bz0 = 13.6, bz1 = 24.4, brett = [];
       for (let i = 0; i <= 16; i++) { const w = i / 16 * Math.PI * 2, cs = Math.cos(w), sn = Math.sin(w); brett.push([bu, lerp(bv0, bv1, .5) + (bv1 - bv0) / 2 * Math.sign(cs) * Math.pow(Math.abs(cs), .45), lerp(bz0, bz1, .5) + (bz1 - bz0) / 2 * Math.sign(sn) * Math.pow(Math.abs(sn), .35)]); }
-      rein([bu, 27.8, 19], c.flaeche(brett, F('streifen'), [1, 0, 0]) + c.zug([[bu + .05, 27.8, bz0 + 1.2], [bu + .05, 27.8, bz1 - 1.2]], F('unterwasser'), .5) + c.box(bu - .6, bu + .2, 26, 29.6, 20.6, 21.1, '#26292d'));
+      rein([bu, 27.8, 19], c.flaeche(brett, F('streifen'), null) + c.zug([[bu + .05, 27.8, bz0 + 1.2], [bu + .05, 27.8, bz1 - 1.2]], F('unterwasser'), .5) + c.box(bu - .6, bu + .2, 26, 29.6, 20.6, 21.1, '#26292d'));
     }
     const halter = up.ausbau === 'angel' ? [[1, 23.5], [1, 31], [-1, 23.5], [-1, 31]] : [];
     for (const [sd, v] of halter) {
@@ -366,8 +371,8 @@ BK.neuesBoot({
     c.rumpfTeil(c.rumpf(KNICK, DECK, F('rumpf'), {baender: [[.44, .6, F('streifen')], [.65, .69, F('unterwasser')], [.92, 1, '#3b3f44']]}));
     /* Positionslaternen am Bug: Steuerbord grün, Backbord rot */
     for (const sd of [-1, 1]) if (c.zuUns([sd, -.45, .3])) {
-      const m = [sd * 5.5, -35, 12.6];
-      c.rumpfTeil(c.scheibe(m, [0, 1, 0], [0, 0, 1], 1, '#26292d', 10) + c.scheibe([m[0] + sd * .1, m[1], m[2]], [0, 1, 0], [0, 0, 1], .7, sd > 0 ? '#3fae5a' : '#d8433a', 10));
+      const m = [sd * 5.4, -35, 12.6], a1 = [sd * .65, .76, 0], aus = [sd * .76, -.65, 0];
+      c.rumpfTeil(c.scheibe(m, a1, [0, 0, 1], 1, '#26292d', 10) + c.scheibe(m.map((x, i) => x + aus[i] * .12), a1, [0, 0, 1], .7, sd > 0 ? '#3fae5a' : '#d8433a', 10));
     }
     /* Name und Heimathafen am Spiegel, links und rechts vom Motor */
     if (vonAchtern) {

@@ -77,12 +77,12 @@ const DEF = BK.neuesBoot({
     wandBb: {art: 'wand', name: 'Bordwand Backbord', u: -(HB(4) * uS(6.6) + .1), v: 4, z: 6.6, dreh: Math.PI / 2, w: 26},
     spiegel: {art: 'spiegel', name: 'Spiegel', u: 8.6, v: HECK(5) + .15, z: 5, dreh: 0, w: 5},
     heck: {art: 'heck', name: 'Heckkorb', u: 0, v: 46.6, z: SPRUNG(46.6) + 6.5, dreh: 0, w: 18},
-    klampeBugSb: {art: 'klampe', name: 'Bugklampe Steuerbord', u: 3.4, v: -42.5, z: SPRUNG(-42.5) + .9, dreh: -Math.PI / 2},
-    klampeBugBb: {art: 'klampe', name: 'Bugklampe Backbord', u: -3.4, v: -42.5, z: SPRUNG(-42.5) + .9, dreh: Math.PI / 2},
-    klampeMitteSb: {art: 'klampe', name: 'Mittelklampe Steuerbord', u: HB(2) - 1.3, v: 2, z: SPRUNG(2) + .9, dreh: -Math.PI / 2},
-    klampeMitteBb: {art: 'klampe', name: 'Mittelklampe Backbord', u: -(HB(2) - 1.3), v: 2, z: SPRUNG(2) + .9, dreh: Math.PI / 2},
-    klampeHeckSb: {art: 'klampe', name: 'Heckklampe Steuerbord', u: HB(44.6) - 1.3, v: 44.6, z: SPRUNG(44.6) + .9, dreh: -Math.PI / 2},
-    klampeHeckBb: {art: 'klampe', name: 'Heckklampe Backbord', u: -(HB(44.6) - 1.3), v: 44.6, z: SPRUNG(44.6) + .9, dreh: Math.PI / 2}
+    klampeBugSb: {art: 'klampe', name: 'Bugklampe Steuerbord', u: 3.4, v: -42.5, z: SPRUNG(-42.5) + .6, dreh: -Math.PI / 2},
+    klampeBugBb: {art: 'klampe', name: 'Bugklampe Backbord', u: -3.4, v: -42.5, z: SPRUNG(-42.5) + .6, dreh: Math.PI / 2},
+    klampeMitteSb: {art: 'klampe', name: 'Mittelklampe Steuerbord', u: HB(2) - 1.3, v: 2, z: SPRUNG(2) + .6, dreh: -Math.PI / 2},
+    klampeMitteBb: {art: 'klampe', name: 'Mittelklampe Backbord', u: -(HB(2) - 1.3), v: 2, z: SPRUNG(2) + .6, dreh: Math.PI / 2},
+    klampeHeckSb: {art: 'klampe', name: 'Heckklampe Steuerbord', u: HB(44.6) - 1.3, v: 44.6, z: SPRUNG(44.6) + .6, dreh: -Math.PI / 2},
+    klampeHeckBb: {art: 'klampe', name: 'Heckklampe Backbord', u: -(HB(44.6) - 1.3), v: 44.6, z: SPRUNG(44.6) + .6, dreh: Math.PI / 2}
   },
   crew: {
     steuer: {u: -4.3, v: 31, z: bodenZ(31), pose: 'pinne'},
@@ -229,8 +229,11 @@ const DEF = BK.neuesBoot({
     for (const sd of [-1, 1]) { const wz = suellZ(22.5);
       c.teil([sd * 12.5, 22.5, wz], c.rohr([sd * 12.5, 22.5, wz], [sd * 12.5, 22.5, wz + 1.5], .95, MET) + c.scheibe([sd * 12.5, 22.5, wz + 1.5], [1, 0, 0], [0, 1, 0], .95, '#c9d0d4'));
     }
-    c.teil([0, 33, 10], c.rohr([0, 39, bodenZ(39)], [0, 39, bankZ(39) + .8], .7, MET) + c.rohr([0, 39, bankZ(39) + .8], [-1.4, 27.2, bankZ(27) + 2.9], .42, HOLZ)
-      + c.rohr([-1.4, 27.2, bankZ(27) + 2.9], [-1.55, 26.6, bankZ(27) + 3], .5, '#2b2b2b'));
+    /* Ruderschaft und Pinne liegen im Cockpit unter dem Süll: nur durch die Cockpitöffnung sichtbar (sonst schienen sie durch Spiegel und Bordwand) */
+    const ckId = (c.st.uid || 'bk') + 'sgck', rand = [[-CK.u, CK.v0], [CK.u, CK.v0], [CK.u, CK.v1], [-CK.u, CK.v1]].map(([u, v]) => c.Pw(u, v, suellZ(v)));
+    c.teil([0, 33, 10], `<clipPath id="${ckId}"><path d="${c.pfad(rand)}"/></clipPath><g clip-path="url(#${ckId})">`
+      + c.rohr([0, 39, bodenZ(39)], [0, 39, bankZ(39) + .8], .7, MET) + c.rohr([0, 39, bankZ(39) + .8], [-1.4, 27.2, bankZ(27) + 2.9], .42, HOLZ)
+      + c.rohr([-1.4, 27.2, bankZ(27) + 2.9], [-1.55, 26.6, bankZ(27) + 3], .5, '#2b2b2b') + '</g>');
 
     /* ===== 6. Mast, Salinge, Wanten, Vorstag, Achterstag, Laternen ===== */
     const FT = [0, MV - .7, 105], FB = [0, -49.3, SPRUNG(-49.3) + .9], vs = f => c.mix(FB, FT, f);
@@ -338,7 +341,7 @@ const DEF = BK.neuesBoot({
       + hk.map(([u, v]) => c.linie([u, v, SPRUNG(v)], [u, v, SPRUNG(v) + 6.5], MET, .4)).join('') + lampe(0, 46.9, SPRUNG(46.6) + 6.7, '#fff8d8', .45), -2);
     /* Klampen */
     for (const id of Object.keys(DEF.plaetze)) { const p = DEF.plaetze[id]; if (p.art !== 'klampe') continue;
-      const z = p.z - .9; c.teil([p.u, p.v, z], c.rohr([p.u, p.v - 1.6, z + .9], [p.u, p.v + 1.6, z + .9], .36, MET) + c.rohr([p.u, p.v - .65, z], [p.u, p.v - .65, z + .9], .32, MET) + c.rohr([p.u, p.v + .65, z], [p.u, p.v + .65, z + .9], .32, MET)); }
+      const z = p.z - .6; c.teil([p.u, p.v, z], c.rohr([p.u, p.v - 1.6, z + .9], [p.u, p.v + 1.6, z + .9], .36, MET) + c.rohr([p.u, p.v - .65, z], [p.u, p.v - .65, z + .9], .32, MET) + c.rohr([p.u, p.v + .65, z], [p.u, p.v + .65, z + .9], .32, MET)); }
 
     /* ===== 10. Antrieb: Außenborder am Heckbügel (Benzin oder elektrisch) oder Diesel mit Auspuff im Spiegel ===== */
     const nameU = up.antrieb === 'diesel' ? 0 : 2.2;

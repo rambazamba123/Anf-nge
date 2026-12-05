@@ -33,7 +33,7 @@ function ringVon(vB, vS, dS, uF, zF) {
 const R_D = ringVon(-56, 55, .95, t => HB * fD(t), (t, v) => SPRUNG(v));
 const R_O = ringVon(-56.4, 55.1, .95, t => HB * fD(t) * (1 + .03 * (1 - t) ** 3), (t, v) => OBEN(v));
 const R_W = ringVon(-50.5, 49.6, .9, t => HB * fW(t), () => 0);
-const R_U = ringVon(-49, 49, .7, t => HB * fW(t) * .93, () => -4);
+const R_U = ringVon(-49.6, 49.2, .8, t => HB * fW(t) * .96, () => -2.2);
 const R_K = ringVon(-47.3, 48, .6, t => HB * fW(t) * .8, t => t < .5 ? -5.6 + 1.6 * (1 - 2 * t) ** 3 : -5.6 + 3.2 * (2 * t - 1) ** 3);
 const R_G = ringVon(-45.2, 44.6, .2, t => HB * fW(t) * .33, t => t < .5 ? -9.6 + 3.2 * (1 - 2 * t) ** 2 : -9.6 + 3.8 * (2 * t - 1) ** 5);
 const R_KIEL = ringVon(-43, 43.8, .2, t => 1.1 * Math.min(1, t * 10, (1 - t) * 14 + .05), (t, v) => KIELZ(v));
@@ -226,6 +226,11 @@ function bauen(c, b) {
     const f = Math.max(.15, -BK.dot(c.R(sicht[sp.i].n), c.bl)), z = SPRUNG(-40.5) - 5.2;
     c.rumpfTeil(c.text([sd * (wandU(-40.5, z) + .15), -40.5, z], 'HERTHA', 2.2, '#f3ecd8', {sx: f})); }
 
+  /* Vorsteven unter Deck (wird vom Deck verdeckt, wo er hinter dem Bug liegt) */
+  { const stv = uw ? [R_KIEL[0], R_G[0], R_K[0], R_W[0], R_D[0]] : [R_U[0], R_W[0], R_D[0]];
+    let sv = ''; for (let i = 0; i < stv.length - 1; i++) sv += c.rohr(stv[i], stv[i + 1], .34, i < stv.length - 2 ? '#7a3424' : '#24453c');
+    c.rumpfTeil(sv); }
+
   /* 3. Deck mit Planken und Wassergang */
   c.rumpfTeil(c.deckel(R_DI, F('deck')));
   let dk = tusche(c, versatz(R_D, -2.4).map(p => [p[0], p[1], p[2] + .02]), true, .6);
@@ -261,10 +266,9 @@ function bauen(c, b) {
     p.dt = c.zuUns(y) ? Math.min(0, tNah - c.Pw(p.u, p.v, p.z)[2] - 1.5) : 0;
   }
 
-  /* 5. Steven (Vorsteven bis über das Schanzkleid) */
-  const stv = uw ? [R_KIEL[0], R_G[0], R_K[0], R_W[0], R_D[0], [0, R_O[0][1] - .1, R_O[0][2] + 1.4]] : [R_W[0], R_D[0], [0, R_O[0][1] - .1, R_O[0][2] + 1.4]];
-  let sv = ''; for (let i = 0; i < stv.length - 1; i++) sv += c.rohr(stv[i], stv[i + 1], .32, i < stv.length - 2 ? '#24453c' : '#5a3820');
-  c.teil(R_D[0], sv, -3);
+  /* 5. Steven: Kopf über dem Schanzkleid; von vorn auch die Kante am Schanzkleid */
+  { const kopf = [0, R_O[0][1] - .1, R_O[0][2] + 1.4];
+    c.teil(R_D[0], (c.zuUns([0, -1, 0]) ? c.rohr(R_D[0], R_O[0], .34, '#5a3820') : '') + c.rohr([0, R_O[0][1], R_O[0][2] - .3], kopf, .42, '#5a3820') + c.scheibe(kopf, [1, 0, 0], [0, 1, 0], .45, '#5a3820'), -3); }
 
   /* 6. Klampen und Poller */
   for (const [u, v] of [[6.5, -40.5], [-6.5, -40.5], [9, 47.5], [-9, 47.5]]) c.teil([u, v, SPRUNG(v)], poller(c, u, v));
@@ -365,11 +369,11 @@ function steuerOffen(c, up) {
       s += c.linie(m, m.map((x, i) => x + d[i] * 3.9), F('holz'), .32); }
     s += c.scheibe(m, a1, a2, .55, '#c9a24a');
     c.teil(m, s); }
-  /* Sprayhood: Bügel mit Persenning, Klarsichtfenster vorn, innen dunkel */
+  /* Sprayhood: Bügel mit Persenning, Klarsichtfenster vorn, innen dunkel (drei Teile, damit das Steuerrad richtig davor oder dahinter liegt) */
   { const bv = [20.1, 22.7, 25.7, 28.8], bh = [5.6, 8.4, 9.6, 10], bw = [8.5, 8.8, 8.9, 8.9], M = 10;
     const A = bv.map((v, k) => Array.from({length: M + 1}, (_, m) => { const th = Math.PI * m / M; return [bw[k] * Math.cos(th), v, zb + bh[k] * Math.sin(th)]; }));
+    if (c.zuUns([0, 1, 0])) c.teil([0, 20, zb + 4], fuell(c, A[3], '#3a4650') + fuell(c, A[0].map(([u, v, z]) => [u * .72, v + .05, zb + .9 + (z - zb) * .62]), 'rgba(160,195,215,.55)'));
     let s = '';
-    if (c.zuUns([0, 1, 0])) s += fuell(c, A[3], '#2b2620');
     for (let k = 0; k < 3; k++) for (let m = 0; m < M; m++) {
       const q = [A[k][m], A[k][m + 1], A[k + 1][m + 1], A[k + 1][m]], mid = q.reduce((x, p) => x.map((y, i) => y + p[i] / 4), [0, 0, 0]);
       let n = BK.norm(kreuz(sub(q[1], q[0]), sub(q[3], q[0]))); if (n[0] * mid[0] + n[2] * (mid[2] - zb) < 0) n = n.map(x => -x);
@@ -380,10 +384,11 @@ function steuerOffen(c, up) {
       if (m === 0) s += tusche(c, [q[0], q[3]]);
       if (m === M - 1) s += tusche(c, [q[1], q[2]]);
     }
+    c.teil([0, 24.5, zb + 4], s);
     const nF = [0, -1, .35];
-    if (c.zuUns(nF)) { s += fuell(c, A[0], F('verdeck'), nF) + tusche(c, A[0], true);
-      const fe = A[0].map(([u, v, z]) => [u * .72, v - .05, zb + .9 + (z - zb) * .62]); s += fuell(c, fe, F('fenster')) + tusche(c, fe, true, .7); }
-    c.teil([0, 24.5, zb + 4], s); }
+    if (c.zuUns(nF)) { const fe = A[0].map(([u, v, z]) => [u * .72, v - .05, zb + .9 + (z - zb) * .62]);
+      c.teil([0, 20.1, zb + 3], fuell(c, A[0], F('verdeck'), nF) + tusche(c, A[0], true) + fuell(c, fe, F('fenster')) + tusche(c, fe, true, .7), -.5); }
+  }
   /* Maschinenkappe hinter dem Steuerstand */
   { let s = sockel(-5.5, 5.5, 30, 36.5, 15.3, F('haus')) + c.box(-5.9, 5.9, 29.6, 36.9, 15.3, 15.9, F('dach'));
     for (const v of [31.5, 35]) s += c.scheibe([0, v, 15.95], [1, 0, 0], [0, 1, 0], .45, '#4a4f54');
@@ -394,8 +399,8 @@ function steuerOffen(c, up) {
 function abgas(c, up) {
   const offen = up.steuerhaus === 'offen', sw = '#2d2b29';
   if (up.motor === 'd75') {
-    const u = 5, v = 40.2, z0 = SPRUNG(v), z1 = 37.5;
-    const ring = (z, k, dv) => Array.from({length: 16}, (_, i) => { const w = i / 16 * Math.PI * 2; return [u + 2.2 * k * Math.cos(w), v + dv + 2.9 * k * Math.sin(w), z]; });
+    const u = 6, v = 41.2, z0 = SPRUNG(v), z1 = 36.5;
+    const ring = (z, k, dv) => Array.from({length: 16}, (_, i) => { const w = i / 16 * Math.PI * 2; return [u + 1.85 * k * Math.cos(w), v + dv + 2.4 * k * Math.sin(w), z]; });
     let s = c.rumpf(ring(z0, 1.05, 0), ring(z1, .92, 1.4), '#3a3633', {baender: [[.56, .74, '#c0392b'], [.74, .79, '#f4ecd6'], [.86, 1, '#1f1d1b']]});
     s += c.deckel(ring(z1, .92, 1.4), '#151312') + c.rohr([u, v + 1.5, z1 - .4], [u, v + 1.6, z1 + 1.6], .55, sw);
     c.teil([u, v, 20], s);
@@ -489,14 +494,17 @@ function anker(c, up, nah, tNah) {
 
 /* ---------- Beiboote ---------- */
 function jolle(c) {
-  const z0 = LUKE.z + .55, n = 14, F = c.F;
-  const rand = Array.from({length: n}, (_, i) => { const w = i / n * Math.PI * 2, cw = Math.cos(w), sw = Math.sin(w);
-    return [4.3 * sw * (cw > 0 ? 1 : .55 + .45 * Math.pow(1 + cw, .7) / Math.pow(2, .7)), -6 - 10.5 * cw, z0]; });
-  const kiel = rand.map(([u, v]) => [u * .42, -6 + (v + 6) * .86, z0 + 3.6]);
-  let s = c.rumpf(rand, kiel, '#f1ead8', {baender: [[0, .16, '#8a5a33'], [.16, .22, '#2f6f8f']]});
-  s += c.deckel(kiel, '#a5432f') + c.zug(kiel.filter((_, i) => i === 0 || i === n / 2).map(p => [p[0], p[1], p[2] + .05]), '#6e4326', .5);
-  for (const v of [-12, 0]) s += c.box(-3.4, 3.4, v - .6, v + .6, LUKE.z + .5, z0, '#6e4326');
-  c.teil([0, -6, z0 + 2], s);
+  /* kleine Holzjolle kieloben auf der Luke: spitzer Bug nach vorn, Spiegel achtern, roter Boden mit Kielleiste */
+  const z0 = LUKE.z + .55, hoch = 3.3, v0 = -17, v1 = 3.6;
+  const X = [0, .06, .16, .3, .48, .66, .82, .94, 1], H = [0, 1.6, 2.9, 3.8, 4.3, 4.3, 4, 3.5, 3.1];
+  const halb = X.map((x, i) => [H[i], v0 + (v1 - v0) * x]);
+  const ringJ = (k, dz, kv) => [[0, v0 + kv, z0 + dz], ...halb.slice(1).map(([u, v]) => [u * k, v0 + kv + (v - v0) * (1 - kv * 2 / (v1 - v0)), z0 + dz]), ...halb.slice(1).reverse().map(([u, v]) => [-u * k, v0 + kv + (v - v0) * (1 - kv * 2 / (v1 - v0)), z0 + dz])];
+  const rand = ringJ(1, 0, 0), boden = ringJ(.6, hoch, 1.4);
+  let s = '';
+  for (const v of [-12.5, -1]) s += c.box(-3.6, 3.6, v - .6, v + .6, LUKE.z + .5, z0 + .3, '#6e4326');
+  s += c.rumpf(rand, boden, '#f1ead8', {baender: [[0, .14, '#8a5a33'], [.14, .2, '#2f6f8f']]});
+  s += c.deckel(boden, '#a5432f') + c.zug([boden[0], BK.mix(boden[X.length - 1], boden[X.length], .5)].map(p => [p[0], p[1], p[2] + .08]), '#6e4326', .45);
+  c.teil([0, -6.5, z0 + 2], s);
 }
 function schlauchboot(c) {
   const z0 = LUKE.z + .5, r = 1.55, n = 16;
