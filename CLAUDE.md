@@ -262,12 +262,12 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Frage zum Aufwand** (A124) im Bericht beantwortet.
 
 ### Jetzt dran
-- **Nächster Lauf (Plan, damit am meisten ankommt; Reihenfolge):**
-  1. **Wahl des Nutzers einbauen:** welche Papier-Art, Kammform und Dichte als Standard, was noch fehlt, Aufteilung der Kajüte nach den Skizzen (K1–K4), dann `kajschnitt.js` danach umbauen; offen aus v5.92: Leben an Bord, Abendwache, Motorkunde in der Kajüte.
-  2. **Messung der Vertonung** mit einer kurzen Szene (A43, rund 3 Minuten, kostet etwa 3.000 Credits; der Nutzer prüft den Verbrauch).
-  3. **G2 Reiseplan neu** mit Wissens-Blöcken (HR65), Hörtagen von 20 bis 30 Minuten (HR69), Harms ab Tag 2 (HR70).
-  4. **G3 Tag 1 neu** auf der Raum-Bühne (`[[ORT: raum-…]]`, `[[GEH]]`, Wetter je Szene), mit Lektorat.
-  5. **G5 Folge 0** (Rummel, Boot gewinnen) und erster Start mit Rundgang (30 Sekunden); Bootstyp zum Tauschen (Upgrade), sobald feststeht, welches Boot kommt.
+- **Plan ab v5.97 (Reihenfolge, Stand 05.12.2026):**
+  1. **v5.97 abschließen:** drei Boote der Unteragenten (Kutter, Gleiter, Segler) prüfen, `docs/entwuerfe/boote.html` online; der Nutzer wählt Boote, Upgrades, Gegenstände.
+  2. **Boot im Spiel wählbar (A131):** `raum.js` zeichnet über `BOOTKERN`; Spielstand-Feld `S.cfg.boot` (Standard `frieda`, R7) mit Upgrades und Dingen; Crew-Plätze und Wege je Boot; Werft mit Bootswahl; Filmbühne `[[ORT: raum-…]]` nimmt das gewählte Boot; Standard für Papier-Art, Kamm, Dichte festlegen.
+  3. **Kajüte nach dem Boot (A126, K1–K4):** größer, kantiger, Proportionen vom gewählten Boot; `kajschnitt.js` je Bootstyp.
+  4. **Messung der Vertonung** (A43, eine kurze Szene, etwa 3.000 Credits).
+  5. **G2 Reiseplan neu**, **G3 Tag 1 auf der Raum-Bühne**, **G5 Folge 0** mit Rummel, auf dem man das Boot gewinnt (A40/A51 = Bootswahl).
 - **Nach v5.88:** Urteil des Nutzers zu den vier Grafik-Tests (was bleibt, was anders), dann in Filmfolgen und App übernehmen; offen aus G1: Leiste ohne „Frei üben“ (A25b), Messung der Vertonung (A43).
 - **Nach v5.87:** Antworten auf F1–F12 (Überblick Fassung 2) und die Moin-Wahl abwarten; dann **G1 Grafik-Tests** (`docs/fahrplan.md`, Aufträge A57, A7, A33, A13/A14, A15, A43 in `docs/auftraege.md`). Alles Offene steht in `docs/auftraege.md`; die Einträge unten sind älter und teils überholt.
 - **Überblick zum Drucken (04.12.2026):** `docs/ueberblick/regelwerk-ueberblick.pdf` (A4, 577 nummerierte Punkte aus allen Regel-Dateien; dieselben Nummern in der `.md`). Der Nutzer liest es und meldet Änderungen mit Nummer („Nr. 245 …“); Claude ordnet sie über die `.md` zu und trägt sie an der Quelle ein.
