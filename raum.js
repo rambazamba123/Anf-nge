@@ -130,7 +130,7 @@ function boot(K, b, st, t, figuren) {
     const band = (k0, k1, farbe, o = '') => `<path d="${pfad([m(a, d, k0), m(bb, c2, k0), m(bb, c2, k1), m(a, d, k1)].map(p => P(K, p[0], p[1], p[2])))}" fill="${farbe}"${o}/>`;
     /* v5.91 (A95): Wasserpass an der Wasserlinie, Zierstreifen, Scheuerleiste aus Holz an der Deckskante */
     return band(0, .07, F('unterwasser')) + band(.72, .84, F('streifen')) + band(.93, 1, '#6b4426') + band(.93, .95, '#fff', ' opacity=".25"'); };
-  unten += loft(K, ru, ro, F('rumpf'), {...st, laviert: false}, mitte, streifen);   /* v5.90 (A90): Rumpf ohne senkrechte Nähte, die Deckskante trägt den Umriss */
+  unten += rumpfGlatt(K, ru, ro, F, st, mitte, true);   /* v5.94 (A115, Nutzer: „man sieht die einzelnen Stückelungen in der Rundung … als ein Teil“): eine Fläche mit weichem Licht */
   /* Deck mit Cockpit */
   unten += deckel(K, ro, F('deck'), st);
   const ck = [[-13, 22], [13, 22], [13, 45], [-13, 45]];
@@ -195,7 +195,7 @@ function boot(K, b, st, t, figuren) {
   { const g = [[-5, -31], [5, -31], [5, -23], [-5, -23]], u0 = g.map(([u, v]) => W(u, v, SPRUNG(v) - .2)), o0 = g.map(([u, v]) => W(u, v, SPRUNG(v) + 1.5));
     teile.push({t: Pw(0, -27, 14)[2], s: loft(K, u0, o0, F('dach'), st, [b.x + s * 27, b.y - c * 27]) + deckel(K, o0, F('fenster'), st) + linie(Pw(-4, -29, SPRUNG(-29) + 1.6), Pw(3, -25, SPRUNG(-25) + 1.6), '#fff', .3)}); }
   /* Pinne am Außenborder (ohne Steuerrad) */
-  if (teilAuf('steuer') !== 'steuerrad') teile.push({t: Pw(-3, 46, 13)[2] - 2, s: linie(Pw(0, 50.5, 13.2), Pw(-5.6, 41.8, 12.4), F('holz'), 1.1) + linie(Pw(-4.4, 43.6, 12.6), Pw(-5.6, 41.8, 12.4), '#2a2d31', 1.4)});
+  const pinneAn = teilAuf('steuer') !== 'steuerrad';   /* gezeichnet nach der Crew: sitzt jemand an der Pinne, endet sie in seiner Hand (A117) */
   /* Laternen (Ausbau „laternen“): Seitenlichter rot und grün an der Kajütfront, Hecklicht */
   if (hat('laternen')) for (const [sd, farbe] of [[-1, '#d6362b'], [1, '#2f9e55']]) { const p = Pw(sd * KAB.x * .97, KAB.y0 + 3.4, KAB.z1 - 4);
     teile.push({t: p[2] - 1, s: `<ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1(1.2 * p[3])}" ry="${r1(.9 * p[3])}" fill="${farbe}"${tin}/>`}); }
@@ -254,10 +254,12 @@ function boot(K, b, st, t, figuren) {
   for (const [u, v] of [[19.6, -6], [19.6, 18], [-19.6, -6], [-19.6, 18]]) { const n = [c * Math.sign(u), s * Math.sign(u), 0]; if (dot(n, bl) >= 0 || !b.fender) continue; const p = P(K, ...W(u, v, SPRUNG(v) - 6));
     teile.push({t: p[2] - 2, s: `<ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1(2.3 * p[3])}" ry="${r1(4.2 * p[3])}" fill="${F('fender')}"${st.laviert ? ` stroke="${TINTE}" stroke-width="${st.w * .6}"` : ''}/>`}); }
   /* Crew als aufrechte Figuren */
+  let handAn = null;
   for (const m of (b.crew || [])) {
-    const z = m.wasser ? -16 + Math.sin(t * 2.2) * .8 : (m.z != null ? m.z : deckZ(m.u, m.v)) + (m.sprung || 0);
+    const tauch = m.ab != null ? Math.max(0, (m.ab - .35) / .65) : m.auf != null ? Math.max(0, 1 - m.auf / .65) : 0;   /* v5.94 (A118): beim Hinuntergehen in die Kajüte bücken, tiefer, ausblenden; beim Herauskommen umgekehrt */
+    const z = m.wasser ? -16 + Math.sin(t * 2.2) * .8 : (m.z != null ? m.z : deckZ(m.u, m.v)) + (m.sprung || 0) - tauch * 11;
     const w = W(m.u, m.v, z), p = P(K, w[0], w[1], w[2]);
-    if (m.weg) continue;
+    if (m.weg || b.spiegel) continue;
     /* Blickrichtung auf dem Bildschirm: Richtung der Figur (lokal) → Welt → Bildschirm */
     const rh = m.richt != null ? m.richt : 0, gx = Math.cos(b.kurs + rh), gy = Math.sin(b.kurs + rh);
     const vx = -gy * 0 + Math.sin(b.kurs + rh), vy = -Math.cos(b.kurs + rh);
@@ -267,16 +269,49 @@ function boot(K, b, st, t, figuren) {
     if (m.blick) bl2 = m.blick;
     const id = figurenId(figuren, m.id, bl2, m.pose || 'stehen', m.gang);
     const sc = p[3] * .245 * (m.gross || 1);
-    let use = `<use href="#${id}" transform="translate(${r1(p[0])} ${r1(p[1])}) scale(${r1((spiegel ? -sc : sc) * 1000) / 1000} ${r1(sc * 1000) / 1000})"/>`;
+    const deck = tauch > .4 ? ` opacity="${r1(Math.max(0, 1 - (tauch - .4) / .6) * 100) / 100}"` : '';
+    let use = `<use href="#${id}" transform="translate(${r1(p[0])} ${r1(p[1])}) scale(${r1((spiegel ? -sc : sc) * 1000) / 1000} ${r1(sc * 1000) / 1000})"${deck}/>`;
+    if (m.pose === 'pinne' && !m.gehWeg && window.FIGUREN && FIGUREN.handPinne) { const hl = FIGUREN.handPinne(m.id, {blick: bl2}); if (hl) handAn = [p[0] + (spiegel ? -hl[0] : hl[0]) * sc, p[1] + hl[1] * sc, p[2] + (m.vorn || 0)]; }
     if (m.wasser) { const wl = P(K, w[0], w[1], 0)[1] + 1, cid = 'rclip' + m.id; use = `<clipPath id="${cid}"><rect x="${r1(p[0] - 60 * sc)}" y="${r1(p[1] - 130 * sc)}" width="${r1(120 * sc)}" height="${r1(wl - (p[1] - 130 * sc))}"/></clipPath><g clip-path="url(#${cid})">${use}</g><ellipse cx="${r1(a[0])}" cy="${r1(P(K, w[0], w[1], 0)[1])}" rx="${r1(9 * p[3])}" ry="${r1(9 * p[3] * Math.sin(K.e) * .5)}" fill="none" stroke="#fff" stroke-width="${r1(.9 * p[3])}" opacity=".7"/>`; }
     teile.push({t: p[2] + (m.vorn || 0), s: use, nass: !!m.wasser});
   }
+  /* Pinne am Außenborder: frei liegend oder bis in die Hand dessen, der steuert (A117) */
+  if (pinneAn && !b.spiegel) { const kopf = Pw(0, 50.5, 13.2);
+    if (handAn) { const g = [kopf[0] + (handAn[0] - kopf[0]) * .82, kopf[1] + (handAn[1] - kopf[1]) * .82, 0, kopf[3]];
+      teile.push({t: handAn[2] + .05, s: linie(kopf, [handAn[0], handAn[1], 0, kopf[3]], F('holz'), 1.1) + `<path d="M${r1(g[0])} ${r1(g[1])}L${r1(handAn[0])} ${r1(handAn[1])}" stroke="#2a2d31" stroke-width="${r1(1.4 * kopf[3])}" stroke-linecap="round"/>`}); }
+    else teile.push({t: Pw(-3, 46, 13)[2] - 2, s: linie(kopf, Pw(-5.6, 41.8, 12.4), F('holz'), 1.1) + linie(Pw(-4.4, 43.6, 12.6), Pw(-5.6, 41.8, 12.4), '#2a2d31', 1.4)}); }
   /* v5.89 (Nutzer: „Wenn Hinnerk nach vorne geht, dann verschwindet er am Ende unterm Deck“): Das Boot wird als ein Gegenstand sortiert.
      Rumpf und Deck kommen immer zuerst, alles an Bord danach von hinten nach vorn; wer im Wasser hinter dem Boot ist, kommt vor den Rumpf. */
   const mitteT = P(K, b.x, b.y, 0)[2], [rumpf, ...rest] = teile;
   rest.sort((x, y) => y.t - x.t);
   const davor = rest.filter(q => q.nass && q.t > mitteT), dahinter = rest.filter(q => !(q.nass && q.t > mitteT));
   return [{t: mitteT, s: davor.map(q => q.s).join('') + rumpf.s + dahinter.map(q => q.s).join('')}];
+}
+/* v5.94 (A115): Rumpfwand als eine Fläche. Früher war jede Teilfläche einzeln schattiert (sichtbare Stückelung in der Rundung, Haarlinien
+   zwischen den Flächen). Jetzt: je zusammenhängendem sichtbarem Stück ein Pfad, Licht als weicher Verlauf über die Breite, Streifen als ein Band. */
+let verlaufNr = 0;
+function rumpfGlatt(K, ru, ro, F, st, mitte, streifen, spiegel) {
+  const b = blick(K), n = ru.length, sicht = [], licht = [];
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = ro[i], c = ro[j]; let nn = [c[1] - a[1], -(c[0] - a[0]), 0]; const l = Math.hypot(nn[0], nn[1]) || 1; nn = [nn[0] / l, nn[1] / l, 0];
+    if (nn[0] * ((a[0] + c[0]) / 2 - mitte[0]) + nn[1] * ((a[1] + c[1]) / 2 - mitte[1]) < 0) nn = [-nn[0], -nn[1], 0];
+    sicht[i] = dot(nn, b) < 0; licht[i] = hell(nn); }
+  const laeufe = [];
+  for (let i = 0; i < n; i++) if (sicht[i] && !sicht[(i - 1 + n) % n]) { const r = []; for (let k = i; sicht[k] && r.length < n; k = (k + 1) % n) r.push(k); laeufe.push(r); }
+  if (!laeufe.length && sicht[0]) laeufe.push([...Array(n).keys()]);
+  const mix = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k];
+  const zug = pts => pts.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L');
+  let out = '';
+  for (const r of laeufe) {
+    const ecken = [...r, (r[r.length - 1] + 1) % n], oben = ecken.map(k => P(K, ...ro[k])), unten = ecken.map(k => P(K, ...ru[k]));
+    const d = 'M' + zug([...oben, ...unten.slice().reverse()]) + 'Z', xs = [...oben, ...unten].map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), id = 'rgl' + (verlaufNr = (verlaufNr + 1) % 1e6);
+    const stops = r.map((k, i) => [((oben[i][0] + oben[i + 1][0]) / 2 - x0) / ((x1 - x0) || 1), (1 - licht[k]) * .5]).sort((u, v) => u[0] - v[0]);
+    out += `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${r1(x0)}" y1="0" x2="${r1(x1)}" y2="0">${stops.map(([o, dd]) => `<stop offset="${Math.round(o * 1000) / 1000}" stop-color="#1b1209" stop-opacity="${Math.round(dd * 100) / 100}"/>`).join('')}</linearGradient>`
+      + `<path d="${d}" fill="${F('rumpf')}"/><path d="${d}" fill="url(#${id})"/>`;
+    if (streifen) { const band = (k0, k1, farbe, o = '') => `<path d="M${zug([...ecken.map(k => P(K, ...mix(ru[k], ro[k], k0))), ...ecken.slice().reverse().map(k => P(K, ...mix(ru[k], ro[k], k1)))])}Z" fill="${farbe}"${o}/>`;
+      out += band(0, .07, F('unterwasser')) + band(.72, .84, F('streifen')) + band(.93, 1, '#6b4426'); }
+    if (st.laviert && !spiegel) out += `<path d="M${zug([oben[0], ...unten, oben[oben.length - 1]])}" fill="none" stroke="${TINTE}" stroke-width="${st.w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  return out;
 }
 /* v5.93 (A108, Nutzer: „Bei Nacht sollte das Boot auch eine leichte Spiegelung vom Wasser geben“): Spiegelbild = dasselbe Boot mit umgedrehter Höhe,
    nur die großen Formen (Rumpf mit Streifen, Kajüte, Dach, Mast, Motor); erst Kajüte, dann Rumpf, weil von unten gesehen der Rumpf davor liegt */
@@ -292,7 +327,7 @@ function spiegelBoot(K, b, st, W, F, mitte) {
   let x = `<path d="M${r1(m0[0])} ${r1(m0[1])}L${r1(m1[0])} ${r1(m1[1])}" stroke="${F('motor')}" stroke-width="${r1(.9 * m0[3])}"/>`
     + loft(K, kabU, kabO, F('rumpf'), st2, [b.x - s * 8, b.y + c * 8]) + deckel(K, kabO, F('dach'), st2)
     + loft(K, mo.map(([u, v]) => W(u, v, 4)), mo.map(([u, v]) => W(u, v, 15)), F('motor'), st2, [b.x - s * 53.5, b.y + c * 53.5])
-    + loft(K, ru, ro, F('rumpf'), st2, mitte, streifen);
+    + rumpfGlatt(K, ru, ro, F, st2, mitte, true, true);
   return [{t: P(K, b.x, b.y, 0)[2], s: x}];
 }
 /* Figuren einmal als <g> in <defs> anlegen, dann nur noch mit <use> zeigen (schnell) */
@@ -326,8 +361,9 @@ function wasserFlecken(K, t, st) {
 /* ---------- v5.92 (A103, Nutzer 05.12.2026: „Liebe reinstecken, besonders für die Wellen … mehrere Vorschläge … vom Stil her wieder ein bisschen zurück“) ----------
    Vier Wasser-Stile zum Vergleichen, alle ohne SVG-Filter (Flackern): Feder laviert (Waschungen und Tusche-Kringel), Glasplatten (weiche Bänder und
    Lichtfunken wie die Filmbühne), Kinderbuch (flache Farbe, Bogenreihen wie bei Pettersson und Findus), Aquarell (nasse Flecken, Körnung). */
-/* v5.93: Stile auf der Grafikkarte (wasser.js); „Bisher“ ist das SVG-Wasser von früher. Ohne WebGL zeichnen die SVG-Stile darunter. */
-const WASSER = {glas: 'Glasplatten', feder: 'Feder laviert', aqua: 'Aquarell', kind: 'Kinderbuch', natur: 'Natürlich', jetzt: 'Bisher'};
+/* v5.93/v5.94: Stile auf der Grafikkarte (wasser.js) und gezeichnet (SVG, wie v5.92). Ohne WebGL fallen die neuen auf „Glasplatten (gezeichnet)“ zurück. */
+const WASSER = {scheiben: 'Glasscheiben (neu)', comic: 'Glas-Comic (neu)', baender: 'Glasbänder (neu)', glas: 'Glasplatten (gezeichnet)', feder: 'Feder laviert (gezeichnet)', kind: 'Kinderbuch (gezeichnet)', aqua: 'Aquarell (gezeichnet)', jetzt: 'Bisher (gezeichnet)', natur: 'Realistisch'};
+const WASSER_GL = {scheiben: 1, comic: 1, baender: 1, natur: 1};   /* v5.94 (A112): nur diese rechnet die Grafikkarte; die gezeichneten Wellen von v5.92 sind wieder da */
 const WETTER = {klar: 'Klar', dunst: 'Diesig', nebel: 'Nebel', regen: 'Regen'};
 const ZEIT = {morgen: 'Morgen', tag: 'Tag', abend: 'Abend', nacht: 'Nacht'};
 const SEE = ['Spiegelglatt', 'Leicht', 'Mittel', 'Rau'];
@@ -522,7 +558,7 @@ function buehne(el, o = {}) {
   const figuren = new Map();
   const K = {x: 0, y: 0, yaw: o.yaw != null ? o.yaw : -.22, e: o.neigung || .86, D: 1400, s: o.zoom || 1.35, W, H, cy: H * (o.mitte || .5)};
   /* v5.93 (A105): Stil, Seegang, Wetter und Tageszeit frei kombinierbar; alte Werte „abend“ und „nacht“ beim Wetter werden zur Tageszeit (R7) */
-  let wasserW = WASSER[o.wasser] ? o.wasser : 'glas', wetterW = 'klar', zeitW = ZEIT[o.zeit] ? o.zeit : 'tag', seeW = o.see != null ? Math.max(0, Math.min(3, o.see | 0)) : 1;
+  let wasserW = WASSER[o.wasser] ? o.wasser : 'scheiben', wetterW = 'klar', zeitW = ZEIT[o.zeit] ? o.zeit : 'tag', seeW = o.see != null ? Math.max(0, Math.min(3, o.see | 0)) : 1;
   const wetterSetzen = v => { if (v === 'abend' || v === 'nacht') { zeitW = v; wetterW = 'klar'; } else if (WETTER[v]) wetterW = v; };
   wetterSetzen(o.wetter);
   let stil = o.stil || 'laviert', szene = o.szene || 'hafen', lauf = true, t0 = performance.now(), letzt = 0, spur = [], msSumme = 0, msN = 0, dtSumme = 0, dtN = 0, leicht = !!o.leicht;
@@ -531,7 +567,7 @@ function buehne(el, o = {}) {
   const andere = [{x: -66, y: -150, kurs: .02, farbe: PAUL, ph: 2, fender: true}, {x: 70, y: -204, kurs: -Math.PI / 2 + .03, farbe: CHARTER, ph: 4, fender: true}];
   /* Fahrt im Hafen: aus der Box rückwärts, drehen, zur Einfahrt und eine Runde zurück (Schleife) */
   const ROUTE = [[-13, -170], [-10, -60], [40, 30], [130, 80], [160, 170], [80, 200], [-60, 180], [-140, 90], [-120, -10], [-60, -60], [-18, -120], [-13, -170]];
-  let routeT = 0;
+  let routeT = 0, gangArt = o.gang || null;
   const leute = () => frieda.crew;
   /* Gehen: Weg über die Wegpunkte, Figur dreht sich in Laufrichtung */
   function geh(id, ziel, fertig) {
@@ -541,6 +577,8 @@ function buehne(el, o = {}) {
   function ding(art, an) { frieda.dinge = frieda.dinge || []; frieda.dinge.push({art, an, t: 0}); if (art === 'fender') frieda.fender = !frieda.fender; }
   function schritt(dt, t) {
     for (const m of leute()) {
+      if (m.ab != null) { m.ab += dt / 1.5; m.pose = 'buecken'; if (m.ab > .35) m.v = Math.max(21.2, m.v - dt * 3); if (m.ab >= 1) { m.ab = null; m.weg = true; m.runter = false; } continue; }   /* erst bücken, dann hinab */
+      if (m.auf != null) { m.auf += dt / 1.4; m.weg = false; m.pose = m.auf < .75 ? 'buecken' : 'stehen'; if (m.auf >= 1) { m.auf = null; m.pose = 'stehen'; const f = m.nachAuf; m.nachAuf = null; if (f) f(); } continue; }
       if (!m.gehWeg) continue;
       const z = m.gehWeg[m.gehI]; if (!z) { m.gehWeg = null; continue; }
       const dx = z.p[0] - m.u, dy = z.p[1] - m.v, l = Math.hypot(dx, dy), v = 18 * dt;
@@ -550,16 +588,16 @@ function buehne(el, o = {}) {
         if (k >= 1) { m.wasser = true; m.sprung = 0; m.sprungT = 0; m.u = z.p[0]; m.v = z.p[1]; m.gehWeg = null; m.platsch = t; m.blick = 'vorn'; if (m.fertig) m.fertig(); }
         continue;
       }
-      if (l < v) { m.u = z.p[0]; m.v = z.p[1]; m.gehI++; if (m.gehI >= m.gehWeg.length) { m.gehWeg = null; m.gang = null; const pl = PLAETZE[m.ort]; m.pose = pl.pose || 'stehen'; m.richt = 0; m.blick = null; if (m.ort === 'niedergang' && m.runter) m.weg = true; if (m.fertig) m.fertig(); } continue; }
+      if (l < v) { m.u = z.p[0]; m.v = z.p[1]; m.gehI++; if (m.gehI >= m.gehWeg.length) { m.gehWeg = null; m.gang = null; const pl = PLAETZE[m.ort]; m.pose = pl.pose || 'stehen'; m.richt = 0; m.blick = null; if (m.ort === 'niedergang' && m.runter) { m.ab = 0; m.pose = 'buecken'; } if (m.fertig) m.fertig(); } continue; }
       m.u += dx / l * v; m.v += dy / l * v; m.richt = Math.atan2(dx, -dy); m.blick = null;
-      const art = (window.FIGUREN && FIGUREN.FIG[m.id] && FIGUREN.FIG[m.id].gang) || (m.id === 'hinnerk' ? 'seemann' : 'flott');
+      const F0 = window.FIGUREN && FIGUREN.FIG[m.id], art = gangArt || (F0 && (F0.gang || F0.gangStd)) || (m.id === 'hinnerk' ? 'seemann' : 'flott');   /* v5.94: Gangart wählbar (gangArt), sonst die der Figur */
       m.gang = {art, t: ((m.gang && m.gang.t) || 0) + v / 22};
     }
   }
   /* v5.93: Wasser auf der Grafikkarte, sobald wasser.js geladen ist; „Bisher“ (jetzt) und o.gl === false bleiben beim SVG-Wasser.
      Geht der WebGL-Zugang verloren (Handy spart Speicher), fällt die Bühne still auf das SVG-Wasser zurück. */
   function glAn() {
-    if (wasserW === 'jetzt' || o.gl === false) { if (glW) { glW.weg(); glW = null; } glCanvas.style.display = 'none'; glVersucht = false; return null; }
+    if (!WASSER_GL[wasserW] || o.gl === false) { if (glW) { glW.weg(); glW = null; } glCanvas.style.display = 'none'; glVersucht = false; return null; }
     if (glW && !glW.ok()) { glW = null; glCanvas.style.display = 'none'; }
     if (!glW && !glVersucht && window.WASSERGL) { glVersucht = true; const c2 = glCanvas.cloneNode(); glCanvas.replaceWith(c2); glCanvas = c2; glW = WASSERGL.neu(glCanvas); glCanvas.style.display = glW ? 'block' : 'none'; }
     return glW;
@@ -597,7 +635,7 @@ function buehne(el, o = {}) {
       gw.zeichne(K, {stil: wasserW, see: seeW, zeit: zeitW, wetter: wetterW, e: eW, leicht, lichter: lichtW.map(l => ({x: l.w[0], y: l.w[1], z: l.w[2], farbe: l.farbe, i: .9}))}, t);
       see.setAttribute('fill', 'none');
     } else {
-      const seeId = {feder: 'raum-see-feder', glas: 'raum-see-glas', kind: 'raum-see-kind', aqua: 'raum-see-aqua'}[wasserW] || (st.laviert ? 'raum-see-lav' : 'raum-see');
+      const seeId = {feder: 'raum-see-feder', glas: 'raum-see-glas', kind: 'raum-see-kind', aqua: 'raum-see-aqua', scheiben: 'raum-see-glas', comic: 'raum-see-kind', baender: 'raum-see-glas'}[wasserW] || (st.laviert ? 'raum-see-lav' : 'raum-see');
       see.setAttribute('fill', ans ? 'url(#raum-himmel)' : `url(#${seeId})`);
     }
     /* Spiegelbild der Frieda (A108), in Streifen gebrochen; nachts und bei ruhigem Wasser deutlicher */
@@ -618,7 +656,7 @@ function buehne(el, o = {}) {
       const k1 = kette(iMin, iMax), k2 = kette(iMax, iMin).reverse(), mY = k => k.reduce((a2, p) => a2 + p[1], 0) / k.length, nah = mY(k1) > mY(k2) ? k1 : k2;
       const last = nah[nah.length - 1], fs = P(K, frieda.x, frieda.y, 0)[3];
       wlClip = `<clipPath id="${uid}-wl"><path d="M-50 -50H${W + 50}V${H + 300}H${r1(last[0])}V${r1(last[1])}${nah.slice().reverse().map(p => `L${r1(p[0])} ${r1(p[1])}`).join('')}V${H + 300}H-50Z"/></clipPath>`;
-      wlSchaum = `<path d="M${nah.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L')}" fill="none" stroke="#f4fafb" stroke-width="${r1(2 * fs)}" opacity=".8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${r1(9 * fs)} ${r1(2.5 * fs)}" stroke-dashoffset="${r1((t * 14) % 100)}"/>`;
+      /* v5.94 (A114, Nutzer: „um das Boot so eine weiße Strichlinie, die macht keinen guten Eindruck“): keine Schaumlinie mehr, die Wasserlinie allein schneidet den Rumpf */
     }
     const bootWB = wblick ? `${wlClip}<g clip-path="url(#${uid}-wl)">${friedaT.map(q => q.s).join('')}</g>${wlSchaum}` : '';
     /* v5.89 (Nutzer: „der Bildschirm flackert“): neue Figuren nur anhängen; früher wurde der ganze Vorrat neu geschrieben, dann blitzten alle Figuren kurz weg */
@@ -633,7 +671,7 @@ function buehne(el, o = {}) {
       welt.innerHTML = `<path d="M0 0 H${W} V${r1(hy)} H0Z" fill="url(#raum-luft)"/><path d="M0 ${r1(hy)} Q${W * .3} ${r1(hy - 26)} ${W * .55} ${r1(hy - 12)} T${W} ${r1(hy - 18)} V${r1(hy)} H0Z" fill="#a8bd8f"/><path d="M0 ${r1(hy)} H${W} V${H} H0Z" fill="url(#raum-wasser)"/>${reihen}`
         + glitzerSVG(K, t, zeitW, hy + 4) + spiegel + bootWB + objekte;
       welt.dataset.wasser = '1';
-    } else welt.innerHTML = (ans ? huegel(K) : `<g>${wellen(K, t, st, frieda.fahrt, wasserW)}${kielwasser(K, frieda, spur, st)}</g>` + glitzerSVG(K, t, zeitW, 0)) + spiegel + objekte + (ans ? glasFront(K, t) : '');
+    } else welt.innerHTML = (ans ? huegel(K) : `<g>${wellen(K, t, st, frieda.fahrt, WASSER_GL[wasserW] && wasserW !== 'natur' ? (wasserW === 'comic' ? 'kind' : 'glas') : wasserW)}${kielwasser(K, frieda, spur, st)}</g>` + glitzerSVG(K, t, zeitW, 0)) + spiegel + objekte + (ans ? glasFront(K, t) : '');
     /* Atmosphäre davor: Nebel, Regen, Leuchten der Lichter */
     atmoEl.innerHTML = atmoVorn(K, t, zeitW, wetterW, lichtW.map(l => ({p: P(K, l.w[0], l.w[1], l.w[2]), r: l.r, f: l.f})), !!gw, uid);
   }
@@ -709,6 +747,11 @@ function buehne(el, o = {}) {
     fahrt(v) { frieda.fahrt = v ? 1 : 0; if (v) frieda.fender = false; },
     kamera(v) { if (v) Object.assign(K, v); return K; },
     geh, ding,
+    gang(v) { if (v !== undefined) gangArt = v || null; return gangArt; },
+    pose(id, pose, sek) { const m = leute().find(x => x.id === id); if (!m || m.weg || m.gehWeg) return; const alt = m.pose; m.pose = pose; m.blick = 'vorn'; setTimeout(() => { if (m.pose === pose) { m.pose = alt; m.blick = null; } }, (sek || 2) * 1000); },
+    /* v5.94 (A118): aus der Kajüte kommen (gebückt durch den Niedergang, dann aufrichten und ins Cockpit) */
+    rauf(id, ziel) { const m = leute().find(x => x.id === id); if (!m) return; const np = PLAETZE.niedergang.p; Object.assign(m, {ort: 'niedergang', u: np[0], v: 21.5, weg: false, ab: null, auf: 0, richt: Math.PI, gehWeg: null, gang: null, blick: null});
+      m.nachAuf = () => { m.richt = 0; if (ziel) geh(id, ziel); }; },
     crew(id) { return leute().find(x => x.id === id); },
     ms() { return msN ? msSumme / msN : 0; },
     nah(v) { if (v !== undefined) nahSetzen(v); return K.nah || 0; },

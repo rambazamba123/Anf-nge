@@ -492,7 +492,7 @@ const jackenFarbe = (id, k) => (id === 'hinnerk' && k.jacke === 'oelzeug') || (i
 const aermelFarbe = (id, k) => (id === 'hinnerk' && k.jacke === 'oelzeug') || (id === 'smilla' && k.jacke === 'oelzeug') ? 'stroke:#e7b730' : (id === 'smilla' && k.jacke === 'ringel') ? 'stroke:#2f4f80' : (id === 'hinnerk' && k.jacke === 'joppe') ? 'stroke:#6b4a32' : '';
 
 /* ---------- Mensch von der Seite (schaut nach rechts) ---------- */
-const WINKEL = {stehen: [8, -4], zeigen: [-96, 4], winken: [-158, 2], pinne: [38, 10], steuern: [-48, -38], sitzen: [-20, -14], block: [-46, -30], hueften: [10, -4]};
+const WINKEL = {stehen: [8, -4], buecken: [-8, -2], zeigen: [-96, 4], winken: [-158, 2], pinne: [38, 10], steuern: [-48, -38], sitzen: [-20, -14], block: [-46, -30], hueften: [10, -4]};
 /* ---------- Gangarten (v5.78; Nutzer 22.11.2026: „Figuren animiert, verschiedene Geh-Stile, zum Auswählen“) ----------
    o.gang = {art, t}: t = Phase 0…1 eines Doppelschritts. schritt = Schwung der Oberschenkel (Grad), knie = Knieheben, fest = Knie dauernd gebeugt,
    arm = Armschwung (Grad), vor = Vorlage des Oberkörpers, roll = Schaukeln vor/zurück (Seemannsgang), hupf = Hüpfen, tasche = Hände in den Taschen */
@@ -515,8 +515,9 @@ function gangBeine(G, t) {
 function menschSeite(id, f, k, o) {
   const pose = o.pose || 'stehen', sitzt = pose === 'sitzen' || pose === 'pinne', dy = sitzt ? 20 : 0, w = f.w, b = f.bauch;
   const G = o.gang && !sitzt ? (GANG[o.gang.art] || GANG.normal) : null, GB = G ? gangBeine(G, o.gang.t || 0) : null;
-  const ln = f.lean + (G ? G.vor + G.roll * Math.sin(GB.ph * 2) : 0);
-  const L = (x, y) => [x + (y < -46 + dy ? ln * Math.min(1, (-(y - dy) - 46) / 30) : 0), y];
+  const buck = pose === 'buecken' ? 1 : 0;   /* v5.94 (A118): Bücken: Oberkörper nach vorn und tiefer, der Kopf geht mit */
+  const ln = f.lean + (G ? G.vor + G.roll * Math.sin(GB.ph * 2) : 0) + buck * 17;
+  const L = (x, y) => { const k = y < -46 + dy ? Math.min(1, (-(y - dy) - 46) / 30) : 0; return [x + ln * k, y + buck * 9 * k]; };
   const ar = aermelFarbe(id, k);
   let s = '';
   /* Beine */
@@ -554,12 +555,26 @@ function menschSeite(id, f, k, o) {
   const erg = mitKopf(teil1, kt, s, o._t || TYPEN.klassisch, hx, hy);
   return GB ? `<g transform="translate(0 ${r1(GB.dy)})">${erg}</g>` : erg;
 }
+/* Von vorn und von hinten: Wippen und Wiegen beim Gehen; Bücken (A118) staucht den Oberkörper über der Hüfte und senkt den Kopf */
+function gehUndBuecken(svg, G, ph, buck, dy, T, beine = '') {
+  let s = svg;
+  const beinT = beine && (T.bw !== 1 || T.bh !== 1) ? `<g transform="scale(${T.bw} ${T.bh})">${beine}</g>` : beine;
+  if (buck) { const hy = (-46 + dy) * (T.bh || 1); s = `<g transform="translate(0 ${r1(hy)}) scale(1.04 .6) translate(0 ${r1(-hy)})">${s}</g>`; }
+  s = beinT + s;
+  if (G) { const sway = Math.sin(ph) * (G.breit ? 1.8 : .9) + (G.roll ? Math.sin(ph) * G.roll * .35 : 0), bob = -G.hupf * Math.abs(Math.sin(ph)) - .9 * Math.abs(Math.cos(ph)); s = `<g transform="translate(${r1(sway)} ${r1(bob)})">${s}</g>`; }
+  return s;
+}
 /* ---------- Mensch von vorn ---------- */
 function menschVorn(id, f, k, o) {
   const pose = o.pose || 'stehen', sitzt = pose === 'sitzen' || pose === 'pinne' || pose === 'tisch', dy = sitzt ? 20 : 0, w = f.w, b = f.bauch, ar = aermelFarbe(id, k);
   let s = '';
-  const beine = sitzt ? [[[-5, -26], [-6, -18], [-6, -7]], [[5, -26], [6, -18], [6, -7]]] : [[[-4.4, -46], [-5, -26], [-5, -7]], [[4.4, -46], [5, -26], [5, -7]]];
+  /* v5.94 (A116, Nutzer 05.12.2026: „manchmal Gehbewegungen … manchmal fahren sie einfach über das Boot“): Gehen auch von vorn und von hinten (Füße heben sich abwechselnd, Arme schwingen, Körper wippt) */
+  const G = o.gang && !sitzt ? (GANG[o.gang.art] || GANG.normal) : null, gph = G ? (o.gang.t || 0) * Math.PI * 2 : 0;
+  const hub = off => G ? Math.max(0, Math.sin(gph + off)) : 0, kn = G ? 2 + G.knie * .08 : 0, fu = G ? 3 + G.knie * .16 : 0;
+  const beine = sitzt ? [[[-5, -26], [-6, -18], [-6, -7]], [[5, -26], [6, -18], [6, -7]]] : [[-1, 0], [1, Math.PI]].map(([sd, off]) => { const h = hub(off); return [[sd * 4.4, -46], [sd * 5 + sd * h * .8, -26 - h * kn], [sd * 5, -7 - h * fu]]; });
+  const schwung = sd => G && !G.tasche ? (1 + sd * Math.sin(gph)) * G.arm * .09 : 0, buck = pose === 'buecken';
   beine.forEach((pts, i) => { s += glied(pts, 8.6 * w, 'hose'); const a = pts[2]; s += `<path d="M${a[0] - 4.6} ${a[1] - 9} H${a[0] + 4.6} V${a[1] + 5} H${a[0] - 4.6}Z" class="f-stiefel ln"/><path d="M${a[0] - 5.4} ${a[1] + 4} Q${a[0]} ${a[1] + 2.6} ${a[0] + 5.4} ${a[1] + 4} Q${a[0] + 6} ${a[1] + 7.6} ${a[0]} ${a[1] + 7.6} Q${a[0] - 6} ${a[1] + 7.6} ${a[0] - 5.4} ${a[1] + 4}Z" class="f-stiefel ln"/>`; });
+  const beinS = s; s = '';   /* Beine getrennt, damit das Bücken nur den Oberkörper staucht */
   const ta = id === 'smilla' || f.rund ? .74 : 1, ru = f.rund ? 1.08 : 1;
   const T = `M-3.4 ${-77 + dy} Q${-9 * w} ${-76 + dy} ${-10.4 * w} ${-71 + dy} Q${-12 * w * ta - b * 2} ${-56 + dy} ${-11 * w * ru - b * 2} ${-46 + dy} L${-11.6 * w * ru - b} ${-38 + dy} Q0 ${-35.6 + dy} ${11.6 * w * ru + b} ${-38 + dy} L${11 * w * ru + b * 2} ${-46 + dy} Q${12 * w * ta + b * 2} ${-56 + dy} ${10.4 * w} ${-71 + dy} Q${9 * w} ${-76 + dy} 3.4 ${-77 + dy}Z`;
   s += `<path d="${T}" class="f-jacke ln" ${jackenFarbe(id, k)}/><path d="M${-11 * w} ${-60 + dy} Q${-11.6 * w} ${-44 + dy} ${-9 * w} ${-38.6 + dy} L${-5 * w} ${-38 + dy} Q${-8 * w} ${-50 + dy} ${-8.4 * w} ${-62 + dy}Z" class="sch"/>`;
@@ -575,22 +590,27 @@ function menschVorn(id, f, k, o) {
     winken: [[[0, 0], [1.6, 13], [2.4, 24]], [[0, 0], [9, -9], [12, -22]]], zeigen: [[[0, 0], [1.6, 13], [2.4, 24]], [[0, 0], [12, -4], [24, -6]]],
     block: [[[0, 0], [1.6, 13], [2.4, 24]], [[0, 0], [2, 12], [-6, 16]]], sitzen: [[[0, 0], [2, 12], [-2, 20]], [[0, 0], [2, 12], [-2, 20]]], pinne: [[[0, 0], [2, 12], [-2, 20]], [[0, 0], [6, 10], [12, 16]]],
     steuern: [[[0, 0], [1, 12], [-4, 18]], [[0, 0], [1, 12], [-4, 18]]]}[pose] || null;
-  const PP = P || [[[0, 0], [1.6, 13], [2.4, 24]], [[0, 0], [1.6, 13], [2.4, 24]]];
+  const PP = P || [[[0, 0], [1.6, 13], [2.4, 24 - schwung(-1)]], [[0, 0], [1.6, 13], [2.4, 24 - schwung(1)]]];
   /* v5.81 Pose „tisch“: am Tisch sitzen, Oberarme bis zur Tischkante (o.kante, lokales y); Unterarme und Hände kommen mit FIGUREN.tischArme nach der Tischplatte */
   if (pose === 'tisch') { const ke = o.kante != null ? o.kante : sy + 14; s += [-1, 1].map(sd => { const px = sd * 10.2 * w; return glied([[px, sy], [px + sd * 1.8, (sy + ke) / 2], [px + sd * 2.4, ke + 1.5]], 7.2 * w, 'jacke').replace(/class="gl s-jacke"/, `class="gl s-jacke" style="--b:${7.2 * w}${ar ? ';' + ar : ''}"`); }).join(''); }
   else s += armV(-1, PP[0], '') + armV(1, PP[1], 'arm');
   if (pose === 'block') s += `<rect x="-8" y="${sy + 10}" width="12" height="15" rx="1" fill="#fffdf5" class="ln"/><path d="M-6 ${sy + 14} H2 M-6 ${sy + 17} H2 M-6 ${sy + 20} H0" class="det"/>`;
   if (id === 'hinnerk' && o.pfeife !== false && pose !== 'zeigen') kt += `<path d="M${hx + 4} ${hy + 7} Q${hx + 9} ${hy + 9.6} ${hx + 12} ${hy + 9}" class="det" style="opacity:1;stroke-width:1.6;stroke:#5b3a22"/><path d="M${hx + 10.6} ${hy + 5.4} h4 v4.6 q-2 1.4 -4 0z" fill="#6b3d1f" class="ln"/>`;
-  return mitKopf(teil1, kt, s, o._t || TYPEN.klassisch, hx, hy);
+  return gehUndBuecken(mitKopf(teil1, kt, s, o._t || TYPEN.klassisch, hx, hy), G, gph, buck, dy, o._t || TYPEN.klassisch, beinS);
 }
 function menschRuecken(id, f, k, o) {
   const pose = o.pose || 'stehen', sitzt = pose === 'sitzen' || pose === 'pinne', dy = sitzt ? 20 : 0, w = f.w, b = f.bauch, ar = aermelFarbe(id, k);
   let s = '';
-  const beine = sitzt ? [[[-5, -26], [-6, -18], [-6, -7]], [[5, -26], [6, -18], [6, -7]]] : [[[-4.4, -46], [-5, -26], [-5, -7]], [[4.4, -46], [5, -26], [5, -7]]];
+  /* v5.94 (A116, Nutzer 05.12.2026: „manchmal Gehbewegungen … manchmal fahren sie einfach über das Boot“): Gehen auch von vorn und von hinten (Füße heben sich abwechselnd, Arme schwingen, Körper wippt) */
+  const G = o.gang && !sitzt ? (GANG[o.gang.art] || GANG.normal) : null, gph = G ? (o.gang.t || 0) * Math.PI * 2 : 0;
+  const hub = off => G ? Math.max(0, Math.sin(gph + off)) : 0, kn = G ? 2 + G.knie * .08 : 0, fu = G ? 3 + G.knie * .16 : 0;
+  const beine = sitzt ? [[[-5, -26], [-6, -18], [-6, -7]], [[5, -26], [6, -18], [6, -7]]] : [[-1, 0], [1, Math.PI]].map(([sd, off]) => { const h = hub(off); return [[sd * 4.4, -46], [sd * 5 + sd * h * .8, -26 - h * kn], [sd * 5, -7 - h * fu]]; });
+  const schwung = sd => G && !G.tasche ? (1 + sd * Math.sin(gph)) * G.arm * .09 : 0, buck = pose === 'buecken';
   beine.forEach(pts => { s += glied(pts, 8.6 * w, 'hose'); const a = pts[2]; s += `<path d="M${a[0] - 4.6} ${a[1] - 9} H${a[0] + 4.6} V${a[1] + 7.6} H${a[0] - 4.6}Z" class="f-stiefel ln"/>`; });
+  const beinS = s; s = '';
   const sy = -71 + dy;
   const armR = (sd, pts, art) => { const px = sd * 10.2 * w, py = sy; return `<g${art ? dreh(o, art, f.wer, px, py) : ''}>${glied(pts.map(([x, y]) => [px + sd * x, py + y]), 7.2 * w, 'jacke').replace(/class="gl s-jacke"/, `class="gl s-jacke" style="--b:${7.2 * w}${ar ? ';' + ar : ''}"`)}${hand(px + sd * pts[2][0], py + pts[2][1] + 2.4)}</g>`; };
-  const PP = pose === 'pinne' ? [[[0, 0], [1.6, 12], [2, 22]], [[0, 0], [8, 10], [16, 14]]] : pose === 'steuern' ? [[[0, 0], [-2, 12], [-6, 18]], [[0, 0], [-2, 12], [-6, 18]]] : pose === 'winken' ? [[[0, 0], [1.6, 13], [2.4, 24]], [[0, 0], [9, -9], [12, -22]]] : [[[0, 0], [1.6, 13], [2.4, 24]], [[0, 0], [1.6, 13], [2.4, 24]]];
+  const PP = pose === 'pinne' ? [[[0, 0], [1.6, 12], [2, 22]], [[0, 0], [8, 10], [16, 14]]] : pose === 'steuern' ? [[[0, 0], [-2, 12], [-6, 18]], [[0, 0], [-2, 12], [-6, 18]]] : pose === 'winken' ? [[[0, 0], [1.6, 13], [2.4, 24]], [[0, 0], [9, -9], [12, -22]]] : [[[0, 0], [1.6, 13], [2.4, 24 - schwung(1)]], [[0, 0], [1.6, 13], [2.4, 24 - schwung(-1)]]];
   const T = `M-3.4 ${-77 + dy} Q${-9 * w} ${-76 + dy} ${-10.4 * w} ${-71 + dy} Q${-12 * w - b * 2} ${-56 + dy} ${-11 * w - b * 2} ${-46 + dy} L${-11.6 * w - b} ${-38 + dy} Q0 ${-35.6 + dy} ${11.6 * w + b} ${-38 + dy} L${11 * w + b * 2} ${-46 + dy} Q${12 * w + b * 2} ${-56 + dy} ${10.4 * w} ${-71 + dy} Q${9 * w} ${-76 + dy} 3.4 ${-77 + dy}Z`;
   s += `<path d="${T}" class="f-jacke ln" ${jackenFarbe(id, k)}/><path d="M0 ${-74 + dy} V${-40 + dy}" class="det" style="opacity:.3"/>`;
   if ((id === 'hilke' && k.weste === 'warn') || ['warn', 'rettung'].includes(FIG[id].weste)) s += `<path d="M${-9 * w} ${-72 + dy} H${9 * w} L${10 * w} ${-41 + dy} H${-10 * w}Z" class="f-weste ln"/><path d="M${-10 * w} ${-50 + dy} H${10 * w} M${-10 * w} ${-46 + dy} H${10 * w}" stroke="#f3f1e6" stroke-width="1.6"/>`;
@@ -602,7 +622,7 @@ function menschRuecken(id, f, k, o) {
      o.wende legt hinter den Hinterkopf ein Profil über die Schulter (Gesicht nach rechts); die Filmbühne schaltet beim Sprechen um wie bei „seite“ */
   let kr = kopfRuecken(id, f, k, o, 0, -86.6 + dy);
   if (o.wende) kr = `<g data-wende="${f.wer}" data-hx="0" data-hy="${r1(-86.6 + dy)}"><g class="kw-s">${kr}</g><g class="kw-v" style="display:none">${kopfSeite(id, f, k, o, 0, -86.6 + dy)}</g></g>`;
-  return mitKopf(s, kr, kragen, o._t || TYPEN.klassisch, 0, -86.6 + dy);
+  return gehUndBuecken(mitKopf(s, kr, kragen, o._t || TYPEN.klassisch, 0, -86.6 + dy), G, gph, buck, dy, o._t || TYPEN.klassisch, beinS);
 }
 
 /* ---------- Mäusefamilie (v5.79; Nutzer 23.11.2026: „Maus-Familie mit mehreren Animationen“) ----------
@@ -1006,5 +1026,16 @@ function bild(id, o = {}) {
   const h = f.h + 24, w = f.tier ? 50 : 70;
   return `<svg class="crsvg" viewBox="${-w / 2} ${-h + 4} ${w} ${h}" aria-label="${f.name}">${figur(id, o)}</svg>`;
 }
-window.FIGUREN = {figur, gruppe, tischArme, mund: mundSetzen, wende: wendeSetzen, bild, css, FIG, STILE, TYPEN, AUGEN, GANG, KATZE_GANG, VARIANTEN, typ: typVon, kleidVon, look};
+/* v5.94 (A117, Nutzer 05.12.2026: „Wenn die Leute am Ruder sitzen, sollen sie den Ruderhebel auch wirklich in der Hand haben“):
+   Lage der Steuerhand in der Pose „pinne“ (lokal zur Figur, Füße bei 0,0, nach Körperbau und Größe), damit die Bühne die Pinne genau dorthin zeichnet */
+function handPinne(id, o = {}) {
+  const f0 = FIG[id]; if (!f0 || f0.tier) return null;
+  const f = mitVariante(f0, variante(id, o)), T = typVon(id, o), sk = f.h / 100, w = f.w, dy = 20, sy = -71 + dy;
+  let x, y;
+  if (o.blick === 'ruecken') { x = 10.2 * w + 16; y = sy + 14 + 2.4; }
+  else if (o.blick === 'vorn') { x = 10.2 * w + 12; y = sy + 16 + 2.4; }
+  else { const a = WINKEL.pinne[0] * Math.PI / 180, hx = 5.4, hy = 26.6, ln = f.lean * Math.min(1, (71 - 46) / 30); x = 1 + ln + hx * Math.cos(a) - hy * Math.sin(a); y = sy + hx * Math.sin(a) + hy * Math.cos(a); }
+  return [x * T.bw * sk, y * T.bh * sk];
+}
+window.FIGUREN = {figur, gruppe, tischArme, handPinne, mund: mundSetzen, wende: wendeSetzen, bild, css, FIG, STILE, TYPEN, AUGEN, GANG, KATZE_GANG, VARIANTEN, typ: typVon, kleidVon, look};
 })();

@@ -46,7 +46,7 @@ function lage(see, b, t) {
 /* ---------- Tageszeit und Wetter ---------- */
 const ZEIT = {morgen: 'Morgen', tag: 'Tag', abend: 'Abend', nacht: 'Nacht'};
 const WETTER = {klar: 'Klar', dunst: 'Diesig', nebel: 'Nebel', regen: 'Regen'};
-const STIL = {glas: 'Glasplatten', feder: 'Feder laviert', aqua: 'Aquarell', kind: 'Kinderbuch', natur: 'Natürlich'};
+const STIL = {scheiben: 'Glasscheiben', comic: 'Glas-Comic', baender: 'Glasbänder', natur: 'Realistisch'};
 /* Farben je Tageszeit; sonne: x = Lage auf dem Bildschirm (Anteil der Breite), hoch = Pixel über dem Horizont, i = Stärke */
 const PAL = {
   tag: {deep: '#1d5873', mid: '#3f8aa3', light: '#a3d2d3', skyT: '#7fb3d3', skyH: '#eae4d0', sun: '#fff4d6', fog: '#e3ece6', coast: '#8fa978', foam: '#f7f8f2', ink: '#1f4256', sonne: {x: -.05, hoch: 520, i: .6}},
@@ -58,11 +58,10 @@ const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const mixA = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 /* Stil-Werte: Glitzer (Kegel, Zellgröße in Bildpunkten, Radius, Stärke), Glanzschärfe, Wellen-Relief, Auflösung */
 const STILW = {
-  natur: {nr: 0, gl: [.9993, 3.2, .32, 1.5], pw: 160, ns: 2.4, q: .62, korn: .04, minL: 0, spm: .55},
-  glas: {nr: 1, gl: [.9975, 9, .46, 1.1], pw: 50, ns: 2.6, q: .5, korn: .09, minL: 60, spm: .3},
-  feder: {nr: 2, gl: [.998, 5, .3, 1.2], pw: 70, ns: 2.6, q: .62, korn: .2, minL: 34, spm: .2},
-  kind: {nr: 3, gl: [.998, 8, .3, 1.3], pw: 80, ns: 2.2, q: .6, korn: .1, minL: 60, spm: .2},
-  aqua: {nr: 4, gl: [.997, 7, .38, 1], pw: 60, ns: 2.4, q: .55, korn: .17, minL: 60, spm: .2}
+  natur: {nr: 0, gl: [.9993, 3.2, .32, 1.5], pw: 160, ns: 2.4, q: .62, korn: .04, minL: 0, spm: .55, boegen: 0},
+  scheiben: {nr: 1, gl: [.9975, 9, .46, 1], pw: 50, ns: 2.6, q: .55, korn: .09, minL: 60, spm: 0, boegen: .4},
+  comic: {nr: 2, gl: [.998, 7, .32, 1.2], pw: 80, ns: 2.2, q: .6, korn: .06, minL: 80, spm: 0, boegen: .5},
+  baender: {nr: 3, gl: [.998, 6, .34, 1.1], pw: 60, ns: 2.4, q: .55, korn: .08, minL: 60, spm: 0, boegen: .3}
 };
 
 /* ---------- Shader ---------- */
@@ -85,6 +84,17 @@ float noise(vec2 x, float per){ vec2 i = floor(x), f = fract(x); f = f * f * (3.
   return mix(mix(a, b, f.x), mix(c, d, f.x), f.y); }
 /* fbm mit Grundfrequenz 1/256 Welt-Einheiten, wiederholt sich alle 4096 Einheiten (passt zu uOff) */
 float fbm(vec2 q){ float s = 0., a = .5, per = 16.; for (int i = 0; i < 4; i++){ s += a * noise(q, per); q = q * 2. + vec2(3.1, 1.7); per *= 2.; a *= .5; } return s / .9375; }
+/* fbm mit frei wählbarer Periode (in Zellen der ersten Stufe), drei Stufen */
+float fbmP(vec2 q, float per){ float s = 0., a = .5; for (int i = 0; i < 3; i++){ s += a * noise(q, per); q = q * 2. + vec2(3.1, 1.7); per *= 2.; a *= .5; } return s / .875; }
+/* Weiße Wellenbögen wie im alten 2D: kurze Bögen auf einem Raster von 64 Einheiten, blinken langsam auf und ab */
+float boegen(vec2 qw, float fp){
+  vec2 q = (qw + vec2(0., -uT * 4.)) / 64., c = floor(q), f = fract(q), cc = mod(c, 64.);
+  float r = h21(cc), an = step(r, uK3.w);
+  vec2 o = vec2(h21(cc + 3.), h21(cc + 7.)) * .5 + .25, d = (f - o) * 64.;
+  float R = 5. + r * 8., dd = abs(length(d + vec2(0., R * .6)) - R), lw = fp * 1.1 + .55;
+  float tw = .5 + .5 * sin(uT * 1.3 + r * 20.);
+  return an * ss(lw, lw * .3, dd) * step(d.y + R * .6, -R * .45) * tw;
+}
 float noiseS(float x){ float i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(h21(vec2(i, 7.)), h21(vec2(i + 1., 7.)), f); }
 vec3 himmelFarbe(vec3 d){
   float el = max(d.z, 0.);
@@ -96,6 +106,8 @@ vec3 himmelFarbe(vec3 d){
 }
 vec3 himmel(vec3 d, vec2 vb){
   vec3 c = himmelFarbe(d);
+  if (uMisc.x > .5) { float t = clamp((uFog.z - vb.y) / max(uFog.z, 1.), 0., 1.); c = mix(uSkyH, uSkyT, floor(t * 4. + .3) / 4.);   /* Comic: Himmel in Stufen, Sonne mit flachem Hof */
+    float s0 = dot(d, uSun); c = mix(c, mix(c, uSunC, .35), step(cos(uK2.w * 2.6), s0) * uLi.x); }
   float s = dot(d, uSun);
   float r = uK2.w;
   c = mix(c, uSunC * 1.08, ss(cos(r * 1.15), cos(r * .85), s) * min(1., uLi.x * 1.2));
@@ -104,7 +116,7 @@ vec3 himmel(vec3 d, vec2 vb){
     c += vec3(.85, .9, 1.) * step(.9935, h) * tw * ss(uFog.z - 8., uFog.z - 70., vb.y); }
   /* Wolkenstreifen */
   float n = fbm(vec2(vb.x * .02 + uT * .06, vb.y * .09));
-  float wo = ss(.58, .85, n) * ss(uFog.z, uFog.z - 60., vb.y) * ss(uFog.z - 420., uFog.z - 150., vb.y);
+  float wo = (uMisc.x > .5 ? ss(.6, .615, n) : ss(.58, .85, n)) * ss(uFog.z, uFog.z - 60., vb.y) * ss(uFog.z - 420., uFog.z - 150., vb.y);
   c = mix(c, mix(uSkyH, uSunC, .35) * 1.04, wo * .45 * (1. - uMisc2.w * .6));
   /* Küste am Horizont */
   if (uFog.w > 0.) { float x = vb.x / uMisc2.z;
@@ -125,10 +137,11 @@ float glitzer(vec2 p, vec3 rd, vec3 N, float fp, vec3 L, float kegel, out vec3 N
   return on * tw * tw * ss(uGl.z, uGl.z * .15, d);
 }
 vec3 wasser(vec2 p, vec3 rd, float dist, vec2 vb){
-  float h = 0.; vec2 g = vec2(0.);
+  float h = 0., hL = 0.; vec2 g = vec2(0.), gL = vec2(0.);
   for (int i = 0; i < 6; i++){ vec4 w = uW[i], q = uP[i];
-    float th = w.z * dot(w.xy, p) + q.x, sn = sin(th), cs = cos(th), s01 = .5 + .5 * sn, an = step(w.z, uK3.x);
-    h += w.w * mix(sn, 2. * s01 * s01 - .75, q.y); g += an * w.w * mix(cs, 2. * s01 * cs, q.y) * w.z * w.xy; }
+    float th = w.z * dot(w.xy, p) + q.x, sn = sin(th), cs = cos(th), s01 = .5 + .5 * sn, an = step(w.z, uK3.x), hw = w.w * mix(sn, 2. * s01 * s01 - .75, q.y);
+    vec2 gw = w.w * mix(cs, 2. * s01 * cs, q.y) * w.z * w.xy;
+    h += hw; hL += an * hw; g += an * gw; gL += an * gw; }
   float A = max(uMisc2.x, .001), hn = h / A, fp = dist / uCam.z;
   vec3 N = normalize(vec3(-g * uMisc.z, 1.)), V = -rd;
   float ndv = max(dot(N, V), 0.), F = .02 + .98 * pow(1. - ndv, 5.);
@@ -154,58 +167,45 @@ vec3 wasser(vec2 p, vec3 rd, float dist, vec2 vb){
   float rg = 0.;
   if (uMisc.w > 0.) { vec2 q = (p + uOff) / 8., c = floor(q), f = fract(q) - .5, cc = mod(c, 512.); float r = h21(cc), ph = fract(uT * .9 + r);
     float d = length(f - (vec2(h21(cc + 5.), h21(cc + 9.)) - .5) * .5); rg = ss(.06, 0., abs(d - ph * .45)) * (1. - ph) * uMisc.w; }
-  float st = uMisc.x; vec2 qw = p + uOff;
-  float Lum = dot(col, vec3(.299, .587, .114));
-  if (st < .5) {                      /* Natürlich */
+  float st = uMisc.x; vec2 qw = p + uOff, qs = qw;
+  float hnL = hL / A, gh = length(g) / A * fp + .0008;
+  if (st < .5) {                      /* Realistisch (zum Vergleich) */
     col += uSunC * (sp * .7 + gl);
-  } else if (st < 1.5) {              /* Glasplatten: Licht in weichen Stufen, Kanten wie Glasscheiben, Lichtpunkte */
-    float lo = dot(uDeep, vec3(.299, .587, .114)), hi = dot(uLight, vec3(.299, .587, .114)) + .06;
-    float t = clamp((Lum - lo) / (hi - lo + .001), 0., 1.) * 4.;
-    float k = floor(t), e = t - k, qt = (k + ss(.72, 1., e)) / 4.;
-    vec3 ramp = qt < .5 ? mix(uDeep, uMid, qt * 2.) : mix(uMid, uLight, qt * 2. - 1.);
-    col = mix(ramp, col, .22);
-    col += uLight * (1. - ss(0., .07, min(e, 1. - e))) * .07;
-    float sch = fbm(qw / 256. + vec2(uT * .006, 0.));
-    col = mix(col, uLight, ss(.62, .78, sch) * .1);
-    col += uSunC * (sp * .32 + gl * .95);
-  } else if (st < 2.5) {              /* Feder laviert: Lasur, nasse Ränder, Tuschestriche auf den Kämmen */
-    float w = fbm(qw / 256. + vec2(uT * .004, 0.));
-    vec3 base = mix(uMid, uLight, ss(.36, .74, w) * .8);
-    base = mix(base, uDeep, ss(.45, .95, .5 - hn * .5) * .4);
-    base *= 1. - ss(.024, 0., abs(w - .57)) * .16;
-    col = mix(base, refl, F * .45);
-    float gh = length(g) / A * fp + .0008;
-    float ink = ss(gh * 1.4, gh * .3, abs(hn - .42)) * step(.5 - uMisc2.x * .02, noise(qw / 16., 256.));
-    col = mix(col, uInk, ink * .5);
-    col += uSunC * (sp * .25 + gl * .9);
-  } else if (st < 3.5) {              /* Kinderbuch: flache Farben, Bogenreihen */
-    vec3 base = mix(uDeep, uMid, ss(-.06, .06, hn));
-    vec2 cel = vec2(qw.x / 64., (qw.y - uT * 5.) / 64.);
-    cel.x += .5 * mod(floor(cel.y), 2.);
-    vec2 c = floor(cel), f = fract(cel);
-    float r = h21(mod(c, 64.));
-    float X = fract(f.x * 3.) - .5, Y = (f.y - .5) * 3.;
-    float d = abs(length(vec2(X, Y - .3)) - .45), lw = fp * 2.2 / 21.3;
-    float bogen = ss(lw, lw * .3, d) * step(Y, .08) * step(.5, r) * step(abs(f.x - .5), .48);
-    col = mix(base, mix(uLight, vec3(1.), .4), bogen * .85);
-    col = mix(col, refl, F * .3);
-    col += uSunC * (sp * .3 + gl);
-  } else {                            /* Aquarell: Blüten, Pigmentränder, Körnung */
-    vec2 q = qw / 256.;
-    vec2 wv = vec2(fbm(q + uT * .01), fbm(q + vec2(5.2, 1.3) - uT * .008));
-    float w = fbm(q * 2. + wv * 1.5);
-    vec3 base = mix(uLight, uDeep, ss(.28, .8, w + hn * .12));
-    base = mix(base, uDeep * .85, ss(.022, 0., abs(w - .5)) * .25);
-    base *= 1. - (h21(floor(vb * 1.6)) - .5) * .1 * (1. - Lum);
-    col = mix(base, refl, F * .5);
-    col += uSunC * (sp * .3 + gl * .9);
+  } else {
+    /* v5.94 (A112, A113, Nutzer 05.12.2026: „zu realistisch … ruhig comichafter oder unnatürlicher … wie das alte 2D“):
+       Comic-Wasser ohne Spiegelung und Glanz: flache Farben, weiche oder klare Kanten, weiße Wellenbögen, Lichtpunkte nur in der Bahn unter Sonne oder Mond */
+    vec3 grund = mix(uDeep, uMid, .55);
+    if (st < 1.5) {                   /* Glasscheiben: drei Scheiben ziehen verschieden schnell, jede mit hellem Rand und Schatten darunter */
+      col = grund;
+      for (int i = 0; i < 3; i++) { float fi = float(i), sc = 512. / exp2(fi), per = 4096. / sc;
+        vec2 q = (qs + vec2(fi * 37., -uT * (5. + fi * 4.))) / sc;
+        float n = fbmP(q, per), th = .53 - fi * .025 + hnL * .07, e = fp / sc * 1.6 + .005;
+        float m = ss(th - e, th + e, n), schatten = ss(th - e * 3., th + e * 3., fbmP(q - vec2(0., 7. / sc), per)) * (1. - m);
+        col = mix(col, col * .8, schatten * .55);
+        col = mix(col, mix(uMid, uLight, .3 + fi * .28), m * (.55 + fi * .12));
+        col += uLight * (1. - ss(0., e * 2.5 + .01, abs(n - th))) * m * .14; }
+    } else if (st < 2.5) {            /* Comic: drei flache Töne aus den langen Wellen, Tuschelinie an der Kante, weiße Kämme */
+      float ew = length(gL) / A * fp * 1.3 + .004;
+      vec3 base = mix(uDeep, uMid, ss(-.1 - ew, -.1 + ew, hnL));
+      base = mix(base, mix(uMid, uLight, .55), ss(.38 - ew, .38 + ew, hnL));
+      base = mix(base, uInk, (1. - ss(0., ew * 1.2, abs(hnL - .38))) * .5);
+      col = mix(base, vec3(1.), ss(.66 - ew, .66 + ew, hnL) * (1. - ss(.76 - ew, .76 + ew, hnL)) * .75);
+    } else {                          /* Glasbänder: quer liegende Bänder in drei Tönen, langsam ziehend, mit hellem Rand */
+      float y = qs.y - uT * 7. + sin(qs.x / 64. + uT * .3) * 6. + hL * 2.5, bi = floor(y / 64.), bf = fract(y / 64.), ew = fp / 64. * 1.5 + .02;
+      float ton = h21(vec2(mod(bi, 64.), 3.));
+      vec3 bc = ton < .33 ? mix(uMid, uLight, .22) : ton < .66 ? mix(uMid, uLight, .52) : mix(uDeep, uMid, .7);
+      col = mix(grund, bc, .8 * ss(0., ew, bf) * ss(0., ew, 1. - bf));
+      col += uLight * (1. - ss(0., ew * 2., bf)) * .16;
+    }
+    col = mix(col, vec3(1.), boegen(qs, fp) * .8);
+    col += uSunC * gl * 1.05;
   }
   col = mix(col, uFoam, fm * .9);
   col = mix(col, uLight * 1.1, rg * .35);
   col += lich;
-  /* Dunst nach Entfernung; Glasplatten in Stufen wie hintereinander stehende Scheiben */
+  /* Dunst nach Entfernung; im Comic in Stufen wie hintereinander stehende Scheiben */
   float fogF = 1. - exp(-max(dist - uFog.y, 0.) * uFog.x);
-  if (st > .5 && st < 1.5) fogF = (floor(fogF * 5.) + ss(.7, 1., fract(fogF * 5.))) / 5.;
+  if (st > .5) fogF = (floor(fogF * 5.) + ss(.7, 1., fract(fogF * 5.))) / 5.;
   return mix(col, uFogC, fogF);
 }
 void main(){
@@ -221,7 +221,7 @@ void main(){
     if (uFog.w > 0.) col = mix(col, himmel(rd, vb), ss(uFog.z + 2.5, uFog.z, vb.y) * .7);
   }
   /* Glasplatten: leichter Glanz auf der vordersten Scheibe */
-  if (uMisc.x > .5 && uMisc.x < 1.5) col += vec3(1., .98, .9) * .035 * ss(.35, 0., abs((vb.x * .7 + vb.y * .3) / uCam.x - .55));
+  if (uMisc.x > .5) col += vec3(1., .98, .9) * .03 * ss(.35, 0., abs((vb.x * .7 + vb.y * .3) / uCam.x - .55));
   gl_FragColor = vec4(clamp(col, 0., 1.), 1.);
 }`;
 
@@ -244,7 +244,7 @@ function neu(canvas) {
   function zeichne(K, o, t) {
     if (kaputt) return false;
     const cw = canvas.clientWidth || K.W, ch = canvas.clientHeight || K.H, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const SW = STILW[o.stil] || STILW.glas, q = (o.leicht ? .62 : 1) * SW.q * dpr, w = Math.max(32, Math.round(cw * q)), h = Math.max(32, Math.round(ch * q));
+    const SW = STILW[o.stil] || STILW.scheiben, q = (o.leicht ? .62 : 1) * SW.q * dpr, w = Math.max(32, Math.round(cw * q)), h = Math.max(32, Math.round(ch * q));
     if (w !== pw || h !== ph) { canvas.width = pw = w; canvas.height = ph = h; gl.viewport(0, 0, w, h); }
     gl.uniform2f(U.uRes, w, h);
     const sc = Math.max(cw / K.W, ch / K.H); gl.uniform4f(U.uMap, sc, (cw - K.W * sc) / 2, (ch - K.H * sc) / 2, w / cw);
@@ -281,7 +281,7 @@ function neu(canvas) {
     gl.uniform4f(U.uK2, kb, 90 / (kb * kb), 1 - .015 * kb * kb, (nacht ? 15 : 19) / f);
     /* Breite der Glitzerbahn als Anteil der halben Bildbreite (Seitenwinkel), damit sie in jeder Ansicht gleich breit wirkt */
     const halbAz = (K.W / 2) / (f * Math.max(ce, .2));
-    gl.uniform4f(U.uK3, SW.minL ? 2 * Math.PI / SW.minL : 99, SW.spm, (zeit === 'tag' ? 6 : nacht ? .32 : .42) * halbAz * (1 + see * .25), 0);
+    gl.uniform4f(U.uK3, SW.minL ? 2 * Math.PI / SW.minL : 99, SW.spm, (zeit === 'tag' ? 6 : nacht ? .32 : .42) * halbAz * (1 + see * .25), SW.boegen * [.35, 1, 1.3, 1.6][see]);
     gl.uniform4f(U.uFog, dens, K.D * (horizont ? .95 : .9), horY, horizont && o.kueste !== false ? 1 : 0);
     gl.uniform4f(U.uMisc, SW.nr, [9, 9, .85, .6][see], SW.ns * kb, wet === 'regen' ? 1 : 0);
     gl.uniform4f(U.uMisc2, Asum, nacht && wet === 'klar' ? 1 : 0, Math.max(.6, Math.min(2.5, K.s / 2.7)), nacht ? 1 : 0);

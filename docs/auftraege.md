@@ -105,6 +105,15 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ◐ **A110** Richtig viel Mühe, Grundlage für alle weiteren Animationen; im Internet nach geeigneten Methoden recherchieren und sie sich aneignen. → v5.93: Recherche (Toon-Wasser, Sonnenglitzer, Mehrebenen-Kamera) umgesetzt in `wasser.js`; Quellen im Bericht und in `docs/code-karte.md`.
 - ◐ **A111** Kajüte: Aufteilung nach Schnitten echter Boote dieser Größe (Pantry, Funkstand bzw. Navigation, Salon …) wahrheitsgetreuer; einfache Skizzen mit Aufteilungen zum Entscheiden. → v5.93: Skizzen A–D in `docs/entwuerfe/kajuete-aufteilung.html`, Fragen K1–K4; Entscheidung des Nutzers offen, dann Umbau von `kajschnitt.js`.
 
+## B7. Rückmeldung 05.12.2026 (nach v5.93; Wortlaut Nachricht 10)
+- ◐ **A112** Das neue Wasser ist zu realistisch: den alten Grafikstil beibehalten, ruhig comichafter und unnatürlicher, wie das alte 2D am Startbildschirm; die Wellen zur Auswahl dort (v5.92) waren alle besser. → v5.94: die gezeichneten Wellen von v5.92 wieder wählbar (Glasplatten, Feder, Kinderbuch, Aquarell, Bisher); Shader ohne Spiegelung und Glanz, Himmel in Stufen; Urteil offen.
+- ◐ **A113** Glasplatten gefallen am besten, aber da ist noch viel Arbeit. → v5.94: drei Glas-Varianten im Comic-Stil zum Vergleichen (Glasscheiben = Standard, Glas-Comic, Glasbänder); Wahl des Nutzers offen.
+- ◐ **A114** Die weiße Strichlinie um das Boot weg (macht keinen guten Eindruck). → v5.94: gestrichelte Schaumlinie und weiße Lichtkante entfernt; Handy-Test offen.
+- ◐ **A115** Der Rumpf zeigt die einzelnen Stückelungen in der Rundung: als ein Teil zeichnen. → v5.94: `rumpfGlatt()` zeichnet die Rumpfwand als eine Fläche mit weichem Lichtverlauf, Streifen als ein Band; Handy-Test offen.
+- ◐ **A116** Die Leute gehen manchmal und gleiten manchmal über das Boot: immer mit Gehbewegung; mehr Auswahl an Bewegungen. → v5.94: Ursache: von vorn und von hinten gab es keine Beinbewegung; jetzt in allen Richtungen; Gangart wählbar (🚶), Winken, in die Kajüte und wieder heraus.
+- ◐ **A117** Am Ruder haben sie den Ruderhebel (die Pinne) wirklich in der Hand. → v5.94: die Pinne endet in der Hand (`FIGUREN.handPinne`), von oben, von der Seite und von achtern; Handy-Test offen.
+- ◐ **A118** Beim Hineingehen in die Kajüte bücken sie sich. → v5.94: Pose „buecken“ in allen Ansichten; am Niedergang erst bücken, dann hinab und ausblenden; Herauskommen gebückt, dann aufrichten.
+
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).
 - ☐ **A61** Mechanismus fürs Wiederholen über die ganze Reise: genug Neues je Tag, Älteres gezielt dazumischen, so effizient wie möglich. Grundlage: Lernkartei mit Fälligkeit und `harmsRunde` in `kurs.js` (A41).

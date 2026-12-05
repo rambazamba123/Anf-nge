@@ -246,9 +246,14 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Umschalter auf der Bühne** (A105): 📷 Blick, 🔍 Nähe, 🌊 Wellen, ☁️ Wetter, 🕒 Tageszeit, 🎨 Stil, 🖋️ Zeichnung, 🚤 Boot; Reiter „Boot und Wasser“ (Räumlich und Crew läuft zusammen), die Seite scrollt nicht mehr. Die Welt wird je Tageszeit per CSS getönt.
   - **Kajüte aufteilen** (A111): Skizzen A–D nach echten Booten in `docs/entwuerfe/kajuete-aufteilung.html`, Fragen K1–K4.
 
+- [x] v5.94 (05.12.2026) Rückmeldung zu v5.93 (A112–A118):
+  - **Wasser wieder gezeichnet** (A112, A113): die Wellen von v5.92 sind wieder wählbar (Glasplatten, Feder laviert, Kinderbuch, Aquarell, Bisher); drei neue Glas-Varianten im Comic-Stil auf der Grafikkarte: Glasscheiben (Standard), Glas-Comic, Glasbänder; ohne Spiegelung und Glanz, Himmel in Stufen, weiße Wellenbögen; „Realistisch“ nur noch zum Vergleich.
+  - **Boot:** keine weiße Strichlinie mehr (A114), Rumpf aus einem Stück mit weichem Licht und durchgehenden Streifen (A115).
+  - **Crew:** Gehen in allen Richtungen (A116; vorher glitten sie von vorn und hinten gesehen), Gangart wählbar, Winken; Pinne in der Hand (A117); Bücken am Niedergang, in die Kajüte und wieder heraus (A118).
+
 ### Jetzt dran
 - **Nächster Lauf (Plan, damit am meisten ankommt; Reihenfolge):**
-  1. **Wahl des Nutzers einbauen:** Urteil zum neuen Wasser (Stil, Wellen, Tageszeit als Standard; was am Glasplatten-Stil noch fehlt), Aufteilung der Kajüte nach den Skizzen (K1–K4), dann `kajschnitt.js` danach umbauen; offen aus v5.92: Leben an Bord, Abendwache, Motorkunde in der Kajüte.
+  1. **Wahl des Nutzers einbauen:** welcher Wasser-Stil (neue Glas-Varianten oder gezeichnete), was an den Glasplatten noch fehlt, Aufteilung der Kajüte nach den Skizzen (K1–K4), dann `kajschnitt.js` danach umbauen; offen aus v5.92: Leben an Bord, Abendwache, Motorkunde in der Kajüte.
   2. **Messung der Vertonung** mit einer kurzen Szene (A43, rund 3 Minuten, kostet etwa 3.000 Credits; der Nutzer prüft den Verbrauch).
   3. **G2 Reiseplan neu** mit Wissens-Blöcken (HR65), Hörtagen von 20 bis 30 Minuten (HR69), Harms ab Tag 2 (HR70).
   4. **G3 Tag 1 neu** auf der Raum-Bühne (`[[ORT: raum-…]]`, `[[GEH]]`, Wetter je Szene), mit Lektorat.

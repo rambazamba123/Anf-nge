@@ -157,6 +157,9 @@
   - *Große Zahlen:* Nach langer Fahrt werden Weltkoordinaten groß, `sin(k·x)` und Rauschen werden grob. Phasen in JavaScript relativ zur Kamera rechnen, Rauschen mit Periode 4096 und `uOff` = Kamera mod 4096.
   - *Zu viele WebGL-Zugänge:* Der Browser erlaubt nur wenige gleichzeitig. Jede Bühne gibt ihren Zugang bei `stop()` frei (`weg()`), ein neuer braucht eine neue Leinwand (ein verlorener Zugang bleibt verloren).
   - *Prüfen:* Rauchtest Schritt `03i-grafik-wasser`, Standbilder aller Stile und Tageszeiten in der Seitenansicht und von oben.
+- **Bewegung nur in einer Ansicht (v5.94, A116):** Die Gangarten gab es nur für die Seitenansicht. Liefen die Figuren auf dem Bildschirm nach oben oder unten (Ansicht von hinten oder vorn), glitten sie ohne Beinbewegung über das Boot. Jede Bewegung und jede Pose in allen Ansichten bauen (seite, vorn, ruecken); der Rauchtest vergleicht zwei Schrittphasen von vorn und von hinten.
+- **Zu realistisch ist auch falsch (v5.94, A112):** Spiegelung, Fresnel und Glanz machten das Wasser fotoartig; der Stil der App ist gezeichnet. Bei neuer Technik zuerst gegen den Stil prüfen (flache Farben, klare Kanten, wenige Töne) und die alte Fassung wählbar lassen.
+- **Facetten am Rumpf (v5.94, A115):** Einzeln schattierte Teilflächen zeigen die Stückelung, dazu Haarlinien zwischen Nachbarflächen. Runde Körper als eine Fläche mit Verlauf zeichnen (`rumpfGlatt`).
 - **Ein Umschalter, der zum Scrollen zwingt, ist kein Umschalter (v5.93, A105):** Knöpfe unter der Bühne wuchsen auf fünf Reihen, die Seite scrollte, und #app hat unten 120 px Polster. Einstellungen gehören auf die Bühne (Leiste mit aufklappender Auswahl), die Seite fest ins Bild (`position:fixed`); der Rauchtest prüft, dass nichts scrollt.
 
 ## Teil E: Arbeitsweise
