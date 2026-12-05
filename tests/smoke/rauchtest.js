@@ -56,6 +56,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await schritt('03b-telefon-harms', page, async () => { await ev(page, () => document.querySelector('[data-spot="telefon"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await sleep(3800);
     await ev(page, () => { const k = document.querySelector('[data-tun="tel"]'); if (k) k.click(); }); await sleep(7500); if (!await page.$('#harms')) throw new Error('Harms kommt nicht'); await ev(page, () => document.querySelector('#hgo').click()); await sleep(600); await ev(page, () => setTab('cabin')); await sleep(400); });
   /* V42: Scheine, Termine, Lernzeit mit Kommentar der Crew */
+  /* v5.90 (A87): Kajüte als Schnitt (kajschnitt.js; Tests sehen sie nur mit S.cfg.kajSchnitt === true): zeichnet, Knotenbrett und Funk antippbar, zurück zur bisherigen */
+  await schritt('03h-kajuete-schnitt', page, async () => { await ev(page, () => { S.cfg.kajSchnitt = true; save(); setTab('cabin'); }); await sleep(1800);
+    if (!await page.$('.ksch .ks-svg [data-was="knoten"]')) throw new Error('Schnitt-Kajüte zeichnet nicht');
+    if ((await page.$$('nav.tabs button')).length !== 2) throw new Error('Leiste hat nicht zwei Knöpfe (A25b)');
+    await ev(page, () => document.querySelector('[data-was="funk"] rect[fill="transparent"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await sleep(300);
+    await ev(page, () => document.querySelector('[data-was="knoten"] rect[fill="transparent"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await sleep(1500);
+    await ev(page, () => { if (typeof stopAll === 'function') stopAll(); setTab('cabin'); }); await sleep(1200); await ev(page, () => document.querySelector('#kswie').click()); await sleep(1500);
+    if ((await page.evaluate(() => S.cfg.kajSchnitt)) !== false) throw new Error('Zurück zur bisherigen Kajüte klappt nicht'); });
   await schritt('03d-ziele', page, async () => { await ev(page, () => zieleOeffnen()); await sleep(1200); if (!await page.$('#zform [data-s]')) throw new Error('Ziele öffnen nicht'); await ev(page, () => document.querySelector('[data-m="45"]').click()); await sleep(300); if (!/Theorie|Termin/.test(await page.textContent('#zlage'))) throw new Error('keine Lage'); await ev(page, () => { VOX.stop(); setTab('cabin'); }); await sleep(400); });
   /* V41: Hocker → Kajütenfunk-Probefolge (ohne Erzeugen, kostet nichts) */
   await schritt('03c-kajuetenfunk', page, async () => { await ev(page, () => alteFolgen()); await sleep(300); await ev(page, () => document.querySelector('[data-m="kurs"]').click()); await sleep(1800); if (!await page.$('#kursplayer [data-ab]')) throw new Error('Kajütenfunk öffnet nicht'); if (!await page.$('#kabgen [data-gen]') || !await page.$('#ksfx .krow')) throw new Error('Kajütenfunk: Erzeugen je Abschnitt oder Geräuschliste fehlt'); await ev(page, () => setTab('cabin')); await sleep(400); });

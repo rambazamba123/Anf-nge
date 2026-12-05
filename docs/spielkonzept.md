@@ -20,7 +20,7 @@ Fassung 1 vom 10.11.2026, **Entwurf zur Freigabe** (R16). Fassung 1.1 vom 10.11.
 **00.1 Drei Orte, neu verteilt.**
 - **Deck = Start der Reise.** Der Startbildschirm zeigt das fahrende Boot (die Wellen ziehen schnell vorbei, ganz leises Motorgeräusch). Antippen des Boots startet die Hörreise **„Leinen los“** (SK17 entschieden). Beim Start wählt man die Stufe (00.3).
 - **Kajüte = Schnitt durchs Boot.** Unten der Kajütboden, etwa auf Kniehöhe angeschnitten; steht Hinnerk, ist über ihm nicht mehr viel Platz; darüber das Deck mit allem, was dort passiert. Beim Wischen nach links und rechts sieht man den Schnitt durchs ganze Boot, die Kajüte wird kleiner und hat weniger Einzelheiten.
-- **Leiste unten:** ohne „Frei üben“ (bisher „Deck · Kajüte · Frei üben“, O90). Vorschlag von Claude: **Deck · Kajüte**, dazu ⚙️ oben. Frei geübt wird in der Bibliothek der Kajüte.
+- **Leiste unten:** ohne „Frei üben“ (bisher „Deck · Kajüte · Frei üben“, O90). Vorschlag von Claude: **Deck · Kajüte**, dazu ⚙️ oben. Frei geübt wird in der Bibliothek der Kajüte. (Umgesetzt in v5.90.)
 
 **00.2 Ordnung in der Kajüte, von links nach rechts** (ersetzt SK9 und die Regel „Minispiele raus aus der Kajüte“ vom 10.11.2026):
 | Abschnitt | Was dort ist | antippen |
