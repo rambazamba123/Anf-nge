@@ -11,10 +11,10 @@
 'use strict';
 if (window.GRAFIKTEST) return;
 const r1 = n => Math.round(n * 10) / 10;
-let B = null, tab = 'raum', vorher = false, sideStop = null, ton = null;
+let B = null, tab = 'raum', vorher = false, sideStop = null, ton = null, blick = 'hafen', nahStufe = 0;
 const cfg = () => { if (!S.cfg) S.cfg = {}; return S.cfg; };
 const stil = () => cfg().raumStil === 'weich' ? 'weich' : 'laviert';
-const laden = () => Promise.all(['figuren.js', 'boot.js'].map(nachladen)).then(() => nachladen('raum.js'));
+const laden = () => Promise.all(['figuren.js', 'boot.js', 'wasser.js'].map(nachladen)).then(() => nachladen('raum.js'));
 function aufraeumen() { if (B) { B.stop(); B = null; } if (sideStop) { sideStop(); sideStop = null; } if (ton) { try { ton.pause(); } catch (e) {} ton = null; } }
 
 /* ---------- Leinen los: Stufe wählen, dann die nächste Folge ---------- */
@@ -82,29 +82,33 @@ function seitenBuehne(el) {
 /* ---------- Kajüte als Schnitt: liegt seit v5.90 in kajschnitt.js (dieselbe Zeichnung wie in der App) ---------- */
 
 /* ---------- Seite ---------- */
-const TABS = [['raum', 'Räumlich'], ['start', 'Startbild'], ['crew', 'Crew läuft'], ['kaj', 'Kajüte']];
+const TABS = [['raum', 'Boot und Wasser'], ['start', 'Startbild'], ['kaj', 'Kajüte']];
 const INFO = {
-  raum: 'Neu (v5.92): 🌊 schaltet vier Wasser-Stile im früheren Stil durch (Feder laviert, Glasplatten, Kinderbuch, Aquarell), 🌦 das Wetter (Morgendunst, Nebel, Abendgold, Nacht, Regen); die Wahl gilt auch fürs Startbild. Die Welt schräg von oben. Boote, Steg und Häuser sind Körper mit Seitenwänden, Licht und Schatten; die Figuren aus dem Baukasten stehen darauf. „Ablegen“ lässt die Frieda eine Runde fahren.',
+  raum: 'Neu (v5.93): Oben auf dem Bild schaltest du um: 📷 Blick, 🔍 Nähe, 🌊 Wellen, ☁️ Wetter, 🕒 Tageszeit, 🎨 Stil des Wassers. Alles lässt sich kombinieren und gilt sofort, auch fürs Startbild und die Filmbühne. Das Wasser rechnet jetzt die Grafikkarte; das Boot schaukelt auf denselben Wellen und spiegelt sich. Unten läuft die Crew.',
   start: 'Neu: Das Startbild. Die Frieda fährt, die Wellen ziehen vorbei, leiser Motor. Tipp auf das Boot: „Leinen los“ mit der Wahl, wie du heute hörst.',
-  crew: 'Neu: Die Crew läuft über das Boot, auch über Bord. „Ansicht“ wechselt: schräg von oben, Seite und Heck aufs Wasser geschaut (wie früher) und Seite und Heck im Schnitt mit Unterwasserschiff (für Erklärungen wie den Radeffekt). 🔍 zieht in zwei Stufen näher ans Boot. 🎨 und 🧰 zeigen, dass das Boot anpassbar ist (Farben und Extras; fest einstellen in der Werft ⚓).',
   kaj: 'Neu (v5.90): Die Kajüte als Schnitt durchs Boot, jetzt auch in der App. Der Hauptraum bleibt groß, die Seiten liegen tiefer unter Vordeck und Cockpit, darüber das Deck. Wisch nach links (Spiele, SKS) und rechts (Spiele, Funk, Pyro, Motor). Die Dinge führen zu den echten Funktionen.'
 };
 let zurueck = null;
 function seite(start, zu) {
-  subScreen(); aufraeumen(); if (start) tab = start; vorher = false; zurueck = zu || null;
+  subScreen(); aufraeumen(); if (start) tab = start === 'crew' ? 'raum' : start; vorher = false; zurueck = zu || null;
   app.innerHTML = `<style>
-    .gt{display:flex;flex-direction:column;height:calc(100vh - 8px)}.gt-kopf{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}.gt-kopf h1{margin:0;font-size:1.25rem;flex:1}
-    .gt-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 6px}.gt-tabs button{flex:0 0 auto;border:1px solid #d8cdb5;background:#fbf7ee;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem}.gt-tabs button.an{background:#2f5f6e;color:#fff;border-color:#2f5f6e}
+    .gt{position:fixed;inset:0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}.gt-kopf{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}.gt-kopf h1{margin:0;font-size:1.25rem;flex:1}
+    .gt-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 6px}.gt-tabs button{flex:0 0 auto;border:1px solid #d8cdb5;background:#fbf7ee;color:#2b2620;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem}.gt-tabs button.an{background:#2f5f6e;color:#fff;border-color:#2f5f6e}
     .gt-buehne{position:relative;flex:1;min-height:300px;margin:0 8px;border-radius:14px;overflow:hidden;background:#3b7591}.gt-buehne.scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;background:#f1e6cf}
-    .gt-vn{position:absolute;top:8px;left:8px;display:flex;background:rgba(251,247,238,.92);border-radius:999px;padding:3px;z-index:3;box-shadow:0 1px 4px rgba(0,0,0,.2)}.gt-vn button{border:0;background:none;border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem}.gt-vn button.an{background:#e8a33c;color:#1d1a14;font-weight:700}
-    .gt-info{font-size:.82rem;color:#5b5346;padding:6px 14px 0;margin:0}.gt-knoepfe{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 12px}.gt-knoepfe .btn{padding:8px 12px;font-size:.88rem}
-    .gt-tipp{position:absolute;left:50%;top:22%;white-space:nowrap;transform:translateX(-50%);background:rgba(251,247,238,.9);border-radius:999px;padding:8px 16px;font-weight:700;pointer-events:none;animation:gtp 2.4s ease-in-out infinite;z-index:2}@keyframes gtp{50%{opacity:.55}}
-    .gt-titel{position:absolute;top:12%;left:0;right:0;text-align:center;font-family:'Baloo 2',sans-serif;font-size:2.3rem;color:#fbf7ee;text-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none;z-index:2}
+    .gt-vn{position:absolute;bottom:8px;left:8px;display:flex;background:rgba(251,247,238,.92);border-radius:999px;padding:3px;z-index:3;box-shadow:0 1px 4px rgba(0,0,0,.2)}.gt-vn button{border:0;background:none;color:#2b2620;border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem}.gt-vn button.an{background:#e8a33c;color:#1d1a14;font-weight:700}
+    .gt-info{font-size:.78rem;color:inherit;opacity:.75;padding:5px 14px 0;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gt-info.auf{display:block}.gt-knoepfe{display:flex;flex-wrap:wrap;gap:5px;padding:6px 10px 10px}.gt-knoepfe .btn{padding:6px 9px;font-size:.8rem;min-height:0;line-height:1.2}
+    .gt-um{position:absolute;top:6px;left:6px;right:6px;z-index:4;display:flex;flex-direction:column;gap:5px;pointer-events:none}.gt-um button{pointer-events:auto;font:inherit;border:0;border-radius:999px;white-space:nowrap;cursor:pointer}
+    .gt-um1{display:flex;flex-wrap:wrap;gap:4px}.gt-um1 button{background:rgba(251,247,238,.9);color:#2b2620;font-size:.76rem;padding:5px 9px;box-shadow:0 1px 3px rgba(0,0,0,.25)}.gt-um1 button.an{background:#2f5f6e;color:#fff}
+    .gt-um2{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:rgba(24,34,40,.78);border-radius:14px;padding:6px 7px;pointer-events:auto;color:#f3ead6;font-size:.74rem}.gt-um2 b{width:100%;font-weight:700;padding:0 3px 2px}
+    .gt-um2 button{background:rgba(251,247,238,.16);color:#fbf7ee;font-size:.78rem;padding:5px 10px}.gt-um2 button.an{background:#e8a33c;color:#1d1a14;font-weight:700}
+    .gt-tipp{position:absolute;left:50%;top:29%;white-space:nowrap;transform:translateX(-50%);background:rgba(251,247,238,.9);color:#2b2620;border-radius:999px;padding:8px 16px;font-weight:700;pointer-events:none;animation:gtp 2.4s ease-in-out infinite;z-index:2}@keyframes gtp{50%{opacity:.55}}
+    .gt-titel{position:absolute;top:19%;left:0;right:0;text-align:center;font-family:'Baloo 2',sans-serif;font-size:2.3rem;color:#fbf7ee;text-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none;z-index:2}
   </style><div class="gt"><div class="gt-kopf"><h1>🧪 Grafik-Tests</h1><button class="btn small ghost" id="gtback">Zurück</button></div>
     <div class="gt-tabs">${TABS.map(([id, n]) => `<button data-tab="${id}" class="${id === tab ? 'an' : ''}">${n}</button>`).join('')}</div>
     <div class="gt-buehne" id="gtb"></div><p class="gt-info" id="gtinfo"></p><div class="gt-knoepfe" id="gtk"></div></div>`;
   $('#gtback').onclick = () => { aufraeumen(); (zurueck || renderSettings)(); };
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; vorher = false; app.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('an', x === b)); zeigen(); });
+  $('#gtinfo').onclick = () => $('#gtinfo').classList.toggle('auf');
   laden().then(zeigen).catch(e => { console.error(e); $('#gtb').innerHTML = '<p style="color:#fff;padding:20px">Die Grafik ließ sich nicht laden. Prüf dein Internet.</p>'; });
 }
 function vnKnopf() { return `<div class="gt-vn"><button data-vn="0" class="${vorher ? '' : 'an'}">Nachher</button><button data-vn="1" class="${vorher ? 'an' : ''}">Vorher</button></div>`; }
@@ -112,12 +116,39 @@ function knoepfe(liste) {
   const k = $('#gtk'); k.innerHTML = liste.map(([id, t, ghost]) => `<button class="btn ${ghost ? 'ghost' : ''}" data-k="${id}">${t}</button>`).join('');
   liste.forEach(([id, , , fn]) => { const b = k.querySelector(`[data-k="${id}"]`); if (b) b.onclick = () => { AUD.click(); fn(b); }; });
 }
-/* v5.92 (A103): Wasser und Wetter zum Vergleichen; die Wahl gilt auch fürs Startbild und die Filmprobe (S.cfg.raumWasser, S.cfg.raumWetter, neu, Standard „jetzt“ und „klar“) */
-const look = () => ({wasser: cfg().raumWasser || 'jetzt', wetter: cfg().raumWetter || 'klar'});
-const reihum = (liste, jetzt) => { const k = Object.keys(liste); return k[(k.indexOf(jetzt) + 1) % k.length]; };
-const wasserKnopf = () => ['wasser', '🌊 Wasser: ' + (window.RAUM ? RAUM.WASSER[look().wasser] : ''), true, b => { cfg().raumWasser = reihum(RAUM.WASSER, look().wasser); save(); if (B && B.wasser) B.wasser(cfg().raumWasser); b.textContent = '🌊 Wasser: ' + RAUM.WASSER[cfg().raumWasser]; }];
-const wetterKnopf = () => ['wetter', '🌦 Wetter: ' + (window.RAUM ? RAUM.WETTER[look().wetter] : ''), true, b => { cfg().raumWetter = reihum(RAUM.WETTER, look().wetter); save(); if (B && B.wetter) B.wetter(cfg().raumWetter); b.textContent = '🌦 Wetter: ' + RAUM.WETTER[cfg().raumWetter]; }];
+/* v5.93 (A105, Nutzer 05.12.2026: „stelle den Umschalter um, dass es praktischer ist … ohne dass man nach unten scrollen muss … Perspektiven,
+   Wetterlagen und Wellenlagen. Und ja, Tageszeiten. Und das als Kombination umschaltbar“): Leiste oben auf der Bühne. Oben je Thema ein Knopf mit
+   der jetzigen Wahl, darunter klappt die Auswahl auf; alles gilt sofort und lässt sich frei kombinieren. Gespeichert (neu, mit Standard, R7):
+   S.cfg.raumWasser (Stil, Standard Glasplatten), raumSee (Seegang, Standard 1 = leicht), raumWetter (klar), raumZeit (tag). */
+const look = () => { const c = cfg(), alt = c.raumWetter === 'abend' || c.raumWetter === 'nacht';
+  return {wasser: c.raumWasser || 'glas', see: c.raumSee != null ? c.raumSee : 1, wetter: alt ? 'klar' : (c.raumWetter || 'klar'), zeit: c.raumZeit || (alt ? c.raumWetter : 'tag')}; };
 const stilKnopf = () => ['stil', stil() === 'laviert' ? '🖋️ Feder laviert' : '💧 Weich', true, b => { cfg().raumStil = stil() === 'laviert' ? 'weich' : 'laviert'; save(); if (B) B.stil(stil()); b.textContent = stil() === 'laviert' ? '🖋️ Feder laviert' : '💧 Weich'; }];
+let umOffen = null;
+/* themen: [{id, icon, name, wahl: [[wert, text]], jetzt(), setzen(wert)}] */
+function umschalter(el, themen) {
+  const alt = el.querySelector('.gt-um'); if (alt) alt.remove();
+  const um = document.createElement('div'); um.className = 'gt-um'; el.appendChild(um);
+  const zeichnen = () => {
+    const offen = themen.find(t => t.id === umOffen);
+    um.innerHTML = `<div class="gt-um1">${themen.map(t => { const w = t.wahl.find(x => String(x[0]) === String(t.jetzt())); return `<button data-th="${t.id}" class="${t.id === umOffen ? 'an' : ''}">${t.icon} ${t.kurz ? t.kurz(t.jetzt()) : w ? w[1].replace(/^\S+\s/, m => /[a-zäöü]/i.test(m[0]) ? m : '') : ''}</button>`; }).join('')}</div>`
+      + (offen ? `<div class="gt-um2"><b>${offen.name}</b>${offen.wahl.map(([v, n]) => `<button data-w="${v}" class="${String(v) === String(offen.jetzt()) ? 'an' : ''}">${n}</button>`).join('')}</div>` : '');
+    um.querySelectorAll('[data-th]').forEach(b => b.onclick = e => { e.stopPropagation(); umOffen = umOffen === b.dataset.th ? null : b.dataset.th; zeichnen(); });
+    um.querySelectorAll('[data-w]').forEach(b => b.onclick = e => { e.stopPropagation(); AUD.click(); const v = b.dataset.w; offen.setzen(/^-?\d+$/.test(v) ? +v : v); zeichnen(); });
+  };
+  zeichnen();
+  return zeichnen;
+}
+/* Gemeinsame Themen für Wasser, Wetter, Tageszeit und Stil */
+function lookThemen() {
+  const setz = (k, f) => v => { cfg()[k] = v; save(); if (B && B[f]) B[f](v); };
+  return [
+    {id: 'see', icon: '🌊', name: 'Wellen', wahl: RAUM.SEE.map((n, i) => [i, n]), jetzt: () => look().see, setzen: setz('raumSee', 'see')},
+    {id: 'wetter', icon: '☁️', name: 'Wetter', wahl: Object.entries(RAUM.WETTER), jetzt: () => look().wetter, setzen: v => { if (!cfg().raumZeit) cfg().raumZeit = look().zeit; setz('raumWetter', 'wetter')(v); }},
+    {id: 'zeit', icon: '🕒', name: 'Tageszeit', wahl: Object.entries(RAUM.ZEIT), jetzt: () => look().zeit, setzen: v => { if (cfg().raumWetter === 'abend' || cfg().raumWetter === 'nacht') cfg().raumWetter = 'klar'; setz('raumZeit', 'zeit')(v); }},
+    {id: 'stil', icon: '🎨', name: 'Stil des Wassers', wahl: Object.entries(RAUM.WASSER), jetzt: () => look().wasser, setzen: setz('raumWasser', 'wasser'), kurz: v => ({glas: 'Glas', feder: 'Feder', aqua: 'Aquarell', kind: 'Kinderbuch', natur: 'Natur', jetzt: 'Bisher'})[v] || v},
+    {id: 'zeichnung', icon: '🖋️', name: 'Boot und Figuren gezeichnet', wahl: [['laviert', 'mit Tusche-Umriss'], ['weich', 'weich, ohne Umriss']], jetzt: () => stil(), setzen: v => { cfg().raumStil = v; save(); if (B) B.stil(v); }, kurz: v => v === 'laviert' ? 'Tusche' : 'weich'}
+  ];
+}
 function zeigen() {
   aufraeumen();
   const el = $('#gtb'); el.className = 'gt-buehne'; el.innerHTML = ''; $('#gtinfo').textContent = vorher ? 'Vorher: so sieht es heute aus. Mit „Nachher“ zurück zum neuen Bild.' : INFO[tab];
@@ -126,47 +157,44 @@ function zeigen() {
   el.querySelectorAll('[data-vn]').forEach(b => b.onclick = () => { vorher = b.dataset.vn === '1'; zeigen(); });
   if (tab === 'raum') {
     if (vorher) { nachladen('film.js').then(() => { FILMB.mount(box, {voll: true}); FILMB.ort('liegeplatz'); }).catch(() => toast('Die Filmbühne ließ sich nicht laden.')); knoepfe([]); return; }
-    B = RAUM.buehne(box, {szene: 'hafen', stil: stil(), ...look(), zoom: 1.7});
-    let fahrt = false, nah = true;
-    knoepfe([['ablegen', '⛵ Ablegen', false, b => { fahrt = !fahrt; B.fahrt(fahrt); b.textContent = fahrt ? '⚓ Anhalten' : '⛵ Ablegen'; }],
-      ['zoom', '🔭 Totale', true, b => { nah = !nah; B.kamera({s: nah ? 1.7 : 1.05}); b.textContent = nah ? '🔭 Totale' : '🔍 Näher'; }], stilKnopf(), wasserKnopf(), wetterKnopf()]);
-  } else if (tab === 'start') {
-    if (vorher) { el.insertAdjacentHTML('beforeend', '<p style="position:absolute;top:60px;left:16px;right:16px;color:#fff">Vorher ist das bisherige Deck. Es bleibt, solange der Schalter „Als Startbild der App“ aus ist.</p>'); knoepfe([['deck', '⚓ Bisheriges Deck öffnen', false, () => { aufraeumen(); setTab('deck'); }]]); return; }
-    B = RAUM.buehne(box, {szene: 'fahrt', stil: stil(), ...look(), zoom: 2.3, mitte: .66, neigung: .6, tippBoot: () => { AUD.click(); leinenLos(); }});
-    el.insertAdjacentHTML('beforeend', `<div class="gt-titel">Leinen los</div><div class="gt-tipp">Tipp auf die Frieda</div>`);
-    knoepfe([['ton', '🔊 Motor an', true, b => { if (ton) { ton.pause(); ton = null; b.textContent = '🔊 Motor an'; return; } ton = new Audio('audio/motor-lauf.mp3'); ton.loop = true; ton.volume = .12; ton.play().catch(() => {}); b.textContent = '🔈 Motor aus'; }],
-      ['app', cfg().startNeu !== false ? '✅ Startbild der App: an' : '◻️ Startbild der App: aus', true, b => { cfg().startNeu = cfg().startNeu === false; save(); const an = cfg().startNeu !== false; b.textContent = an ? '✅ Startbild der App: an' : '◻️ Startbild der App: aus'; toast(an ? 'Beim Öffnen kommt das neue Startbild. „Deck wie bisher“ führt zurück.' : 'Das Deck ist wieder wie vorher.'); }], stilKnopf(), wasserKnopf(), wetterKnopf()]);
-  } else if (tab === 'crew') {
-    if (vorher) { nachladen('film.js').then(() => { FILMB.mount(box, {voll: true}); FILMB.ort('liegeplatz'); }).catch(() => {}); knoepfe([]); $('#gtinfo').textContent = 'Vorher: In den Filmfolgen stehen die Figuren fest an ihrem Platz; Wechsel gibt es nur als Überblendung an der Pinne.'; return; }
-    /* v5.89: Seite und achtern kommen aus demselben 3D-Boot (raum.js, Szene „ansicht“, mit Unterwasserschiff); die alte Seitenbühne bleibt als „Seite alt“ */
-    /* v5.90 (A89, A90): Seite und Heck je „aufs Wasser“ (wie früher) und „als Schnitt“ (Unterwasserschiff), dazu Total/Halbnah/Nah */
-    const ANS = ['schraeg', 'seite', 'seite-schnitt', 'heck', 'heck-schnitt', 'alt'], ANS_N = {schraeg: '↗️ Schräg', seite: '↔️ Seite', 'seite-schnitt': '↔️ Seite im Schnitt', heck: '⬆️ Heck', 'heck-schnitt': '⬆️ Heck im Schnitt', alt: '🗂️ Seite alt'};
-    let ansicht = 'schraeg', nahStufe = 0;
-    /* v5.91 (A94): Boot anpassen zum Ausprobieren: Farben der Werft (nur Vorschau, auf dieser Bühne) und Sätze von Extras (sonst gilt die Wahl in der Werft) */
+    /* v5.93: Räumlich und Crew läuft in einem Reiter; Blick, Nähe, Wellen, Wetter, Tageszeit und Stil oben auf der Bühne (A105) */
+    const BLICK = [['hafen', '↗️ Hafen'], ['totale', '🔭 Hafen weit'], ['see', '🌊 Offene See'], ['seite', '↔️ Seite'], ['heck', '⬆️ Heck'], ['seite-schnitt', '↔️ Seite im Schnitt'], ['heck-schnitt', '⬆️ Heck im Schnitt'], ['alt', '🗂️ Seite alt']];
     const FB = Object.entries((window.BOOT && BOOT.FARBEN) || {}), EXS = [null, ['anker', 'kajak', 'antenne', 'bimini', 'steuerrad', 'flagge', 'badeleiter', 'rettungsring', 'laternen'],
       ['glocke', 'solar', 'wimpel', 'angel', 'fenderset', 'laternen'], ['bordkanone', 'radar', 'grill', 'laternen']];
     const anpassen = () => { FB.forEach(([, f]) => Object.keys(f).forEach(k => box.style.removeProperty('--frieda-' + k)));
       if (farbI >= 0 && FB[farbI]) Object.entries(FB[farbI][1]).forEach(([k, v]) => { if (k !== 'name') box.style.setProperty('--frieda-' + k, v); });
       if (B && B.extras) B.extras(EXS[exI] || null); };
-    const neu = () => { aufraeumen(); box.innerHTML = ''; box._sb = null;
-      if (ansicht === 'alt') { const sb = seitenBuehne(box); sideStop = () => sb.stop(); B = null; box._sb = sb; }
-      else if (ansicht === 'schraeg') { B = RAUM.buehne(box, {szene: 'hafen', stil: stil(), ...look(), zoom: 3, mitte: .52}); B.nah(nahStufe); }
-      else B = RAUM.buehne(box, {szene: 'ansicht', blick: ansicht.startsWith('heck') ? 'heck' : 'seite', schnitt: ansicht.endsWith('schnitt'), nah: nahStufe, stil: stil(), ...look()});
+    let farbI = -1, exI = 0, fahrt = false;
+    const neu = () => { aufraeumen(); box.innerHTML = ''; box._sb = null; fahrt = false; const ab = $('#gtk [data-k="ablegen"]'); if (ab) ab.textContent = '⛵ Ablegen';
+      if (blick === 'alt') { const sb = seitenBuehne(box); sideStop = () => sb.stop(); B = null; box._sb = sb; }
+      else if (blick === 'hafen' || blick === 'totale') { B = RAUM.buehne(box, {szene: 'hafen', stil: stil(), ...look(), zoom: blick === 'hafen' ? 3 : 1.7, mitte: .52}); B.nah(nahStufe); }
+      else if (blick === 'see') { B = RAUM.buehne(box, {szene: 'fahrt', stil: stil(), ...look(), zoom: 2.3, mitte: .62, neigung: .6}); B.nah(nahStufe); }
+      else B = RAUM.buehne(box, {szene: 'ansicht', blick: blick.startsWith('heck') ? 'heck' : 'seite', schnitt: blick.endsWith('schnitt'), nah: nahStufe, stil: stil(), ...look()});
       anpassen(); };
-    let farbI = -1, exI = 0;
     neu();
+    umschalter(el, [
+      {id: 'blick', icon: '📷', name: 'Blick', wahl: BLICK.map(([v, n]) => [v, n]), jetzt: () => blick, setzen: v => { blick = v; neu(); }, kurz: v => (BLICK.find(x => x[0] === v) || ['', ''])[1].replace(/^\S+\s/, '')},
+      {id: 'nah', icon: '🔍', name: 'Nähe', wahl: [[0, 'Total'], [1, 'Halbnah'], [2, 'Nah']], jetzt: () => nahStufe, setzen: v => { nahStufe = v; if (B && B.nah) B.nah(v); }},
+      ...lookThemen(),
+      {id: 'boot', icon: '🚤', name: 'Boot zum Ausprobieren (fest einstellen in der Werft ⚓)', wahl: [['f-1', 'Farbe wie Werft'], ...FB.map(([, f], i) => ['f' + i, f.name]), ['e0', 'Extras wie Werft'], ['e1', 'Extras Satz 1'], ['e2', 'Extras Satz 2'], ['e3', 'Extras Satz 3']],
+        jetzt: () => 'f' + farbI, setzen: v => { if (v[0] === 'f') farbI = +v.slice(1); else exI = +v.slice(1); anpassen(); }, kurz: () => 'Boot'}
+    ]);
     const tu = (schraeg, seite2) => () => { if (box._sb) seite2(box._sb); else if (B) schraeg(B); };
     knoepfe([
-      ['steuer', '🧭 Smilla ans Steuer', false, tu(b => { b.geh('hinnerk', 'cockpit'); setTimeout(() => b.geh('smilla', 'steuer'), 700); }, s => { s.geh('hinnerk', 'cockpit'); setTimeout(() => s.geh('smilla', 'steuer'), 900); })],
-      ['vorn', '👣 Hinnerk nach vorn', false, tu(b => b.geh('hinnerk', 'vorschiff'), s => s.geh('hinnerk', 'vorschiff'))],
-      ['kaj', '🚪 Hinnerk in die Kajüte', true, tu(b => { const m = b.crew('hinnerk'); if (m) m.runter = true; b.geh('hinnerk', 'niedergang'); }, s => s.geh('hinnerk', 'niedergang'))],
-      ['mob', '🛟 Mann über Bord', true, tu(b => { b.geh('smilla', 'wasser', () => setTimeout(() => b.ding('ring'), 500)); }, s => { s.geh('smilla', 'wasser'); setTimeout(() => s.ring(true), 2200); })],
-      ['fender', '🎈 Fender rein/raus', true, tu(b => b.ding('fender'), () => toast('In der Seitenansicht hängen die Fender fest am Boot.'))],
-      ['neu', '↺ Von vorn', true, () => neu()],
-      ['ansicht', 'Ansicht: ↗️ Schräg', true, b => { ansicht = ANS[(ANS.indexOf(ansicht) + 1) % ANS.length]; b.textContent = 'Ansicht: ' + ANS_N[ansicht]; neu(); }],
-      ['nah', '🔍 Total', true, b => { nahStufe = (nahStufe + 1) % 3; b.textContent = ['🔍 Total', '🔍 Halbnah', '🔍 Nah'][nahStufe]; if (B && B.nah) B.nah(nahStufe); }],
-      ['farbe', '🎨 Farbe: wie Werft', true, b => { farbI = farbI + 1 >= FB.length ? -1 : farbI + 1; b.textContent = '🎨 Farbe: ' + (farbI < 0 ? 'wie Werft' : FB[farbI][1].name); anpassen(); }],
-      ['extras', '🧰 Extras: wie Werft', true, b => { exI = (exI + 1) % EXS.length; b.textContent = '🧰 Extras: ' + (exI ? 'Satz ' + exI : 'wie Werft'); anpassen(); }], stilKnopf(), wasserKnopf(), wetterKnopf()]);
+      ['steuer', '🧭 Smilla steuert', false, tu(b => { b.geh('hinnerk', 'cockpit'); setTimeout(() => b.geh('smilla', 'steuer'), 700); }, s => { s.geh('hinnerk', 'cockpit'); setTimeout(() => s.geh('smilla', 'steuer'), 900); })],
+      ['vorn', '👣 Hinnerk vor', false, tu(b => b.geh('hinnerk', 'vorschiff'), s => s.geh('hinnerk', 'vorschiff'))],
+      ['kaj', '🚪 Kajüte', true, tu(b => { const m = b.crew('hinnerk'); if (m) m.runter = true; b.geh('hinnerk', 'niedergang'); }, s => s.geh('hinnerk', 'niedergang'))],
+      ['mob', '🛟 Über Bord', true, tu(b => { b.geh('smilla', 'wasser', () => setTimeout(() => b.ding('ring'), 500)); }, s => { s.geh('smilla', 'wasser'); setTimeout(() => s.ring(true), 2200); })],
+      ['fender', '🎈 Fender', true, tu(b => b.ding('fender'), () => toast('In der Seitenansicht hängen die Fender fest am Boot.'))],
+      ['ablegen', '⛵ Ablegen', true, b => { if (!B || (blick !== 'hafen' && blick !== 'totale')) { toast('Ablegen geht im Blick „Hafen“.'); return; } fahrt = !fahrt; B.fahrt(fahrt); b.textContent = fahrt ? '⚓ Anhalten' : '⛵ Ablegen'; }],
+      ['neu', '↺', true, () => neu()]]);
+  } else if (tab === 'start') {
+    if (vorher) { el.insertAdjacentHTML('beforeend', '<p style="position:absolute;top:60px;left:16px;right:16px;color:#fff">Vorher ist das bisherige Deck. Es bleibt, solange der Schalter „Als Startbild der App“ aus ist.</p>'); knoepfe([['deck', '⚓ Bisheriges Deck öffnen', false, () => { aufraeumen(); setTab('deck'); }]]); return; }
+    B = RAUM.buehne(box, {szene: 'fahrt', stil: stil(), ...look(), zoom: 2.3, mitte: .66, neigung: .6, tippBoot: () => { AUD.click(); leinenLos(); }});
+    el.insertAdjacentHTML('beforeend', `<div class="gt-titel">Leinen los</div><div class="gt-tipp">Tipp auf die Frieda</div>`);
+    umschalter(el, lookThemen());
+    knoepfe([['ton', '🔊 Motor an', true, b => { if (ton) { ton.pause(); ton = null; b.textContent = '🔊 Motor an'; return; } ton = new Audio('audio/motor-lauf.mp3'); ton.loop = true; ton.volume = .12; ton.play().catch(() => {}); b.textContent = '🔈 Motor aus'; }],
+      ['app', cfg().startNeu !== false ? '✅ Startbild der App: an' : '◻️ Startbild der App: aus', true, b => { cfg().startNeu = cfg().startNeu === false; save(); const an = cfg().startNeu !== false; b.textContent = an ? '✅ Startbild der App: an' : '◻️ Startbild der App: aus'; toast(an ? 'Beim Öffnen kommt das neue Startbild. „Deck wie bisher“ führt zurück.' : 'Das Deck ist wieder wie vorher.'); }]]);
   } else if (tab === 'kaj') {
     if (vorher) { el.insertAdjacentHTML('beforeend', '<p style="position:absolute;top:60px;left:16px;right:16px;color:#fff">Vorher ist die bisherige Kajüte zum Wischen.</p>'); knoepfe([['kaj', '🛋️ Bisherige Kajüte öffnen', false, () => { aufraeumen(); setTab('cabin'); }]]); return; }
     el.style.background = '#2c1c11';
@@ -183,7 +211,7 @@ function startbild(weiter) {
     subScreen(); aufraeumen();
     app.innerHTML = `<div style="position:fixed;inset:0;background:#3b7591"><div id="gtstart" style="position:absolute;inset:0"></div>
       <div class="gt-titel" style="position:absolute;top:12%;left:0;right:0;text-align:center;font-family:'Baloo 2',sans-serif;font-size:2.4rem;color:#fbf7ee;text-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none">Leinen los</div>
-      <div style="position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:10px"><button class="btn" id="gtlos">⚓ Leinen los</button><button class="btn ghost" id="gtdeck" style="background:rgba(251,247,238,.9)">Deck wie bisher</button></div></div>`;
+      <div style="position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:10px"><button class="btn" id="gtlos">⚓ Leinen los</button><button class="btn ghost" id="gtdeck" style="background:rgba(251,247,238,.9);color:#2b2620">Deck wie bisher</button></div></div>`;
     B = RAUM.buehne($('#gtstart'), {szene: 'fahrt', stil: stil(), ...look(), zoom: 2.3, mitte: .62, neigung: .6, tippBoot: () => { AUD.unlock && AUD.unlock(); leinenLos(); }});
     $('#gtlos').onclick = () => { AUD.unlock && AUD.unlock(); leinenLos(); };
     $('#gtdeck').onclick = () => { aufraeumen(); weiter(); };

@@ -151,6 +151,14 @@
 - **Flackern durch Posenwechsel (v5.79):** Eine Animation, die nur zwischen Posen hin- und herschaltet (Katze „laufen“/„stehen“), flackert, wenn eine Pose fehlt oder anders aufgebaut ist. Bewegung über einen Phasenwert in derselben Pose rechnen (`o.gang.t`).
 - **Überzug auf der Filmbühne (v5.79):** `FILMB.mount(el)` ersetzt den Inhalt von `el`. Knöpfe und Hinweise gehören in eine Schwester-Ebene darüber, nie in den Bühnen-Kasten.
 
+- **WebGL-Wasser (v5.93, `wasser.js`):** Vier Fallen, alle beim Bau gefunden.
+  - *Umgekehrtes `smoothstep(a, b, x)` mit a > b* ist in GLSL nicht festgelegt (manche Handy-Grafikchips liefern Unsinn). Immer `ss()` aus `wasser.js` nehmen.
+  - *Tele-Bildwinkel:* In der Seitenansicht ist das Bild ein Tele (wenige Grad). Glanz, Himmelsschein und Wellen-Relief, die in der Aufsicht passen, füllen dann das ganze Bild (die Nacht war taghell). Neigungen und Glanzschärfe auf den Bildwinkel umrechnen (`kb`), Glitzerbahn als Anteil der Bildbreite.
+  - *Große Zahlen:* Nach langer Fahrt werden Weltkoordinaten groß, `sin(k·x)` und Rauschen werden grob. Phasen in JavaScript relativ zur Kamera rechnen, Rauschen mit Periode 4096 und `uOff` = Kamera mod 4096.
+  - *Zu viele WebGL-Zugänge:* Der Browser erlaubt nur wenige gleichzeitig. Jede Bühne gibt ihren Zugang bei `stop()` frei (`weg()`), ein neuer braucht eine neue Leinwand (ein verlorener Zugang bleibt verloren).
+  - *Prüfen:* Rauchtest Schritt `03i-grafik-wasser`, Standbilder aller Stile und Tageszeiten in der Seitenansicht und von oben.
+- **Ein Umschalter, der zum Scrollen zwingt, ist kein Umschalter (v5.93, A105):** Knöpfe unter der Bühne wuchsen auf fünf Reihen, die Seite scrollte, und #app hat unten 120 px Polster. Einstellungen gehören auf die Bühne (Leiste mit aufklappender Auswahl), die Seite fest ins Bild (`position:fixed`); der Rauchtest prüft, dass nichts scrollt.
+
 ## Teil E: Arbeitsweise
 - **Grafik-Tor: erst die Grafik, dann die Serie (v5.86, Nutzer 04.12.2026: „Das ist schon lang ganz wichtig auf der Prioritätenliste, dass die Grafik zuerst passt und wir die Szenen überall wiederverwenden können. Dass das noch nicht passiert ist, kreide ich dir an.“).**
   - *Was schiefging:* Die Regel stand schon da: `docs/fahrplan.md` F1 „Stil-Freeze“ vor F3 „Serie“ („der wichtigste Schritt überhaupt“), `docs/plan-lauf8.md` §1 „Grafisch muss alles zusammenpassen“, E28 Baukasten, Teil B „Dasselbe Ding nur einmal zeichnen“. Trotzdem hat Claude in v5.84/v5.85 auf „lege die neuen Folgen an“ hin vier Folgen geschrieben, ohne zu sagen, dass F1 noch offen war. Folgen: Pinnenwechsel nur im Text, Smilla doppelt, schwebende Antenne, Heck unfertig. Ursache: Der Fahrplan wurde beim Start des Laufs nicht gelesen, und der Auftrag des Nutzers wurde wörtlich genommen statt gegen den Plan gehalten (R3 verlangt erst die eigene Meinung).

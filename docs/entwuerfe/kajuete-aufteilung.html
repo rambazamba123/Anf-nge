@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kajüte aufteilen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Kajüte: Aufteilung wie auf echten Booten (Entwurf v5.93, Auftrag A111). Nutzer 05.12.2026: „Schau dir Schnitte realer in dieser Größe
+   existierender Boote an … Sportküche, Funkstand, Wohnzimmer … Du kannst auch ganz einfache Skizzen machen mit verschiedenen Aufteilungen,
+   und ich entscheide dann oder gebe dir Input.“ Vier Vorschläge, je Längsschnitt und Grundriss, mit den Funktionen der App. */
+:root{--bg:#e8e2d3;--paper:#fbf6ec;--ink:#2a2019;--muted:#6c5f52;--line:#e1d5bf;--sea:#2d5f6a;--accent:#f0a23a;--chip:#f3ece0;
+  --rumpf:#fbf8f2;--holz:#c79a6a;--boden:#8a6141;--wasser:#9cc3cc;--strich:#4a2f1c;
+  --hfont:"Baloo 2","Trebuchet MS",sans-serif;--bfont:"Nunito","Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15212a;--paper:#22303a;--ink:#f1e8d8;--muted:#a9b3b6;--line:#344854;--sea:#7fb3bd;--accent:#f3b04f;--chip:#2b3a45;--rumpf:#e9e3d6;--wasser:#3e6a78;--strich:#2a1a10}}
+:root[data-theme="dark"]{--bg:#15212a;--paper:#22303a;--ink:#f1e8d8;--muted:#a9b3b6;--line:#344854;--sea:#7fb3bd;--accent:#f3b04f;--chip:#2b3a45;--rumpf:#e9e3d6;--wasser:#3e6a78;--strich:#2a1a10}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+body{color:var(--ink);font-family:var(--bfont);font-size:15px;line-height:1.5;padding:16px max(16px,env(safe-area-inset-right,0px)) 96px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--hfont);font-size:30px;line-height:1.05;margin:0}
+h2{font-family:var(--hfont);font-size:20px;line-height:1.1;margin:0;flex:1}
+h3{font-family:var(--hfont);font-size:15px;margin:4px 0 0}
+p{margin:0}.lead{color:var(--muted)}
+.eyebrow{font-family:var(--hfont);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);font-weight:700}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.kopf{display:flex;align-items:center;gap:8px}
+.nr{font:800 14px var(--hfont);background:var(--sea);color:#fff;border-radius:8px;padding:1px 8px}
+.empf{font:700 12px var(--bfont);background:var(--accent);color:#2a1a05;border-radius:999px;padding:2px 9px}
+.herz{border:1px solid var(--line);background:var(--chip);color:#b5373a;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;flex:none}
+.herz[aria-pressed="true"]{background:#b5373a;color:#fff;border-color:#b5373a}
+.skizze{background:linear-gradient(#f4ecdc,#efe3c8);border-radius:12px;overflow:hidden}
+.skizze svg{display:block;width:100%;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:5px}
+.leg span{font-size:12.5px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+ul{margin:0;padding-left:20px}li{margin:2px 0}
+.klein{font-size:13px;color:var(--muted)}
+.plus{color:#2e7d4f}.minus{color:#b5373a}
+textarea{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;padding:8px}
+.leiste{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center}
+.leiste button{font:700 15px var(--bfont);border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:#2a1a05;cursor:pointer}
+.quellen a{color:var(--sea)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Entwurf v5.93 · Auftrag A111</div>
+  <h1>Kajüte aufteilen wie auf echten Booten</h1>
+  <p class="lead">Vier Vorschläge als einfache Skizzen: oben der Längsschnitt (Bug links), darunter der Grundriss von oben. Die Farben zeigen, welche Funktion der App wo wohnt. Tipp auf ♥ bei deinem Favoriten, schreib unten dazu, was dir fehlt, und kopier die Auswahl in den Chat.</p>
+
+  <section>
+    <h2>Was echte Boote dieser Größe haben</h2>
+    <ul>
+      <li><b>Vorschiff:</b> fast immer die V-Koje (Doppelkoje in Bugform), oft mit Vorluk darüber.</li>
+      <li><b>Nasszelle:</b> kleines WC mit Waschbecken, meist zwischen Vorschiff und Salon an der Seite.</li>
+      <li><b>Salon („Wohnzimmer“):</b> Sitzecke mit Tisch (Dinette), die sich nachts zur Koje umbauen lässt.</li>
+      <li><b>Pantry (Bordküche):</b> Spüle, zwei Gasflammen, Kühlbox; bei Booten mit Niedergang achtern meist gleich neben der Treppe.</li>
+      <li><b>Navigation und Funk:</b> Kartentisch mit UKW-Funkgerät, entweder am Niedergang (unten) oder am Steuerstand.</li>
+      <li><b>Achtern:</b> offenes Cockpit mit Backskisten (Leinen, Fender, Seenotsignale), bei größeren Booten eine Achter- oder Mittelkabine darunter.</li>
+    </ul>
+    <p class="klein">Die Frieda von außen (raum.js): rund 8 m, Außenborder, Pinne im Cockpit, Kajüte vorn. Innen ist sie in der App heute geräumiger als außen. Das ist im Film erlaubt, aber ein Vorschlag (D2) passt das an.</p>
+  </section>
+
+  <div id="varianten" style="display:flex;flex-direction:column;gap:12px"></div>
+
+  <section>
+    <h2>Fragen an dich</h2>
+    <ul>
+      <li><b>K1 Aufteilung:</b> Welcher Vorschlag (A, B, C oder D), oder eine Mischung? Beispiel: „A, aber Funk am Steuerstand wie in B“.</li>
+      <li><b>K2 Steuern:</b> Bleibt die Pinne im Cockpit (A, D; in der Geschichte gibt es den Pinnenwechsel) oder kommt ein Steuerstand mit Rad (B innen, C außen)?</li>
+      <li><b>K3 Größe:</b> Darf die Frieda außen etwas länger und höher werden (9 bis 10 m), damit innen Pantry, Kartentisch und Sitzecke Platz haben? Oder bleibt sie bei 8 m und die Kajüte wird gemütlich eng?</li>
+      <li><b>K4 Nasszelle:</b> Mit WC-Tür als Witz (Backbord sitzt drin, Klabauter ruft „Besetzt!“) oder weglassen?</li>
+    </ul>
+    <textarea id="notiz" placeholder="Was fehlt dir, was soll anders sein?"></textarea>
+  </section>
+
+  <section class="quellen">
+    <h2>Quellen</h2>
+    <ul class="klein">
+      <li><a href="https://www.yachtbuyer.com/en/reviews/nimbus-305-coupe-2014">Nimbus 305 Coupé</a> (rund 10 m): Vorschiffskabine mit V-Koje, Salon mit umbaubarer Dinette und Pantry, Mittelkabine unter dem Salonboden.</li>
+      <li><a href="https://www.boatsonline.com.au/boat-review/jeanneau/power-boats/jeanneau-merry-fisher-795/265">Jeanneau Merry Fisher 795</a> (rund 8 m, Außenborder): Steuerstand im Steuerhaus, die Kabine darunter öffnet sich direkt neben dem Steuerstand, umbaubare Sitzecke, kleine Pantry, eigene Nasszelle; es gibt drei Fassungen der Aufteilung.</li>
+      <li><a href="https://www2.best-boats24.net/de/kajuetboot/">Kajütboote allgemein</a>: Kajüte mit Kojen, Nasszelle mit WC, Pantry, Salon mit Dinette, bei größeren Booten Heckkabine.</li>
+      <li>Vorschlag C (holländischer Motorkreuzer mit Achterkajüte) stützt sich auf allgemeines Wissen. Eine passende Quelle mit Grundriss habe ich nicht gefunden; bitte als ungeprüft ansehen.</li>
+    </ul>
+  </section>
+</div>
+<div class="leiste"><button id="kopie">📋 Auswahl kopieren</button></div>
+<script>
+/* Farben der Funktionen (wie in der App) */
+const F = {
+  lernen: ['#e8b04a', 'Lernen (Knotenbrett, Manöverbrett, Bibliothek)'],
+  runde: ['#d0644a', 'Sitzecke: Hörreise (Hocker, in die Runde setzen)'],
+  navi: ['#4f8fb3', 'Kartentisch: Navigation'],
+  funk: ['#7f8a96', 'Funk (grau, kommt später)'],
+  tel: ['#b5373a', 'Telefon: Harms'],
+  pantry: ['#7aa35a', 'Pantry: Kaffee, Gas-Einweisung'],
+  spiele: ['#9b6fb8', 'Spiele und Koje (Backbord)'],
+  wc: ['#9fc6c9', 'Nasszelle (Witz)'],
+  pyro: ['#e07b39', 'Pyro (grau, kommt später)'],
+  motor: ['#59626b', 'Motor: Motorkunde'],
+  steuer: ['#2d5f6a', 'Steuer (Pinne oder Rad)']
+};
+/* Räume: x0, x1 = Anteil der Bootslänge vom Bug; seite: sb (oben im Grundriss), bb (unten), mitte; ebene: unten | deck */
+const V = [
+  {id: 'A', name: 'Klassisch: Niedergang achtern', empf: true, laenge: '8–9 m · Pinne bleibt · Außenborder',
+    satz: 'So sind die meisten kleinen Kajütboote und Fahrtenyachten aufgeteilt: Du kommst über den Niedergang aus dem Cockpit. Gleich unten links die Pantry, rechts der Kartentisch mit Funk. In der Mitte der Salon mit Sitzecke, vorn die V-Koje, an der Seite die Nasszelle.',
+    raeume: [
+      {n: 'V-Koje', x0: .05, x1: .25, seite: 'mitte', f: 'spiele'},
+      {n: 'WC', x0: .25, x1: .35, seite: 'bb', f: 'wc'},
+      {n: 'Bücher', x0: .25, x1: .35, seite: 'sb', f: 'lernen'},
+      {n: 'Salon', x0: .35, x1: .55, seite: 'mitte', f: 'runde'},
+      {n: 'Knoten, Manöver', x0: .35, x1: .55, seite: 'wand', f: 'lernen'},
+      {n: 'Pantry', x0: .55, x1: .66, seite: 'bb', f: 'pantry'},
+      {n: 'Karte · Funk', x0: .55, x1: .66, seite: 'sb', f: 'navi'},
+      {n: 'Cockpit', x0: .68, x1: .95, seite: 'mitte', f: 'steuer', ebene: 'deck'},
+      {n: 'Pyro', x0: .74, x1: .84, seite: 'sb', f: 'pyro', ebene: 'deck'},
+      {n: 'Motor', x0: .95, x1: 1.03, seite: 'mitte', f: 'motor', ebene: 'deck'}],
+    plus: ['passt zur Frieda von außen (Kajüte vorn, Cockpit mit Pinne, Außenborder)', 'passt zur Geschichte: Kaffee und Gashahn an der Pantry, Kartentisch, Koje', 'Funk und Telefon an einem Ort (wie echt: Funkgerät am Kartentisch)'],
+    minus: ['innen eng, wenn die Frieda bei 8 m bleibt (K3)', 'Motorkunde liegt draußen am Heck']},
+  {id: 'B', name: 'Steuerhaus mit Innensteuerstand', laenge: '8 m · Steuerrad innen · Außenborder',
+    satz: 'Wie viele moderne 8-m-Boote (etwa die Merry Fisher 795): Der Salon liegt auf Deckshöhe mit Fenstern rundum, vorn rechts der Steuerstand mit Funk und Karte, links die Sitzecke, hinten die Pantry. Zwei Stufen runter geht es in die Vorschiffskabine und zur Nasszelle.',
+    raeume: [
+      {n: 'V-Koje', x0: .05, x1: .27, seite: 'mitte', f: 'spiele', tief: true},
+      {n: 'WC', x0: .27, x1: .37, seite: 'bb', f: 'wc', tief: true},
+      {n: 'Steuer', x0: .37, x1: .5, seite: 'sb', f: 'navi', ebene: 'haus'},
+      {n: 'Sitzecke', x0: .37, x1: .55, seite: 'bb', f: 'runde', ebene: 'haus'},
+      {n: 'Lernen', x0: .5, x1: .62, seite: 'sb', f: 'lernen', ebene: 'haus'},
+      {n: 'Pantry', x0: .55, x1: .64, seite: 'bb', f: 'pantry', ebene: 'haus'},
+      {n: 'Cockpit', x0: .66, x1: .95, seite: 'mitte', f: 'spiele', ebene: 'deck'},
+      {n: 'Pyro', x0: .74, x1: .84, seite: 'sb', f: 'pyro', ebene: 'deck'},
+      {n: 'Motor', x0: .95, x1: 1.03, seite: 'mitte', f: 'motor', ebene: 'deck'}],
+    plus: ['hell, man sieht beim Lernen das Wasser draußen', 'echtes Fahrgefühl am Steuerrad'],
+    minus: ['die Pinne fällt weg (Pinnenwechsel in Folge 1-6 müsste neu)', 'die Frieda bräuchte außen ein Steuerhaus']},
+  {id: 'C', name: 'Motorkreuzer mit Achterkajüte', laenge: '9–10 m · Steuerrad außen · Einbaumotor',
+    satz: 'Wie ein holländischer Verdränger: vorn die V-Koje, dann die Nasszelle, in der Mitte ein großer Salon mit Sitzecke und langer Pantry, am Niedergang die Navigationsecke mit Funkstand. Achtern oben der Steuerstand, darunter die Achterkajüte. Der Motor sitzt unter dem Salonboden.',
+    raeume: [
+      {n: 'V-Koje', x0: .05, x1: .22, seite: 'mitte', f: 'spiele'},
+      {n: 'WC', x0: .22, x1: .3, seite: 'sb', f: 'wc'},
+      {n: 'Salon', x0: .3, x1: .52, seite: 'bb', f: 'runde'},
+      {n: 'Pantry', x0: .3, x1: .52, seite: 'sb', f: 'pantry'},
+      {n: 'Navi · Funk', x0: .52, x1: .62, seite: 'sb', f: 'navi'},
+      {n: 'Lernwand', x0: .52, x1: .62, seite: 'bb', f: 'lernen'},
+      {n: 'Motor', x0: .4, x1: .58, seite: 'mitte', f: 'motor', bilge: true},
+      {n: 'Achterkajüte', x0: .66, x1: .92, seite: 'mitte', f: 'spiele'},
+      {n: 'Steuerstand', x0: .66, x1: .9, seite: 'mitte', f: 'steuer', ebene: 'deck', nurSchnitt: true}],
+    plus: ['viel Platz, große Navigationsecke (gut für SKS)', 'Motorkunde mitten im Boot: Bodenluke auf, Motor sichtbar'],
+    minus: ['ganz anderes Boot als die Frieda heute', 'Außenborder und Pinne fallen weg']},
+  {id: 'D', name: 'Heute in der App (zum Vergleich)', laenge: 'v5.92 · ein Raum mit zwei Türen',
+    satz: 'Vorschiff mit Spielen, ein großer Hauptraum mit Sitzecke, Knotenbrett, Manöverbrett, Bibliothek, Kartentisch und Telefon, achtern Funk, Pyro und Motor.',
+    raeume: [
+      {n: 'Spiele', x0: .06, x1: .28, seite: 'mitte', f: 'spiele'},
+      {n: 'Bibliothek', x0: .3, x1: .38, seite: 'sb', f: 'lernen'},
+      {n: 'Sitzecke', x0: .38, x1: .55, seite: 'mitte', f: 'runde'},
+      {n: 'Knoten · Manöver', x0: .38, x1: .55, seite: 'wand', f: 'lernen'},
+      {n: 'Karte · Tel.', x0: .55, x1: .66, seite: 'sb', f: 'navi'},
+      {n: 'Funk · Pyro', x0: .68, x1: .82, seite: 'mitte', f: 'funk'},
+      {n: 'Motor', x0: .82, x1: .95, seite: 'mitte', f: 'motor'}],
+    plus: ['alles Wichtige in einem Raum'],
+    minus: ['keine Pantry und keine Nasszelle, die echte Boote haben', 'Funk und Pyro liegen untypisch achtern unter Deck', 'innen größer als die Frieda von außen']}
+];
+const W = 470, H1 = 250, H2 = 210;
+const fa = k => F[k][0];
+function laengsschnitt(v) {
+  /* Rumpf von der Seite, Bug links: Deck bei y 70, Kiel bei 190, Wasserlinie bei 150 */
+  const xb = x => 14 + x * 436, haus = v.raeume.some(r => r.ebene === 'haus'), c = v.id === 'C';
+  let s = `<rect width="${W}" height="${H1}" fill="#dcebf0"/><rect y="150" width="${W}" height="${H1 - 150}" fill="var(--wasser)" opacity=".7"/>`;
+  s += `<path d="M${xb(0)} 64 Q${xb(.05)} 150 ${xb(.2)} 186 L${xb(.92)} 182 Q${xb(1)} 178 ${xb(1)} 150 L${xb(1)} 78 Z" fill="var(--rumpf)" stroke="var(--strich)" stroke-width="2"/>`;
+  /* Kajütaufbau */
+  const k0 = v.id === 'B' ? .3 : .2, k1 = v.id === 'B' ? .66 : v.id === 'C' ? .64 : .66;
+  s += `<path d="M${xb(k0)} 70 L${xb(k0 + .04)} ${haus ? 18 : 40} L${xb(k1)} ${haus ? 18 : 40} L${xb(k1)} 72 Z" fill="var(--rumpf)" stroke="var(--strich)" stroke-width="2"/>`;
+  if (c) s += `<path d="M${xb(.66)} 74 L${xb(.66)} 40 L${xb(.92)} 40 L${xb(.92)} 80" fill="none" stroke="var(--strich)" stroke-width="2"/><path d="M${xb(.66)} 40 L${xb(.92)} 40" stroke="#2f6f8f" stroke-width="6"/>`;
+  for (let i = 0; i < 3; i++) { const x = xb(k0 + .1 + i * (k1 - k0 - .14) / 2.4); s += `<circle cx="${x}" cy="${haus ? 40 : 56}" r="7" fill="#7fa6c2" stroke="#c9a24a" stroke-width="3"/>`; }
+  /* Boden der Kajüte */
+  s += `<path d="M${xb(.06)} 140 L${xb(.66)} 158" stroke="var(--boden)" stroke-width="3"/>`;
+  for (const r of v.raeume) {
+    const x0 = xb(r.x0), x1 = xb(r.x1), w = x1 - x0;
+    let y0, y1;
+    if (r.ebene === 'deck') { y0 = r.seite === 'sb' ? 60 : 38; y1 = r.seite === 'sb' ? 78 : 59; }
+    else if (r.ebene === 'haus') { y0 = r.seite === 'sb' ? 22 : 47; y1 = r.seite === 'sb' ? 46 : 72; }
+    else if (r.bilge) { y0 = 152; y1 = 176; }
+    else if (r.seite === 'wand') { y0 = 64; y1 = 92; }
+    else { y0 = r.tief ? 96 : (r.seite === 'bb' ? 104 : 80); y1 = r.tief ? 140 : 140; }
+    if (r.seite === 'sb' && !r.ebene && !r.bilge) { y0 = 74; y1 = 104; }
+    s += `<rect x="${x0 + 2}" y="${y0}" width="${Math.max(10, w - 4)}" height="${y1 - y0}" rx="6" fill="${fa(r.f)}" opacity="${r.seite === 'sb' ? .78 : .92}" stroke="var(--strich)" stroke-width="1.2"/>`;
+    s += `<text x="${x0 + w / 2}" y="${(y0 + y1) / 2 + 4}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="${w < 44 ? 10 : 12}" fill="#1d140c">${r.n}</text>`;
+  }
+  /* Niedergang */
+  const nx = v.id === 'B' ? .34 : v.id === 'C' ? .62 : .66;
+  for (let i = 0; i < 4; i++) s += `<path d="M${xb(nx) - 6 - i * 7} ${76 + i * 18}h12" stroke="var(--strich)" stroke-width="2.4"/>`;
+  s += `<text x="${xb(nx)}" y="${H1 - 8}" text-anchor="middle" font-family="Nunito,sans-serif" font-size="10" fill="#3b4a52">Niedergang</text>`;
+  s += `<text x="14" y="${H1 - 8}" font-family="Nunito,sans-serif" font-size="10" fill="#3b4a52">◀ Bug</text><text x="${W - 14}" y="${H1 - 8}" text-anchor="end" font-family="Nunito,sans-serif" font-size="10" fill="#3b4a52">Heck ▶</text>`;
+  return `<svg viewBox="0 0 ${W} ${H1}" role="img" aria-label="Längsschnitt Vorschlag ${v.id}">${s}</svg>`;
+}
+function grundriss(v) {
+  const xb = x => 14 + x * 436, my = H2 / 2, br = x => 86 * Math.min(1, Math.pow(Math.max(0, x) / .38, .55));
+  let rumpf = []; for (let i = 0; i <= 40; i++) { const x = i / 40; rumpf.push([xb(x), my - br(x)]); } for (let i = 40; i >= 0; i--) { const x = i / 40; rumpf.push([xb(x), my + br(x)]); }
+  let s = `<rect width="${W}" height="${H2}" fill="var(--wasser)" opacity=".55"/><path d="M${rumpf.map(p => p.join(' ')).join('L')}Z" fill="var(--rumpf)" stroke="var(--strich)" stroke-width="2"/>`;
+  s += `<path d="M${xb(.06)} ${my}L${xb(.66)} ${my}" stroke="var(--holz)" stroke-width="1" stroke-dasharray="4 4" opacity=".6"/>`;
+  for (const r of v.raeume) {
+    if (r.bilge || r.nurSchnitt) continue;
+    const x0 = xb(r.x0), x1 = xb(r.x1), w = x1 - x0, b = Math.min(br(r.x0), br(r.x1)) - 6;
+    let y0, y1;
+    if (r.seite === 'sb') { y0 = my - b; y1 = my - b * .25; }
+    else if (r.seite === 'bb') { y0 = my + b * .25; y1 = my + b; }
+    else if (r.seite === 'wand') { y0 = my - b; y1 = my - b + 10; }
+    else { y0 = my - b * .55; y1 = my + b * .55; }
+    if (r.x1 > 1) { y0 = my - 16; y1 = my + 16; }
+    s += `<rect x="${x0 + 2}" y="${y0}" width="${Math.max(10, w - 4)}" height="${Math.max(10, y1 - y0)}" rx="6" fill="${fa(r.f)}" opacity="${r.ebene === 'deck' ? .55 : .9}" stroke="var(--strich)" stroke-width="1.2"/>`;
+    if (r.seite !== 'wand') s += `<text x="${x0 + w / 2}" y="${(y0 + y1) / 2 + 4}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="${w < 44 ? 10 : 12}" fill="#1d140c">${r.n}</text>`;
+  }
+  s += `<text x="${W - 14}" y="18" text-anchor="end" font-family="Nunito,sans-serif" font-size="10" fill="#1f3b44">Steuerbord</text><text x="${W - 14}" y="${H2 - 8}" text-anchor="end" font-family="Nunito,sans-serif" font-size="10" fill="#1f3b44">Backbord</text>`;
+  return `<svg viewBox="0 0 ${W} ${H2}" role="img" aria-label="Grundriss Vorschlag ${v.id}">${s}</svg>`;
+}
+const fav = new Set();
+try { JSON.parse(localStorage.getItem('kaj-auf-fav') || '[]').forEach(x => fav.add(x)); } catch (e) {}
+const box = document.getElementById('varianten');
+box.innerHTML = V.map(v => {
+  const fs = [...new Set(v.raeume.map(r => r.f))];
+  return `<section id="v${v.id}"><div class="kopf"><span class="nr">${v.id}</span><h2>${v.name}</h2>${v.empf ? '<span class="empf">Mein Vorschlag</span>' : ''}<button class="herz" data-v="${v.id}" aria-pressed="${fav.has(v.id)}" aria-label="Favorit ${v.id}">♥</button></div>
+    <p class="klein">${v.laenge}</p><p>${v.satz}</p>
+    <h3>Längsschnitt <span class="klein">(von Backbord gesehen: vorn die Backbord-Seite, hinten an der Wand Steuerbord)</span></h3><div class="skizze">${laengsschnitt(v)}</div>
+    <h3>Grundriss von oben</h3><div class="skizze">${grundriss(v)}</div>
+    <div class="leg">${fs.map(k => `<span><i style="background:${F[k][0]}"></i>${F[k][1]}</span>`).join('')}</div>
+    <ul>${v.plus.map(t => `<li class="plus">+ ${t}</li>`).join('')}${v.minus.map(t => `<li class="minus">– ${t}</li>`).join('')}</ul></section>`;
+}).join('');
+box.querySelectorAll('.herz').forEach(b => b.onclick = () => { const id = b.dataset.v; fav.has(id) ? fav.delete(id) : fav.add(id); b.setAttribute('aria-pressed', fav.has(id)); try { localStorage.setItem('kaj-auf-fav', JSON.stringify([...fav])); } catch (e) {} });
+document.getElementById('kopie').onclick = () => {
+  const t = `Kajüte aufteilen (Entwurf v5.93): Favorit ${[...fav].join(', ') || 'keiner'}. ${document.getElementById('notiz').value.trim()}`;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => alert('Kopiert. Füg es im Chat ein.')).catch(() => prompt('Zum Kopieren:', t));
+};
+</script>
+</body>
+</html>
