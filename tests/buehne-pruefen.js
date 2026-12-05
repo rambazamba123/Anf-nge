@@ -224,7 +224,8 @@ const lage = p => p.evaluate(() => Object.fromEntries([...document.querySelector
       return {runde: !!document.querySelector('.brunde [data-runde="play"]'), koepfe: !!(hi && sm && hi.l > 0 && sm.r < bw.width && hi.t > 0), gross: hi ? hi.h : 0, hockerWeg: !ho || ho.t > bw.height * .8}; });
     ru.runde && ru.koepfe && ru.gross > 40 ? ok(`Hocker: in die Runde gesetzt (Köpfe ${Math.round(ru.gross)} px), Hörreise unten`) : schlecht('Runde ' + JSON.stringify(ru));
     await p.evaluate(() => document.querySelector('[data-zurueck]').click()); await sleep(2400);
-    const mz = await p.evaluate(async () => { BORD.auftritt('maus'); await new Promise(r => setTimeout(r, 1600)); return document.querySelectorAll('.bkaj #kj-akt-v > g, .bkaj #kj-akt-m > g').length; });
+    /* v5.96: bis zu 5 Sekunden warten (unter Last erschien die Maus später als nach 1,6 s, Fehlalarm) */
+    const mz = await p.evaluate(async () => { BORD.auftritt('maus'); for (let i = 0; i < 25; i++) { await new Promise(r => setTimeout(r, 200)); const n = document.querySelectorAll('.bkaj #kj-akt-v > g, .bkaj #kj-akt-m > g').length; if (n) return n; } return 0; });
     mz > 0 ? ok(`Leben: Maus läuft (${mz} Darsteller)`) : schlecht('Leben: keine Maus');
     errs.length ? schlecht('Konsole (Deck und Kajüte): ' + errs.slice(0, 3).join(' | ')) : ok('Konsole fehlerfrei (Deck und Kajüte)'); await ctx.close(); }
   await b.close();
