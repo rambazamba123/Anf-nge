@@ -563,7 +563,7 @@ html[data-motion="less"] *{animation:none!important;transition:none!important}
 </div></nav>
 <script>
 (function () {
-  window.__ver = "5.90";
+  window.__ver = "5.91";
   function bar(msg) {
     var b = document.getElementById('errbar');
     if (!b) { b = document.createElement('div'); b.id = 'errbar'; b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;background:#8a1f17;color:#fff;padding:10px 12px;font:14px/1.4 sans-serif;max-height:45vh;overflow:auto'; b.innerHTML = '<b>Skipper v4.2 hat ein Problem. Mach bitte einen Screenshot davon.</b>'; (document.body || document.documentElement).appendChild(b); }
@@ -5202,7 +5202,7 @@ const HOERREISE = [['reise-1-1', 'Erster Morgen', 'Film · Kaffee in der Kajüte
 /* v5.71 Filmprobe (E27, docs/film-regeln.md): „Leise raus“ in drei Fassungen auf der Filmbühne (film.js) */
 function werftOeffnen(tab) { return nachladen('werft.js').then(() => WERFT.oeffnen(tab)).catch(() => toast('Die Werft ließ sich nicht laden. Bitte mit Internet erneut versuchen.')); }
 function filmWahl() {
-  const w = sheet(`<h3 style="margin-top:0">🎬 Filmprobe: Leise raus</h3><p class="small muted" style="margin:0 0 8px">Dieselbe Szene in drei Fassungen, mit Film statt Gesichtern. Vor dem Start wählst du: nur hören, mitsprechen oder mit Händen, und Harms an oder aus. Gratis-Stimme des Handys.</p>${menuBtn('kurs:film-a', '🎬 A: Hafenkomödie', 'klassisch erzählt, Harms von außen · etwa 6 Minuten')}${menuBtn('kurs:film-b', '🎬 B: Der Fender', 'fängt mit dem Rumms an, dann zehn Minuten vorher · etwa 6 Minuten')}${menuBtn('kurs:film-c', '🎬 C: Du bist Ausguck', 'du hast eine Aufgabe, Harms ruft an · etwa 6 Minuten')}`);
+  const w = sheet(`<h3 style="margin-top:0">🎬 Filmprobe: Leise raus</h3><p class="small muted" style="margin:0 0 8px">Dieselbe Szene in drei Fassungen, mit Film statt Gesichtern. Vor dem Start wählst du: nur hören, mitsprechen oder mit Händen, und Harms an oder aus. Gratis-Stimme des Handys.</p>${menuBtn('kurs:film-a', '🎬 A: Hafenkomödie', 'klassisch erzählt, Harms von außen · etwa 6 Minuten')}${menuBtn('kurs:film-b', '🎬 B: Der Fender', 'fängt mit dem Rumms an, dann zehn Minuten vorher · etwa 6 Minuten')}${menuBtn('kurs:film-c', '🎬 C: Du bist Ausguck', 'du hast eine Aufgabe, Harms ruft an · etwa 6 Minuten')}${menuBtn('kurs:film-raum', '🧪 Bühnenprobe: Smilla übernimmt das Steuer', 'die neue Raum-Bühne im Film, Figuren laufen übers Boot · etwa 1 Minute')}`);
   w.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { closeSheet(); hoerreiseOeffnen(b.dataset.m.slice(5)); });
 }
 function hoerreiseOeffnen(id) { lernHeim = null; returnTo = 'cabin'; return nachladen('kurs.js').then(() => KURS.oeffnen(id)).catch(() => toast('Die Hörreise ließ sich nicht laden. Bitte mit Internet erneut versuchen.')); }

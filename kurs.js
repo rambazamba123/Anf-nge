@@ -39,7 +39,8 @@
     /* v5.71 Filmprobe (E27, docs/film-regeln.md): dieselbe Folge in drei Fassungen, Bühne „Film“ (film.js) */
     'film-a': {datei: 'podcast/skripte/film-leise-raus-a.md', titel: 'Leise raus · A: Hafenkomödie', unter: 'Filmprobe: klassisch erzählt, Harms von außen', design: 'f', film: true, wetter: 'schoen'},
     'film-b': {datei: 'podcast/skripte/film-leise-raus-b.md', titel: 'Leise raus · B: Der Fender', unter: 'Filmprobe: fängt mit dem Rumms an, dann zehn Minuten vorher', design: 'f', film: true, wetter: 'schoen'},
-    'film-c': {datei: 'podcast/skripte/film-leise-raus-c.md', titel: 'Leise raus · C: Du bist Ausguck', unter: 'Filmprobe: du hast eine Aufgabe, Harms ruft an', design: 'f', film: true, wetter: 'schoen'}};
+    'film-c': {datei: 'podcast/skripte/film-leise-raus-c.md', titel: 'Leise raus · C: Du bist Ausguck', unter: 'Filmprobe: du hast eine Aufgabe, Harms ruft an', design: 'f', film: true, wetter: 'schoen'},
+    'film-raum': {datei: 'podcast/skripte/film-probe-raum.md', titel: 'Bühnenprobe · Smilla übernimmt das Steuer', unter: 'Raum-Bühne im Film: fahrendes Boot, Seite, Heck, Figuren laufen', design: 'f', film: true, wetter: 'schoen'}};
   /* Design-Test (Nutzer, 08.11.2026): 1-2 im Entwurf B „Nachtbühne“, die Folge danach (1-3) im Entwurf A „Kajüte“; beide mit einem Knopf vertonen.
      1-1 hat keine Animation, darum 1-2 und 1-3 (dort sind Animationen und Fragen mit allen drei Lagen). */
   const TESTPAAR = ['alt-1-2', 'reise-1-3'];   /* v5.83: 1-2 ist jetzt ein Film, der Vergleich läuft mit der alten Fassung */
@@ -135,6 +136,8 @@
       else if (kat === 'KAMERA') { const [blick, einst, ueb] = wert.split(',').map(x => x.trim()); dazu({t: 'kamera', blick, einst: einst || 'totale', ueb: ueb || 'fahrt'}); }
       else if (kat === 'TU') { const werte = {}; wert.split(',').forEach(x => { const m = x.trim().match(/^([a-zA-Z]+)\s*=\s*(-?[\d.]+)(?:\s*\/\s*(\d+))?$/); if (m) werte[m[1]] = [+m[2], m[3] ? +m[3] : 1200]; }); dazu({t: 'tu', werte}); }
       else if (kat === 'VERTIGO') dazu({t: 'vertigo'});
+      /* v5.91 (A14): [[GEH: smilla > steuer, hinnerk > cockpit]] Figuren laufen auf der Raum-Bühne zu einem Platz */
+      else if (kat === 'GEH') dazu({t: 'geh', wege: wert.split(',').map(x => x.split('>').map(y => y.trim())).filter(w => w.length === 2 && w[0] && w[1])});
       else if (kat === 'HARMS') { const w = (wert || '').trim(); if (w === 'anfang') { schluss(); bereich = {art: 'harms'}; } else if (w === 'sonst') { schluss(); bereich = {art: 'ohneharms'}; } else if (w === 'ende') { schluss(); bereich = null; } else dazu({t: 'harmsfrage', art: w || 'frage'}); }
       else if (kat === 'KISTE') dazu({t: 'kiste', text: wert});
       else if (kat === 'AUDIO' && ger[wert]) dazu({t: 'ton', gen: ger[wert].id, parallel: !!ger[wert].parallel});
@@ -1069,6 +1072,7 @@
       else if (it.t === 'ort') { if (window.FILMB) await FILMB.ort(it.name, k === 0 || !st.items.slice(0, k).some(x => x.t === 'ort') ? 'platten' : it.ueb, it.blick, sprungDanach(st, k)); }
       else if (it.t === 'kamera') { if (window.FILMB) await FILMB.kamera(it.blick, it.einst, it.ueb, sprungDanach(st, k)); }
       else if (it.t === 'tu') { if (window.FILMB) FILMB.tu(it.werte); }
+      else if (it.t === 'geh') { if (window.FILMB && FILMB.geh) FILMB.geh(it.wege); }
       else if (it.t === 'vertigo') { if (window.FILMB) FILMB.vertigo(); }
       else if (it.t === 'filmkalt') { if (window.FILMB) FILMB.einfrieren(it.an); await warten(me, 700); }
       else if (it.t === 'harmsart') { harmsArt = it.art; if (!it.art && window.FILMB) FILMB.medaillon(null); }

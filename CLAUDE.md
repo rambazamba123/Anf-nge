@@ -229,12 +229,17 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Kajüte als Schnitt in der App** (A87, A15, A24b, A53; `kajschnitt.js`): Hauptraum groß, Vorschiff und Räume unter dem Cockpit niedriger, darüber das Deck; Ordnung SKS · Spiele · Lern-Mitte · Spiele · Funk/Pyro · Motor; Standard an, Knopf „↩ Kajüte wie bisher“ (und zurück „🧪 Kajüte als Schnitt“).
   - **Leiste „Deck · Kajüte“** (A25b): Frei üben über die Bibliothek der Kajüte.
 
+- [x] v5.91 (05.12.2026) Rückmeldung zu v5.90 (A93–A97):
+  - **Kajüte mit Tiefe und gemütlich** (A93): jeder Raum als Kasten mit Boden, Decke und Seitenwänden zum Fluchtpunkt; beim Wischen verschieben sich Rauminneres, Vordergrund und Himmel gegeneinander (nur CSS); warmes Holz, Lampenlicht, rote Sitzecke mit rundem Tisch, karierte Gardinen, Wimpel, Teppich, Laternen. **Runde Bullaugen** wie am Boot (A96).
+  - **Boot anpassbar** (A94): Farben und Name kamen schon aus der Werft, jetzt auch alle 17 Extras und die Laternen am 3D-Boot; Grafik-Tests „🎨 Farbe“ und „🧰 Extras“. **Mehr Einzelheiten** (A95): Bullaugen, Frontscheibe, Tür, Scheuerleiste, Wasserpass, Seereling, Vorluk, Pinne, Motor.
+  - **Raum-Bühne im Film** (A84, A13, A14): Orte `raum-see`, `raum-hafen`, `raum-seite`, `raum-heck` (auch im Schnitt), Marke `[[GEH: wer > platz]]`, Bühnenprobe „Smilla übernimmt das Steuer“ in der Filmprobe-Liste.
+
 ### Jetzt dran
 - **Nächster Lauf (Plan, damit am meisten ankommt; Reihenfolge):**
-  1. **Urteil zur Schnitt-Kajüte** einarbeiten (was bleibt, was fehlt: Leben an Bord wie Mäuse und Sprechblasen der bisherigen Kajüte, Abendwache, Motorkunde).
-  2. **Filmbühne auf die Raum-Bühne** (A84, A13, A14): Bühnenbilder schräg, Seite, Heck aus `raum.js`; Marke `[[GEH: wer > platz]]` im Player; erste Szene Smilla übernimmt das Steuer.
-  3. **Messung der Vertonung** mit einer kurzen Szene (A43).
-  4. Danach G2 Reiseplan neu mit Wissens-Blöcken, dann Tag 1 neu.
+  1. **Urteil zur Kajüte und zum Boot** einarbeiten (Tiefe, Farben, was fehlt: Leben an Bord wie Mäuse, Sprechblasen, Abendwache, Motorkunde).
+  2. **Messung der Vertonung** mit einer kurzen Szene (A43, rund 3 Minuten, kostet Credits; der Nutzer prüft den Verbrauch).
+  3. **G2 Reiseplan neu** mit Wissens-Blöcken, dann **G3 Tag 1 neu** auf der Raum-Bühne (`[[ORT: raum-…]]`, `[[GEH]]`).
+  4. Bootstyp zum Tauschen (Upgrade), sobald feststeht, welches Boot kommt.
 - **Nach v5.88:** Urteil des Nutzers zu den vier Grafik-Tests (was bleibt, was anders), dann in Filmfolgen und App übernehmen; offen aus G1: Leiste ohne „Frei üben“ (A25b), Messung der Vertonung (A43).
 - **Nach v5.87:** Antworten auf F1–F12 (Überblick Fassung 2) und die Moin-Wahl abwarten; dann **G1 Grafik-Tests** (`docs/fahrplan.md`, Aufträge A57, A7, A33, A13/A14, A15, A43 in `docs/auftraege.md`). Alles Offene steht in `docs/auftraege.md`; die Einträge unten sind älter und teils überholt.
 - **Überblick zum Drucken (04.12.2026):** `docs/ueberblick/regelwerk-ueberblick.pdf` (A4, 577 nummerierte Punkte aus allen Regel-Dateien; dieselben Nummern in der `.md`). Der Nutzer liest es und meldet Änderungen mit Nummer („Nr. 245 …“); Claude ordnet sie über die `.md` zu und trägt sie an der Quelle ein.

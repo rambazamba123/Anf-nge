@@ -737,7 +737,7 @@ const SV = (x, weit) => `<svg viewBox="${VB}" preserveAspectRatio="xMidYMid slic
 function css() {
   if (document.getElementById('fb-css')) return;
   const st = document.createElement('style'); st.id = 'fb-css';
-  st.textContent = `.fb{position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px;background:#5b513f;isolation:isolate}
+  st.textContent = `.fb{position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px;background:#5b513f;isolation:isolate}.fb-raum{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}.fb-raum.an{opacity:1}
   .fb-innen{position:absolute;inset:0;overflow:hidden;transition:filter .8s}.fb.kalt .fb-innen{filter:blur(5px) saturate(.45) brightness(.94)}.fb.voll{border-radius:0;background:linear-gradient(#b9cfd6 0%,#b9cfd6 40%,#3d6b73 60%,#2c5560 100%)}
   .fb.traum .fb-innen{filter:sepia(.62) saturate(.75) brightness(1.04) contrast(.92)}.fb-traumrand{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s;z-index:3;
     background:radial-gradient(ellipse at 50% 50%,rgba(255,248,230,0) 52%,rgba(250,240,215,.55) 78%,rgba(245,232,200,.92) 100%)}.fb.traum .fb-traumrand{opacity:1}
@@ -807,6 +807,7 @@ function mount(el, opt) {
     <svg class="fb-ue fb-korn" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="500" filter="url(#fb-korn)"/></svg><div class="fb-ue fb-ton"></div><div class="fb-ue fb-atmo"></div>
     <div class="fb-traumrand"></div><div class="fb-ue fb-wasser"></div><div class="fb-ue fb-blende"></div><div class="fb-ue fb-flare"></div>
     <div class="fb-med"><svg viewBox="0 0 122 122">${harmsBuste()}</svg><span class="fb-tel" hidden>☎️</span></div></div>`;
+  if (RB) { try { RB.stop(); } catch (e) {} } RB = null; rbEl = null; rbOrt = null; raumAktiv = false;
   root = el.querySelector('.fb'); root.classList.toggle('voll', vollModus); welt = el.querySelector('.fb-welt'); SETS = {}; EB = {}; CAM = {}; ort = null; glasName = ''; glasJetzt(); atmoBauen();
   messen(); try { if (window.ResizeObserver) { if (mount._ro) mount._ro.disconnect(); mount._ro = new ResizeObserver(() => messen()); mount._ro.observe(root); } } catch (e) {}
   if (!laeuft) { laeuft = true; requestAnimationFrame(zeichne); }
@@ -904,6 +905,7 @@ const G = {get extraBlur() { return extraBlur; }, set extraBlur(v) { extraBlur =
 let t0 = performance.now(), letzt = performance.now();
 function zeichne(now) {
   if (!root || !document.body.contains(root)) { laeuft = false; return; }
+  if (raumAktiv && rbEl && rbEl.classList.contains('an')) { letzt = now; requestAnimationFrame(zeichne); return; }   /* Raum-Bühne zu sehen: Glasbühne ruht */
   const t = (now - t0) / 1000, dt = Math.min(.1, (now - letzt) / 1000); letzt = now;
   tweens = tweens.filter(w => { const u = Math.min(1, (now - w.start) / w.dur), e = EASE[w.ease](u); for (const k in w.ziel) w.obj[k] = w.von[k] + (w.ziel[k] - w.von[k]) * e; if (u >= 1) { w.res(); return false; } return true; });
   scrollOff += s.fahrt * dt * 46;
@@ -1133,7 +1135,40 @@ const UEB = {
 let kette = Promise.resolve();
 const inKette = fn => (kette = kette.then(fn).catch(e => console.error(e)));
 function akt() { return ort ? ort + ':' + blick : null; }
+/* ---------- v5.91 (A84, A13, A14; FK22): Orte der Raum-Bühne (raum.js) im Film ----------
+   [[ORT: raum-see]] fahrendes Boot schräg von oben, raum-hafen am Liegeplatz, raum-seite und raum-heck aufs Wasser geschaut, raum-seite-schnitt und
+   raum-heck-schnitt mit Unterwasserschiff (Erklärungen). [[KAMERA: seite|heck|schnitt|oben, totale|halbnah|nah]] wechselt den Blick, solange ein Raum-Ort gilt.
+   [[GEH: smilla > steuer, hinnerk > cockpit]] lässt Figuren über das Boot laufen (Plätze wie in raum.js: steuer, cockpit, niedergang, gangbb, gangsb, vorschiff, bug, bordbb, bordsb, wasser).
+   Die Raum-Bühne liegt als eigene Ebene über den Glasplatten; solange sie zu sehen ist, ruht die Glasbühne. */
+const RAUM_ORT = {'raum-see': {szene: 'fahrt', zoom: 3.4, mitte: .55, neigung: .62}, 'raum-hafen': {szene: 'hafen', zoom: 3, mitte: .52},
+  'raum-seite': {szene: 'ansicht', blick: 'seite', schnitt: false}, 'raum-heck': {szene: 'ansicht', blick: 'heck', schnitt: false},
+  'raum-seite-schnitt': {szene: 'ansicht', blick: 'seite', schnitt: true}, 'raum-heck-schnitt': {szene: 'ansicht', blick: 'heck', schnitt: true}};
+let RB = null, rbEl = null, rbOrt = null, raumAktiv = false;
+const NAH = {totale: 0, halb: 1, halbnah: 1, nah: 2, gross: 2};
+async function raumOrt(name, ueb) {
+  if (!window.RAUM) { try { await nachladen('raum.js'); } catch (e) { return; } }
+  if (!root || !window.RAUM) return;
+  const o = RAUM_ORT[name];
+  if (!rbEl) { rbEl = document.createElement('div'); rbEl.className = 'fb-raum'; root.querySelector('.fb-innen').after(rbEl); }
+  if (!RB) RB = RAUM.buehne(rbEl, {...o, stil: 'laviert'}); else RB.szene(o.szene, {...o});
+  rbOrt = name; ort = name; blick = o.blick || 'oben'; einstAkt = 'totale';
+  rbEl.classList.add('an'); raumAktiv = true;
+  if (ueb !== 'sofort') await sleep(650);
+}
+function raumAus() {
+  if (!rbEl) return; raumAktiv = false; rbOrt = null; const el = rbEl, b2 = RB; rbEl = null; RB = null; el.classList.remove('an');
+  setTimeout(() => { try { if (b2) b2.stop(); } catch (e) {} el.remove(); }, 700);
+}
+function raumKamera(b, einst) {
+  if (!RB || !rbOrt) return; const o = RAUM_ORT[rbOrt];
+  if (b === 'oben' || b === 'schraeg') RB.szene(o.szene === 'ansicht' ? 'hafen' : o.szene, o.szene === 'ansicht' ? RAUM_ORT['raum-hafen'] : {...o});
+  else if (b === 'seite' || b === 'heck' || b === 'schnitt') RB.szene('ansicht', {blick: b === 'heck' ? 'heck' : 'seite', schnitt: b === 'schnitt' || !!o.schnitt});
+  if (NAH[einst] != null) RB.nah(NAH[einst]); blick = b; einstAkt = einst;
+}
+function gehen(wege) { if (!RB) return; for (const [wer, platz] of wege || []) { try { RB.geh(wer, platz); } catch (e) {} } }
 function ortSetzen(name, ueb = 'nebel', b = null, mw = null) {
+  if (RAUM_ORT[name]) return inKette(() => raumOrt(name, ueb));
+  if (rbEl && ORTE[name]) raumAus();
   return inKette(async () => {
     if (!ORTE[name] || !welt) return;
     mitte = mw;
@@ -1149,8 +1184,9 @@ function ortSetzen(name, ueb = 'nebel', b = null, mw = null) {
   });
 }
 function kamera(b, einst = 'totale', ueb = 'fahrt', mw = null) {
+  if (rbOrt) return inKette(async () => { raumKamera(b, einst); if (ueb !== 'sofort' && ueb !== 'schnitt') await sleep(400); });
   return inKette(async () => {
-    if (!ort || !ORTE[ort][b]) return;
+    if (!ort || !ORTE[ort] || !ORTE[ort][b]) return;
     mitte = mw;
     const a = akt(); setBauen(ort, b); const n = ort + ':' + b, z = zielCam(b, einst);
     if (ueb === 'sofort' || ueb === 'schnitt') { Object.assign(CAM[n], z); zeige(n); }
@@ -1167,7 +1203,7 @@ function medaillon(art) {
 function sprecherSetzen(wer) { sprecher = wer || ''; }
 function reset() {
   tweens = []; s = {...NULLS}; einstAkt = 'totale'; extraBlur = 0; scrollOff = 0; sprecher = ''; pegel = null; kette = Promise.resolve();
-  if (welt) { welt.innerHTML = ''; } SETS = {}; EB = {}; CAM = {}; ort = null; blick = 'seite'; einfrieren(false); medaillon(null);
+  if (welt) { welt.innerHTML = ''; } SETS = {}; EB = {}; CAM = {}; ort = null; blick = 'seite'; einfrieren(false); medaillon(null); raumAus();
   if (root) root.querySelectorAll('.fb-ue').forEach(x => x.getAnimations().forEach(a => a.cancel()));
 }
 /* sofort auf einen Stand springen (Abspielen ab einem späteren Kapitel) */
@@ -1176,7 +1212,7 @@ function sofort(werte) { for (const [k, [v]] of Object.entries(werte)) if (k in 
 function panSetzen(p) { const c = CAM[akt()]; if (c) c.pan = p; }
 /* Leichte Stufe (v5.82): ohne Unschärfe, Kanten- und Schattenfilter; bord.js schaltet sie ein, wenn das Wischen ruckelt */
 window.FILMB = {_ebenen: (o, b) => ORTE[o][b](), pan: panSetzen, leicht: v => { if (v === undefined) return leicht; leicht = !!v; }, kaj: {pm: KAJ.pm, off: kajOff}, pegel: v => { pegel = v == null ? null : Math.max(0, Math.min(1, v)); }, ORT_OPT, get K() { return K; },
-  teile: {knotenbrett, manoeverbrett, buecherregal, seekarteWand, telefon, BRETT, KNOTEN_BRETT, KNOTEN_SCHILD, MANOEVER, BUECHER}, GLAS, LICHT, licht: lichtSetzen, atmo, mount, ort: ortSetzen, kamera, tu, sofort, vertigo, einfrieren, medaillon, sprecher: sprecherSetzen, reset, warte: () => kette,
+  teile: {knotenbrett, manoeverbrett, buecherregal, seekarteWand, telefon, BRETT, KNOTEN_BRETT, KNOTEN_SCHILD, MANOEVER, BUECHER}, GLAS, LICHT, licht: lichtSetzen, atmo, mount, ort: ortSetzen, kamera, tu, sofort, vertigo, geh: gehen, RAUM_ORT, get raum() { return RB; }, einfrieren, medaillon, sprecher: sprecherSetzen, reset, warte: () => kette,
   uhr: m => { uhrMin = m == null ? null : Math.round(m) % 1440; },
   get zustand() { return {ort, blick, einst: einstAkt, s: {...s}, sets: Object.keys(SETS)}; }, ORTE: Object.keys(ORTE), EINST};
 })();
