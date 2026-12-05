@@ -135,7 +135,7 @@ Die ausführliche Karte liegt seit 17.11.2026 in **`docs/code-karte.md`** (GL7).
 - **Lernen:** Fragen und Lernkartei in `index.html` (`runQuiz`, `record`, `farbe`, `todayPath`), `lern.js` (Ausbildungsheft), `schein.js`, `ziele.js`, `seezeichen.js`, `knoten.js`, `manoever.js`.
 - **Animationen:** `anim.js`, `anim2.js`–`anim4.js`, `anim-hoch.js`, `boot.js`.
 - **Ältere Bereiche:** `welt.js` + `welt-folge.js` (3D), `reise.js`, `toern.js`, `crew.js`, `casting.js`, `hoerprobe.js`.
-- **Raum-Bühne und Wasser:** `raum.js` (Welt schräg von oben, Boote, Crew läuft), `wasser.js` (Wasser und Himmel auf der Grafikkarte, Wellen fürs Schaukeln), `grafiktest.js` (Grafik-Tests mit Umschalter), `kajschnitt.js` (Kajüte als Schnitt).
+- **Raum-Bühne und Wasser:** `raum.js` (Welt schräg von oben, Boote, Crew läuft), `kulissen.js` (Wellenreihen hintereinander wie die Glasbühne), `wasser.js` (Wellenrechnung fürs Schaukeln, Wasser auf der Grafikkarte), `grafiktest.js` (Grafik-Tests mit Umschalter), `kajschnitt.js` (Kajüte als Schnitt).
 - **Daten:** `data/*.json` (Kataloge `sbf.json`, `binnen.json`, `sks.json`; Karten, Reiseplan, Schlagworte, Kompetenzen).
 - **Werkzeuge und Tests:** `tools/` (`podcast-pruefen.js`, `dichte-messer.js`, `logik-pruefen.js`, `sprueche-pruefen.js`, `reiseplan.js`, `karte-pruefen.js`, `kursplan-pruefen.js` …), `tests/smoke/rauchtest.js` (pre-commit), `tests/buehne-pruefen.js`, `tests/zuruf-pruefen.js`.
 - **Regelwerke der Folgen:** `podcast/schreibkarte.md` (eine Seite, beim Schreiben), `podcast/dialog-beispiele.md`, `podcast/folgen/VORLAGE.md`, `docs/reise.md` §7 (HR-Regeln), `PODCAST_BIBLE.md`, `PODCAST_STATUS.md`, `podcast/figuren.md`, `podcast/wortschatz.md`, `podcast/sprueche.json`, `docs/geschichte-logbuch.md`, `docs/fehler-katalog.md`, `docs/navi-schreibregeln.md`.
@@ -251,9 +251,14 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Boot:** keine weiße Strichlinie mehr (A114), Rumpf aus einem Stück mit weichem Licht und durchgehenden Streifen (A115).
   - **Crew:** Gehen in allen Richtungen (A116; vorher glitten sie von vorn und hinten gesehen), Gangart wählbar, Winken; Pinne in der Hand (A117); Bücken am Niedergang, in die Kajüte und wieder heraus (A118).
 
+- [x] v5.95 (05.12.2026) Rückmeldung zu v5.94 (A119–A121):
+  - **Blick-Leiste** unten auf der Bühne (Hafen, Weit, See, Seite, Heck, Schnitte), Vorher/Nachher oben (A119).
+  - **Wellenreihen hintereinander** wie die alte Glasbühne (`kulissen.js`, A120): Standard „Glas-Reihen“, dazu „Papiertheater“; von der Seite stehen die vorderen Reihen vor dem Boot; Himmel, Küste, Sonne oder Mond wie in der Glasbühne.
+  - **Raue See deutlich** (A121): höhere Wellen (auch fürs Schaukeln), große Kämme, Schaumkronen, Gischt.
+
 ### Jetzt dran
 - **Nächster Lauf (Plan, damit am meisten ankommt; Reihenfolge):**
-  1. **Wahl des Nutzers einbauen:** welcher Wasser-Stil (neue Glas-Varianten oder gezeichnete), was an den Glasplatten noch fehlt, Aufteilung der Kajüte nach den Skizzen (K1–K4), dann `kajschnitt.js` danach umbauen; offen aus v5.92: Leben an Bord, Abendwache, Motorkunde in der Kajüte.
+  1. **Wahl des Nutzers einbauen:** welcher Wasser-Stil (Glas-Reihen, Papiertheater oder gezeichnete), was noch fehlt, Aufteilung der Kajüte nach den Skizzen (K1–K4), dann `kajschnitt.js` danach umbauen; offen aus v5.92: Leben an Bord, Abendwache, Motorkunde in der Kajüte.
   2. **Messung der Vertonung** mit einer kurzen Szene (A43, rund 3 Minuten, kostet etwa 3.000 Credits; der Nutzer prüft den Verbrauch).
   3. **G2 Reiseplan neu** mit Wissens-Blöcken (HR65), Hörtagen von 20 bis 30 Minuten (HR69), Harms ab Tag 2 (HR70).
   4. **G3 Tag 1 neu** auf der Raum-Bühne (`[[ORT: raum-…]]`, `[[GEH]]`, Wetter je Szene), mit Lektorat.

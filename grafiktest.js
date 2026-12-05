@@ -14,7 +14,7 @@ const r1 = n => Math.round(n * 10) / 10;
 let B = null, tab = 'raum', vorher = false, sideStop = null, ton = null, blick = 'hafen', nahStufe = 0, gangWahl = '';
 const cfg = () => { if (!S.cfg) S.cfg = {}; return S.cfg; };
 const stil = () => cfg().raumStil === 'weich' ? 'weich' : 'laviert';
-const laden = () => Promise.all(['figuren.js', 'boot.js', 'wasser.js'].map(nachladen)).then(() => nachladen('raum.js'));
+const laden = () => Promise.all(['figuren.js', 'boot.js', 'wasser.js', 'kulissen.js'].map(nachladen)).then(() => nachladen('raum.js'));
 function aufraeumen() { if (B) { B.stop(); B = null; } if (sideStop) { sideStop(); sideStop = null; } if (ton) { try { ton.pause(); } catch (e) {} ton = null; } }
 
 /* ---------- Leinen los: Stufe wählen, dann die nächste Folge ---------- */
@@ -84,7 +84,7 @@ function seitenBuehne(el) {
 /* ---------- Seite ---------- */
 const TABS = [['raum', 'Boot und Wasser'], ['start', 'Startbild'], ['kaj', 'Kajüte']];
 const INFO = {
-  raum: 'Neu (v5.94): 🎨 Stil hat drei neue Glas-Varianten im Comic-Stil (Scheiben, Comic, Bänder) und wieder die gezeichneten Wellen von früher (Glasplatten, Feder, Kinderbuch, Aquarell, Bisher). Der Rumpf ist aus einem Stück, die weiße Strichlinie ist weg. Die Crew geht in jeder Richtung, hält die Pinne in der Hand, bückt sich an der Kajüte; 🚶 wählt die Gangart. Oben schaltest du um: 📷 Blick, 🔍 Nähe, 🌊 Wellen, ☁️ Wetter, 🕒 Tageszeit.',
+  raum: 'Neu (v5.95): Unten auf dem Bild wählst du den Blick (Hafen, Weit, See, Seite, Heck, Schnitte). Das Wasser besteht jetzt aus Wellenreihen hintereinander wie die alte Glasbühne (🎨 Glas-Reihen, Papiertheater); bei 🌊 Rau sind die Wellen groß mit Schaumkronen, und von der Seite verdecken die vorderen Reihen den Rumpf. Oben: 🚶 Gangart, 🔍 Nähe, 🌊 Wellen, ☁️ Wetter, 🕒 Tageszeit, 🎨 Stil; die gezeichneten Wellen von früher sind auch noch da.',
   start: 'Neu: Das Startbild. Die Frieda fährt, die Wellen ziehen vorbei, leiser Motor. Tipp auf das Boot: „Leinen los“ mit der Wahl, wie du heute hörst.',
   kaj: 'Neu (v5.90): Die Kajüte als Schnitt durchs Boot, jetzt auch in der App. Der Hauptraum bleibt groß, die Seiten liegen tiefer unter Vordeck und Cockpit, darüber das Deck. Wisch nach links (Spiele, SKS) und rechts (Spiele, Funk, Pyro, Motor). Die Dinge führen zu den echten Funktionen.'
 };
@@ -95,8 +95,9 @@ function seite(start, zu) {
     .gt{position:fixed;inset:0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}.gt-kopf{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}.gt-kopf h1{margin:0;font-size:1.25rem;flex:1}
     .gt-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 6px}.gt-tabs button{flex:0 0 auto;border:1px solid #d8cdb5;background:#fbf7ee;color:#2b2620;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem}.gt-tabs button.an{background:#2f5f6e;color:#fff;border-color:#2f5f6e}
     .gt-buehne{position:relative;flex:1;min-height:300px;margin:0 8px;border-radius:14px;overflow:hidden;background:#3b7591}.gt-buehne.scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;background:#f1e6cf}
-    .gt-vn{position:absolute;bottom:8px;left:8px;display:flex;background:rgba(251,247,238,.92);border-radius:999px;padding:3px;z-index:3;box-shadow:0 1px 4px rgba(0,0,0,.2)}.gt-vn button{border:0;background:none;color:#2b2620;border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem}.gt-vn button.an{background:#e8a33c;color:#1d1a14;font-weight:700}
+    .gt-vn{display:flex;flex:none;background:rgba(251,247,238,.92);border-radius:999px;padding:3px;z-index:3;box-shadow:0 1px 4px rgba(0,0,0,.2)}.gt-vn button{border:0;background:none;color:#2b2620;border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem}.gt-vn button.an{background:#e8a33c;color:#1d1a14;font-weight:700}
     .gt-info{font-size:.78rem;color:inherit;opacity:.75;padding:5px 14px 0;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gt-info.auf{display:block}.gt-knoepfe{display:flex;flex-wrap:wrap;gap:5px;padding:6px 10px 10px}.gt-knoepfe .btn{padding:6px 9px;font-size:.8rem;min-height:0;line-height:1.2}
+    .gt-blick{position:absolute;left:6px;right:6px;bottom:6px;z-index:4;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.gt-blick button{font:inherit;border:0;border-radius:999px;padding:7px 11px;font-size:.8rem;background:rgba(24,34,40,.8);color:#fbf7ee;box-shadow:0 1px 3px rgba(0,0,0,.3)}.gt-blick button.an{background:#e8a33c;color:#1d1a14;font-weight:700}
     .gt-um{position:absolute;top:6px;left:6px;right:6px;z-index:4;display:flex;flex-direction:column;gap:5px;pointer-events:none}.gt-um button{pointer-events:auto;font:inherit;border:0;border-radius:999px;white-space:nowrap;cursor:pointer}
     .gt-um1{display:flex;flex-wrap:wrap;gap:4px}.gt-um1 button{background:rgba(251,247,238,.9);color:#2b2620;font-size:.76rem;padding:5px 9px;box-shadow:0 1px 3px rgba(0,0,0,.25)}.gt-um1 button.an{background:#2f5f6e;color:#fff}
     .gt-um2{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:rgba(24,34,40,.78);border-radius:14px;padding:6px 7px;pointer-events:auto;color:#f3ead6;font-size:.74rem}.gt-um2 b{width:100%;font-weight:700;padding:0 3px 2px}
@@ -121,7 +122,7 @@ function knoepfe(liste) {
    der jetzigen Wahl, darunter klappt die Auswahl auf; alles gilt sofort und lässt sich frei kombinieren. Gespeichert (neu, mit Standard, R7):
    S.cfg.raumWasser (Stil, Standard Glasplatten), raumSee (Seegang, Standard 1 = leicht), raumWetter (klar), raumZeit (tag). */
 const look = () => { const c = cfg(), alt = c.raumWetter === 'abend' || c.raumWetter === 'nacht';
-  return {wasser: c.raumWasser || 'scheiben', see: c.raumSee != null ? c.raumSee : 1, wetter: alt ? 'klar' : (c.raumWetter || 'klar'), zeit: c.raumZeit || (alt ? c.raumWetter : 'tag')}; };
+  return {wasser: c.raumWasser || 'kulisse', see: c.raumSee != null ? c.raumSee : 1, wetter: alt ? 'klar' : (c.raumWetter || 'klar'), zeit: c.raumZeit || (alt ? c.raumWetter : 'tag')}; };
 const stilKnopf = () => ['stil', stil() === 'laviert' ? '🖋️ Feder laviert' : '💧 Weich', true, b => { cfg().raumStil = stil() === 'laviert' ? 'weich' : 'laviert'; save(); if (B) B.stil(stil()); b.textContent = stil() === 'laviert' ? '🖋️ Feder laviert' : '💧 Weich'; }];
 let umOffen = null;
 /* themen: [{id, icon, name, wahl: [[wert, text]], jetzt(), setzen(wert)}] */
@@ -145,7 +146,7 @@ function lookThemen() {
     {id: 'see', icon: '🌊', name: 'Wellen', wahl: RAUM.SEE.map((n, i) => [i, n]), jetzt: () => look().see, setzen: setz('raumSee', 'see')},
     {id: 'wetter', icon: '☁️', name: 'Wetter', wahl: Object.entries(RAUM.WETTER), jetzt: () => look().wetter, setzen: v => { if (!cfg().raumZeit) cfg().raumZeit = look().zeit; setz('raumWetter', 'wetter')(v); }},
     {id: 'zeit', icon: '🕒', name: 'Tageszeit', wahl: Object.entries(RAUM.ZEIT), jetzt: () => look().zeit, setzen: v => { if (cfg().raumWetter === 'abend' || cfg().raumWetter === 'nacht') cfg().raumWetter = 'klar'; setz('raumZeit', 'zeit')(v); }},
-    {id: 'stil', icon: '🎨', name: 'Stil des Wassers', wahl: Object.entries(RAUM.WASSER), jetzt: () => look().wasser, setzen: setz('raumWasser', 'wasser'), kurz: v => ({scheiben: 'Scheiben', comic: 'Comic', baender: 'Bänder', glas: 'Glas alt', feder: 'Feder', aqua: 'Aquarell', kind: 'Kinderbuch', natur: 'Realist.', jetzt: 'Bisher'})[v] || v},
+    {id: 'stil', icon: '🎨', name: 'Stil des Wassers', wahl: Object.entries(RAUM.WASSER), jetzt: () => look().wasser, setzen: setz('raumWasser', 'wasser'), kurz: v => ({kulisse: 'Glas-Reihen', papier: 'Papier', scheiben: 'Grafikkarte', glas: 'Glas alt', feder: 'Feder', aqua: 'Aquarell', kind: 'Kinderbuch', jetzt: 'Bisher'})[v] || v},
     {id: 'zeichnung', icon: '🖋️', name: 'Boot und Figuren gezeichnet', wahl: [['laviert', 'mit Tusche-Umriss'], ['weich', 'weich, ohne Umriss']], jetzt: () => stil(), setzen: v => { cfg().raumStil = v; save(); if (B) B.stil(v); }, kurz: v => v === 'laviert' ? 'Tusche' : 'weich'}
   ];
 }
@@ -153,12 +154,13 @@ function zeigen() {
   aufraeumen();
   const el = $('#gtb'); el.className = 'gt-buehne'; el.innerHTML = ''; $('#gtinfo').textContent = vorher ? 'Vorher: so sieht es heute aus. Mit „Nachher“ zurück zum neuen Bild.' : INFO[tab];
   const box = document.createElement('div'); box.style.cssText = 'position:absolute;inset:0'; el.appendChild(box);
-  el.insertAdjacentHTML('beforeend', vnKnopf());
-  el.querySelectorAll('[data-vn]').forEach(b => b.onclick = () => { vorher = b.dataset.vn === '1'; zeigen(); });
+  /* v5.95: Vorher/Nachher oben im Kopf, damit unten Platz für die Blick-Leiste ist */
+  const altVn = app.querySelector('.gt-kopf .gt-vn'); if (altVn) altVn.remove(); $('#gtback').insertAdjacentHTML('beforebegin', vnKnopf());
+  app.querySelectorAll('[data-vn]').forEach(b => b.onclick = () => { vorher = b.dataset.vn === '1'; zeigen(); });
   if (tab === 'raum') {
     if (vorher) { nachladen('film.js').then(() => { FILMB.mount(box, {voll: true}); FILMB.ort('liegeplatz'); }).catch(() => toast('Die Filmbühne ließ sich nicht laden.')); knoepfe([]); return; }
     /* v5.93: Räumlich und Crew läuft in einem Reiter; Blick, Nähe, Wellen, Wetter, Tageszeit und Stil oben auf der Bühne (A105) */
-    const BLICK = [['hafen', '↗️ Hafen'], ['totale', '🔭 Hafen weit'], ['see', '🌊 Offene See'], ['seite', '↔️ Seite'], ['heck', '⬆️ Heck'], ['seite-schnitt', '↔️ Seite im Schnitt'], ['heck-schnitt', '⬆️ Heck im Schnitt'], ['alt', '🗂️ Seite alt']];
+    const BLICK = [['hafen', '↗️ Hafen'], ['totale', '🔭 Weit'], ['see', '🌊 See'], ['seite', '↔️ Seite'], ['heck', '⬆️ Heck'], ['seite-schnitt', '✂️ Schnitt Seite'], ['heck-schnitt', '✂️ Schnitt Heck'], ['alt', '🗂️ Alt']];
     const FB = Object.entries((window.BOOT && BOOT.FARBEN) || {}), EXS = [null, ['anker', 'kajak', 'antenne', 'bimini', 'steuerrad', 'flagge', 'badeleiter', 'rettungsring', 'laternen'],
       ['glocke', 'solar', 'wimpel', 'angel', 'fenderset', 'laternen'], ['bordkanone', 'radar', 'grill', 'laternen']];
     const anpassen = () => { FB.forEach(([, f]) => Object.keys(f).forEach(k => box.style.removeProperty('--frieda-' + k)));
@@ -173,13 +175,17 @@ function zeigen() {
       if (B && B.gang && gangWahl) B.gang(gangWahl); anpassen(); };
     neu();
     umschalter(el, [
-      {id: 'blick', icon: '📷', name: 'Blick', wahl: BLICK.map(([v, n]) => [v, n]), jetzt: () => blick, setzen: v => { blick = v; neu(); }, kurz: v => (BLICK.find(x => x[0] === v) || ['', ''])[1].replace(/^\S+\s/, '')},
       {id: 'gang', icon: '🚶', name: 'Gangart der Crew', wahl: [['', 'Wie die Figur'], ...Object.entries((window.FIGUREN && FIGUREN.GANG) || {}).map(([k, g]) => [k, g.name])], jetzt: () => gangWahl, setzen: v => { gangWahl = v; if (B && B.gang) B.gang(v); }, kurz: v => v ? ((FIGUREN.GANG[v] || {}).name || v) : 'Gang'},
       {id: 'nah', icon: '🔍', name: 'Nähe', wahl: [[0, 'Total'], [1, 'Halbnah'], [2, 'Nah']], jetzt: () => nahStufe, setzen: v => { nahStufe = v; if (B && B.nah) B.nah(v); }},
       ...lookThemen(),
       {id: 'boot', icon: '🚤', name: 'Boot zum Ausprobieren (fest einstellen in der Werft ⚓)', wahl: [['f-1', 'Farbe wie Werft'], ...FB.map(([, f], i) => ['f' + i, f.name]), ['e0', 'Extras wie Werft'], ['e1', 'Extras Satz 1'], ['e2', 'Extras Satz 2'], ['e3', 'Extras Satz 3']],
         jetzt: () => 'f' + farbI, setzen: v => { if (v[0] === 'f') farbI = +v.slice(1); else exI = +v.slice(1); anpassen(); }, kurz: () => 'Boot'}
     ]);
+    /* v5.95 (A119, Nutzer: „Zum Umschalten der Perspektiven finde ich nichts mehr“): Blick als feste Leiste unten auf der Bühne */
+    const leiste = document.createElement('div'); leiste.className = 'gt-blick'; el.appendChild(leiste);
+    const leisteZeichnen = () => { leiste.innerHTML = BLICK.map(([v, n]) => `<button data-bl="${v}" class="${v === blick ? 'an' : ''}">${n}</button>`).join('');
+      leiste.querySelectorAll('[data-bl]').forEach(b => b.onclick = e => { e.stopPropagation(); AUD.click(); blick = b.dataset.bl; neu(); leisteZeichnen(); }); };
+    leisteZeichnen();
     const tu = (schraeg, seite2) => () => { if (box._sb) seite2(box._sb); else if (B) schraeg(B); };
     knoepfe([
       ['steuer', '🧭 Smilla steuert', false, tu(b => { b.geh('hinnerk', 'cockpit'); setTimeout(() => b.geh('smilla', 'steuer'), 700); }, s => { s.geh('hinnerk', 'cockpit'); setTimeout(() => s.geh('smilla', 'steuer'), 900); })],

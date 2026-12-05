@@ -15,7 +15,8 @@
 (() => {
 'use strict';
 if (window.RAUM) return;
-if (!window.WASSERGL && typeof nachladen === 'function') nachladen('wasser.js').catch(() => {});   /* v5.93: Wasser auf der Grafikkarte */
+if (!window.WASSERGL && typeof nachladen === 'function') nachladen('wasser.js').catch(() => {});   /* v5.93: Wellen (und Wasser auf der Grafikkarte) */
+if (!window.KULISSEN && typeof nachladen === 'function') nachladen('kulissen.js').catch(() => {});   /* v5.95: Wellen-Kulissen */
 const r1 = n => Math.round(n * 10) / 10;
 const TINTE = '#4a2f1c';
 const norm = v => { const l = Math.hypot(...v); return v.map(a => a / l); };
@@ -362,7 +363,7 @@ function wasserFlecken(K, t, st) {
    Vier Wasser-Stile zum Vergleichen, alle ohne SVG-Filter (Flackern): Feder laviert (Waschungen und Tusche-Kringel), Glasplatten (weiche Bänder und
    Lichtfunken wie die Filmbühne), Kinderbuch (flache Farbe, Bogenreihen wie bei Pettersson und Findus), Aquarell (nasse Flecken, Körnung). */
 /* v5.93/v5.94: Stile auf der Grafikkarte (wasser.js) und gezeichnet (SVG, wie v5.92). Ohne WebGL fallen die neuen auf „Glasplatten (gezeichnet)“ zurück. */
-const WASSER = {scheiben: 'Glasscheiben (neu)', comic: 'Glas-Comic (neu)', baender: 'Glasbänder (neu)', glas: 'Glasplatten (gezeichnet)', feder: 'Feder laviert (gezeichnet)', kind: 'Kinderbuch (gezeichnet)', aqua: 'Aquarell (gezeichnet)', jetzt: 'Bisher (gezeichnet)', natur: 'Realistisch'};
+const WASSER = {kulisse: 'Glasscheiben-Reihen (neu)', papier: 'Papiertheater (neu)', glas: 'Glasplatten (gezeichnet)', feder: 'Feder laviert (gezeichnet)', kind: 'Kinderbuch (gezeichnet)', aqua: 'Aquarell (gezeichnet)', jetzt: 'Bisher (gezeichnet)', scheiben: 'Grafikkarte (v5.94)'};
 const WASSER_GL = {scheiben: 1, comic: 1, baender: 1, natur: 1};   /* v5.94 (A112): nur diese rechnet die Grafikkarte; die gezeichneten Wellen von v5.92 sind wieder da */
 const WETTER = {klar: 'Klar', dunst: 'Diesig', nebel: 'Nebel', regen: 'Regen'};
 const ZEIT = {morgen: 'Morgen', tag: 'Tag', abend: 'Abend', nacht: 'Nacht'};
@@ -528,7 +529,7 @@ function buehne(el, o = {}) {
   /* v5.93: Ebenen von hinten nach vorn: Wasser und Himmel auf der Grafikkarte (wasser.js), die Welt als SVG (getönt je Tageszeit),
      Atmosphäre davor (Nebel, Regen, Lichter; nicht getönt), Papierkorn (statisch) */
   const LAGE = 'position:absolute;inset:0;width:100%;height:100%;display:block';
-  el.innerHTML = `<canvas class="raum-gl" style="${LAGE};display:none"></canvas><svg class="raum" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};touch-action:manipulation">
+  el.innerHTML = `<canvas class="raum-gl" style="${LAGE};display:none"></canvas><svg class="raum-hinten" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};pointer-events:none"></svg><svg class="raum" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};touch-action:manipulation">
     <style>svg.raum .cr,svg.raum .cr.stil{filter:none!important}</style>
     <defs><filter id="raum-lav" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.6"/></filter>
       <filter id="raum-papier" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .14  0 0 0 -.9 .5"/></filter>
@@ -551,14 +552,14 @@ function buehne(el, o = {}) {
       <radialGradient id="raum-glut-g"><stop offset="0" stop-color="#6dff9a" stop-opacity=".55"/><stop offset="1" stop-color="#6dff9a" stop-opacity="0"/></radialGradient>
       <g id="raum-fig"></g></defs>
     <rect class="r-see" width="${W}" height="${H}"/><g class="r-welt"></g><rect class="r-papier" width="${W}" height="${H}" filter="url(#raum-papier)" pointer-events="none"/></svg>
-    <svg class="raum-atmo" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};pointer-events:none"></svg><div class="raum-korn" style="${LAGE};pointer-events:none;mix-blend-mode:multiply;opacity:0;background-size:160px 160px"></div>`;
+    <svg class="raum-vorn" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};pointer-events:none"></svg><svg class="raum-atmo" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};pointer-events:none"></svg><div class="raum-korn" style="${LAGE};pointer-events:none;mix-blend-mode:multiply;opacity:0;background-size:160px 160px"></div>`;
   const svg = el.querySelector('svg.raum'), welt = svg.querySelector('.r-welt'), defsFig = svg.querySelector('#raum-fig'), see = svg.querySelector('.r-see'), papier = svg.querySelector('.r-papier');
-  const atmoEl = el.querySelector('.raum-atmo'), kornEl = el.querySelector('.raum-korn'), uid = 'rb' + Math.random().toString(36).slice(2, 7);
+  const hintenEl = el.querySelector('.raum-hinten'), vornEl = el.querySelector('.raum-vorn'), atmoEl = el.querySelector('.raum-atmo'), kornEl = el.querySelector('.raum-korn'), uid = 'rb' + Math.random().toString(36).slice(2, 7);
   let glCanvas = el.querySelector('.raum-gl'), glW = null, glVersucht = false, tint = null;
   const figuren = new Map();
   const K = {x: 0, y: 0, yaw: o.yaw != null ? o.yaw : -.22, e: o.neigung || .86, D: 1400, s: o.zoom || 1.35, W, H, cy: H * (o.mitte || .5)};
   /* v5.93 (A105): Stil, Seegang, Wetter und Tageszeit frei kombinierbar; alte Werte „abend“ und „nacht“ beim Wetter werden zur Tageszeit (R7) */
-  let wasserW = WASSER[o.wasser] ? o.wasser : 'scheiben', wetterW = 'klar', zeitW = ZEIT[o.zeit] ? o.zeit : 'tag', seeW = o.see != null ? Math.max(0, Math.min(3, o.see | 0)) : 1;
+  let wasserW = WASSER[o.wasser] ? o.wasser : 'kulisse', kulAn = false, wetterW = 'klar', zeitW = ZEIT[o.zeit] ? o.zeit : 'tag', seeW = o.see != null ? Math.max(0, Math.min(3, o.see | 0)) : 1;
   const wetterSetzen = v => { if (v === 'abend' || v === 'nacht') { zeitW = v; wetterW = 'klar'; } else if (WETTER[v]) wetterW = v; };
   wetterSetzen(o.wetter);
   let stil = o.stil || 'laviert', szene = o.szene || 'hafen', lauf = true, t0 = performance.now(), letzt = 0, spur = [], msSumme = 0, msN = 0, dtSumme = 0, dtN = 0, leicht = !!o.leicht;
@@ -628,11 +629,23 @@ function buehne(el, o = {}) {
     if (up.includes('laternen')) lichtW.push({w: Wl(-KAB.x, KAB.y0 + 3.4, KAB.z1 - 4), r: 12, f: 'r', farbe: '#ff6a5a'}, {w: Wl(KAB.x, KAB.y0 + 3.4, KAB.z1 - 4), r: 12, f: 'g', farbe: '#6dff9a'});
     if (szene === 'hafen') lichtW.push({w: [-80, 246, 34], r: 16, f: 'r', farbe: '#ff5a4a'}, {w: [80, 246, 34], r: 16, f: 'g', farbe: '#5aff8a'});
     /* Wasser und Himmel auf der Grafikkarte. In der Ansicht aufs Wasser bekommt das Wasser eine flachere Kamera, damit der Horizont im Bild liegt */
+    const kul = !gw && (wasserW === 'kulisse' || wasserW === 'papier') && window.KULISSEN && window.WASSERGL;
+    if (!kul && kulAn) { hintenEl.innerHTML = ''; vornEl.innerHTML = ''; kulAn = false; }
     if (gw) {
       let eW = null;
       if (wblick) eW = Math.atan((K.cy - H * [.34, .3, .27][K.nah || 0]) / (K.s * K.D));
       else if (ans) eW = Math.atan(Math.max(20, K.cy - (P(K, frieda.x, frieda.y, 0)[1] - 60)) / (K.s * K.D));
       gw.zeichne(K, {stil: wasserW, see: seeW, zeit: zeitW, wetter: wetterW, e: eW, leicht, lichter: lichtW.map(l => ({x: l.w[0], y: l.w[1], z: l.w[2], farbe: l.farbe, i: .9}))}, t);
+      see.setAttribute('fill', 'none');
+    } else if (kul) {
+      /* v5.95 (A120, A121): Wellenreihen hintereinander wie die alte Glasbühne; von der Seite stehen die vorderen Reihen vor dem Boot */
+      let hY = null, eW = null;
+      if (wblick) { hY = H * [.34, .3, .27][K.nah || 0]; eW = Math.atan((K.cy - hY) / (K.s * K.D)); }
+      else if (ans) { hY = P(K, frieda.x, frieda.y, 0)[1] - 60; eW = Math.atan(Math.max(20, K.cy - hY) / (K.s * K.D)); }
+      const frontY = Math.max(...RING.map(([u, v]) => frieda.y + u * s2 + v * c)) - 3;
+      const li = lichtW.map(l => { const a = P(K, l.w[0], l.w[1], 0), b = P(K, l.w[0], l.w[1], -l.w[2]); return {x: a[0], y: a[1], y2: b[1], farbe: l.farbe}; });
+      const r = KULISSEN.zeichne(K, {P, hoehe: WASSERGL.hoehe, t, uid, see: seeW, zeit: zeitW, wetter: wetterW, art: wasserW === 'papier' ? 'papier' : 'glas', seite: ans, hY, eW, frontY: wblick ? frontY : 1e9, lichter: li});
+      hintenEl.innerHTML = r.hinten; vornEl.innerHTML = r.vorn; kulAn = true;
       see.setAttribute('fill', 'none');
     } else {
       const seeId = {feder: 'raum-see-feder', glas: 'raum-see-glas', kind: 'raum-see-kind', aqua: 'raum-see-aqua', scheiben: 'raum-see-glas', comic: 'raum-see-kind', baender: 'raum-see-glas'}[wasserW] || (st.laviert ? 'raum-see-lav' : 'raum-see');
@@ -662,7 +675,7 @@ function buehne(el, o = {}) {
     /* v5.89 (Nutzer: „der Bildschirm flackert“): neue Figuren nur anhängen; früher wurde der ganze Vorrat neu geschrieben, dann blitzten alle Figuren kurz weg */
     if (figuren.neuListe && figuren.neuListe.length) { defsFig.insertAdjacentHTML('beforeend', figuren.neuListe.join('')); figuren.neuListe = []; }
     const objekte = `<g>${teile.map(q => q.s).join('')}</g>`;
-    if (gw) welt.innerHTML = spiegel + (ans ? '' : `<g>${kielwasser(K, frieda, spur, st)}</g>`) + bootWB + objekte + (ans && !wblick ? glasFront(K, t) : '');
+    if (gw || kul) welt.innerHTML = spiegel + (ans ? '' : `<g>${kielwasser(K, frieda, spur, st)}</g>`) + bootWB + objekte + (ans && !wblick ? glasFront(K, t) : '');
     else if (wblick) { /* v5.90 (A89): ohne WebGL wie bisher: Himmel, Küste, Wasser mit Wellenreihen */
       const y0 = P(K, frieda.x, frieda.y, 0)[1], hy = y0 - Math.min(150, H * .2);
       let reihen = '';
