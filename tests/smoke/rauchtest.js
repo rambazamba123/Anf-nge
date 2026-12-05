@@ -78,6 +78,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await ev(page, () => document.querySelector('.gt-blick [data-bl="seite"]').click()); await sleep(1500);
     const kr = await ev(page, () => ({hinten: document.querySelectorAll('.raum-hinten path').length, vorn: document.querySelectorAll('.raum-vorn path').length}));
     if (kr.hinten < 10 || kr.vorn < 1) throw new Error('Wellenreihen fehlen (A120): ' + JSON.stringify(kr));
+    /* v5.96 (A122, A123): nur noch Papier-Arten, Schnitt mit denselben Wellen (durchsichtig vor dem Boot) */
+    const pa = await ev(page, () => Object.keys(RAUM.WASSER).join());
+    if (pa !== 'papier,schere,karton,pastell') throw new Error('Papier-Arten falsch: ' + pa);
+    await ev(page, () => document.querySelector('.gt-blick [data-bl="seite-schnitt"]').click()); await sleep(1500);
+    const sn = await ev(page, () => [...document.querySelectorAll('.raum-vorn path')].filter(e => +(e.getAttribute('opacity') || 1) < .5).length);
+    if (sn < 1) throw new Error('Schnitt ohne durchsichtige Wellen (A123)');
     /* v5.94 (A116): Gehen auch von hinten und von vorn sichtbar (zwei Phasen des Schritts sind verschieden); Bücken und Hand an der Pinne */
     const g = await ev(page, () => ['ruecken', 'vorn'].map(bl => FIGUREN.figur('hinnerk', {blick: bl, gang: {art: 'normal', t: .25}}) !== FIGUREN.figur('hinnerk', {blick: bl, gang: {art: 'normal', t: .75}}))
       .concat([FIGUREN.figur('smilla', {blick: 'ruecken', pose: 'buecken'}) !== FIGUREN.figur('smilla', {blick: 'ruecken'}), !!FIGUREN.handPinne('hinnerk', {blick: 'seite'})]));

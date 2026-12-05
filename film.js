@@ -1151,7 +1151,7 @@ async function raumOrt(name, ueb) {
   const o = RAUM_ORT[name];
   if (!rbEl) { rbEl = document.createElement('div'); rbEl.className = 'fb-raum'; root.querySelector('.fb-innen').after(rbEl); }
   const cf = (window.S && S.cfg) || {};   /* v5.92: Wasser und Wetter wie in den Grafik-Tests gewählt */
-  if (!RB) RB = RAUM.buehne(rbEl, {...o, stil: 'laviert', wasser: cf.raumWasser, wetter: cf.raumWetter, zeit: cf.raumZeit, see: cf.raumSee}); else RB.szene(o.szene, {...o});   /* v5.93: auch Tageszeit und Wellen */
+  if (!RB) RB = RAUM.buehne(rbEl, {...o, stil: 'laviert', wasser: cf.raumWasser, wetter: cf.raumWetter, zeit: cf.raumZeit, see: cf.raumSee, kamm: cf.raumKamm, dichte: cf.raumDichte}); else RB.szene(o.szene, {...o});   /* v5.93: auch Tageszeit und Wellen */
   rbOrt = name; ort = name; blick = o.blick || 'oben'; einstAkt = 'totale';
   rbEl.classList.add('an'); raumAktiv = true;
   if (ueb !== 'sofort') await sleep(650);

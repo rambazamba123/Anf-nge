@@ -84,7 +84,7 @@ function seitenBuehne(el) {
 /* ---------- Seite ---------- */
 const TABS = [['raum', 'Boot und Wasser'], ['start', 'Startbild'], ['kaj', 'Kajüte']];
 const INFO = {
-  raum: 'Neu (v5.95): Unten auf dem Bild wählst du den Blick (Hafen, Weit, See, Seite, Heck, Schnitte). Das Wasser besteht jetzt aus Wellenreihen hintereinander wie die alte Glasbühne (🎨 Glas-Reihen, Papiertheater); bei 🌊 Rau sind die Wellen groß mit Schaumkronen, und von der Seite verdecken die vorderen Reihen den Rumpf. Oben: 🚶 Gangart, 🔍 Nähe, 🌊 Wellen, ☁️ Wetter, 🕒 Tageszeit, 🎨 Stil; die gezeichneten Wellen von früher sind auch noch da.',
+  raum: 'Neu (v5.96): Das Wasser gibt es nur noch im Papier-Stil. Oben wählst du 🎨 die Papier-Art (Papiertheater, Scherenschnitt, Bemalter Karton, Kinderbuch-Papier), ✂️ die Form der Kämme (rund, spitz, mit Locke) und ≡ wie viele Wellenreihen. Unten der Blick; in den Schnitten sind es dieselben Wellen, nur durchsichtig.',
   start: 'Neu: Das Startbild. Die Frieda fährt, die Wellen ziehen vorbei, leiser Motor. Tipp auf das Boot: „Leinen los“ mit der Wahl, wie du heute hörst.',
   kaj: 'Neu (v5.90): Die Kajüte als Schnitt durchs Boot, jetzt auch in der App. Der Hauptraum bleibt groß, die Seiten liegen tiefer unter Vordeck und Cockpit, darüber das Deck. Wisch nach links (Spiele, SKS) und rechts (Spiele, Funk, Pyro, Motor). Die Dinge führen zu den echten Funktionen.'
 };
@@ -122,7 +122,7 @@ function knoepfe(liste) {
    der jetzigen Wahl, darunter klappt die Auswahl auf; alles gilt sofort und lässt sich frei kombinieren. Gespeichert (neu, mit Standard, R7):
    S.cfg.raumWasser (Stil, Standard Glasplatten), raumSee (Seegang, Standard 1 = leicht), raumWetter (klar), raumZeit (tag). */
 const look = () => { const c = cfg(), alt = c.raumWetter === 'abend' || c.raumWetter === 'nacht';
-  return {wasser: c.raumWasser || 'kulisse', see: c.raumSee != null ? c.raumSee : 1, wetter: alt ? 'klar' : (c.raumWetter || 'klar'), zeit: c.raumZeit || (alt ? c.raumWetter : 'tag')}; };
+  return {wasser: window.RAUM && RAUM.WASSER[c.raumWasser] ? c.raumWasser : 'papier', kamm: c.raumKamm || 'rund', dichte: c.raumDichte != null ? c.raumDichte : 1, see: c.raumSee != null ? c.raumSee : 1, wetter: alt ? 'klar' : (c.raumWetter || 'klar'), zeit: c.raumZeit || (alt ? c.raumWetter : 'tag')}; };
 const stilKnopf = () => ['stil', stil() === 'laviert' ? '🖋️ Feder laviert' : '💧 Weich', true, b => { cfg().raumStil = stil() === 'laviert' ? 'weich' : 'laviert'; save(); if (B) B.stil(stil()); b.textContent = stil() === 'laviert' ? '🖋️ Feder laviert' : '💧 Weich'; }];
 let umOffen = null;
 /* themen: [{id, icon, name, wahl: [[wert, text]], jetzt(), setzen(wert)}] */
@@ -146,7 +146,9 @@ function lookThemen() {
     {id: 'see', icon: '🌊', name: 'Wellen', wahl: RAUM.SEE.map((n, i) => [i, n]), jetzt: () => look().see, setzen: setz('raumSee', 'see')},
     {id: 'wetter', icon: '☁️', name: 'Wetter', wahl: Object.entries(RAUM.WETTER), jetzt: () => look().wetter, setzen: v => { if (!cfg().raumZeit) cfg().raumZeit = look().zeit; setz('raumWetter', 'wetter')(v); }},
     {id: 'zeit', icon: '🕒', name: 'Tageszeit', wahl: Object.entries(RAUM.ZEIT), jetzt: () => look().zeit, setzen: v => { if (cfg().raumWetter === 'abend' || cfg().raumWetter === 'nacht') cfg().raumWetter = 'klar'; setz('raumZeit', 'zeit')(v); }},
-    {id: 'stil', icon: '🎨', name: 'Stil des Wassers', wahl: Object.entries(RAUM.WASSER), jetzt: () => look().wasser, setzen: setz('raumWasser', 'wasser'), kurz: v => ({kulisse: 'Glas-Reihen', papier: 'Papier', scheiben: 'Grafikkarte', glas: 'Glas alt', feder: 'Feder', aqua: 'Aquarell', kind: 'Kinderbuch', jetzt: 'Bisher'})[v] || v},
+    {id: 'stil', icon: '🎨', name: 'Papier-Art', wahl: Object.entries(RAUM.WASSER), jetzt: () => look().wasser, setzen: setz('raumWasser', 'wasser'), kurz: v => ({papier: 'Papiertheater', schere: 'Scherenschnitt', karton: 'Karton', pastell: 'Kinderbuch'})[v] || v},
+    {id: 'kamm', icon: '✂️', name: 'Form der Kämme', wahl: Object.entries(RAUM.KAMM), jetzt: () => look().kamm, setzen: setz('raumKamm', 'kamm')},
+    {id: 'dichte', icon: '≡', name: 'Wellenreihen', wahl: [[0, 'Wenige'], [1, 'Mittel'], [2, 'Viele']], jetzt: () => look().dichte, setzen: setz('raumDichte', 'dichte')},
     {id: 'zeichnung', icon: '🖋️', name: 'Boot und Figuren gezeichnet', wahl: [['laviert', 'mit Tusche-Umriss'], ['weich', 'weich, ohne Umriss']], jetzt: () => stil(), setzen: v => { cfg().raumStil = v; save(); if (B) B.stil(v); }, kurz: v => v === 'laviert' ? 'Tusche' : 'weich'}
   ];
 }

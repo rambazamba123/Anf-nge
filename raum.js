@@ -343,65 +343,14 @@ function figurenId(figuren, id, blick2, pose, gang) {
 
 /* ---------- Wasser ---------- */
 const zufall = (a, b) => { const h = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return h - Math.floor(h); };
-/* große, ruhige Farbflecken auf dem Wasser (wie lasierte Wasserfarbe) und lange Dünungsbänder */
-function wasserFlecken(K, t, st) {
-  const g = 150, out = [], R = 640 / K.s;
-  for (let gy = Math.floor((K.y - R * 1.4) / g); gy <= Math.ceil((K.y + R) / g); gy++) for (let gx = Math.floor((K.x - R) / g); gx <= Math.ceil((K.x + R) / g); gx++) {
-    const r = zufall(gx, gy), x = gx * g + r * g, y = gy * g + zufall(gy, gx) * g, p = P(K, x, y, 0); if (p[1] < -200 || p[1] > K.H + 200) continue;
-    const hell = r > .5, rx = (60 + r * 90) * p[3], ry = rx * Math.sin(K.e) * (.5 + zufall(gx + 3, gy) * .4);
-    out.push(`<ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1(rx)}" ry="${r1(ry)}" fill="url(#raum-fl-${hell ? 'h' : 'd'})"/>`);
-  }
-  /* Dünung: lange, leicht gebogene Bänder quer zur Windrichtung, wandern langsam */
-  const dg = 70;
-  for (let i = Math.floor((K.y - R * 1.4) / dg); i <= Math.ceil((K.y + R) / dg); i++) {
-    const y = i * dg + ((t * 9) % dg), a = P(K, K.x - R, y + 25, 0), m = P(K, K.x, y + Math.sin(i) * 12, 0), e = P(K, K.x + R, y - 25, 0);
-    out.push(`<path d="M${r1(a[0])} ${r1(a[1])}Q${r1(m[0])} ${r1(m[1])} ${r1(e[0])} ${r1(e[1])}" fill="none" stroke="#21566f" stroke-width="${r1(2.2 * m[3])}" opacity=".07" stroke-linecap="round"/>`);
-  }
-  return out.join('');   /* v5.90: ohne Filter (A91 Flackern) */
-}
-/* ---------- v5.92 (A103, Nutzer 05.12.2026: „Liebe reinstecken, besonders für die Wellen … mehrere Vorschläge … vom Stil her wieder ein bisschen zurück“) ----------
-   Vier Wasser-Stile zum Vergleichen, alle ohne SVG-Filter (Flackern): Feder laviert (Waschungen und Tusche-Kringel), Glasplatten (weiche Bänder und
-   Lichtfunken wie die Filmbühne), Kinderbuch (flache Farbe, Bogenreihen wie bei Pettersson und Findus), Aquarell (nasse Flecken, Körnung). */
-/* v5.93/v5.94: Stile auf der Grafikkarte (wasser.js) und gezeichnet (SVG, wie v5.92). Ohne WebGL fallen die neuen auf „Glasplatten (gezeichnet)“ zurück. */
-const WASSER = {kulisse: 'Glasscheiben-Reihen (neu)', papier: 'Papiertheater (neu)', glas: 'Glasplatten (gezeichnet)', feder: 'Feder laviert (gezeichnet)', kind: 'Kinderbuch (gezeichnet)', aqua: 'Aquarell (gezeichnet)', jetzt: 'Bisher (gezeichnet)', scheiben: 'Grafikkarte (v5.94)'};
-const WASSER_GL = {scheiben: 1, comic: 1, baender: 1, natur: 1};   /* v5.94 (A112): nur diese rechnet die Grafikkarte; die gezeichneten Wellen von v5.92 sind wieder da */
+/* v5.96 (A122, Nutzer 05.12.2026: „Arbeite an diesem Stil weiter, lösch die anderen Stile“): Wasser nur noch im Papier-Stil (kulissen.js) mit vier Arten */
+const WASSER = {papier: 'Papiertheater', schere: 'Scherenschnitt', karton: 'Bemalter Karton', pastell: 'Kinderbuch-Papier'};
+const KAMM = {rund: 'Rund', spitz: 'Spitz', locke: 'Mit Locke'};
 const WETTER = {klar: 'Klar', dunst: 'Diesig', nebel: 'Nebel', regen: 'Regen'};
 const ZEIT = {morgen: 'Morgen', tag: 'Tag', abend: 'Abend', nacht: 'Nacht'};
 const SEE = ['Spiegelglatt', 'Leicht', 'Mittel', 'Rau'];
-function rasterWasser(K, g, fn) {
-  const R = 560 / K.s, out = [];
-  for (let gy = Math.floor((K.y - R * 1.4) / g); gy <= Math.ceil((K.y + R) / g); gy++) for (let gx = Math.floor((K.x - R) / g); gx <= Math.ceil((K.x + R) / g); gx++) {
-    const rnd = zufall(gx, gy), x = gx * g + rnd * g * .8, y = gy * g + zufall(gy, gx) * g * .7, p = P(K, x, y, 0);
-    if (p[0] < -40 || p[0] > K.W + 40 || p[1] < -40 || p[1] > K.H + 40) continue; const q = fn(p, rnd, gx, gy, x, y); if (q) out.push(q); }
-  return out.join('');
-}
-function baender(K, t, dg, farben, op, wellig, breit) {
-  const R = 620 / K.s, out = [];
-  for (let i = Math.floor((K.y - R * 1.4) / dg); i <= Math.ceil((K.y + R) / dg); i++) {
-    const y = i * dg + ((t * 7) % dg), a = P(K, K.x - R, y + wellig, 0), m = P(K, K.x, y + Math.sin(i * 1.7) * wellig, 0), e = P(K, K.x + R, y - wellig, 0);
-    const a2 = P(K, K.x - R, y + wellig + breit, 0), m2 = P(K, K.x, y + Math.sin(i * 1.7) * wellig + breit, 0), e2 = P(K, K.x + R, y - wellig + breit, 0);
-    out.push(`<path d="M${r1(a[0])} ${r1(a[1])}Q${r1(m[0])} ${r1(m[1])} ${r1(e[0])} ${r1(e[1])}L${r1(e2[0])} ${r1(e2[1])}Q${r1(m2[0])} ${r1(m2[1])} ${r1(a2[0])} ${r1(a2[1])}Z" fill="${farben[((i % farben.length) + farben.length) % farben.length]}" opacity="${op}"/>`); }
-  return out.join('');
-}
-function wasserStil(K, t, ws) {
-  if (ws === 'feder') return baender(K, t, 58, ['#4f8696', '#a7cbcc'], .14, 16, 26) + rasterWasser(K, 34, (p, rnd) => { const f = p[3], w = (4 + rnd * 7) * f, h = 2.6 * f, a = .5 + .5 * Math.sin(t * 1.2 + rnd * 9);
-    if (rnd < .45) return ''; if (rnd > .93) return `<ellipse cx="${r1(p[0])}" cy="${r1(p[1] - h)}" rx="${r1(1.6 * f)}" ry="${r1(1 * f)}" fill="#fbfaf3" opacity="${r1((.4 + a * .4) * 100) / 100}"/>`;
-    return `<path d="M${r1(p[0] - w)} ${r1(p[1])}q${r1(w / 2)} ${r1(-h)} ${r1(w)} 0t${r1(w)} 0" fill="none" stroke="#2c5f78" stroke-width="${r1(Math.max(.5, .7 * f))}" opacity="${r1((.35 + a * .25) * 100) / 100}" stroke-linecap="round"/>`; });
-  if (ws === 'glas') return baender(K, t, 44, ['#c6dcd8', '#6f9a9c', '#a9c7c3'], .16, 6, 18) + rasterWasser(K, 40, (p, rnd) => { if (rnd < .8) return ''; const f = p[3], a = .5 + .5 * Math.sin(t * 2.1 + rnd * 20);
-    return `<path d="M${r1(p[0] - 4 * f)} ${r1(p[1])}h${r1(8 * f)}" stroke="#fffdf2" stroke-width="${r1(Math.max(.6, 1.1 * f))}" opacity="${r1(a * 70) / 100}" stroke-linecap="round"/>`; });
-  if (ws === 'kind') { const R = 560 / K.s, out = []; const dg = 30, dx = 26;
-    for (let i = Math.floor((K.y - R * 1.4) / dg); i <= Math.ceil((K.y + R) / dg); i++) for (let j = Math.floor((K.x - R) / dx); j <= Math.ceil((K.x + R) / dx); j++) {
-      if (j % 4 !== 0 || zufall(i, j) < .3) continue; const x = j * dx + (i % 2 ? dx * 1.5 : 0) + Math.sin(t * .8 + i) * 4, y = i * dg, p = P(K, x, y, 0), f = p[3]; if (p[0] < -60 || p[0] > K.W + 60 || p[1] < -30 || p[1] > K.H + 30) continue;
-      /* Bogenkette wie im Kinderbuch: drei Bögen aneinander */
-      out.push(`<path d="M${r1(p[0] - 21 * f)} ${r1(p[1])}q${r1(7 * f)} ${r1(-5 * f)} ${r1(14 * f)} 0q${r1(7 * f)} ${r1(-5 * f)} ${r1(14 * f)} 0q${r1(7 * f)} ${r1(-5 * f)} ${r1(14 * f)} 0" fill="none" stroke="#e1f0ee" stroke-width="${r1(Math.max(.7, 1.5 * f))}" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`); }
-    return out.join(''); }
-  if (ws === 'aqua') return rasterWasser(K, 110, (p, rnd, gx, gy) => { const rx = (80 + rnd * 120) * p[3], ry = rx * Math.sin(K.e) * (.45 + zufall(gx + 5, gy) * .4);
-      return `<ellipse cx="${r1(p[0])}" cy="${r1(p[1])}" rx="${r1(rx)}" ry="${r1(ry)}" fill="url(#raum-aq-${Math.floor(rnd * 4)})"/>`; })
-    + rasterWasser(K, 22, (p, rnd) => rnd > .7 ? `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="${r1(Math.max(.5, .8 * p[3]))}" fill="${rnd > .9 ? '#fbfaf3' : '#1f4f66'}" opacity="${rnd > .9 ? .55 : .18}"/>` : '');
-  return null;
-}
 /* v5.93 (A105, A107): Tageszeit und Wetter getrennt. Die Welt (SVG) wird je Tageszeit mit einem CSS-Filter getönt (kein SVG-Filter, kein Flackern);
-   Nebel, Regen und die Lichter liegen als eigene Ebene davor. Ohne WebGL zeichnet glitzerSVG den Pfad von Sonne und Mond, aber nur auf dem Wasser (A107). */
+   Nebel, Regen und die Lichter liegen als eigene Ebene davor. */
 const TINT_Z = {morgen: 'sepia(.12) saturate(1.05) brightness(1.03)', tag: '', abend: 'sepia(.3) saturate(1.22) brightness(.9) hue-rotate(-12deg)', nacht: 'brightness(.45) saturate(.55) hue-rotate(15deg)'};
 const TINT_W = {klar: '', dunst: 'saturate(.88) contrast(.94) brightness(1.03)', nebel: 'saturate(.6) contrast(.82) brightness(1.08)', regen: 'saturate(.72) brightness(.9) contrast(.95)'};
 function atmoVorn(K, t, zeit, w, lichter, mitGL, uid) {
@@ -415,32 +364,6 @@ function atmoVorn(K, t, zeit, w, lichter, mitGL, uid) {
     for (let i = 0; i < 90; i++) { const x = ((i * 97.3 + t * 40) % (W + 40)) - 20, y = ((i * 53.7 + t * 620) % (H + 40)) - 20; s += `<path d="M${r1(x)} ${r1(y)}l-4 16" stroke="#e8eef2" stroke-width="1" opacity="${nacht ? .25 : .42}"/>`; } }
   if (nacht) for (const l of lichter || []) s += `<circle cx="${r1(l.p[0])}" cy="${r1(l.p[1])}" r="${r1(l.r * l.p[3])}" fill="url(#raum-glut-${l.f})"/><circle cx="${r1(l.p[0])}" cy="${r1(l.p[1])}" r="${r1(Math.max(1.2, .9 * l.p[3]))}" fill="${l.f === 'w' ? '#fffbe6' : l.f === 'r' ? '#ff6a5a' : '#6dff9a'}"/>`;
   return s;
-}
-function glitzerSVG(K, t, zeit, yMin) {
-  if (zeit !== 'abend' && zeit !== 'nacht' && zeit !== 'morgen') return '';
-  const W = K.W, H = K.H, y0 = Math.max(yMin, 0), n = zeit === 'nacht' ? 30 : 46, xs = zeit === 'abend' ? .62 : zeit === 'morgen' ? .74 : .3, farbe = zeit === 'nacht' ? '#dfe8f2' : '#fff1c4';
-  let s = '';
-  for (let i = 0; i < n; i++) { const k = i / n, y = y0 + (H - y0) * k, x = W * (xs - k * .12) + Math.sin(i * 7.3 + t * 2) * (6 + k * 26), bw = (2.5 + zufall(i, 1) * 9) * (.4 + k * 1.5), a = .35 + .45 * (.5 + .5 * Math.sin(t * 3 + i * 1.7));
-    s += `<path d="M${r1(x - bw)} ${r1(y)}h${r1(bw * 2)}" stroke="${farbe}" stroke-width="${r1(1 + k * 2)}" opacity="${r1(a * 100) / 100}" stroke-linecap="round"/>`; }
-  return s;
-}
-function wellen(K, t, st, fahrtV, ws) {
-  const neu = ws && ws !== 'jetzt' ? wasserStil(K, t, ws) : null; if (neu != null) return neu;
-  const g = 30, out = [wasserFlecken(K, t, st)], ux = K.x, uy = K.y, R = 520 / K.s;
-  for (let gy = Math.floor((uy - R * 1.3) / g); gy <= Math.ceil((uy + R * .9) / g); gy++) {
-    for (let gx = Math.floor((ux - R) / g); gx <= Math.ceil((ux + R) / g); gx++) {
-      const h = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453, rnd = h - Math.floor(h);
-      const x = gx * g + rnd * g * .8 + Math.sin(t * .6 + gy) * 3, y = gy * g + ((rnd * 7) % 1) * g * .7;
-      const p = P(K, x, y, 0); if (p[0] < -30 || p[0] > K.W + 30 || p[1] < -30 || p[1] > K.H + 30) continue;
-      const f = p[3], a = .5 + .5 * Math.sin(t * 1.3 + rnd * 9);
-      if (rnd < .18) continue;   /* Lücken, damit es kein Muster wird */
-      const w = (3 + rnd * rnd * 11) * f, schief = (zufall(gy, gx + 7) - .5) * 2.4 * f;
-      if (rnd > .93) { /* kleine Schaumkrone */ out.push(`<path d="M${r1(p[0] - w)} ${r1(p[1])}q${r1(w)} ${r1(-3.2 * f)} ${r1(w * 2)} ${r1(schief)}" fill="#fbfaf3" opacity="${r1((.35 + a * .4) * 100) / 100}"/>`); continue; }
-      out.push(`<path d="M${r1(p[0] - w)} ${r1(p[1])}q${r1(w * .5)} ${r1(-2.2 * f * (.6 + a * .4))} ${r1(w)} ${r1(schief * .5)}${rnd > .6 ? `q${r1(w * .5)} ${r1(1.4 * f)} ${r1(w)} ${r1(schief * .5)}` : ''}" fill="none" stroke="${st.laviert ? '#f4f0e2' : '#e9f4f7'}" stroke-width="${r1(Math.max(.5, (.6 + rnd * .7) * f))}" stroke-linecap="round" opacity="${r1((.18 + a * .32) * Math.min(1, f) * 100) / 100}"/>`);
-      if (st.laviert && rnd > .72) out.push(`<path d="M${r1(p[0] - w * .8)} ${r1(p[1] + 3 * f)}q${r1(w * .8)} ${r1(-2 * f)} ${r1(w * 1.6)} 0" fill="none" stroke="#2c5f78" stroke-width="${r1(.7 * f)}" opacity=".35"/>`);
-    }
-  }
-  return out.join('');
 }
 /* Kielwasser: Spur der letzten Heckpositionen als weißer, breiter werdender Streifen; Bugwelle als zwei Striche */
 function kielwasser(K, b, spur, st) {
@@ -529,7 +452,7 @@ function buehne(el, o = {}) {
   /* v5.93: Ebenen von hinten nach vorn: Wasser und Himmel auf der Grafikkarte (wasser.js), die Welt als SVG (getönt je Tageszeit),
      Atmosphäre davor (Nebel, Regen, Lichter; nicht getönt), Papierkorn (statisch) */
   const LAGE = 'position:absolute;inset:0;width:100%;height:100%;display:block';
-  el.innerHTML = `<canvas class="raum-gl" style="${LAGE};display:none"></canvas><svg class="raum-hinten" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};pointer-events:none"></svg><svg class="raum" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};touch-action:manipulation">
+  el.innerHTML = `<svg class="raum-hinten" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};pointer-events:none"></svg><svg class="raum" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};touch-action:manipulation">
     <style>svg.raum .cr,svg.raum .cr.stil{filter:none!important}</style>
     <defs><filter id="raum-lav" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.6"/></filter>
       <filter id="raum-papier" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .14  0 0 0 -.9 .5"/></filter>
@@ -537,29 +460,24 @@ function buehne(el, o = {}) {
       <linearGradient id="raum-luft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6de"/><stop offset="1" stop-color="#f1e7d2"/></linearGradient><linearGradient id="raum-wasser" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa9b8"/><stop offset="1" stop-color="#3c7891"/></linearGradient><filter id="raum-fleck" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
       <linearGradient id="raum-see" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f9fb4"/><stop offset=".5" stop-color="#4f8aa6"/><stop offset="1" stop-color="#3b7591"/></linearGradient>
       <linearGradient id="raum-himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9dfe5"/><stop offset=".5" stop-color="#f2e8d3"/><stop offset=".5" stop-color="#5f93a6"/><stop offset="1" stop-color="#2f6a84"/></linearGradient>
-      <linearGradient id="raum-see-lav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db3bd"/><stop offset=".55" stop-color="#6b9fae"/><stop offset="1" stop-color="#55889a"/></linearGradient>
-      <linearGradient id="raum-see-feder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3c6c6"/><stop offset=".55" stop-color="#78a9b1"/><stop offset="1" stop-color="#5a8f9e"/></linearGradient>
-      <linearGradient id="raum-see-glas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d1cd"/><stop offset=".5" stop-color="#8fb3b1"/><stop offset="1" stop-color="#5f8a8c"/></linearGradient>
-      <linearGradient id="raum-see-kind" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb7c0"/><stop offset="1" stop-color="#5f9eab"/></linearGradient>
-      <linearGradient id="raum-see-aqua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c0c6"/><stop offset=".6" stop-color="#5b97a6"/><stop offset="1" stop-color="#3f7d93"/></linearGradient>
       <linearGradient id="raum-dunst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4e0" stop-opacity=".62"/><stop offset=".6" stop-color="#fff4e0" stop-opacity=".2"/><stop offset="1" stop-color="#fff4e0" stop-opacity=".06"/></linearGradient>
       <linearGradient id="raum-nebel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0ec" stop-opacity=".9"/><stop offset=".55" stop-color="#e6eae6" stop-opacity=".55"/><stop offset="1" stop-color="#e6eae6" stop-opacity=".3"/></linearGradient>
       <linearGradient id="raum-abend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc77a" stop-opacity=".45"/><stop offset="1" stop-color="#ffc77a" stop-opacity="0"/></linearGradient>
-<radialGradient id="raum-aq-0"><stop offset="0" stop-color="#b5dade" stop-opacity="0.32"/><stop offset=".6" stop-color="#b5dade" stop-opacity="0.14"/><stop offset="1" stop-color="#b5dade" stop-opacity="0"/></radialGradient><radialGradient id="raum-aq-1"><stop offset="0" stop-color="#2f6a84" stop-opacity="0.26"/><stop offset=".6" stop-color="#2f6a84" stop-opacity="0.12"/><stop offset="1" stop-color="#2f6a84" stop-opacity="0"/></radialGradient><radialGradient id="raum-aq-2"><stop offset="0" stop-color="#5e9aa5" stop-opacity="0.3"/><stop offset=".6" stop-color="#5e9aa5" stop-opacity="0.14"/><stop offset="1" stop-color="#5e9aa5" stop-opacity="0"/></radialGradient><radialGradient id="raum-aq-3"><stop offset="0" stop-color="#d3ebe3" stop-opacity="0.3"/><stop offset=".6" stop-color="#d3ebe3" stop-opacity="0.14"/><stop offset="1" stop-color="#d3ebe3" stop-opacity="0"/></radialGradient>
+
             <radialGradient id="raum-bank"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
       <radialGradient id="raum-glut-w"><stop offset="0" stop-color="#fff3c4" stop-opacity=".75"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
       <radialGradient id="raum-glut-r"><stop offset="0" stop-color="#ff6a5a" stop-opacity=".6"/><stop offset="1" stop-color="#ff6a5a" stop-opacity="0"/></radialGradient>
       <radialGradient id="raum-glut-g"><stop offset="0" stop-color="#6dff9a" stop-opacity=".55"/><stop offset="1" stop-color="#6dff9a" stop-opacity="0"/></radialGradient>
       <g id="raum-fig"></g></defs>
     <rect class="r-see" width="${W}" height="${H}"/><g class="r-welt"></g><rect class="r-papier" width="${W}" height="${H}" filter="url(#raum-papier)" pointer-events="none"/></svg>
-    <svg class="raum-vorn" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};pointer-events:none"></svg><svg class="raum-atmo" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};pointer-events:none"></svg><div class="raum-korn" style="${LAGE};pointer-events:none;mix-blend-mode:multiply;opacity:0;background-size:160px 160px"></div>`;
+    <svg class="raum-vorn" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};pointer-events:none"></svg><svg class="raum-atmo" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="${LAGE};pointer-events:none"></svg><div class="raum-korn" style="${LAGE};pointer-events:none;mix-blend-mode:multiply;opacity:0;background-size:256px 256px"></div><div class="raum-kasch" style="${LAGE};pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 58%,rgba(40,28,14,.3) 100%)"></div>`;   /* v5.96: Rahmenschatten wie im Papiertheater (film.js .fb-kasch) */
   const svg = el.querySelector('svg.raum'), welt = svg.querySelector('.r-welt'), defsFig = svg.querySelector('#raum-fig'), see = svg.querySelector('.r-see'), papier = svg.querySelector('.r-papier');
   const hintenEl = el.querySelector('.raum-hinten'), vornEl = el.querySelector('.raum-vorn'), atmoEl = el.querySelector('.raum-atmo'), kornEl = el.querySelector('.raum-korn'), uid = 'rb' + Math.random().toString(36).slice(2, 7);
-  let glCanvas = el.querySelector('.raum-gl'), glW = null, glVersucht = false, tint = null;
+  let tint = null;
   const figuren = new Map();
   const K = {x: 0, y: 0, yaw: o.yaw != null ? o.yaw : -.22, e: o.neigung || .86, D: 1400, s: o.zoom || 1.35, W, H, cy: H * (o.mitte || .5)};
   /* v5.93 (A105): Stil, Seegang, Wetter und Tageszeit frei kombinierbar; alte Werte „abend“ und „nacht“ beim Wetter werden zur Tageszeit (R7) */
-  let wasserW = WASSER[o.wasser] ? o.wasser : 'kulisse', kulAn = false, wetterW = 'klar', zeitW = ZEIT[o.zeit] ? o.zeit : 'tag', seeW = o.see != null ? Math.max(0, Math.min(3, o.see | 0)) : 1;
+  let wasserW = WASSER[o.wasser] ? o.wasser : 'papier', kammW = KAMM[o.kamm] ? o.kamm : 'rund', dichteW = o.dichte != null ? Math.max(0, Math.min(2, o.dichte | 0)) : 1, wetterW = 'klar', zeitW = ZEIT[o.zeit] ? o.zeit : 'tag', seeW = o.see != null ? Math.max(0, Math.min(3, o.see | 0)) : 1;
   const wetterSetzen = v => { if (v === 'abend' || v === 'nacht') { zeitW = v; wetterW = 'klar'; } else if (WETTER[v]) wetterW = v; };
   wetterSetzen(o.wetter);
   let stil = o.stil || 'laviert', szene = o.szene || 'hafen', lauf = true, t0 = performance.now(), letzt = 0, spur = [], msSumme = 0, msN = 0, dtSumme = 0, dtN = 0, leicht = !!o.leicht;
@@ -595,22 +513,15 @@ function buehne(el, o = {}) {
       m.gang = {art, t: ((m.gang && m.gang.t) || 0) + v / 22};
     }
   }
-  /* v5.93: Wasser auf der Grafikkarte, sobald wasser.js geladen ist; „Bisher“ (jetzt) und o.gl === false bleiben beim SVG-Wasser.
-     Geht der WebGL-Zugang verloren (Handy spart Speicher), fällt die Bühne still auf das SVG-Wasser zurück. */
-  function glAn() {
-    if (!WASSER_GL[wasserW] || o.gl === false) { if (glW) { glW.weg(); glW = null; } glCanvas.style.display = 'none'; glVersucht = false; return null; }
-    if (glW && !glW.ok()) { glW = null; glCanvas.style.display = 'none'; }
-    if (!glW && !glVersucht && window.WASSERGL) { glVersucht = true; const c2 = glCanvas.cloneNode(); glCanvas.replaceWith(c2); glCanvas = c2; glW = WASSERGL.neu(glCanvas); glCanvas.style.display = glW ? 'block' : 'none'; }
-    return glW;
-  }
   function bild(t) {
     const ans = szene === 'ansicht', wblick = ans && !frieda.unterwasser;
     LICHT = ans ? LICHT_VORN : LICHT_OBEN;
-    const st = {laviert: stil === 'laviert', w: .9}, gw = glAn();
-    /* Tönung je Tageszeit und Wetter: CSS-Filter auf der Welt-Ebene (das Wasser auf der Grafikkarte hat eigene Farben) */
+    const st = {laviert: stil === 'laviert', w: .9};
+    /* Tönung je Tageszeit und Wetter: CSS-Filter auf der Welt-Ebene (das Wasser hat eigene Farben je Tageszeit) */
     const tn = [TINT_Z[zeitW], TINT_W[wetterW]].filter(Boolean).join(' '); if (tn !== tint) { svg.style.filter = tn; tint = tn; }
-    papier.style.display = st.laviert && !gw ? '' : 'none';
-    if (gw) { if (!kornEl.style.backgroundImage) kornEl.style.backgroundImage = `url(${WASSERGL.korn()})`; const sw = WASSERGL.STILW[wasserW]; kornEl.style.opacity = sw ? sw.korn : 0; } else kornEl.style.opacity = 0;
+    papier.style.display = 'none';
+    /* v5.96 (A122): Papierstruktur als ruhendes Bild über allem (wie die Glasbühne „Papiertheater“), Stärke je Papier-Art */
+    if (window.KULISSEN) { if (!kornEl.style.backgroundImage) kornEl.style.backgroundImage = `url(${KULISSEN.papierBild()})`; const ar = KULISSEN.ARTEN[wasserW]; kornEl.style.opacity = ar ? ar.papier : 0; }
     let teile = [];
     if (szene === 'hafen') teile = hafenWelt(K, st, t); else if (szene === 'fahrt') teile = offeneSeeWelt(K, st, t, seeW);
     if (szene === 'hafen') for (const b of andere) teile.push(...boot(K, b, st, t, figuren));
@@ -628,29 +539,19 @@ function buehne(el, o = {}) {
     const up = frieda.extras || ((window.S && S.cfg && S.cfg.look && S.cfg.look.up) || []), lichtW = [{w: Wl(0, 12, KAB.z1 + 21), r: 13, f: 'w', farbe: '#fff3c4'}];
     if (up.includes('laternen')) lichtW.push({w: Wl(-KAB.x, KAB.y0 + 3.4, KAB.z1 - 4), r: 12, f: 'r', farbe: '#ff6a5a'}, {w: Wl(KAB.x, KAB.y0 + 3.4, KAB.z1 - 4), r: 12, f: 'g', farbe: '#6dff9a'});
     if (szene === 'hafen') lichtW.push({w: [-80, 246, 34], r: 16, f: 'r', farbe: '#ff5a4a'}, {w: [80, 246, 34], r: 16, f: 'g', farbe: '#5aff8a'});
-    /* Wasser und Himmel auf der Grafikkarte. In der Ansicht aufs Wasser bekommt das Wasser eine flachere Kamera, damit der Horizont im Bild liegt */
-    const kul = !gw && (wasserW === 'kulisse' || wasserW === 'papier') && window.KULISSEN && window.WASSERGL;
-    if (!kul && kulAn) { hintenEl.innerHTML = ''; vornEl.innerHTML = ''; kulAn = false; }
-    if (gw) {
-      let eW = null;
-      if (wblick) eW = Math.atan((K.cy - H * [.34, .3, .27][K.nah || 0]) / (K.s * K.D));
-      else if (ans) eW = Math.atan(Math.max(20, K.cy - (P(K, frieda.x, frieda.y, 0)[1] - 60)) / (K.s * K.D));
-      gw.zeichne(K, {stil: wasserW, see: seeW, zeit: zeitW, wetter: wetterW, e: eW, leicht, lichter: lichtW.map(l => ({x: l.w[0], y: l.w[1], z: l.w[2], farbe: l.farbe, i: .9}))}, t);
-      see.setAttribute('fill', 'none');
-    } else if (kul) {
-      /* v5.95 (A120, A121): Wellenreihen hintereinander wie die alte Glasbühne; von der Seite stehen die vorderen Reihen vor dem Boot */
+    /* v5.95/v5.96: Wasser als Wellenreihen im Papier-Stil (kulissen.js). In der Ansicht von der Seite bekommt das Wasser eine flachere Kamera, damit der Horizont im Bild liegt;
+       die vorderen Reihen stehen vor dem Boot, im Schnitt durchsichtig (A123) */
+    const kul = !!(window.KULISSEN && window.WASSERGL);
+    if (kul) {
       let hY = null, eW = null;
       if (wblick) { hY = H * [.34, .3, .27][K.nah || 0]; eW = Math.atan((K.cy - hY) / (K.s * K.D)); }
       else if (ans) { hY = P(K, frieda.x, frieda.y, 0)[1] - 60; eW = Math.atan(Math.max(20, K.cy - hY) / (K.s * K.D)); }
       const frontY = Math.max(...RING.map(([u, v]) => frieda.y + u * s2 + v * c)) - 3;
       const li = lichtW.map(l => { const a = P(K, l.w[0], l.w[1], 0), b = P(K, l.w[0], l.w[1], -l.w[2]); return {x: a[0], y: a[1], y2: b[1], farbe: l.farbe}; });
-      const r = KULISSEN.zeichne(K, {P, hoehe: WASSERGL.hoehe, t, uid, see: seeW, zeit: zeitW, wetter: wetterW, art: wasserW === 'papier' ? 'papier' : 'glas', seite: ans, hY, eW, frontY: wblick ? frontY : 1e9, lichter: li});
-      hintenEl.innerHTML = r.hinten; vornEl.innerHTML = r.vorn; kulAn = true;
-      see.setAttribute('fill', 'none');
-    } else {
-      const seeId = {feder: 'raum-see-feder', glas: 'raum-see-glas', kind: 'raum-see-kind', aqua: 'raum-see-aqua', scheiben: 'raum-see-glas', comic: 'raum-see-kind', baender: 'raum-see-glas'}[wasserW] || (st.laviert ? 'raum-see-lav' : 'raum-see');
-      see.setAttribute('fill', ans ? 'url(#raum-himmel)' : `url(#${seeId})`);
+      const r = KULISSEN.zeichne(K, {P, hoehe: WASSERGL.hoehe, t, uid, see: seeW, zeit: zeitW, wetter: wetterW, art: wasserW, kamm: kammW, dichte: dichteW, seite: ans, hY, eW, frontY: ans ? frontY : 1e9, schnitt: ans && !wblick, lichter: li});
+      hintenEl.innerHTML = r.hinten; vornEl.innerHTML = r.vorn;
     }
+    see.setAttribute('fill', kul ? 'none' : (ans ? 'url(#raum-himmel)' : 'url(#raum-see)'));
     /* Spiegelbild der Frieda (A108), in Streifen gebrochen; nachts und bei ruhigem Wasser deutlicher */
     let spiegel = '';
     const spSt = (zeitW === 'nacht' ? .42 : zeitW === 'tag' ? .2 : .3) * [1.25, 1, .65, .35][seeW] * (wetterW === 'nebel' ? .5 : 1);
@@ -675,26 +576,10 @@ function buehne(el, o = {}) {
     /* v5.89 (Nutzer: „der Bildschirm flackert“): neue Figuren nur anhängen; früher wurde der ganze Vorrat neu geschrieben, dann blitzten alle Figuren kurz weg */
     if (figuren.neuListe && figuren.neuListe.length) { defsFig.insertAdjacentHTML('beforeend', figuren.neuListe.join('')); figuren.neuListe = []; }
     const objekte = `<g>${teile.map(q => q.s).join('')}</g>`;
-    if (gw || kul) welt.innerHTML = spiegel + (ans ? '' : `<g>${kielwasser(K, frieda, spur, st)}</g>`) + bootWB + objekte + (ans && !wblick ? glasFront(K, t) : '');
-    else if (wblick) { /* v5.90 (A89): ohne WebGL wie bisher: Himmel, Küste, Wasser mit Wellenreihen */
-      const y0 = P(K, frieda.x, frieda.y, 0)[1], hy = y0 - Math.min(150, H * .2);
-      let reihen = '';
-      for (let i = 0; i < 26; i++) { const k = i / 26, y = hy + (H - hy) * k * k, f = .3 + k * 2.2; for (let j = 0; j < 7; j++) { const x = ((j * 97 + i * 53 + t * (10 + k * 30)) % (W + 80)) - 40, w = 6 * f;
-        reihen += `<path d="M${r1(x)} ${r1(y)}q${r1(w / 2)} ${r1(-1.6 * f)} ${r1(w)} 0" fill="none" stroke="#eef6f7" stroke-width="${r1(.5 + f * .5)}" opacity="${r1((.25 + k * .4) * 100) / 100}" stroke-linecap="round"/>`; } }
-      welt.innerHTML = `<path d="M0 0 H${W} V${r1(hy)} H0Z" fill="url(#raum-luft)"/><path d="M0 ${r1(hy)} Q${W * .3} ${r1(hy - 26)} ${W * .55} ${r1(hy - 12)} T${W} ${r1(hy - 18)} V${r1(hy)} H0Z" fill="#a8bd8f"/><path d="M0 ${r1(hy)} H${W} V${H} H0Z" fill="url(#raum-wasser)"/>${reihen}`
-        + glitzerSVG(K, t, zeitW, hy + 4) + spiegel + bootWB + objekte;
-      welt.dataset.wasser = '1';
-    } else welt.innerHTML = (ans ? huegel(K) : `<g>${wellen(K, t, st, frieda.fahrt, WASSER_GL[wasserW] && wasserW !== 'natur' ? (wasserW === 'comic' ? 'kind' : 'glas') : wasserW)}${kielwasser(K, frieda, spur, st)}</g>` + glitzerSVG(K, t, zeitW, 0)) + spiegel + objekte + (ans ? glasFront(K, t) : '');
+    welt.innerHTML = spiegel + (ans ? '' : `<g>${kielwasser(K, frieda, spur, st)}</g>`) + bootWB + objekte;
     /* Atmosphäre davor: Nebel, Regen, Leuchten der Lichter */
-    atmoEl.innerHTML = atmoVorn(K, t, zeitW, wetterW, lichtW.map(l => ({p: P(K, l.w[0], l.w[1], l.w[2]), r: l.r, f: l.f})), !!gw, uid);
+    atmoEl.innerHTML = atmoVorn(K, t, zeitW, wetterW, lichtW.map(l => ({p: P(K, l.w[0], l.w[1], l.w[2]), r: l.r, f: l.f})), true, uid);
   }
-  /* Schnitt-Ansicht: Wasser als Glas vor dem Unterwasserschiff (wie bisher) */
-  function glasFront(K, t) {
-    const c = Math.cos(frieda.kurs), s = Math.sin(frieda.kurs), y0 = Math.max(...RING.map(([u, v]) => P(K, frieda.x + u * .9 * c - v * s, frieda.y + u * .9 * s + v * c, 0)[1])) - 1; let d = `M0 ${r1(y0)}`; for (let x = 0; x <= W; x += 20) d += `L${x} ${r1(y0 + Math.sin(x * .05 + t * 2) * 2.2)}`;
-    return `<path d="${d}V${H}H0Z" fill="#3f7f99" opacity=".52"/><path d="${d}" fill="none" stroke="#e9f4f7" stroke-width="2" opacity=".8"/>`;
-  }
-  function huegel(K) { const c = Math.cos(frieda.kurs), s = Math.sin(frieda.kurs), y0 = Math.max(...RING.map(([u, v]) => P(K, frieda.x + u * .9 * c - v * s, frieda.y + u * .9 * s + v * c, 0)[1])) - 1;
-    return `<path d="M0 ${r1(y0 - 70)} Q${W / 2} ${r1(y0 - 95)} ${W} ${r1(y0 - 72)} V${r1(y0)} H0Z" fill="#a8bd8f" opacity=".45"/>`; }
   function tick(now) {
     if (!lauf) return;
     const t = (now - t0) / 1000, dt = Math.min(.1, t - letzt);
@@ -754,7 +639,7 @@ function buehne(el, o = {}) {
   });
   requestAnimationFrame(tick);
   return {
-    stop() { lauf = false; if (glW) { glW.weg(); glW = null; } },
+    stop() { lauf = false; },
     stil(v) { if (v) stil = v; return stil; },
     szene: setSzene,
     fahrt(v) { frieda.fahrt = v ? 1 : 0; if (v) frieda.fender = false; },
@@ -772,10 +657,10 @@ function buehne(el, o = {}) {
     extras(v) { if (v !== undefined) frieda.extras = Array.isArray(v) ? v : undefined; return frieda.extras; },
     wasser(v) { if (WASSER[v]) wasserW = v; return wasserW; }, wetter(v) { if (v) wetterSetzen(v); return wetterW; },
     zeit(v) { if (ZEIT[v]) zeitW = v; return zeitW; }, see(v) { if (v !== undefined) seeW = Math.max(0, Math.min(3, v | 0)); return seeW; },
-    gl() { return !!(glW && glW.ok()); },
+    kamm(v) { if (KAMM[v]) kammW = v; return kammW; }, dichte(v) { if (v !== undefined) dichteW = Math.max(0, Math.min(2, v | 0)); return dichteW; },
     frieda
   };
 }
 
-window.RAUM = {buehne, P, PLAETZE, weg, WASSER, WETTER, ZEIT, SEE};
+window.RAUM = {buehne, P, PLAETZE, weg, WASSER, KAMM, WETTER, ZEIT, SEE};
 })();
