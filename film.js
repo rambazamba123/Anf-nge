@@ -1150,7 +1150,8 @@ async function raumOrt(name, ueb) {
   if (!root || !window.RAUM) return;
   const o = RAUM_ORT[name];
   if (!rbEl) { rbEl = document.createElement('div'); rbEl.className = 'fb-raum'; root.querySelector('.fb-innen').after(rbEl); }
-  if (!RB) RB = RAUM.buehne(rbEl, {...o, stil: 'laviert'}); else RB.szene(o.szene, {...o});
+  const cf = (window.S && S.cfg) || {};   /* v5.92: Wasser und Wetter wie in den Grafik-Tests gewählt */
+  if (!RB) RB = RAUM.buehne(rbEl, {...o, stil: 'laviert', wasser: cf.raumWasser, wetter: cf.raumWetter}); else RB.szene(o.szene, {...o});
   rbOrt = name; ort = name; blick = o.blick || 'oben'; einstAkt = 'totale';
   rbEl.classList.add('an'); raumAktiv = true;
   if (ueb !== 'sofort') await sleep(650);
