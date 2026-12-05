@@ -22,10 +22,10 @@ Fassung 1 vom 10.11.2026, **Entwurf zur Freigabe** (R16). Fassung 1.1 vom 10.11.
 - **Kajüte = Schnitt durchs Boot.** Unten der Kajütboden, etwa auf Kniehöhe angeschnitten; steht Hinnerk, ist über ihm nicht mehr viel Platz; darüber das Deck mit allem, was dort passiert. Beim Wischen nach links und rechts sieht man den Schnitt durchs ganze Boot, die Kajüte wird kleiner und hat weniger Einzelheiten.
 - **Leiste unten:** ohne „Frei üben“ (bisher „Deck · Kajüte · Frei üben“, O90). Vorschlag von Claude: **Deck · Kajüte**, dazu ⚙️ oben. Frei geübt wird in der Bibliothek der Kajüte. (Umgesetzt in v5.90.)
 
-**00.2 Ordnung in der Kajüte, von links nach rechts** (ersetzt SK9 und die Regel „Minispiele raus aus der Kajüte“ vom 10.11.2026):
+**00.2 Ordnung in der Kajüte, von links nach rechts** (ersetzt SK9 und die Regel „Minispiele raus aus der Kajüte“ vom 10.11.2026; seit v5.92 ein durchgehender Raum mit drei Bereichen und Türen dazwischen: Vorschiff mit Spielen, Hauptraum mit den Lernfunktionen, Achterkajüte mit Funk, Pyro und Motor, A99/A100):
 | Abschnitt | Was dort ist | antippen |
 |---|---|---|
-| Vorschiff, ganz links | **SKS-Ecke** | ausgegraut, solange der SKS nicht gewählt ist |
+| ~~Vorschiff, ganz links~~ | ~~SKS-Ecke~~ entfällt (Nutzer 05.12.2026, A98): wer den SKS lernt, nutzt dieselben Dinge in der Mitte | – |
 | links | Minispiele und Easter-Eggs | Spaß |
 | **Mitte** | **Lernen:** Knotenbrett (Knotenkunde), Seekarte und Kartentisch (Navigation), **Bibliothek = Frei üben** (Lernkartei, Zeichen und Begriffe), Telefon (Harms, Probeprüfung), Logbuch (Meine Prüfungen), Manöverbrett (Manöver) | die Lernfunktionen |
 | rechts | Minispiele und Easter-Eggs | Spaß |

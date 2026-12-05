@@ -87,6 +87,15 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ✓ **A96** In der Kajüte runde Bullaugen, passend zum Boot. → v5.91: drei runde Bullaugen mit Messingring in Kajüte und am 3D-Boot (wie in boot.js).
 - ◐ **A97** (v5.91: Filmbühne kann die Raum-Bühne zeigen, Marke `[[GEH]]`, Bühnenprobe „Smilla übernimmt das Steuer“; offen: Messung der Vertonung A43, dann Reiseplan neu) „Setz das um und fahr mit dem Rest fort“ (Plan: Filmbühne auf die Raum-Bühne mit `[[GEH]]`, Messung der Vertonung A43, dann Reiseplan neu).
 
+## B5. Rückmeldung 05.12.2026 (nach v5.91; Wortlaut Nachricht 8)
+- ✓ **A98** (v5.92: SKS-Abteil entfernt; ist der SKS gewählt, steht „Frei üben · SKS“ an der Bibliothek und ein Sextant auf dem Kartentisch) Kein eigenes SKS-Abteil: Wer den SKS lernt, findet die SKS-Dinge in der Mitte (Lernfunktionen gelten für den gewählten Schein).
+- ✓ **A99** Weniger Aufteilung, das Boot insgesamt etwas kleiner. → v5.92: drei Bereiche statt sechs (Vorschiff, Hauptraum, Achterkajüte), Boot rund ein Viertel kürzer.
+- ◐ **A100** (v5.92: ein durchgehender Raum mit zwei Türen; im Schnitt der Sturz von der Decke herunter, dahinter der Türrahmen mit aufgeklappter Tür und Bullauge; Perspektive wandert beim Wischen mit; bitte urteilen) Zwischenwände als Schnitt durch eine Tür: oben der Sturz von der Decke herunter, dazu der Türrahmen, auch nach hinten; das Ganze eher wie ein Raum, vielleicht eine Tür, durch die man geht.
+- ◐ **A101** (v5.92: weniger Dinge: ohne Dartscheibe, Bild, Uhr, zweite Spielecke; Schilder nur an Funktionen) Insgesamt aufgeräumter (die wichtigen Funktionen sind gut).
+- ✓ **A102** (v5.92: Antippen fährt heran, unten eine Karte mit „Los“ und „Zurück“; Eggs und Gesperrtes wirken sofort) Beim Antippen einer Funktion fährt die Kamera heran wie in der bisherigen Kajüte.
+- ◐ **A103** (v5.92: vier Wasser-Stile Feder laviert, Glasplatten, Kinderbuch, Aquarell neben „Jetzt“; Wetter Morgendunst, Nebel, Abendgold, Nacht mit Lichtern, Regen; in den Grafik-Tests 🌊 und 🌦, gilt auch fürs Startbild und die Filmprobe; wartet auf deine Wahl) Boot draußen mit mehr Liebe, besonders Wellen, Nebel usw.: herumexperimentieren, mehrere Vorschläge, am bisher gewünschten Stil orientiert (wieder etwas zurück zum Stil), alles zum Testen umschaltbar.
+- ✓ **A104** (im Bericht v5.92 beantwortet) Frage: Was sind danach die nächsten Schritte? (im Bericht beantworten)
+
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).
 - ☐ **A61** Mechanismus fürs Wiederholen über die ganze Reise: genug Neues je Tag, Älteres gezielt dazumischen, so effizient wie möglich. Grundlage: Lernkartei mit Fälligkeit und `harmsRunde` in `kurs.js` (A41).

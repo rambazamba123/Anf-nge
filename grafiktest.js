@@ -84,7 +84,7 @@ function seitenBuehne(el) {
 /* ---------- Seite ---------- */
 const TABS = [['raum', 'Räumlich'], ['start', 'Startbild'], ['crew', 'Crew läuft'], ['kaj', 'Kajüte']];
 const INFO = {
-  raum: 'Neu: Die Welt schräg von oben. Boote, Steg und Häuser sind Körper mit Seitenwänden, Licht und Schatten; die Figuren aus dem Baukasten stehen darauf. „Ablegen“ lässt die Frieda eine Runde fahren.',
+  raum: 'Neu (v5.92): 🌊 schaltet vier Wasser-Stile im früheren Stil durch (Feder laviert, Glasplatten, Kinderbuch, Aquarell), 🌦 das Wetter (Morgendunst, Nebel, Abendgold, Nacht, Regen); die Wahl gilt auch fürs Startbild. Die Welt schräg von oben. Boote, Steg und Häuser sind Körper mit Seitenwänden, Licht und Schatten; die Figuren aus dem Baukasten stehen darauf. „Ablegen“ lässt die Frieda eine Runde fahren.',
   start: 'Neu: Das Startbild. Die Frieda fährt, die Wellen ziehen vorbei, leiser Motor. Tipp auf das Boot: „Leinen los“ mit der Wahl, wie du heute hörst.',
   crew: 'Neu: Die Crew läuft über das Boot, auch über Bord. „Ansicht“ wechselt: schräg von oben, Seite und Heck aufs Wasser geschaut (wie früher) und Seite und Heck im Schnitt mit Unterwasserschiff (für Erklärungen wie den Radeffekt). 🔍 zieht in zwei Stufen näher ans Boot. 🎨 und 🧰 zeigen, dass das Boot anpassbar ist (Farben und Extras; fest einstellen in der Werft ⚓).',
   kaj: 'Neu (v5.90): Die Kajüte als Schnitt durchs Boot, jetzt auch in der App. Der Hauptraum bleibt groß, die Seiten liegen tiefer unter Vordeck und Cockpit, darüber das Deck. Wisch nach links (Spiele, SKS) und rechts (Spiele, Funk, Pyro, Motor). Die Dinge führen zu den echten Funktionen.'
@@ -112,6 +112,11 @@ function knoepfe(liste) {
   const k = $('#gtk'); k.innerHTML = liste.map(([id, t, ghost]) => `<button class="btn ${ghost ? 'ghost' : ''}" data-k="${id}">${t}</button>`).join('');
   liste.forEach(([id, , , fn]) => { const b = k.querySelector(`[data-k="${id}"]`); if (b) b.onclick = () => { AUD.click(); fn(b); }; });
 }
+/* v5.92 (A103): Wasser und Wetter zum Vergleichen; die Wahl gilt auch fürs Startbild und die Filmprobe (S.cfg.raumWasser, S.cfg.raumWetter, neu, Standard „jetzt“ und „klar“) */
+const look = () => ({wasser: cfg().raumWasser || 'jetzt', wetter: cfg().raumWetter || 'klar'});
+const reihum = (liste, jetzt) => { const k = Object.keys(liste); return k[(k.indexOf(jetzt) + 1) % k.length]; };
+const wasserKnopf = () => ['wasser', '🌊 Wasser: ' + (window.RAUM ? RAUM.WASSER[look().wasser] : ''), true, b => { cfg().raumWasser = reihum(RAUM.WASSER, look().wasser); save(); if (B && B.wasser) B.wasser(cfg().raumWasser); b.textContent = '🌊 Wasser: ' + RAUM.WASSER[cfg().raumWasser]; }];
+const wetterKnopf = () => ['wetter', '🌦 Wetter: ' + (window.RAUM ? RAUM.WETTER[look().wetter] : ''), true, b => { cfg().raumWetter = reihum(RAUM.WETTER, look().wetter); save(); if (B && B.wetter) B.wetter(cfg().raumWetter); b.textContent = '🌦 Wetter: ' + RAUM.WETTER[cfg().raumWetter]; }];
 const stilKnopf = () => ['stil', stil() === 'laviert' ? '🖋️ Feder laviert' : '💧 Weich', true, b => { cfg().raumStil = stil() === 'laviert' ? 'weich' : 'laviert'; save(); if (B) B.stil(stil()); b.textContent = stil() === 'laviert' ? '🖋️ Feder laviert' : '💧 Weich'; }];
 function zeigen() {
   aufraeumen();
@@ -121,16 +126,16 @@ function zeigen() {
   el.querySelectorAll('[data-vn]').forEach(b => b.onclick = () => { vorher = b.dataset.vn === '1'; zeigen(); });
   if (tab === 'raum') {
     if (vorher) { nachladen('film.js').then(() => { FILMB.mount(box, {voll: true}); FILMB.ort('liegeplatz'); }).catch(() => toast('Die Filmbühne ließ sich nicht laden.')); knoepfe([]); return; }
-    B = RAUM.buehne(box, {szene: 'hafen', stil: stil(), zoom: 1.7});
+    B = RAUM.buehne(box, {szene: 'hafen', stil: stil(), ...look(), zoom: 1.7});
     let fahrt = false, nah = true;
     knoepfe([['ablegen', '⛵ Ablegen', false, b => { fahrt = !fahrt; B.fahrt(fahrt); b.textContent = fahrt ? '⚓ Anhalten' : '⛵ Ablegen'; }],
-      ['zoom', '🔭 Totale', true, b => { nah = !nah; B.kamera({s: nah ? 1.7 : 1.05}); b.textContent = nah ? '🔭 Totale' : '🔍 Näher'; }], stilKnopf()]);
+      ['zoom', '🔭 Totale', true, b => { nah = !nah; B.kamera({s: nah ? 1.7 : 1.05}); b.textContent = nah ? '🔭 Totale' : '🔍 Näher'; }], stilKnopf(), wasserKnopf(), wetterKnopf()]);
   } else if (tab === 'start') {
     if (vorher) { el.insertAdjacentHTML('beforeend', '<p style="position:absolute;top:60px;left:16px;right:16px;color:#fff">Vorher ist das bisherige Deck. Es bleibt, solange der Schalter „Als Startbild der App“ aus ist.</p>'); knoepfe([['deck', '⚓ Bisheriges Deck öffnen', false, () => { aufraeumen(); setTab('deck'); }]]); return; }
-    B = RAUM.buehne(box, {szene: 'fahrt', stil: stil(), zoom: 2.3, mitte: .66, neigung: .6, tippBoot: () => { AUD.click(); leinenLos(); }});
+    B = RAUM.buehne(box, {szene: 'fahrt', stil: stil(), ...look(), zoom: 2.3, mitte: .66, neigung: .6, tippBoot: () => { AUD.click(); leinenLos(); }});
     el.insertAdjacentHTML('beforeend', `<div class="gt-titel">Leinen los</div><div class="gt-tipp">Tipp auf die Frieda</div>`);
     knoepfe([['ton', '🔊 Motor an', true, b => { if (ton) { ton.pause(); ton = null; b.textContent = '🔊 Motor an'; return; } ton = new Audio('audio/motor-lauf.mp3'); ton.loop = true; ton.volume = .12; ton.play().catch(() => {}); b.textContent = '🔈 Motor aus'; }],
-      ['app', cfg().startNeu !== false ? '✅ Startbild der App: an' : '◻️ Startbild der App: aus', true, b => { cfg().startNeu = cfg().startNeu === false; save(); const an = cfg().startNeu !== false; b.textContent = an ? '✅ Startbild der App: an' : '◻️ Startbild der App: aus'; toast(an ? 'Beim Öffnen kommt das neue Startbild. „Deck wie bisher“ führt zurück.' : 'Das Deck ist wieder wie vorher.'); }], stilKnopf()]);
+      ['app', cfg().startNeu !== false ? '✅ Startbild der App: an' : '◻️ Startbild der App: aus', true, b => { cfg().startNeu = cfg().startNeu === false; save(); const an = cfg().startNeu !== false; b.textContent = an ? '✅ Startbild der App: an' : '◻️ Startbild der App: aus'; toast(an ? 'Beim Öffnen kommt das neue Startbild. „Deck wie bisher“ führt zurück.' : 'Das Deck ist wieder wie vorher.'); }], stilKnopf(), wasserKnopf(), wetterKnopf()]);
   } else if (tab === 'crew') {
     if (vorher) { nachladen('film.js').then(() => { FILMB.mount(box, {voll: true}); FILMB.ort('liegeplatz'); }).catch(() => {}); knoepfe([]); $('#gtinfo').textContent = 'Vorher: In den Filmfolgen stehen die Figuren fest an ihrem Platz; Wechsel gibt es nur als Überblendung an der Pinne.'; return; }
     /* v5.89: Seite und achtern kommen aus demselben 3D-Boot (raum.js, Szene „ansicht“, mit Unterwasserschiff); die alte Seitenbühne bleibt als „Seite alt“ */
@@ -145,8 +150,8 @@ function zeigen() {
       if (B && B.extras) B.extras(EXS[exI] || null); };
     const neu = () => { aufraeumen(); box.innerHTML = ''; box._sb = null;
       if (ansicht === 'alt') { const sb = seitenBuehne(box); sideStop = () => sb.stop(); B = null; box._sb = sb; }
-      else if (ansicht === 'schraeg') { B = RAUM.buehne(box, {szene: 'hafen', stil: stil(), zoom: 3, mitte: .52}); B.nah(nahStufe); }
-      else B = RAUM.buehne(box, {szene: 'ansicht', blick: ansicht.startsWith('heck') ? 'heck' : 'seite', schnitt: ansicht.endsWith('schnitt'), nah: nahStufe, stil: stil()});
+      else if (ansicht === 'schraeg') { B = RAUM.buehne(box, {szene: 'hafen', stil: stil(), ...look(), zoom: 3, mitte: .52}); B.nah(nahStufe); }
+      else B = RAUM.buehne(box, {szene: 'ansicht', blick: ansicht.startsWith('heck') ? 'heck' : 'seite', schnitt: ansicht.endsWith('schnitt'), nah: nahStufe, stil: stil(), ...look()});
       anpassen(); };
     let farbI = -1, exI = 0;
     neu();
@@ -161,7 +166,7 @@ function zeigen() {
       ['ansicht', 'Ansicht: ↗️ Schräg', true, b => { ansicht = ANS[(ANS.indexOf(ansicht) + 1) % ANS.length]; b.textContent = 'Ansicht: ' + ANS_N[ansicht]; neu(); }],
       ['nah', '🔍 Total', true, b => { nahStufe = (nahStufe + 1) % 3; b.textContent = ['🔍 Total', '🔍 Halbnah', '🔍 Nah'][nahStufe]; if (B && B.nah) B.nah(nahStufe); }],
       ['farbe', '🎨 Farbe: wie Werft', true, b => { farbI = farbI + 1 >= FB.length ? -1 : farbI + 1; b.textContent = '🎨 Farbe: ' + (farbI < 0 ? 'wie Werft' : FB[farbI][1].name); anpassen(); }],
-      ['extras', '🧰 Extras: wie Werft', true, b => { exI = (exI + 1) % EXS.length; b.textContent = '🧰 Extras: ' + (exI ? 'Satz ' + exI : 'wie Werft'); anpassen(); }], stilKnopf()]);
+      ['extras', '🧰 Extras: wie Werft', true, b => { exI = (exI + 1) % EXS.length; b.textContent = '🧰 Extras: ' + (exI ? 'Satz ' + exI : 'wie Werft'); anpassen(); }], stilKnopf(), wasserKnopf(), wetterKnopf()]);
   } else if (tab === 'kaj') {
     if (vorher) { el.insertAdjacentHTML('beforeend', '<p style="position:absolute;top:60px;left:16px;right:16px;color:#fff">Vorher ist die bisherige Kajüte zum Wischen.</p>'); knoepfe([['kaj', '🛋️ Bisherige Kajüte öffnen', false, () => { aufraeumen(); setTab('cabin'); }]]); return; }
     el.style.background = '#2c1c11';
@@ -179,7 +184,7 @@ function startbild(weiter) {
     app.innerHTML = `<div style="position:fixed;inset:0;background:#3b7591"><div id="gtstart" style="position:absolute;inset:0"></div>
       <div class="gt-titel" style="position:absolute;top:12%;left:0;right:0;text-align:center;font-family:'Baloo 2',sans-serif;font-size:2.4rem;color:#fbf7ee;text-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none">Leinen los</div>
       <div style="position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:10px"><button class="btn" id="gtlos">⚓ Leinen los</button><button class="btn ghost" id="gtdeck" style="background:rgba(251,247,238,.9)">Deck wie bisher</button></div></div>`;
-    B = RAUM.buehne($('#gtstart'), {szene: 'fahrt', stil: stil(), zoom: 2.3, mitte: .62, neigung: .6, tippBoot: () => { AUD.unlock && AUD.unlock(); leinenLos(); }});
+    B = RAUM.buehne($('#gtstart'), {szene: 'fahrt', stil: stil(), ...look(), zoom: 2.3, mitte: .62, neigung: .6, tippBoot: () => { AUD.unlock && AUD.unlock(); leinenLos(); }});
     $('#gtlos').onclick = () => { AUD.unlock && AUD.unlock(); leinenLos(); };
     $('#gtdeck').onclick = () => { aufraeumen(); weiter(); };
   });

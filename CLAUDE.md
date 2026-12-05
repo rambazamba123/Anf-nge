@@ -234,12 +234,18 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Boot anpassbar** (A94): Farben und Name kamen schon aus der Werft, jetzt auch alle 17 Extras und die Laternen am 3D-Boot; Grafik-Tests „🎨 Farbe“ und „🧰 Extras“. **Mehr Einzelheiten** (A95): Bullaugen, Frontscheibe, Tür, Scheuerleiste, Wasserpass, Seereling, Vorluk, Pinne, Motor.
   - **Raum-Bühne im Film** (A84, A13, A14): Orte `raum-see`, `raum-hafen`, `raum-seite`, `raum-heck` (auch im Schnitt), Marke `[[GEH: wer > platz]]`, Bühnenprobe „Smilla übernimmt das Steuer“ in der Filmprobe-Liste.
 
+- [x] v5.92 (05.12.2026) Rückmeldung zu v5.91 (A98–A104):
+  - **Kajüte als ein Raum** (A98–A101): drei Bereiche statt sechs (Vorschiff mit Spielen, Hauptraum, Achterkajüte mit Funk, Pyro, Motor), kein SKS-Abteil, Boot kürzer; Türen im Schnitt mit Sturz, Türrahmen und aufgeklappter Tür; ein Fluchtpunkt, der beim Wischen mitwandert; aufgeräumter.
+  - **Heranfahren beim Antippen** (A102) mit Karte „Los“ und „Zurück“.
+  - **Wasser und Wetter zum Vergleichen** (A103): Feder laviert, Glasplatten, Kinderbuch, Aquarell; Morgendunst, Nebel, Abendgold, Nacht, Regen; Grafik-Tests 🌊 und 🌦, gilt auch fürs Startbild und die Filmprobe.
+
 ### Jetzt dran
 - **Nächster Lauf (Plan, damit am meisten ankommt; Reihenfolge):**
-  1. **Urteil zur Kajüte und zum Boot** einarbeiten (Tiefe, Farben, was fehlt: Leben an Bord wie Mäuse, Sprechblasen, Abendwache, Motorkunde).
-  2. **Messung der Vertonung** mit einer kurzen Szene (A43, rund 3 Minuten, kostet Credits; der Nutzer prüft den Verbrauch).
-  3. **G2 Reiseplan neu** mit Wissens-Blöcken, dann **G3 Tag 1 neu** auf der Raum-Bühne (`[[ORT: raum-…]]`, `[[GEH]]`).
-  4. Bootstyp zum Tauschen (Upgrade), sobald feststeht, welches Boot kommt.
+  1. **Wahl des Nutzers einbauen:** Wasser-Stil und Wetter als Standard, Urteil zur Kajüte (Türen, Tiefe, was fehlt: Leben an Bord, Abendwache, Motorkunde).
+  2. **Messung der Vertonung** mit einer kurzen Szene (A43, rund 3 Minuten, kostet etwa 3.000 Credits; der Nutzer prüft den Verbrauch).
+  3. **G2 Reiseplan neu** mit Wissens-Blöcken (HR65), Hörtagen von 20 bis 30 Minuten (HR69), Harms ab Tag 2 (HR70).
+  4. **G3 Tag 1 neu** auf der Raum-Bühne (`[[ORT: raum-…]]`, `[[GEH]]`, Wetter je Szene), mit Lektorat.
+  5. **G5 Folge 0** (Rummel, Boot gewinnen) und erster Start mit Rundgang (30 Sekunden); Bootstyp zum Tauschen (Upgrade), sobald feststeht, welches Boot kommt.
 - **Nach v5.88:** Urteil des Nutzers zu den vier Grafik-Tests (was bleibt, was anders), dann in Filmfolgen und App übernehmen; offen aus G1: Leiste ohne „Frei üben“ (A25b), Messung der Vertonung (A43).
 - **Nach v5.87:** Antworten auf F1–F12 (Überblick Fassung 2) und die Moin-Wahl abwarten; dann **G1 Grafik-Tests** (`docs/fahrplan.md`, Aufträge A57, A7, A33, A13/A14, A15, A43 in `docs/auftraege.md`). Alles Offene steht in `docs/auftraege.md`; die Einträge unten sind älter und teils überholt.
 - **Überblick zum Drucken (04.12.2026):** `docs/ueberblick/regelwerk-ueberblick.pdf` (A4, 577 nummerierte Punkte aus allen Regel-Dateien; dieselben Nummern in der `.md`). Der Nutzer liest es und meldet Änderungen mit Nummer („Nr. 245 …“); Claude ordnet sie über die `.md` zu und trägt sie an der Quelle ein.
