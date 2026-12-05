@@ -73,6 +73,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const r = await ev(page, () => { const l = WASSERGL.lage(3, {x: 0, y: 0, kurs: .4}, 7.5), gl = document.querySelector('.raum-gl'); return {zeit: S.cfg.raumZeit, see: S.cfg.raumSee, wetter: S.cfg.raumWetter, lage: [l.hub, l.nick, l.roll].every(Number.isFinite), gl: gl && gl.style.display, scroll: document.documentElement.scrollHeight - innerHeight}; });
     if (r.zeit !== 'abend' || r.see !== 3 || r.wetter !== 'klar' || !r.lage) throw new Error('Umschalter speichert nicht: ' + JSON.stringify(r));
     if (r.scroll > 2) throw new Error('Grafik-Tests scrollen (A105): ' + r.scroll);
+    /* v5.95 (A119, A120): Blick-Leiste sichtbar, Wellenreihen gezeichnet, Seitenansicht mit Reihen vor dem Boot */
+    if (!await page.$('.gt-blick [data-bl="seite"]')) throw new Error('Blick-Leiste fehlt (A119)');
+    await ev(page, () => document.querySelector('.gt-blick [data-bl="seite"]').click()); await sleep(1500);
+    const kr = await ev(page, () => ({hinten: document.querySelectorAll('.raum-hinten path').length, vorn: document.querySelectorAll('.raum-vorn path').length}));
+    if (kr.hinten < 10 || kr.vorn < 1) throw new Error('Wellenreihen fehlen (A120): ' + JSON.stringify(kr));
     /* v5.94 (A116): Gehen auch von hinten und von vorn sichtbar (zwei Phasen des Schritts sind verschieden); Bücken und Hand an der Pinne */
     const g = await ev(page, () => ['ruecken', 'vorn'].map(bl => FIGUREN.figur('hinnerk', {blick: bl, gang: {art: 'normal', t: .25}}) !== FIGUREN.figur('hinnerk', {blick: bl, gang: {art: 'normal', t: .75}}))
       .concat([FIGUREN.figur('smilla', {blick: 'ruecken', pose: 'buecken'}) !== FIGUREN.figur('smilla', {blick: 'ruecken'}), !!FIGUREN.handPinne('hinnerk', {blick: 'seite'})]));

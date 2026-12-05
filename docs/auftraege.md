@@ -114,6 +114,11 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ◐ **A117** Am Ruder haben sie den Ruderhebel (die Pinne) wirklich in der Hand. → v5.94: die Pinne endet in der Hand (`FIGUREN.handPinne`), von oben, von der Seite und von achtern; Handy-Test offen.
 - ◐ **A118** Beim Hineingehen in die Kajüte bücken sie sich. → v5.94: Pose „buecken“ in allen Ansichten; am Niedergang erst bücken, dann hinab und ausblenden; Herauskommen gebückt, dann aufrichten.
 
+## B8. Rückmeldung 05.12.2026 (nach v5.94; Wortlaut Nachricht 11)
+- ◐ **A119** Das Umschalten der Perspektiven (Seitenansicht usw.) ist nicht mehr zu finden: sichtbar machen. → v5.95: feste Blick-Leiste unten auf der Bühne (Hafen, Weit, See, Seite, Heck, Schnitt Seite, Schnitt Heck, Alt); Vorher/Nachher oben im Kopf; Handy-Test offen.
+- ◐ **A120** Die Wellen gefallen nicht: mehrere Schichten hintereinander wie im alten Glasscheibenstil; gern auch eine andere Möglichkeit zum Vergleich. → v5.95: `kulissen.js`, Wellenreihen hintereinander mit Glanzstrichen wie `film.js` (Standard „Glas-Reihen“), dazu „Papiertheater“ (klare Kanten, Schatten); von der Seite stehen vordere Reihen vor dem Boot; Urteil offen.
+- ◐ **A121** Bei rauer See müssen die Wellen wirklich deutlich sichtbar sein. → v5.95: mittlere und raue Wellen höher (auch fürs Schaukeln), große Kämme, Schaumkronen und Gischt; Handy-Test offen.
+
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).
 - ☐ **A61** Mechanismus fürs Wiederholen über die ganze Reise: genug Neues je Tag, Älteres gezielt dazumischen, so effizient wie möglich. Grundlage: Lernkartei mit Fälligkeit und `harmsRunde` in `kurs.js` (A41).

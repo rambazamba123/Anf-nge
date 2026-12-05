@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Skipper – Wellen-Kulissen für die Raum-Bühne (v5.95, Aufträge A120, A121)
+   Nutzer 05.12.2026: „Die Wellen sind scheiße. Ich denke, diese mehrschichtigen hintereinander würden dem Ganzen gut tun, wie in dem
+   alten Glasscheibenstil … bei rauer See müssen die Wellen wirklich deutlich sichtbar sein.“
+   So funktioniert es (wie die Wellenstreifen der alten Glasbühne in film.js, streifen()):
+   - Das Wasser besteht aus vielen Wellenreihen hintereinander. Jede Reihe ist eine flache Farbfläche mit gerundeten Kämmen,
+     hinten klein und dunstig, vorn groß und kräftig; die Reihen gleiten verschieden schnell zur Seite.
+   - Auf den Kämmen sitzen Glanzstriche. Bei mittlerer und rauer See kommen weiße Schaumkronen und Gischt dazu.
+   - Unter den Kämmen liegt die Dünung aus wasser.js (WASSERGL.hoehe): Dieselben langen Wellen heben und kippen das Boot,
+     darum reitet die Frieda sichtbar auf den Reihen.
+   - Von der Seite und von achtern stehen die vorderen Reihen vor dem Boot und verdecken den Rumpf unten (wie Kulissen im Theater).
+     Von oben liegen alle Reihen unter dem Boot.
+   - Zwei Arten: „glas“ (weiche Glasscheiben mit Dunst) und „papier“ (Papiertheater: klare Kante, Tuschelinie, Schatten über jeder Reihe).
+   KULISSEN.zeichne(K, o) → {hinten, vorn} (SVG-Text). o: {P, hoehe, see, zeit, wetter, art, seite, hY, eW, frontY, uid, lichter, t}
+   ========================================================================== */
+(() => {
+'use strict';
+if (window.KULISSEN) return;
+const r1 = n => Math.round(n * 10) / 10;
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, k) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * Math.max(0, Math.min(1, k))).toString(16).padStart(2, '0')).join(''); };
+const zz = (a, b) => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); };
+/* Farben wie die Lichter der alten Glasbühne (film.js LICHT): h = Himmel oben, Mitte, Horizont; w = Wasser hinten, vorn */
+const PAL = {
+  tag: {h: ['#9cbccb', '#d5e2e1', '#efe7d1'], w: ['#9db7b4', '#4f7779'], nebel: '#f1eee4', sonne: '#fff4d2', glanz: '#f4f0e2', ferne: '#a9b2a6', ferne2: '#8f9a90', wolke: '#f4efe2', sx: .74, hoch: 999},
+  morgen: {h: ['#c4b9cc', '#efd6c4', '#f7e9d6'], w: ['#aebfc2', '#5f8089'], nebel: '#f6e7dc', sonne: '#ffdcb2', glanz: '#ffe8cf', ferne: '#bdb4bc', ferne2: '#a69fab', wolke: '#fbe3d2', sx: .72, hoch: 110},
+  abend: {h: ['#4f5384', '#e3946a', '#f7cf94'], w: ['#8f8aa2', '#3c4866'], nebel: '#f3cfad', sonne: '#ffbe72', glanz: '#ffd29a', ferne: '#7d7692', ferne2: '#6a6382', wolke: '#f6c49c', sx: .3, hoch: 70},
+  nacht: {h: ['#0b142c', '#1f2f57', '#34466e'], w: ['#2b3e5e', '#0f1b33'], nebel: '#46557a', sonne: '#e6ecfb', glanz: '#c6d4f0', ferne: '#2b3553', ferne2: '#222a45', wolke: '#58668a', sx: .66, hoch: 190}
+};
+const WET = {
+  nebel: {h: ['#c6cbc7', '#dde0db', '#e8e9e4'], w: ['#aab6b3', '#7c8e8c'], nebel: '#eceee9', ferne: '#c7ccc7', ferne2: '#b8beb9', wolke: '#eef0ec'},
+  regen: {h: ['#7c8891', '#a6b0b6', '#c3cacc'], w: ['#7e9396', '#3e5658'], nebel: '#c8cfd1', ferne: '#98a1a0', ferne2: '#87918f', wolke: '#b9c1c4'}
+};
+function farben(zeit, wetter) {
+  const p = JSON.parse(JSON.stringify(PAL[zeit] || PAL.tag)), nacht = zeit === 'nacht';
+  if (WET[wetter]) { const w = WET[wetter], k = nacht ? .35 : .85; for (const key of Object.keys(w)) p[key] = Array.isArray(w[key]) ? w[key].map((c, i) => mix(p[key][i], c, k)) : mix(p[key], w[key], k); }
+  if (wetter === 'dunst') { p.w = p.w.map(c => mix(c, p.nebel, .22)); p.h = p.h.map(c => mix(c, p.nebel, .35)); p.ferne = mix(p.ferne, p.nebel, .45); p.ferne2 = mix(p.ferne2, p.nebel, .35); }
+  p.sonnig = !WET[wetter];
+  return p;
+}
+/* Seegang: Kammhöhe (amp), Wellenlänge (per), Dünung sichtbar verstärkt (vis), Schaum ab (schaum, Anteil der Höhe), Abstand der Reihen von oben (ab) */
+const SEE = [{amp: .3, per: 1.3, vis: .8, schaum: 9, ab: 18, gisch: 0}, {amp: 1, per: 1, vis: 1.1, schaum: 9, ab: 22, gisch: 0},
+  {amp: 2, per: 1.15, vis: 1.6, schaum: .45, ab: 30, gisch: .25}, {amp: 3.4, per: 1.35, vis: 2.3, schaum: .2, ab: 40, gisch: .8}];
+
+/* Eine Wellenreihe auf dem Bildschirm: Kämme als Bögen (Q … T wie film.js streifen), Grundlinie basis(x) mit Dünung */
+function reihe(xa, xb, per, amp, ph, basis) {
+  const x0 = xa - (((ph % per) + per) % per) - per;
+  let d = `M${r1(x0)} ${r1(basis(x0))}`, x = x0; const kamm = [];
+  for (; x < xb + per; x += per) {
+    const yq = basis(x + per * .25), ym = basis(x + per * .5), ye = basis(x + per);
+    d += `Q${r1(x + per * .25)} ${r1(yq - amp * 2)} ${r1(x + per * .5)} ${r1(ym)}T${r1(x + per)} ${r1(ye)}`;
+    kamm.push([x + per * .25, yq - amp]);
+  }
+  return {d, kamm, x0, xe: x};
+}
+function schaumKrone(x, y, w, a, farbe, op) {
+  return `<path d="M${r1(x - w)} ${r1(y + a * .5)}Q${r1(x - w * .3)} ${r1(y - a * .9)} ${r1(x + w * .2)} ${r1(y - a * .2)}Q${r1(x + w * .55)} ${r1(y - a * .55)} ${r1(x + w)} ${r1(y + a * .4)}" fill="none" stroke="${farbe}" stroke-width="${r1(Math.max(1.2, a * .9))}" stroke-linecap="round" opacity="${op}"/>`;
+}
+
+/* ---------- Von der Seite und von achtern: Himmel, Küste, Reihen bis zum Horizont, die vorderen vor dem Boot ---------- */
+function seite(K, o, p, S) {
+  const {P, hoehe, t, uid} = o, W = K.W, H = K.H, hY = o.hY, papier = o.art === 'papier';
+  const se = Math.sin(o.eW), ce = Math.cos(o.eW), sD = K.s * K.D, gr = Math.max(.6, Math.min(2.6, K.s / 2.7));
+  let hin = `<defs><linearGradient id="${uid}-kh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.h[0]}"/><stop offset=".62" stop-color="${p.h[1]}"/><stop offset="1" stop-color="${p.h[2]}"/></linearGradient>
+    <radialGradient id="${uid}-ks"><stop offset="0" stop-color="${p.sonne}" stop-opacity=".55"/><stop offset="1" stop-color="${p.sonne}" stop-opacity="0"/></radialGradient></defs>
+    <rect x="-10" y="-10" width="${W + 20}" height="${r1(hY + 14)}" fill="url(#${uid}-kh)"/>`;
+  /* Sterne, Sonne oder Mond, Wolken */
+  if (o.zeit === 'nacht' && p.sonnig) for (let i = 0; i < 46; i++) { const x = zz(i, 1) * W, y = zz(i, 2) * (hY - 30); hin += `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(.6 + zz(i, 3) * 1.1)}" fill="#eef3ff" opacity="${r1((.4 + .5 * (.5 + .5 * Math.sin(t * (1 + zz(i, 4) * 2) + i))) * 100) / 100}"/>`; }
+  const sx = W * p.sx, sy = hY - p.hoch;
+  if (p.sonnig && sy > -40) { const rr = o.zeit === 'nacht' ? 11 : 15; hin += `<circle cx="${r1(sx)}" cy="${r1(sy)}" r="${rr * 4}" fill="url(#${uid}-ks)"/><circle cx="${r1(sx)}" cy="${r1(sy)}" r="${rr}" fill="${mix(p.sonne, '#ffffff', .25)}"/>`; }
+  if (o.zeit !== 'nacht' || !p.sonnig) [[.18, .16, 1], [.62, .3, .8], [.42, .08, .6], [.88, .22, .7]].forEach(([fx, fy, sk], i) => { const x = ((fx * W + t * (3 + i)) % (W + 140)) - 70, y = fy * hY, k = sk * 1.1;
+    hin += `<path transform="translate(${r1(x)} ${r1(y)}) scale(${r1(k * 100) / 100})" d="M-46 0Q-40 -18 -22 -16Q-14 -32 6 -27Q20 -38 32 -22Q50 -22 48 0Z" fill="${p.wolke}" opacity="${papier ? .95 : .72}"${papier ? ` stroke="${mix(p.wolke, '#000000', .35)}" stroke-width=".8"` : ''}/>`; });
+  /* Küste in zwei Lagen (hinten heller) */
+  const kueste = (hoch, farbe, s0) => { let d = `M-20 ${r1(hY + 1)}`; for (let x = -20; x <= W + 20; x += 20) { const h = (hoch * (.55 + .45 * Math.sin(x * .011 + s0) * Math.sin(x * .023 + s0 * 2)) + 3) * gr; d += `L${x} ${r1(hY - h)}`; } return `<path d="${d}L${W + 20} ${r1(hY + 1)}Z" fill="${farbe}"/>`; };
+  hin += kueste(16, p.ferne, 1.3) + kueste(8, p.ferne2, 4.1);
+  /* Wellenreihen vom Horizont bis unter den Bildrand */
+  let vorn = ''; const N = 15, sonnenBahn = p.sonnig && o.zeit !== 'tag';
+  for (let k = 0; k < N; k++) {
+    const q = k / (N - 1), yb = hY + 1.5 + (H + 40 - hY) * Math.pow(q, 1.7), dyS = yb - K.cy, den = sD * se + dyS * ce; if (den <= 1e-3) continue;
+    const yr = dyS * K.D / den, wy = K.y + yr, f = sD / Math.max(40, K.D - yr * ce);
+    /* von der Seite: Dünung in echter Höhe (wie das Schaukeln des Boots), die Kämme als Zeichnung darüber */
+    const per = Math.max(7, 26 * S.per * f), amp = Math.max(.5, S.amp * 1.15 * f), sp = (5 + 30 * q) * S.per * (k % 3 === 1 ? -.6 : 1);
+    const basis = x => yb - hoehe(o.see, K.x + (x - W / 2) / f, wy, t, 55) * f * ce;
+    const r = reihe(-30, W + 30, per, amp, t * sp + k * 37, basis);
+    let fill = mix(p.w[0], p.w[1], Math.pow(q, .85)); fill = mix(fill, p.nebel, Math.pow(1 - q, 3) * .5); if (k % 2) fill = mix(fill, p.w[0], .07);
+    const flaeche = `M${r.d.slice(1)}L${r1(r.xe)} ${H + 60}L${r1(r.x0)} ${H + 60}Z`;
+    let s = '';
+    if (papier) s += `<path d="${r.d}" fill="none" stroke="${mix(p.w[1], '#000000', .45)}" stroke-width="${r1(1.5 + 3 * q)}" opacity=".35" transform="translate(0 ${r1(-1.5 - 2 * q)})"/>`;
+    s += `<path d="${flaeche}" fill="${fill}"${papier ? '' : ` opacity="${r1((.9 + .1 * q) * 100) / 100}"`}/>`;
+    if (papier) s += `<path d="${r.d}" fill="none" stroke="${mix(p.w[1], '#000000', .5)}" stroke-width="${r1(.6 + .7 * q)}" opacity=".7"/>`;
+    s += `<path d="${r.d}" fill="none" stroke="${p.glanz}" stroke-width="${r1(.7 + 1.5 * q)}" stroke-dasharray="${r1(per * .28)} ${r1(per * .72)}" stroke-dashoffset="${r1(per * .1)}" opacity="${r1((.35 + .45 * q) * 100) / 100}" stroke-linecap="round"/>`;
+    /* Schaumkronen und Gischt bei mittlerer und rauer See; Lichtbahn unter Sonne oder Mond */
+    for (const [cx, cy] of r.kamm) {
+      const hN = (yb - (cy + amp)) / Math.max(1, f * ce * 9), rnd = zz(Math.round(cx / per) + k * 31, k);
+      if (hN + rnd * .5 > S.schaum + .5) s += schaumKrone(cx, cy, per * .22, amp * .75, '#fbfbf6', r1((.7 + .2 * q) * 100) / 100);
+      if (S.gisch && rnd > 1 - S.gisch * .25 && q > .3) for (let g = 0; g < 3; g++) s += `<circle cx="${r1(cx + (zz(g, rnd * 9) - .5) * per * .5)}" cy="${r1(cy - amp * (1 + zz(rnd, g) * 2.5) - ((t * 20 + g * 7) % (amp * 3)))}" r="${r1(.6 + q * 1.4)}" fill="#ffffff" opacity=".8"/>`;
+      if (sonnenBahn && Math.abs(cx - sx) < 14 + q * 46) s += `<path d="M${r1(cx - per * .18)} ${r1(cy + amp * .3)}h${r1(per * .36)}" stroke="${mix(p.sonne, '#ffffff', .3)}" stroke-width="${r1(.8 + q * 1.8)}" stroke-linecap="round" opacity="${r1((.5 + .45 * Math.sin(t * 3 + cx * .3 + k)) * 100) / 100}"/>`;
+    }
+    for (const l of o.lichter || []) if (o.zeit === 'nacht' && yb > l.y && yb < l.y + 90 * gr) s += `<path d="M${r1(l.x - 3 - q * 4 + Math.sin(t * 2 + k) * 2)} ${r1(basis(l.x) - amp * .4)}h${r1(6 + q * 8)}" stroke="${l.farbe}" stroke-width="${r1(1 + q * 1.5)}" stroke-linecap="round" opacity=".75"/>`;
+    if (wy > o.frontY) vorn += s; else hin += s;
+  }
+  return {hinten: hin, vorn};
+}
+
+/* ---------- Von oben (schräg): Reihen quer übers Wasser, hinten dunstig; alles unter den Booten ---------- */
+function oben(K, o, p, S) {
+  const {P, hoehe, t} = o, W = K.W, H = K.H, papier = o.art === 'papier', R = 640 / K.s, ab = S.ab, ce = Math.cos(K.e);
+  let s = `<rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="${mix(p.w[0], p.w[1], .55)}"/>`;
+  const y0 = Math.floor((K.y - R * 1.5) / ab), y1 = Math.ceil((K.y + R * 1.15) / ab), xa = K.x - R * 1.5, xb = K.x + R * 1.5;
+  const sx = W * p.sx, sonnenBahn = p.sonnig && o.zeit !== 'tag', toene = [.42, .6, .5, .68];
+  for (let j = y0; j <= y1; j++) {
+    const y = j * ab, q = Math.max(0, Math.min(1, (y - (K.y - R * 1.5)) / (R * 2.65)));
+    const A = P(K, xa, y, 0), B = P(K, xb, y, 0), A2 = P(K, xa, y + ab * 1.9, 0), B2 = P(K, xb, y + ab * 1.9, 0);
+    if (Math.max(A[1], B[1]) < -60 || Math.min(A2[1], B2[1]) > H + 80) continue;
+    const f = (A[3] + B[3]) / 2, per = Math.max(8, (24 + S.ab * .5) * S.per * f), amp = Math.max(.6, S.amp * 1.4 * f * (.55 + ce * .6));
+    const lin = (x, P1, P2) => { const u = (x - P1[0]) / ((P2[0] - P1[0]) || 1); return [u, P1[1] + u * (P2[1] - P1[1])]; };
+    const basis = x => { const [u, yy] = lin(x, A, B); return yy - hoehe(o.see, xa + u * (xb - xa), y, t, 55) * S.vis * f * ce; };
+    const sp = (j % 2 ? 1 : -1) * (4 + 5 * (((j % 3) + 3) % 3)) * S.per;
+    const r = reihe(Math.min(A[0], B[0]) - 20, Math.max(A[0], B[0]) + 20, per, amp, t * sp + j * 29, basis);
+    let fill = mix(p.w[0], p.w[1], toene[((j % 4) + 4) % 4]); fill = mix(fill, p.nebel, Math.pow(1 - q, 2.2) * .3);
+    const unten = x => lin(x, A2, B2)[1];
+    const flaeche = `${r.d}L${r1(r.xe)} ${r1(unten(r.xe))}L${r1(r.x0)} ${r1(unten(r.x0))}Z`;
+    if (papier) s += `<path d="${r.d}" fill="none" stroke="${mix(p.w[1], '#000000', .45)}" stroke-width="${r1(2 + amp * .5)}" opacity=".3" transform="translate(0 -2)"/>`;
+    s += `<path d="${flaeche}" fill="${fill}"/>`;
+    if (papier) s += `<path d="${r.d}" fill="none" stroke="${mix(p.w[1], '#000000', .5)}" stroke-width=".8" opacity=".65"/>`;
+    s += `<path d="${r.d}" fill="none" stroke="${p.glanz}" stroke-width="${r1(Math.max(.7, f * .55))}" stroke-dasharray="${r1(per * .28)} ${r1(per * .72)}" stroke-dashoffset="${r1(per * .1)}" opacity="${r1((.3 + .35 * q) * 100) / 100}" stroke-linecap="round"/>`;
+    for (const [cx, cy] of r.kamm) {
+      const rnd = zz(Math.round(cx / per) + j * 17, j), hN = (lin(cx, A, B)[1] - (cy + amp)) / Math.max(1, S.vis * f * ce * 9);
+      if (hN + rnd * .5 > S.schaum + .5) s += schaumKrone(cx, cy, per * .24, amp * .8, '#fbfbf6', .85);
+      if (S.gisch && rnd > 1 - S.gisch * .2) for (let g = 0; g < 2; g++) s += `<circle cx="${r1(cx + (zz(g, rnd * 7) - .5) * per * .6)}" cy="${r1(cy - amp * (.6 + zz(rnd, g) * 1.6))}" r="${r1(.6 + f * .35)}" fill="#ffffff" opacity=".75"/>`;
+      if (sonnenBahn && Math.abs(cx - sx + (cy - H * .5) * .25) < 22 + q * 30) s += `<path d="M${r1(cx - per * .2)} ${r1(cy + amp * .4)}h${r1(per * .4)}" stroke="${mix(p.sonne, '#ffffff', .3)}" stroke-width="${r1(Math.max(.9, f * .7))}" stroke-linecap="round" opacity="${r1((.45 + .45 * Math.sin(t * 3 + cx * .2 + j)) * 100) / 100}"/>`;
+    }
+  }
+  /* Lichter spiegeln sich nachts als Streifen unter der Lampe */
+  if (o.zeit === 'nacht') for (const l of o.lichter || []) for (let i = 0; i < 7; i++) { const k = i / 7, x = l.x + Math.sin(t * 2.2 + i * 1.7) * (2 + k * 3), y = l.y + (l.y2 - l.y) * k;
+    s += `<path d="M${r1(x - 3 - k * 4)} ${r1(y)}h${r1(6 + k * 8)}" stroke="${l.farbe}" stroke-width="1.6" stroke-linecap="round" opacity="${r1((.75 - k * .45) * 100) / 100}"/>`; }
+  return {hinten: s, vorn: ''};
+}
+
+function zeichne(K, o) {
+  const p = farben(o.zeit, o.wetter), S = SEE[Math.max(0, Math.min(3, o.see | 0))];
+  return o.seite ? seite(K, o, p, S) : oben(K, o, p, S);
+}
+window.KULISSEN = {zeichne, farben, PAL, SEE};
+})();
