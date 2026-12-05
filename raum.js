@@ -116,13 +116,15 @@ function boot(K, b, st, t, figuren) {
   /* Schatten auf dem Wasser */
   const sch = RING.map(([u, v]) => { const w = W(u * 1.02, v * 1.02, 0); return P(K, w[0] + 5, w[1] + 7, 0); });
   let unten = b.unterwasser ? '' : `<path d="${pfad(sch)}" fill="#0d2233" opacity=".2"/>`;
+  let antriebSvg = '';
   if (b.unterwasser) { /* Unterwasserschiff für Erklärungen (Seite, achtern): Rumpf bis zum Kiel, Skeg, Motorschaft mit Schraube */
     const wl = RING.map(([u, v]) => W(u * .9, v * .97, -.5)), kiel = RING.map(([u, v]) => W(u * .34, v * .8 + 6, -9));
     unten += loft(K, kiel, wl, F('unterwasser'), st, mitte) + deckel(K, kiel, F('unterwasser'), st);
     const sk = [[-1.2, 20], [1.2, 20], [1.2, 44], [-1.2, 44]];
     unten += loft(K, sk.map(([u, v]) => W(u, v, -13)), sk.map(([u, v]) => W(u, v, -8)), F('unterwasser'), st, [b.x - s * 32, b.y + c * 32]);
-    const a = P(K, ...W(0, 53.5, 4)), e = P(K, ...W(0, 53.5, -12)), sr = P(K, ...W(0, 51, -12));
-    unten += `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(e[0])} ${r1(e[1])}" stroke="${F('motor')}" stroke-width="${r1(2.6 * a[3])}" stroke-linecap="round"/><ellipse cx="${r1(sr[0])}" cy="${r1(sr[1])}" rx="${r1(3.6 * sr[3] * Math.abs(Math.cos(b.kurs - K.yaw)) + .8 * sr[3])}" ry="${r1(3.6 * sr[3])}" fill="#b98b3c"${st.laviert ? ` stroke="${TINTE}" stroke-width="${st.w}"` : ''}/>`;
+    /* v5.97 (A125, Nutzer 05.12.2026: „Schiffsschraube in Seitenansicht ist auf falscher Seite und ist in der Rückansicht eine Scheibe, Schraube machen“):
+       Schaft, Getriebe-Torpedo und Antiventilationsplatte; die Schraube sitzt hinter dem Getriebe und hat drei Blätter mit Steigung */
+    antriebSvg = antrieb(K, W, b, st, F, t);
   }
   /* Rumpf: Loft von der Wasserlinie (schmaler) zum Deck (Sprung) */
   const ru = RING.map(([u, v]) => W(u * .9, v * .97, b.wasserblick ? -5 : -.5)), ro = RING.map(([u, v]) => W(u, v, SPRUNG(v)));   /* v5.93: in der Ansicht aufs Wasser reicht der Rumpf tiefer; die Wasserlinie schneidet ihn ab */
@@ -146,6 +148,7 @@ function boot(K, b, st, t, figuren) {
   /* Bänke im Cockpit */
   for (const sd of [-1, 1]) { const bk = [[sd * 13, 26], [sd * 8.5, 26], [sd * 8.5, 44], [sd * 13, 44]].map(([u, v]) => W(u, v, SPRUNG(v) - 2)); unten += flaeche(bk.map(p => P(K, p[0], p[1], p[2])), F('holz'), [0, 0, 1], st); }
   teile.push({t: P(K, ...W(0, 30, 10))[2] + 30, s: unten});
+  if (antriebSvg) teile.push({t: P(K, ...W(0, 56, -12))[2], s: antriebSvg});   /* Antrieb vor dem Rumpf, wenn man von achtern schaut */
   /* Kajüte mit Frontscheibe und Dach */
   const kab = [[-KAB.x, KAB.y0 + 3], [KAB.x, KAB.y0 + 3], [KAB.x, KAB.y1], [-KAB.x, KAB.y1]];
   const kabU = [[-KAB.x, KAB.y0], [KAB.x, KAB.y0], [KAB.x, KAB.y1], [-KAB.x, KAB.y1]].map(([u, v]) => W(u, v, SPRUNG(v)));
@@ -287,6 +290,30 @@ function boot(K, b, st, t, figuren) {
   rest.sort((x, y) => y.t - x.t);
   const davor = rest.filter(q => q.nass && q.t > mitteT), dahinter = rest.filter(q => !(q.nass && q.t > mitteT));
   return [{t: mitteT, s: davor.map(q => q.s).join('') + rumpf.s + dahinter.map(q => q.s).join('')}];
+}
+/* Außenborder unter Wasser (nur im Schnitt): Schaft bis zum Getriebe, Torpedo längs, Platte darüber, Schraube achtern am Torpedo */
+function antrieb(K, W, b, st, F, t) {
+  const Pw = (u, v, z) => P(K, ...W(u, v, z)), tin = st.laviert ? ` stroke="${TINTE}" stroke-width="${st.w * .6}" stroke-linejoin="round"` : '';
+  const strich = (a, e, farbe, w) => `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(e[0])} ${r1(e[1])}" stroke="${farbe}" stroke-width="${r1(w * a[3])}" stroke-linecap="round"/>`;
+  const rand = (a, e, farbe, w) => (st.laviert ? strich(a, e, TINTE, w + st.w * .5 / a[3]) : '') + strich(a, e, farbe, w);
+  const zG = -12, vS = 53.5, vH = 57.6, mitte = [b.x, b.y], c = Math.cos(b.kurs), s = Math.sin(b.kurs);
+  const platte = [[-3.2, 50.4], [3.2, 50.4], [3.4, 57.4], [-3.4, 57.4]];
+  let x = rand(Pw(0, vS, 4), Pw(0, vS, zG), F('motor'), 2.2)
+    + loft(K, platte.map(([u, v]) => W(u, v, -7.9)), platte.map(([u, v]) => W(u, v, -7.3)), F('motor'), st, [b.x - s * 54, b.y + c * 54]) + deckel(K, platte.map(([u, v]) => W(u, v, -7.3)), F('motor'), st)
+    + rand(Pw(0, 50.6, zG), Pw(0, 56.6, zG), F('motor'), 3)
+    + rand(Pw(0, vS + .5, zG - 1), Pw(0, vS + 1.5, zG - 3.6), F('motor'), 1.2);   /* Finne unter dem Getriebe */
+  /* Schraube: drei Blätter um die Achse längs des Bootes; von achtern Blätter, von der Seite schmale, schräge Blätter */
+  const r = 3.7, rh = r * .26, dreh = b.fahrt ? t * 9 : .5, teile = [];
+  for (let i = 0; i < 3; i++) {
+    const phi = dreh + i * Math.PI * 2 / 3, vor = [], nach = [];
+    for (let k = 0; k <= 8; k++) { const rho = rh + (r - rh) * k / 8, bt = .62 * Math.pow(Math.sin(Math.PI * Math.min(.98, k / 8 * .92 + .06)), .7) + .1;
+      const pt = (th, dv) => Pw(rho * Math.cos(th), vH + dv, zG + rho * Math.sin(th));
+      vor.push(pt(phi + bt, -.55 * bt * rho)); nach.unshift(pt(phi - bt * .75, .4 * bt * rho)); }
+    const m = Pw(Math.cos(phi) * r * .6, vH, zG + Math.sin(phi) * r * .6);
+    teile.push({t: m[2], s: `<path class="rb-blatt" d="${pfad([...vor, ...nach])}" fill="#c9a24a"${tin}/>`});
+  }
+  const tN = Pw(0, vH, zG)[2], nabe = rand(Pw(0, vH - 1.4, zG), Pw(0, vH + 1.3, zG), '#a8812f', 2.1);
+  return x + teile.filter(q => q.t > tN).map(q => q.s).join('') + nabe + teile.filter(q => q.t <= tN).map(q => q.s).join('');
 }
 /* v5.94 (A115): Rumpfwand als eine Fläche. Früher war jede Teilfläche einzeln schattiert (sichtbare Stückelung in der Rundung, Haarlinien
    zwischen den Flächen). Jetzt: je zusammenhängendem sichtbarem Stück ein Pfad, Licht als weicher Verlauf über die Breite, Streifen als ein Band. */

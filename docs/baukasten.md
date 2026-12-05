@@ -20,6 +20,16 @@ Ja, das funktioniert. Es gilt aber nur für alles, was über die zwei Baukästen
 
 **Regel für neue Zeichnungen:** Wer die Frieda oder eine Figur zeigt, holt sie aus `BOOT` bzw. `FIGUREN` und zeichnet sie nie selbst. Farben nie fest in die Zeichnung schreiben (außer bei fremden Booten über `o.farbe`). Schatten und Licht als halbdurchsichtige Schicht (`bsch`, `sch`) darüber, dann passen sie zu jeder Farbe.
 
+## Boots-Baukasten mit mehreren Booten (Entwurf v5.97, A127–A131)
+> Nutzer, 05.12.2026: „3 ganz unterschiedliche Boote … die modular austauschbar sein müssen. Auch mit den Upgrades, die es so gibt, und Items … Im nächsten Schritt integrieren wir das dann, dass das Boot im Spiel gewählt werden kann.“
+
+Entwurf außerhalb der App: `docs/entwuerfe/boote.html` (aus den Grafik-Tests über „🚤 Boote“). So ist er gebaut, damit der Einbau in die Raum-Bühne (`raum.js`) im nächsten Lauf einfach wird:
+- **Kern** `docs/entwuerfe/boote/kern.js` (`BOOTKERN`): dieselbe Kamera und Projektion wie `raum.js`, dazu Werkzeuge (Rumpf aus einem Stück, Loft, Quader, Rohr, Scheibe, Schraube, Text) und das Register.
+- **Boot** = ein Modul `boot-<id>.js` mit `BOOTKERN.neuesBoot({id, name, laenge, breite, farben, upgrades, plaetze, crew, deckZ, wasserlinie, bauen})`. Upgrades sind Gruppen mit Stufen (z. B. Motor, Verdeck); `bauen()` zeichnet sie je nach Wahl.
+- **Gegenstand** = `BOOTKERN.neuesDing({id, name, gruppe, arten, zeichne})` in `boote/dinge.js`. Ein Ding zeichnet in den Koordinaten seines Platzes und passt deshalb auf jedes Boot.
+- **Platz-Arten:** vordeck, dach, cockpit, mast, reling, wand, spiegel, heck, klampe. Regel: Bei Wand, Reling und Spiegel zeigt y nach außen (Steuerbord dreh = −π/2, Backbord +π/2, Spiegel 0).
+- **Einbau (A131, nächster Lauf):** `raum.js` `boot()` ruft `BOOTKERN.zeichneBoot()` für das gewählte Boot. Die Crew-Plätze und Wege kommen aus dem Boot (`crew`, `deckZ`). Wahl und Upgrades wandern in den Spielstand (neues Feld mit Standard „frieda“, R7). Danach Werft und Rummel (A40/A51).
+
 ## Plätze am Boot (v5.73)
 > Nutzer, 20.11.2026: „Beim Standardboot Slots für spätere Upgrades wie Bordkanone … feste Plätze, die sich bestücken lassen. Die Plätze sind jetzt noch unsichtbar, aber schon eingebaut und nutzbar. So vermeiden wir, dass sich Animationen und Zusätze im Weg sind.“
 

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Boote zur Wahl</title>
+<style>
+:root{--holz:#6b4426;--papier:#f4ead6;--tinte:#4a2f1c;--chip:#fffaf0;--chipan:#e9a23b;--text:#2d1d10;--leiste:rgba(244,234,214,.94)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--papier:#2a2119;--chip:#3a2e22;--text:#f3e6d0;--leiste:rgba(42,33,25,.94)}}
+:root[data-theme="dark"]{--papier:#2a2119;--chip:#3a2e22;--text:#f3e6d0;--leiste:rgba(42,33,25,.94)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--papier);color:var(--text);font:15px/1.35 Nunito,system-ui,sans-serif;overflow:hidden}
+#buehne{position:fixed;inset:0}
+#buehne svg,#buehne .lage{position:absolute;inset:0;width:100%;height:100%}
+.korn{mix-blend-mode:multiply;opacity:.2;background-size:256px 256px;pointer-events:none}
+.kasch{pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 58%,rgba(40,28,14,.3) 100%)}
+.kopf{position:fixed;left:0;right:0;top:0;padding:8px 10px 6px;background:var(--leiste);border-bottom:2px solid var(--holz);z-index:5}
+.kopf h1{margin:0 0 4px;font:700 17px/1.2 "Baloo 2",Georgia,serif}
+.kopf .info{font-size:12.5px;opacity:.85;min-height:2.4em}
+.reihe{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1.5px solid var(--holz);background:var(--chip);color:var(--text);border-radius:14px;padding:4px 10px;font:inherit;font-size:13.5px;cursor:pointer}
+.chip.an{background:var(--chipan);color:#2d1d10;font-weight:700}
+.fuss{position:fixed;left:0;right:0;bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--leiste);border-top:2px solid var(--holz);z-index:5}
+.fuss .reihe{margin:3px 0}
+#panel{position:fixed;left:8px;right:8px;top:118px;max-height:52vh;overflow:auto;background:var(--leiste);border:2px solid var(--holz);border-radius:12px;padding:8px 10px;z-index:6;display:none}
+#panel.auf{display:block}
+#panel h3{margin:8px 0 4px;font-size:14px}
+#panel .zeile{margin-bottom:6px}
+#panel .zeile b{display:block;font-size:12.5px;margin-bottom:3px}
+.farbe{width:26px;height:26px;border-radius:50%;border:2px solid var(--holz);cursor:pointer;padding:0}
+.farbe.an{outline:3px solid var(--chipan)}
+</style>
+</head>
+<body>
+<div id="buehne">
+  <svg id="hinten" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice"></svg>
+  <svg id="welt" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice"></svg>
+  <svg id="vorn" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="lage korn" id="korn"></div>
+  <div class="lage kasch"></div>
+</div>
+<div class="kopf">
+  <h1>Boote zur Wahl <a class="chip" href="../../index.html" style="float:right;text-decoration:none;font-size:12.5px">↩ Zur App</a></h1>
+  <div class="reihe" id="boote"></div>
+  <div class="info" id="info"></div>
+</div>
+<div id="panel"></div>
+<div class="fuss">
+  <div class="reihe" id="themen"></div>
+  <div class="reihe" id="blicke"></div>
+</div>
+<script src="../../wasser.js"></script>
+<script src="../../kulissen.js"></script>
+<script src="../../figuren.js" onerror="0"></script>
+<script src="boote/kern.js"></script>
+<script src="boote/dinge.js" onerror="0"></script>
+<script src="boote/boot-frieda.js"></script>
+<script src="boote/boot-kutter.js" onerror="0"></script>
+<script src="boote/boot-gleiter.js" onerror="0"></script>
+<script src="boote/boot-segler.js" onerror="0"></script>
+<script>
+(() => {
+'use strict';
+const BK = window.BOOTKERN, $ = s => document.querySelector(s);
+const W = 400, H = 860;
+/* Zustand (je Gerät gemerkt, ohne Speicher geht es auch) */
+const STD = {typ: 'frieda', blick: 'schraeg', nah: 0, see: 1, zeit: 'tag', wetter: 'klar', art: 'papier', kamm: 'rund', dichte: 1, tinte: true, plaetze: false, fahrt: false, je: {}};
+let Z = STD;
+try { Z = Object.assign({}, STD, JSON.parse(localStorage.getItem('boote-wahl') || '{}')); } catch (e) {}
+const merken = () => { try { localStorage.setItem('boote-wahl', JSON.stringify(Z)); } catch (e) {} };
+const reihenfolge = ['frieda', 'kutter', 'gleiter', 'segler'];
+const typen = () => [...reihenfolge.filter(k => BK.BOOTE[k]), ...Object.keys(BK.BOOTE).filter(k => !reihenfolge.includes(k))];
+if (!BK.BOOTE[Z.typ]) Z.typ = 'frieda';
+/* je Boot: Upgrades, Dinge, Farben */
+function je() { const d = BK.BOOTE[Z.typ]; Z.je[Z.typ] = Z.je[Z.typ] || {upgrades: {}, dinge: d.std && d.std.dinge ? {...d.std.dinge} : {}, farben: {}}; return Z.je[Z.typ]; }
+
+const BLICKE = [['schraeg', '↗️ Schräg'], ['seite', '↔️ Seite'], ['heck', '⬆️ Heck'], ['bug', '⬇️ Bug'], ['oben', '🔭 Oben'], ['seite-schnitt', '✂️ Schnitt Seite'], ['heck-schnitt', '✂️ Schnitt Heck']];
+const THEMEN = [['upgrades', '⚙️ Upgrades'], ['dinge', '🧰 Dinge'], ['farben', '🎨 Farben'], ['wasser', '🌊 Wasser'], ['nah', '🔍 Nähe']];
+const PALETTE = ['#fbf8f2', '#f3e3c3', '#c0392b', '#e8642c', '#e2b23c', '#2f6f8f', '#1f3b63', '#2f7a4f', '#7a4d2a', '#a9754b', '#3b3f44', '#cfd6db', '#6b8fa8', '#8e3b5c'];
+let offen = null;
+
+function chips(el, liste, an, klick) { el.innerHTML = liste.map(([k, n]) => `<button class="chip${an(k) ? ' an' : ''}" data-k="${k}">${n}</button>`).join(''); el.onclick = e => { const b = e.target.closest('[data-k]'); if (b) klick(b.dataset.k); }; }
+function oben() {
+  chips($('#boote'), typen().map(k => [k, BK.BOOTE[k].name]), k => k === Z.typ, k => { Z.typ = k; merken(); alles(); });
+  const d = BK.BOOTE[Z.typ];
+  $('#info').textContent = (d.untertitel || '') + (d.idee ? ' · ' + d.idee : '');
+}
+function unten() {
+  chips($('#blicke'), BLICKE, k => k === Z.blick, k => { Z.blick = k; merken(); unten(); });
+  chips($('#themen'), [...THEMEN, ['plaetze', Z.plaetze ? '📍 Plätze an' : '📍 Plätze'], ['fahrt', Z.fahrt ? '⏸ Halt' : '▶ Fahrt'], ['tinte', Z.tinte ? '🖋️ Tusche an' : '🖋️ Tusche aus']], k => k === offen,
+    k => { if (k === 'plaetze' || k === 'fahrt' || k === 'tinte') { Z[k] = !Z[k]; merken(); unten(); return; } offen = offen === k ? null : k; unten(); panel(); });
+}
+function panel() {
+  const p = $('#panel'), d = BK.BOOTE[Z.typ], j = je();
+  if (!offen) { p.classList.remove('auf'); return; }
+  p.classList.add('auf');
+  let h = '';
+  const reihe = (titel, liste, an, attr) => `<div class="zeile"><b>${titel}</b><div class="reihe">${liste.map(([k, n]) => `<button class="chip${an(k) ? ' an' : ''}" ${attr}="${k}">${n}</button>`).join('')}</div></div>`;
+  if (offen === 'upgrades') { for (const [g, u] of Object.entries(d.upgrades || {})) h += reihe(u.name, Object.entries(u.wahl), k => (j.upgrades[g] || u.std) === k, `data-up="${g}" data-w`); if (!h) h = 'Dieses Boot hat keine Upgrades.'; }
+  if (offen === 'dinge') {
+    for (const [pid, pl] of Object.entries(d.plaetze || {})) { const passt = Object.values(BK.DINGE).filter(x => x.arten.includes(pl.art));
+      h += reihe(`${pl.name || pid} (${pl.art})`, [['', '– leer'], ...passt.map(x => [x.id, x.name])], k => (j.dinge[pid] || '') === k, `data-pl="${pid}" data-w`); }
+    h += `<div class="reihe"><button class="chip" data-alle="voll">Alles voll</button><button class="chip" data-alle="leer">Alles leer</button></div>`;
+  }
+  if (offen === 'farben') for (const [k, n] of Object.entries(d.farbNamen || {})) h += `<div class="zeile"><b>${n}</b><div class="reihe">${PALETTE.map(f => `<button class="farbe${(j.farben[k] || d.farben[k]) === f ? ' an' : ''}" style="background:${f}" data-fa="${k}" data-w="${f}"></button>`).join('')}<button class="chip" data-fa="${k}" data-w="">Standard</button></div></div>`;
+  if (offen === 'wasser') {
+    h += reihe('Seegang', WASSERGL.SEE.map((n, i) => [i, n]), k => +k === Z.see, 'data-see');
+    h += reihe('Tageszeit', Object.entries(WASSERGL.ZEIT), k => k === Z.zeit, 'data-zeit');
+    h += reihe('Wetter', Object.entries(WASSERGL.WETTER), k => k === Z.wetter, 'data-wetter');
+    h += reihe('Papier-Art', [['papier', 'Papiertheater'], ['schere', 'Scherenschnitt'], ['karton', 'Bemalter Karton'], ['pastell', 'Kinderbuch-Papier']], k => k === Z.art, 'data-art');
+  }
+  if (offen === 'nah') h += reihe('Nähe', [[0, 'Total'], [1, 'Halbnah'], [2, 'Nah']], k => +k === Z.nah, 'data-nah');
+  p.innerHTML = h;
+  p.onclick = e => { const b = e.target.closest('button'); if (!b) return; const w = b.dataset.w;
+    if (b.dataset.up) j.upgrades[b.dataset.up] = w;
+    else if (b.dataset.pl) { if (w) j.dinge[b.dataset.pl] = w; else delete j.dinge[b.dataset.pl]; }
+    else if (b.dataset.fa) { if (w) j.farben[b.dataset.fa] = w; else delete j.farben[b.dataset.fa]; }
+    else if (b.dataset.see != null) Z.see = +b.dataset.see; else if (b.dataset.zeit) Z.zeit = b.dataset.zeit; else if (b.dataset.wetter) Z.wetter = b.dataset.wetter; else if (b.dataset.art) Z.art = b.dataset.art;
+    else if (b.dataset.nah != null) Z.nah = +b.dataset.nah;
+    else if (b.dataset.alle === 'leer') j.dinge = {};
+    else if (b.dataset.alle === 'voll') { let i = 0; for (const [pid, pl] of Object.entries(d.plaetze || {})) { const passt = Object.values(BK.DINGE).filter(x => x.arten.includes(pl.art)); if (passt.length) j.dinge[pid] = passt[(i++) % passt.length].id; } }
+    merken(); panel(); };
+}
+function alles() { oben(); unten(); panel(); }
+
+/* ---------- Zeichnen ---------- */
+const TINT_Z = {morgen: 'sepia(.12) saturate(1.05) brightness(1.03)', tag: '', abend: 'sepia(.3) saturate(1.22) brightness(.9) hue-rotate(-12deg)', nacht: 'brightness(.45) saturate(.55) hue-rotate(15deg)'};
+const TINT_W = {klar: '', dunst: 'saturate(.88) contrast(.94) brightness(1.03)', nebel: 'saturate(.6) contrast(.82) brightness(1.08)', regen: 'saturate(.72) brightness(.9) contrast(.95)'};
+let t0 = performance.now(), tint = null;
+function bild(now) {
+  const t = (now - t0) / 1000, d = BK.BOOTE[Z.typ], j = je();
+  const schnitt = Z.blick.endsWith('-schnitt'), art = Z.blick.replace('-schnitt', ''), seitlich = art === 'seite' || art === 'heck' || art === 'bug';
+  const {K, kurs} = BK.kamera(W, H, art, Z.nah, d.laenge || 100);
+  if (seitlich && Z.nah) K.x = art === 'seite' ? [0, -8, -20][Z.nah] * (d.laenge || 100) / 100 : 0;
+  if (seitlich && schnitt) K.cy = H * .5;
+  const b = {typ: Z.typ, x: 0, y: 0, kurs, upgrades: j.upgrades, dinge: j.dinge, farben: j.farben, unterwasser: schnitt, fahrt: Z.fahrt};
+  const lg = WASSERGL.lage(Z.see, b, t); b.lage = lg;
+  const st = {tinte: Z.tinte, w: .75, uid: 'bw'};
+  /* Wasser */
+  let hY = null, eW = null;
+  if (seitlich) { hY = schnitt ? BK.P(K, 0, 0, 0)[1] - 60 : H * [.34, .3, .27][Z.nah]; eW = Math.atan(Math.max(20, K.cy - hY) / (K.s * K.D)); }
+  const ctx0 = BK.kontext(K, b, {}, t, d), wl = d.wasserlinie || [[0, -50], [18, 0], [0, 50], [-18, 0]];
+  const frontY = Math.max(...wl.map(([u, v]) => ctx0.W(u, v, 0)[1])) - 3;
+  const r = KULISSEN.zeichne(K, {P: BK.P, hoehe: WASSERGL.hoehe, t, uid: 'bv', see: Z.see, zeit: Z.zeit, wetter: Z.wetter, art: Z.art, kamm: Z.kamm, dichte: Z.dichte, seite: seitlich, hY, eW, frontY: seitlich ? frontY : 1e9, schnitt: seitlich && schnitt, lichter: []});
+  $('#hinten').innerHTML = r.hinten; $('#vorn').innerHTML = r.vorn;
+  /* Boot mit Papier-Schatten; von der Seite schneidet die Wasserlinie den Rumpf ab */
+  let boot = '';
+  try { boot = BK.zeichneBoot(K, b, st, t); } catch (e) { console.error(e); boot = `<text x="20" y="300" fill="#a00" font-size="14">Fehler im Boot: ${String(e.message).replace(/</g, '')}</text>`; }
+  const f0 = BK.P(K, 0, 0, 0)[3], ps = BK.papierSchatten(boot, 2.2 * f0, -1.4 * f0, .26);
+  let welt = '';
+  if (seitlich && !schnitt) {
+    const pts = wl.map(([u, v]) => { const w = ctx0.W(u * .98, v * .98, 0); return BK.P(K, w[0], w[1], WASSERGL.hoehe(Z.see, w[0], w[1], t) + .3); });
+    let iMin = 0, iMax = 0; pts.forEach((p, i) => { if (p[0] < pts[iMin][0]) iMin = i; if (p[0] > pts[iMax][0]) iMax = i; });
+    const kette = (i0, i1) => { const q = []; for (let i = i0; ; i = (i + 1) % pts.length) { q.push(pts[i]); if (i === i1) break; } return q; };
+    const k1 = kette(iMin, iMax), k2 = kette(iMax, iMin).reverse(), mY = k => k.reduce((a, p) => a + p[1], 0) / k.length, nah = mY(k1) > mY(k2) ? k1 : k2, last = nah[nah.length - 1];
+    welt = `<clipPath id="bw-wl"><path d="M-50 -50H${W + 50}V${H + 300}H${BK.r1(last[0])}V${BK.r1(last[1])}${nah.slice().reverse().map(p => `L${BK.r1(p[0])} ${BK.r1(p[1])}`).join('')}V${H + 300}H-50Z"/></clipPath><g clip-path="url(#bw-wl)">${ps}${boot}</g>`;
+  } else welt = (seitlich ? '' : BK.schatten(K, b)) + ps + boot;
+  if (Z.plaetze) welt += Object.entries(d.plaetze || {}).map(([pid, pl]) => { const p = ctx0.Pw(pl.u, pl.v, pl.z); return `<circle cx="${BK.r1(p[0])}" cy="${BK.r1(p[1])}" r="4" fill="#e9a23b" stroke="#2d1d10"/><text x="${BK.r1(p[0] + 6)}" y="${BK.r1(p[1] - 4)}" font-size="10" fill="#2d1d10" stroke="#fff" stroke-width="2.5" paint-order="stroke">${pl.name || pid}</text>`; }).join('');
+  $('#welt').innerHTML = welt;
+  const tn = [TINT_Z[Z.zeit], TINT_W[Z.wetter]].filter(Boolean).join(' '); if (tn !== tint) { $('#welt').style.filter = tn; tint = tn; }
+  requestAnimationFrame(bild);
+}
+$('#korn').style.backgroundImage = `url(${KULISSEN.papierBild()})`;
+alles();
+requestAnimationFrame(bild);
+window.BOOTWAHL = {Z, alles, je};
+})();
+</script>
+</body>
+</html>

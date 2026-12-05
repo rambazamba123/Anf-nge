@@ -105,11 +105,13 @@ function seite(start, zu) {
     .gt-tipp{position:absolute;left:50%;top:29%;white-space:nowrap;transform:translateX(-50%);background:rgba(251,247,238,.9);color:#2b2620;border-radius:999px;padding:8px 16px;font-weight:700;pointer-events:none;animation:gtp 2.4s ease-in-out infinite;z-index:2}@keyframes gtp{50%{opacity:.55}}
     .gt-titel{position:absolute;top:19%;left:0;right:0;text-align:center;font-family:'Baloo 2',sans-serif;font-size:2.3rem;color:#fbf7ee;text-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none;z-index:2}
   </style><div class="gt"><div class="gt-kopf"><h1>🧪 Grafik-Tests</h1><button class="btn small ghost" id="gtback">Zurück</button></div>
-    <div class="gt-tabs">${TABS.map(([id, n]) => `<button data-tab="${id}" class="${id === tab ? 'an' : ''}">${n}</button>`).join('')}</div>
+    <div class="gt-tabs">${TABS.map(([id, n]) => `<button data-tab="${id}" class="${id === tab ? 'an' : ''}">${n}</button>`).join('')}<button id="gtboote" title="Entwurf: drei neue Boote zum Vergleichen">🚤 Boote</button></div>
     <div class="gt-buehne" id="gtb"></div><p class="gt-info" id="gtinfo"></p><div class="gt-knoepfe" id="gtk"></div></div>`;
   $('#gtback').onclick = () => { aufraeumen(); (zurueck || renderSettings)(); };
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; vorher = false; app.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('an', x === b)); zeigen(); });
   $('#gtinfo').onclick = () => $('#gtinfo').classList.toggle('auf');
+  /* v5.97 (A128, A129): Entwurfsseite mit drei Booten und Gegenständen (nicht in der App, damit sie das Handy nicht belastet) */
+  $('#gtboote').onclick = () => { const u = 'docs/entwuerfe/boote.html'; if (!window.open(u, '_blank')) location.href = u; };
   laden().then(zeigen).catch(e => { console.error(e); $('#gtb').innerHTML = '<p style="color:#fff;padding:20px">Die Grafik ließ sich nicht laden. Prüf dein Internet.</p>'; });
 }
 function vnKnopf() { return `<div class="gt-vn"><button data-vn="0" class="${vorher ? '' : 'an'}">Nachher</button><button data-vn="1" class="${vorher ? 'an' : ''}">Vorher</button></div>`; }
