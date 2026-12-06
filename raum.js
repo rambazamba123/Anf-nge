@@ -103,7 +103,25 @@ function deckZ(x, y) { const z = SPRUNG(y); return (y > 21 && y < 47 && Math.abs
 const FARBE = n => `var(--frieda-${n},${({rumpf: '#fbf8f2', streifen: '#c0392b', unterwasser: '#1f3b63', dach: '#cfd6db', fenster: '#7fa6c2', deck: '#e9dcc0', motor: '#3b3f44', holz: '#a9754b', fender: '#2f6f8f'})[n]})`;
 
 /* Boot zeichnen. b = {x, y, kurs (Bug-Richtung, rad; 0 = nach Norden, also -y), farbe:{…} für fremde Boote, crew:[…], t} */
+/* v6.00 (A157, A131 erster Schritt): Ist in der Werft ein anderes Boot gewählt (S.boot.typ, Boots-Baukasten geladen), wird die eigene Frieda damit gezeichnet.
+   Die Crew steht auf den Plätzen des Bootes (def.crew). Die alte Frieda (typ „frieda“) bleibt die bisherige, ausführliche Zeichnung. */
+function kitDef() { try { const typ = window.S && S.boot && S.boot.typ; return typ && typ !== 'frieda' && window.BOOTKERN && BOOTKERN.BOOTE[typ] ? BOOTKERN.BOOTE[typ] : null; } catch (e) { return null; } }
+const ringAktiv = () => { const d = kitDef(); return d && d.wasserlinie ? d.wasserlinie.map(([u, v]) => [u / .92, v / .97]) : RING; };
+function kitBoot(K, b, st, t, figuren, def) {
+  if (b.spiegel) return [{t: P(K, b.x, b.y, 0)[2], s: ''}];   /* ohne Spiegelbild (der Aufrufer liest [0].s) */
+  const typ = S.boot.typ, j = (S.boot.je || {})[typ] || {}, Kk = Object.assign({}, K, {art: K.e < .35 ? 'seite' : 'schraeg'});
+  const bb = {typ, x: b.x, y: b.y, kurs: b.kurs, lage: b.lage, upgrades: j.upgrades || {}, dinge: j.dinge || {}, farben: j.farben || {}, unterwasser: b.unterwasser, fahrt: b.fahrt};
+  let svg = BOOTKERN.zeichneBoot(Kk, bb, {tinte: !!st.laviert, w: st.w || .7, uid: 'rk'}, t);
+  const ctx = BOOTKERN.kontext(Kk, bb, {}, t, def), plaetze = Object.values(def.crew || {}).filter(p => !p.nur);
+  const vornLinks = ctx.Pw(0, -20, 10)[0] < ctx.Pw(0, 20, 10)[0];
+  (b.crew || []).filter(m => !m.weg && !m.wasser).forEach((m, i) => { const pl = plaetze[i]; if (!pl) return;
+    const z = pl.z != null ? pl.z : (def.deckZ ? def.deckZ(pl.u, pl.v) : 12), p = ctx.Pw(pl.u, pl.v, z), sc = p[3] * .245 * (m.gross || 1);
+    const id = figurenId(figuren, m.id, 'seite', pl.pose === 'rad' || pl.pose === 'pinne' ? 'steuern' : 'stehen', null);
+    svg += `<use href="#${id}" transform="translate(${r1(p[0])} ${r1(p[1])}) scale(${r1((vornLinks ? -sc : sc) * 1000) / 1000} ${r1(sc * 1000) / 1000})"/>`; });
+  return [{t: P(K, b.x, b.y, 0)[2], s: svg}];
+}
 function boot(K, b, st, t, figuren) {
+  { const kd = !b.farbe && kitDef(); if (kd) return kitBoot(K, b, st, t, figuren, kd); }
   const c = Math.cos(b.kurs), s = Math.sin(b.kurs);
   /* v5.93 (A109, Nutzer: „Können wir machen, dass das Boot in den Wellen schaukelt“): b.lage kommt aus denselben Wellen wie das Wasser (wasser.js, lage) */
   const lg = b.lage, nick = lg ? lg.nick : Math.sin(t * 1.25 + (b.ph || 0)) * (b.fahrt ? 1.1 : .5), roll = lg ? lg.roll : Math.sin(t * .9 + 1 + (b.ph || 0)) * .5, hub = lg ? lg.hub : Math.sin(t * 1.6 + (b.ph || 0)) * .5;
@@ -575,9 +593,9 @@ function buehne(el, o = {}) {
       let hY = null, eW = null;
       if (wblick) { hY = H * [.34, .3, .27][K.nah || 0]; eW = Math.atan((K.cy - hY) / (K.s * K.D)); }
       else if (ans) { hY = P(K, frieda.x, frieda.y, 0)[1] - 60; eW = Math.atan(Math.max(20, K.cy - hY) / (K.s * K.D)); }
-      const frontY = Math.max(...RING.map(([u, v]) => frieda.y + u * s2 + v * c)) - 3;
+      const frontY = Math.max(...ringAktiv().map(([u, v]) => frieda.y + u * s2 + v * c)) - 3;
       const li = lichtW.map(l => { const a = P(K, l.w[0], l.w[1], 0), b = P(K, l.w[0], l.w[1], -l.w[2]); return {x: a[0], y: a[1], y2: b[1], farbe: l.farbe}; });
-      const r = KULISSEN.zeichne(K, {P, hoehe: WASSERGL.hoehe, t, uid, see: seeW, zeit: zeitW, wetter: wetterW, art: wasserW, kamm: kammFuer(kammW, seeW), dichte: dichteW, seite: ans, hY, eW, frontY: ans ? frontY : 1e9, schnitt: ans && !wblick, lichter: li});
+      const r = KULISSEN.zeichne(K, {P, hoehe: WASSERGL.hoehe, t, uid, see: seeW, zeit: zeitW, wetter: wetterW, art: wasserW, kamm: kammFuer(kammW, seeW), dichte: dichteW, seite: ans, hY, eW, frontY: ans ? frontY : 1e9, schnitt: ans && !wblick, lichter: li, haeuser: !!o.haeuser});
       hintenEl.innerHTML = r.hinten; vornEl.innerHTML = r.vorn;
     }
     see.setAttribute('fill', kul ? 'none' : (ans ? 'url(#raum-himmel)' : 'url(#raum-see)'));
@@ -593,7 +611,7 @@ function buehne(el, o = {}) {
     let wlClip = '', wlSchaum = '';
     if (wblick) {
       const hW = (x, y) => window.WASSERGL ? WASSERGL.hoehe(seeW, x, y, t) : 0;
-      const pts = RING.map(([u, v]) => { const x = frieda.x + u * .92 * c - v * .97 * s2, y = frieda.y + u * .92 * s2 + v * .97 * c; return P(K, x, y, hW(x, y) + .3); });
+      const pts = ringAktiv().map(([u, v]) => { const x = frieda.x + u * .92 * c - v * .97 * s2, y = frieda.y + u * .92 * s2 + v * .97 * c; return P(K, x, y, hW(x, y) + .3); });
       let iMin = 0, iMax = 0; pts.forEach((p, i) => { if (p[0] < pts[iMin][0]) iMin = i; if (p[0] > pts[iMax][0]) iMax = i; });
       const kette = (i0, i1) => { const r = []; for (let i = i0; ; i = (i + 1) % pts.length) { r.push(pts[i]); if (i === i1) break; } return r; };
       const k1 = kette(iMin, iMax), k2 = kette(iMax, iMin).reverse(), mY = k => k.reduce((a2, p) => a2 + p[1], 0) / k.length, nah = mY(k1) > mY(k2) ? k1 : k2;

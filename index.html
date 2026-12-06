@@ -570,7 +570,7 @@ html[data-motion="less"] *{animation:none!important;transition:none!important}
 </div></nav>
 <script>
 (function () {
-  window.__ver = "5.99";
+  window.__ver = "6.00";
   function bar(msg) {
     var b = document.getElementById('errbar');
     if (!b) { b = document.createElement('div'); b.id = 'errbar'; b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;background:#8a1f17;color:#fff;padding:10px 12px;font:14px/1.4 sans-serif;max-height:45vh;overflow:auto'; b.innerHTML = '<b>Skipper v4.2 hat ein Problem. Mach bitte einen Screenshot davon.</b>'; (document.body || document.documentElement).appendChild(b); }
@@ -2824,7 +2824,7 @@ function setTab(t) {
   const leiste = ['deck', 'cabin', 'frei'].includes(t); $('#tabs').classList.toggle('hidden', !leiste); document.body.classList.toggle('mittabs', leiste);
   window.scrollTo(0, 0);
 }
-document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => { AUD.click(); if (b.dataset.tab === 'werft') { if (window.BORD && BORD.stumm) BORD.stumm(); return werftOeffnen(); } lernHeim = null; setTab(b.dataset.tab); });
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => { AUD.click(); if (b.dataset.tab === 'werft') { if (window.BORD && BORD.stumm) BORD.stumm(); return bootWerft(); } lernHeim = null; setTab(b.dataset.tab); });
 /* ---------- V26: Meine Prüfungen (schein.js), Crew-Schein, Lern-Heimat ----------
    Der Crew-Schein (beim Start gewählt) ist an Bord aktiv. In „Meine Prüfungen“ kann man jeden Schein lernen (S.lernSchein). */
 let lernHeim = null, scheinP = null;
@@ -4134,7 +4134,8 @@ function renderSettings() {
 
   <h2>⚓ Werft: Boot und Crew</h2>
   <div class="card"><p class="small muted" style="margin:0 0 8px">Farbe, Name und Ausbau der Frieda, Kleidung und Farben der Crew, Zeichenstil. Was du hier wählst, gilt in jeder Szene.</p>
-    <button class="btn lamp wide" id="werftbtn">⚓ Werft öffnen</button>
+    <button class="btn lamp wide" id="werft2btn">⚓ Werft: dein Boot</button>
+    <button class="btn ghost wide" id="werftbtn" style="margin-top:8px">👕 Crew und Zeichenstil (bisherige Werft)</button>
     <label for="bname">Name am Heck</label><input type="text" id="bname" maxlength="12" placeholder="FRIEDA" value="${esc((S.boat || {}).name || '')}">
   </div>
 
@@ -4239,6 +4240,7 @@ function renderSettings() {
   app.querySelectorAll('.crewpick svg').forEach(s => s.style.width = '64px');
   app.querySelectorAll('.card > div > svg.ch').forEach(s => { s.style.width = '64px'; s.style.flex = 'none'; });
   $('#back').onclick = () => setTab(tab);
+  { const w2 = $('#werft2btn'); if (w2) w2.onclick = () => bootWerft(); }
   { const dr = $('#deckraum'); if (dr) dr.onchange = () => { S.cfg.deckRaum = dr.value !== 'alt'; save(); }; }
   app.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { S.crew[b.dataset.role] = b.dataset.id; save(); AUD.unlock(); renderSettings(); setTimeout(() => VOX.say(b.dataset.id, lineOf(b.dataset.id, 'tap', 0), 'fixed'), 200); });
   const keyBind = (inp, btn, del, out, setter, getter, test) => {
@@ -5222,6 +5224,8 @@ const HOERREISE = [['reise-1-1', 'Erster Morgen', 'Film · Kaffee in der Kajüte
   ['reise-1-4', 'Rechts halten', 'Film · Luv und Lee, Gegenverkehr, von rechts · etwa 7 Minuten', 'schoen', 'fluss'], ['reise-1-5', 'Der Motor, der kochte', 'Film · Hinnerks Garn, Kühlwasser, Motor aus · etwa 6 Minuten', 'schoen', 'fluss'],
   ['reise-1-6', 'Schilfwinkel', 'Film · Ankern, Schilf, Klabauter ist zurück · etwa 6 Minuten', 'schoen', 'fluss'], ['reise-1-7', 'Erster Abend', 'Film · Lichter, Gasgeruch, Feuerlöscher, Harms · etwa 8 Minuten', 'schoen', 'fluss']];
 /* v5.71 Filmprobe (E27, docs/film-regeln.md): „Leise raus“ in drei Fassungen auf der Filmbühne (film.js) */
+/* v6.00 (A157): Werft für dein Boot (Boots-Baukasten: Boot wechseln, Ausbau, Dinge, Farbe); die alte Werft (Figuren, Kleidung, Stil) bleibt über werftOeffnen */
+function bootWerft() { return nachladen('werft2.js').then(() => WERFT2.oeffnen(() => setTab(tab === 'cabin' ? 'cabin' : 'deck'))).catch(() => toast('Die Werft ließ sich nicht laden. Bitte mit Internet erneut versuchen.')); }
 function werftOeffnen(tab) { return nachladen('werft.js').then(() => WERFT.oeffnen(tab)).catch(() => toast('Die Werft ließ sich nicht laden. Bitte mit Internet erneut versuchen.')); }
 function filmWahl() {
   const w = sheet(`<h3 style="margin-top:0">🎬 Filmprobe: Leise raus</h3><p class="small muted" style="margin:0 0 8px">Dieselbe Szene in drei Fassungen, mit Film statt Gesichtern. Vor dem Start wählst du: nur hören, mitsprechen oder mit Händen, und Harms an oder aus. Gratis-Stimme des Handys.</p>${menuBtn('kurs:film-a', '🎬 A: Hafenkomödie', 'klassisch erzählt, Harms von außen · etwa 6 Minuten')}${menuBtn('kurs:film-b', '🎬 B: Der Fender', 'fängt mit dem Rumms an, dann zehn Minuten vorher · etwa 6 Minuten')}${menuBtn('kurs:film-c', '🎬 C: Du bist Ausguck', 'du hast eine Aufgabe, Harms ruft an · etwa 6 Minuten')}${menuBtn('kurs:film-raum', '🧪 Bühnenprobe: Smilla übernimmt das Steuer', 'die neue Raum-Bühne im Film, Figuren laufen übers Boot · etwa 1 Minute')}`);

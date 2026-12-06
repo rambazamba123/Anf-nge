@@ -153,7 +153,7 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ✓ **A146** (geklärt in A154–A156, v5.99) Den Stil in die App einbauen; die untere Leiste immer beibehalten; am Startbild das „Rennen“, wenn man die Folge abspielt (genauer klären); Einstellungen hinter einem Einstellungssymbol, dort grafisch logisch aufgebaut und kommentiert.
 
 ## B13. Entscheidungen 06.12.2026 (Wortlaut Nachricht 16)
-- ◐ **A147** (v5.99: Vorschlag docs/lernplan.md, wartet auf Freigabe) G2 Mittelweg: nicht 60 Fragen in einem Block. Jeden Block einzeln bewerten, am Ende eine Mischung aus Blöcken und flüssiger Geschichte. Gründlich in die Lernforschung gehen und vorschlagen, was für menschliches Lernen am besten ist. Die Anmeldung gleich am Anfang ist sinnvoll.
+- ✓ **A147** (v5.99 Vorschlag, v6.00 freigegeben und eingebaut) G2 Mittelweg: nicht 60 Fragen in einem Block. Jeden Block einzeln bewerten, am Ende eine Mischung aus Blöcken und flüssiger Geschichte. Gründlich in die Lernforschung gehen und vorschlagen, was für menschliches Lernen am besten ist. Die Anmeldung gleich am Anfang ist sinnvoll.
 - ✓ **A148** (ab v5.99 im Bericht) Links zu Entwurfsseiten wieder direkt im Chat zum Anklicken (wie früher).
 - ☐ **A149** Kajüte: eine Aufteilung für alle Boote (nicht je Boot eine eigene). Gesteuert wird je nach Boot (Rad oder Pinne). Dazu ein kleines Beiboot mit Außenborder zum Üben (geprüft wird meist mit Außenborder); es ist nicht von Anfang an dabei, mit ihm fährt man z. B. den Hafen an. K4 (WC) entfällt.
 - ✓ **A150** Running Gags: Hinnerks unmoderne Witze, Smillas Konter, Backbords Unfug; dazu die Sprüche, mit denen die Crew dich blöd anredet. Der Rest kommt mit Besuch und Geschichte; sonst sinnvolle Geschichten mit Erfahrung.
@@ -163,6 +163,15 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ✓ **A154** (v5.99) Den Stil in die App einbauen: Raum-Bühne mit Papier-Wasser und gewähltem Boot als Startbild an Deck.
 - ✓ **A155** (v5.99) Das Rennen mit dem Prüfungsboot (Animation mit Harms) bleibt am Startbild.
 - ✓ **A156** (v5.99) Leiste unten bleibt (in der Folge weg) für Kajüte und Deck wie bisher, aber in Dritteln: ein neues, kleineres Drittel für die Werft (Boot bearbeiten mit den Dingen, die man hat, upgraden).
+
+## B14. Rückmeldung 06.12.2026 (nach v5.99; Wortlaut Nachricht 17)
+- ✓ **A157** (v6.00: werft2.js) Werft in der Leiste: nicht die alte Werft, sondern die, in der man sein Boot verschönert (Boots-Baukasten mit Upgrades und Dingen). Für den Anfang kann man dort auch das Boot wechseln.
+- ✓ **A158** (v6.00: data/lernplan.json, tools/lernplan-bauen.js) Lernplan freigegeben: „Du baust das jetzt so ein.“
+- ✓ **A159** Folge 0 freigegeben („wird schon so passen“); die Spiele passen.
+- ✓ **A160** (v6.00) Preisbude: kleines Bild beim Auswählen des Preises, weniger Text, mehr intuitiv (sonst wählt man das Boot blind).
+- ✓ **A161** (v6.00) Startseite: das Boot wieder in der Seitenansicht wie früher, mit dem netten Hintergrund mit den Häusern.
+- ☐ **A162** (nächster Lauf, zusammen mit A149) Kajütenskizzen sind gut; anpassen, weil man im Schnitt immer nur eine Seite sieht (etwas gekünstelt).
+- ✓ **A163** „Starte jetzt richtig los.“
 
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).

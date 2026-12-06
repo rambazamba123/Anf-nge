@@ -276,9 +276,15 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Folge 0** (A140, A153): Story-Entwurf `docs/folge-0.md`, Rummel-Probe `rummel.js` (drei Buden, fünf Würfe, unter drei Treffern nochmal, Boot für 3 Punkte, Verschönerung für 2, Harms, Taufe), Werkstatt → „🎡 Rummel“; `S.boot` (neues Feld).
   - Running Gags festgelegt (A150), F-Fragen beantwortet (A151).
 
+- [x] v6.00 (06.12.2026) Rückmeldung zu v5.99 (A157–A163):
+  - **Deck in der Seitenansicht** wie früher mit Hafenstädtchen (A161; `kulissen.js` `haeuser`, nachts Licht in den Fenstern).
+  - **Neue Werft für dein Boot** (A157, `werft2.js`, unten in der Leiste): Boot wechseln (drei Friedas, zum Ausprobieren Kutter, Flitzer, Segler), Ausbau, Dinge, Farbe; gespeichert in `S.boot`. Das gewählte Boot fährt an Deck (`raum.js` `kitBoot`, Crew auf den Plätzen des Bootes). Die bisherige Werft heißt „Crew und Zeichenstil“.
+  - **Preisbude** mit großen Bootsbildern von der Seite und Münzen statt Text (A160); behoben: Die Bilder waren gestaucht und unsichtbar.
+  - **Lernplan eingebaut** (A158): `data/lernplan.json` aus `tools/lernplan-bauen.js`, Prüfung beim Commit.
+
 ### Jetzt dran
 - **Plan ab v5.99 (Reihenfolge, Stand 06.12.2026):**
-  1. **Antworten des Nutzers:** Lernplan (`docs/lernplan.md`), Folge 0 (`docs/folge-0.md`), Kajüte K1 (eine Aufteilung für alle Boote, A149).
+  1. **Kajüte** (A149, A162): eine Aufteilung für alle Boote, schnittgerecht (man sieht nur eine Seite), Beiboot mit Außenborder.
   2. **G5 Folge 0 als Skript** nach Freigabe (Schreibkarte, Lektorat) und Rummel verfeinern; erster Start mit Rummel statt Kennenlernen-Vorspann.
   3. **Boot im Spiel wählbar (A131, A134):** Raum-Bühne zeichnet das gewählte Boot (`S.boot`), Crew-Plätze je Boot, Werft mit Bootswahl und Dingen; Kern-Hinweise der Unteragenten (Verdeckung, Plätze je Ausbau).
   4. **Kajüte** (A149): eine Aufteilung, Beiboot mit Außenborder.
