@@ -121,6 +121,16 @@ function seite(K, o, p, S) {
   /* Küste in zwei Lagen (hinten heller) */
   const kueste = (hoch, farbe, s0) => { let d = `M-20 ${r1(hY + 1)}`; for (let x = -20; x <= W + 20; x += 20) { const h = (hoch * (.55 + .45 * Math.sin(x * .011 + s0) * Math.sin(x * .023 + s0 * 2)) + 3) * gr; d += `L${x} ${r1(hY - h)}`; } return `<path d="${d}L${W + 20} ${r1(hY + 1)}Z" fill="${farbe}"/>`; };
   hin += kueste(16, p.ferne, 1.3) + kueste(8, p.ferne2, 4.1);
+  /* v6.00 (A161, Nutzer 06.12.2026: „Früher war auch ein netter Hintergrund mit diesen Häusern. Das wieder so herstellen.“): Hafenstädtchen am Ufer, Giebelhäuser im Papier-Stil, nachts Licht in den Fenstern */
+  if (o.haeuser) { const FB = ['#d9543f', '#e8c35a', '#6f9fc2', '#f3ead6', '#b5654a', '#8fb37a', '#e59a6b'], nacht = o.zeit === 'nacht', tusche = papier ? ` stroke="#4a2f1c" stroke-width="${r1(.9 * gr)}" stroke-linejoin="round"` : '';
+    let hs = `<rect x="-20" y="${r1(hY - 3 * gr)}" width="${W + 40}" height="${r1(5 * gr)}" fill="${mix(p.ferne2, '#5a4636', .5)}"/>`;
+    for (let i = 0, x = -10; x < W + 10; i++) { const w = (22 + zz(i, 7) * 16) * gr, h = (20 + zz(i, 8) * 22) * gr, f = mix(FB[i % FB.length], p.ferne, .28), dach = mix(i % 3 ? '#8c3b2e' : '#4f5a66', p.ferne, .25), y0 = hY - 2 * gr;
+      if (zz(i, 9) < .12) { hs += `<path d="M${r1(x + w * .4)} ${r1(y0)} V${r1(y0 - h * 1.9)}" stroke="${mix('#6b5a48', p.ferne, .3)}" stroke-width="${r1(1.2 * gr)}"/>`; x += w * .8; continue; }   /* Mast eines Bootes im Hafen */
+      hs += `<path d="M${r1(x)} ${r1(y0)} V${r1(y0 - h)} L${r1(x + w / 2)} ${r1(y0 - h - w * .55)} L${r1(x + w)} ${r1(y0 - h)} V${r1(y0)}Z" fill="${f}"${tusche}/>`
+        + `<path d="M${r1(x - 1.5 * gr)} ${r1(y0 - h + 1)} L${r1(x + w / 2)} ${r1(y0 - h - w * .55 - 1.5 * gr)} L${r1(x + w + 1.5 * gr)} ${r1(y0 - h + 1)}" fill="none" stroke="${dach}" stroke-width="${r1(3.4 * gr)}" stroke-linejoin="round"/>`;
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) { const fx = x + w * (.22 + c * .38), fy = y0 - h * (.78 - r * .42); hs += `<rect x="${r1(fx)}" y="${r1(fy)}" width="${r1(w * .18)}" height="${r1(h * .2)}" fill="${nacht && zz(i * 4 + r * 2 + c, 3) > .45 ? '#ffd76a' : mix('#3d4f5f', p.ferne, .3)}"/>`; }
+      x += w + 2 * gr; }
+    hin += hs; }
   /* Wellenreihen vom Horizont bis unter den Bildrand */
   let vorn = ''; const N = Math.round(15 * DICHTE[o.dichte != null ? o.dichte : 1]), sonnenBahn = p.sonnig && o.zeit !== 'tag'; let ersteVorn = true;
   for (let k = 0; k < N; k++) {
