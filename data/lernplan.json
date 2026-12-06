@@ -1,0 +1,1393 @@
+{
+ "hinweis": "Erzeugt mit node tools/lernplan-bauen.js aus data/kompetenzen.json nach docs/lernplan.md (LP1–LP8). Nicht von Hand ändern. Grundlage für den neuen Reiseplan (G2).",
+ "erzeugt": "2026-12-06",
+ "bausteine": [
+  {
+   "id": "K-REC-01-1",
+   "kompetenz": "K-REC-01",
+   "gruppe": "recht",
+   "titel": "Recht und Verantwortung (1/3)",
+   "szene": "Hafenbüro: das Boot wird umgeschrieben",
+   "fragen": [
+    75,
+    76
+   ]
+  },
+  {
+   "id": "K-REC-01-2",
+   "kompetenz": "K-REC-01",
+   "gruppe": "recht",
+   "titel": "Recht und Verantwortung (2/3)",
+   "szene": "Hafenbüro: das Boot wird umgeschrieben",
+   "fragen": [
+    59,
+    73,
+    74,
+    77,
+    78,
+    85
+   ]
+  },
+  {
+   "id": "K-REC-01-3",
+   "kompetenz": "K-REC-01",
+   "gruppe": "recht",
+   "titel": "Recht und Verantwortung (3/3)",
+   "szene": "Hafenbüro: das Boot wird umgeschrieben",
+   "fragen": [
+    86,
+    152,
+    153,
+    158,
+    160
+   ]
+  },
+  {
+   "id": "K-GRU-01-1",
+   "kompetenz": "K-GRU-01",
+   "gruppe": "grund",
+   "titel": "Schiffsführer, Verantwortung, in Fahrt",
+   "szene": "Rundgang am ersten Morgen",
+   "fragen": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "K-GRU-03-1",
+   "kompetenz": "K-GRU-03",
+   "gruppe": "grund",
+   "titel": "Luv und Lee, Backbord und Steuerbord",
+   "szene": "Rundgang am ersten Morgen",
+   "fragen": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "K-GRU-02-1",
+   "kompetenz": "K-GRU-02",
+   "gruppe": "grund",
+   "titel": "Töne, Segler als Maschinenfahrzeug",
+   "szene": "Rundgang am ersten Morgen",
+   "fragen": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "K-GAS-01-1",
+   "kompetenz": "K-GAS-01",
+   "gruppe": "sicherheit",
+   "titel": "Gasanlage",
+   "szene": "Erster Kaffee, Gashahn",
+   "fragen": [
+    62,
+    63,
+    64,
+    65,
+    66
+   ]
+  },
+  {
+   "id": "K-SIC-01-1",
+   "kompetenz": "K-SIC-01",
+   "gruppe": "sicherheit",
+   "titel": "Westen, Feuerlöscher, Rettungsmittel",
+   "szene": "Sicherheitseinweisung vor dem Ablegen",
+   "fragen": [
+    67,
+    68,
+    69
+   ]
+  },
+  {
+   "id": "K-MOT-01-1",
+   "kompetenz": "K-MOT-01",
+   "gruppe": "motor",
+   "titel": "Außenborder starten",
+   "szene": "Beiboot mit Außenborder",
+   "fragen": [
+    42
+   ]
+  },
+  {
+   "id": "K-PRO-01-1",
+   "kompetenz": "K-PRO-01",
+   "gruppe": "handling",
+   "titel": "Propeller und Radeffekt (1/2)",
+   "szene": "Ablegen aus der Box",
+   "fragen": [
+    41,
+    44,
+    45,
+    46
+   ]
+  },
+  {
+   "id": "K-PRO-01-2",
+   "kompetenz": "K-PRO-01",
+   "gruppe": "handling",
+   "titel": "Propeller und Radeffekt (2/2)",
+   "szene": "Ablegen aus der Box",
+   "fragen": [
+    47,
+    50,
+    51
+   ]
+  },
+  {
+   "id": "K-MAN-01-1",
+   "kompetenz": "K-MAN-01",
+   "gruppe": "manoever",
+   "titel": "Anlegen",
+   "szene": "Hafenmanöver",
+   "fragen": [
+    35,
+    40,
+    48
+   ]
+  },
+  {
+   "id": "K-KVR-02-1",
+   "kompetenz": "K-KVR-02",
+   "gruppe": "kvr",
+   "titel": "Begriffe der Verkehrsregeln (1/2)",
+   "szene": "Erste Fahrt im Fahrwasser",
+   "fragen": [
+    79,
+    80,
+    81,
+    82
+   ]
+  },
+  {
+   "id": "K-KVR-02-2",
+   "kompetenz": "K-KVR-02",
+   "gruppe": "kvr",
+   "titel": "Begriffe der Verkehrsregeln (2/2)",
+   "szene": "Erste Fahrt im Fahrwasser",
+   "fragen": [
+    83,
+    89,
+    90
+   ]
+  },
+  {
+   "id": "K-FAH-02-1",
+   "kompetenz": "K-FAH-02",
+   "gruppe": "fahrwasser",
+   "titel": "Fahrwasserregeln (1/2)",
+   "szene": "Rechts halten im Fahrwasser",
+   "fragen": [
+    156,
+    157,
+    165,
+    166
+   ]
+  },
+  {
+   "id": "K-FAH-02-2",
+   "kompetenz": "K-FAH-02",
+   "gruppe": "fahrwasser",
+   "titel": "Fahrwasserregeln (2/2)",
+   "szene": "Rechts halten im Fahrwasser",
+   "fragen": [
+    167,
+    168,
+    172,
+    181
+   ]
+  },
+  {
+   "id": "K-SEE-01-1",
+   "kompetenz": "K-SEE-01",
+   "gruppe": "zeichen",
+   "titel": "Laterale Zeichen (Fahrwasser) (1/2)",
+   "szene": "Ausfahrt mit roten und grünen Tonnen",
+   "fragen": [
+    190,
+    191,
+    192,
+    193,
+    194
+   ]
+  },
+  {
+   "id": "K-SEE-01-2",
+   "kompetenz": "K-SEE-01",
+   "gruppe": "zeichen",
+   "titel": "Laterale Zeichen (Fahrwasser) (2/2)",
+   "szene": "Ausfahrt mit roten und grünen Tonnen",
+   "fragen": [
+    195,
+    196,
+    198,
+    199
+   ]
+  },
+  {
+   "id": "K-KVR-01-1",
+   "kompetenz": "K-KVR-01",
+   "gruppe": "kvr",
+   "titel": "Ausweichen: Begegnen und Kreuzen (Maschinenfahrzeuge)",
+   "szene": "Begegnung auf dem Fluss",
+   "fragen": [
+    14,
+    15,
+    125,
+    136
+   ]
+  },
+  {
+   "id": "K-HAN-01-1",
+   "kompetenz": "K-HAN-01",
+   "gruppe": "handling",
+   "titel": "Sog, Schwell, enges Fahrwasser",
+   "szene": "Die Fähre kommt",
+   "fragen": [
+    34,
+    36,
+    37,
+    61
+   ]
+  },
+  {
+   "id": "K-MOT-02-1",
+   "kompetenz": "K-MOT-02",
+   "gruppe": "motor",
+   "titel": "Motor überwachen, Tanken, Pannen (1/2)",
+   "szene": "Tanken am Steg, der Motor kocht",
+   "fragen": [
+    43,
+    49,
+    52,
+    53,
+    54
+   ]
+  },
+  {
+   "id": "K-MOT-02-2",
+   "kompetenz": "K-MOT-02",
+   "gruppe": "motor",
+   "titel": "Motor überwachen, Tanken, Pannen (2/2)",
+   "szene": "Tanken am Steg, der Motor kocht",
+   "fragen": [
+    55,
+    56,
+    57,
+    60
+   ]
+  },
+  {
+   "id": "K-LIC-01-1",
+   "kompetenz": "K-LIC-01",
+   "gruppe": "lichter",
+   "titel": "Lichterführung: Grundregeln",
+   "szene": "Erster Abend, Positionslaternen",
+   "fragen": [
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "K-TAF-01-1",
+   "kompetenz": "K-TAF-01",
+   "gruppe": "zeichen",
+   "titel": "Tafelzeichen: Gebote, Verbote, Hinweise (1/3)",
+   "szene": "Kanal und Brücken",
+   "fragen": [
+    17,
+    18,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "K-TAF-01-2",
+   "kompetenz": "K-TAF-01",
+   "gruppe": "zeichen",
+   "titel": "Tafelzeichen: Gebote, Verbote, Hinweise (2/3)",
+   "szene": "Kanal und Brücken",
+   "fragen": [
+    22,
+    23,
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "K-TAF-01-3",
+   "kompetenz": "K-TAF-01",
+   "gruppe": "zeichen",
+   "titel": "Tafelzeichen: Gebote, Verbote, Hinweise (3/3)",
+   "szene": "Kanal und Brücken",
+   "fragen": [
+    27,
+    28,
+    29,
+    176
+   ]
+  },
+  {
+   "id": "K-KVR-03-1",
+   "kompetenz": "K-KVR-03",
+   "gruppe": "kvr",
+   "titel": "Ausweichen: Segler, Überholen, Kurshalter (1/2)",
+   "szene": "Regatta und Überholen auf dem Fluss",
+   "fragen": [
+    126,
+    127,
+    128,
+    129,
+    130,
+    131
+   ]
+  },
+  {
+   "id": "K-KVR-03-2",
+   "kompetenz": "K-KVR-03",
+   "gruppe": "kvr",
+   "titel": "Ausweichen: Segler, Überholen, Kurshalter (2/2)",
+   "szene": "Regatta und Überholen auf dem Fluss",
+   "fragen": [
+    132,
+    133,
+    134,
+    135,
+    137,
+    139
+   ]
+  },
+  {
+   "id": "K-SIG-01-1",
+   "kompetenz": "K-SIG-01",
+   "gruppe": "signale",
+   "titel": "Schallsignale und Warnsignale (1/2)",
+   "szene": "Die Fähre gibt Signale",
+   "fragen": [
+    16,
+    140,
+    141,
+    161,
+    162
+   ]
+  },
+  {
+   "id": "K-SIG-01-2",
+   "kompetenz": "K-SIG-01",
+   "gruppe": "signale",
+   "titel": "Schallsignale und Warnsignale (2/2)",
+   "szene": "Die Fähre gibt Signale",
+   "fragen": [
+    163,
+    164,
+    178,
+    186,
+    188
+   ]
+  },
+  {
+   "id": "K-ANK-01-1",
+   "kompetenz": "K-ANK-01",
+   "gruppe": "handling",
+   "titel": "Ankern",
+   "szene": "Ankerbucht",
+   "fragen": [
+    39,
+    171
+   ]
+  },
+  {
+   "id": "K-UMW-01-1",
+   "kompetenz": "K-UMW-01",
+   "gruppe": "umwelt",
+   "titel": "Umwelt, Schilf, Veröffentlichungen",
+   "szene": "Ankerbucht mit Schilf",
+   "fragen": [
+    31,
+    32,
+    33,
+    38,
+    58
+   ]
+  },
+  {
+   "id": "K-WET-01-1",
+   "kompetenz": "K-WET-01",
+   "gruppe": "wetter",
+   "titel": "Wetter (1/2)",
+   "szene": "Wetterbericht und Barometer",
+   "fragen": [
+    71,
+    260,
+    261,
+    262,
+    263,
+    264
+   ]
+  },
+  {
+   "id": "K-WET-01-2",
+   "kompetenz": "K-WET-01",
+   "gruppe": "wetter",
+   "titel": "Wetter (2/2)",
+   "szene": "Wetterbericht und Barometer",
+   "fragen": [
+    265,
+    266,
+    267,
+    268,
+    269,
+    270
+   ]
+  },
+  {
+   "id": "K-LIC-02-1",
+   "kompetenz": "K-LIC-02",
+   "gruppe": "lichter",
+   "titel": "Lichter: Maschinen-, Segel-, Ruderfahrzeuge, Ankerlieger (1/2)",
+   "szene": "Abend vor Anker, Boote fahren vorbei",
+   "fragen": [
+    91,
+    92,
+    93,
+    94
+   ]
+  },
+  {
+   "id": "K-LIC-02-2",
+   "kompetenz": "K-LIC-02",
+   "gruppe": "lichter",
+   "titel": "Lichter: Maschinen-, Segel-, Ruderfahrzeuge, Ankerlieger (2/2)",
+   "szene": "Abend vor Anker, Boote fahren vorbei",
+   "fragen": [
+    113,
+    114,
+    159
+   ]
+  },
+  {
+   "id": "K-FAH-03-1",
+   "kompetenz": "K-FAH-03",
+   "gruppe": "fahrwasser",
+   "titel": "Wassersport und Sperrgebiete (1/2)",
+   "szene": "Sperrgebiet und Wasserskistrecke",
+   "fragen": [
+    169,
+    170,
+    180,
+    182
+   ]
+  },
+  {
+   "id": "K-FAH-03-2",
+   "kompetenz": "K-FAH-03",
+   "gruppe": "fahrwasser",
+   "titel": "Wassersport und Sperrgebiete (2/2)",
+   "szene": "Sperrgebiet und Wasserskistrecke",
+   "fragen": [
+    183,
+    184,
+    185
+   ]
+  },
+  {
+   "id": "K-FAH-01-1",
+   "kompetenz": "K-FAH-01",
+   "gruppe": "zeichen",
+   "titel": "Besondere Fahrzeuge, Sichtzeichen (1/2)",
+   "szene": "Bälle und Kegel am Tag",
+   "fragen": [
+    148,
+    149,
+    150,
+    151,
+    154
+   ]
+  },
+  {
+   "id": "K-FAH-01-2",
+   "kompetenz": "K-FAH-01",
+   "gruppe": "zeichen",
+   "titel": "Besondere Fahrzeuge, Sichtzeichen (2/2)",
+   "szene": "Bälle und Kegel am Tag",
+   "fragen": [
+    155,
+    177,
+    179,
+    187,
+    189
+   ]
+  },
+  {
+   "id": "K-LIC-03-1",
+   "kompetenz": "K-LIC-03",
+   "gruppe": "lichter",
+   "titel": "Lichter: Schlepper und Fischer (1/2)",
+   "szene": "Zweite Nacht: Schlepper und Fischer",
+   "fragen": [
+    95,
+    96,
+    97,
+    98,
+    99
+   ]
+  },
+  {
+   "id": "K-LIC-03-2",
+   "kompetenz": "K-LIC-03",
+   "gruppe": "lichter",
+   "titel": "Lichter: Schlepper und Fischer (2/2)",
+   "szene": "Zweite Nacht: Schlepper und Fischer",
+   "fragen": [
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "id": "K-FEU-01-1",
+   "kompetenz": "K-FEU-01",
+   "gruppe": "zeichen",
+   "titel": "Feuer und Kennungen (1/3)",
+   "szene": "Nachtfahrt mit Leuchttürmen",
+   "fragen": [
+    197,
+    204,
+    205,
+    206,
+    207,
+    209
+   ]
+  },
+  {
+   "id": "K-FEU-01-2",
+   "kompetenz": "K-FEU-01",
+   "gruppe": "zeichen",
+   "titel": "Feuer und Kennungen (2/3)",
+   "szene": "Nachtfahrt mit Leuchttürmen",
+   "fragen": [
+    210,
+    211,
+    212,
+    213,
+    214,
+    215
+   ]
+  },
+  {
+   "id": "K-FEU-01-3",
+   "kompetenz": "K-FEU-01",
+   "gruppe": "zeichen",
+   "titel": "Feuer und Kennungen (3/3)",
+   "szene": "Nachtfahrt mit Leuchttürmen",
+   "fragen": [
+    220,
+    221,
+    222,
+    223,
+    224
+   ]
+  },
+  {
+   "id": "K-NEB-01-1",
+   "kompetenz": "K-NEB-01",
+   "gruppe": "signale",
+   "titel": "Schallsignale bei verminderter Sicht (1/2)",
+   "szene": "Nebelfahrt",
+   "fragen": [
+    84,
+    116,
+    117,
+    118,
+    119,
+    120
+   ]
+  },
+  {
+   "id": "K-NEB-01-2",
+   "kompetenz": "K-NEB-01",
+   "gruppe": "signale",
+   "titel": "Schallsignale bei verminderter Sicht (2/2)",
+   "szene": "Nebelfahrt",
+   "fragen": [
+    121,
+    122,
+    123,
+    124,
+    138,
+    271
+   ]
+  },
+  {
+   "id": "K-SEE-02-1",
+   "kompetenz": "K-SEE-02",
+   "gruppe": "zeichen",
+   "titel": "Kardinal-, Gefahren- und Sonderzeichen",
+   "szene": "Wrack und Untiefe",
+   "fragen": [
+    200,
+    201,
+    202,
+    203,
+    208
+   ]
+  },
+  {
+   "id": "K-VTG-01-1",
+   "kompetenz": "K-VTG-01",
+   "gruppe": "kvr",
+   "titel": "Verkehrstrennungsgebiete (1/2)",
+   "szene": "Offene See, große Pötte",
+   "fragen": [
+    87,
+    88,
+    142,
+    143
+   ]
+  },
+  {
+   "id": "K-VTG-01-2",
+   "kompetenz": "K-VTG-01",
+   "gruppe": "kvr",
+   "titel": "Verkehrstrennungsgebiete (2/2)",
+   "szene": "Offene See, große Pötte",
+   "fragen": [
+    144,
+    145,
+    146,
+    147
+   ]
+  },
+  {
+   "id": "K-LIC-04-1",
+   "kompetenz": "K-LIC-04",
+   "gruppe": "lichter",
+   "titel": "Lichter: manövrierunfähig, -behindert, tiefgangbehindert, Lotse (1/2)",
+   "szene": "Nacht auf der offenen See",
+   "fragen": [
+    100,
+    101,
+    106,
+    107,
+    108
+   ]
+  },
+  {
+   "id": "K-LIC-04-2",
+   "kompetenz": "K-LIC-04",
+   "gruppe": "lichter",
+   "titel": "Lichter: manövrierunfähig, -behindert, tiefgangbehindert, Lotse (2/2)",
+   "szene": "Nacht auf der offenen See",
+   "fragen": [
+    109,
+    110,
+    111,
+    112,
+    115
+   ]
+  },
+  {
+   "id": "K-MAN-05-1",
+   "kompetenz": "K-MAN-05",
+   "gruppe": "manoever",
+   "titel": "Mensch über Bord",
+   "szene": "Hut über Bord, später ernst",
+   "fragen": [
+    276
+   ]
+  },
+  {
+   "id": "K-SIC-02-1",
+   "kompetenz": "K-SIC-02",
+   "gruppe": "sicherheit",
+   "titel": "Zusammenstoß und Notsignale (1/2)",
+   "szene": "Ernstfall",
+   "fragen": [
+    70,
+    72,
+    279,
+    280,
+    281
+   ]
+  },
+  {
+   "id": "K-SIC-02-2",
+   "kompetenz": "K-SIC-02",
+   "gruppe": "sicherheit",
+   "titel": "Zusammenstoß und Notsignale (2/2)",
+   "szene": "Ernstfall",
+   "fragen": [
+    282,
+    283,
+    284,
+    285
+   ]
+  },
+  {
+   "id": "K-SCW-01-1",
+   "kompetenz": "K-SCW-01",
+   "gruppe": "sicherheit",
+   "titel": "Schleppen und schwere See (1/2)",
+   "szene": "Wind frischt auf, ein Boot liegt fest",
+   "fragen": [
+    256,
+    257,
+    258,
+    259
+   ]
+  },
+  {
+   "id": "K-SCW-01-2",
+   "kompetenz": "K-SCW-01",
+   "gruppe": "sicherheit",
+   "titel": "Schleppen und schwere See (2/2)",
+   "szene": "Wind frischt auf, ein Boot liegt fest",
+   "fragen": [
+    274,
+    275,
+    277,
+    278
+   ]
+  },
+  {
+   "id": "K-SCH-01-1",
+   "kompetenz": "K-SCH-01",
+   "gruppe": "kanal",
+   "titel": "Schleuse und Nord-Ostsee-Kanal",
+   "szene": "Schleuse im Binnenteil (Quirin)",
+   "fragen": [
+    30,
+    173,
+    174,
+    175
+   ]
+  },
+  {
+   "id": "K-NAT-01-1",
+   "kompetenz": "K-NAT-01",
+   "gruppe": "umwelt",
+   "titel": "Naturschutz und Nationalpark (1/2)",
+   "szene": "Wattenmeer und Nationalpark",
+   "fragen": [
+    216,
+    217,
+    218,
+    219,
+    225
+   ]
+  },
+  {
+   "id": "K-NAT-01-2",
+   "kompetenz": "K-NAT-01",
+   "gruppe": "umwelt",
+   "titel": "Naturschutz und Nationalpark (2/2)",
+   "szene": "Wattenmeer und Nationalpark",
+   "fragen": [
+    226,
+    227,
+    228,
+    229,
+    230
+   ]
+  }
+ ],
+ "abend": [
+  {
+   "id": "K-NAV-01-1",
+   "kompetenz": "K-NAV-01",
+   "titel": "Nautische Veröffentlichungen",
+   "fragen": [
+    231,
+    232,
+    234,
+    235,
+    237,
+    238
+   ]
+  },
+  {
+   "id": "K-NAV-02-1",
+   "kompetenz": "K-NAV-02",
+   "titel": "Seekarte: Position, Kurs, Distanz",
+   "fragen": [
+    236,
+    239,
+    240,
+    241,
+    242,
+    243
+   ]
+  },
+  {
+   "id": "K-NAV-02-2",
+   "kompetenz": "K-NAV-02",
+   "titel": "Seekarte: Position, Kurs, Distanz",
+   "fragen": [
+    244,
+    245,
+    246,
+    247,
+    248
+   ]
+  },
+  {
+   "id": "K-GEZ-01-1",
+   "kompetenz": "K-GEZ-01",
+   "titel": "Gezeiten",
+   "fragen": [
+    233,
+    249,
+    250,
+    251
+   ]
+  },
+  {
+   "id": "K-GEZ-01-2",
+   "kompetenz": "K-GEZ-01",
+   "titel": "Gezeiten",
+   "fragen": [
+    252,
+    253,
+    254,
+    255
+   ]
+  },
+  {
+   "id": "K-AIS-01-1",
+   "kompetenz": "K-AIS-01",
+   "titel": "AIS",
+   "fragen": [
+    272,
+    273
+   ]
+  }
+ ],
+ "hoertage": [
+  {
+   "nr": 1,
+   "minuten": 5,
+   "neu": [
+    "K-REC-01-1"
+   ],
+   "wiederholen": [],
+   "misch": []
+  },
+  {
+   "nr": 2,
+   "minuten": "15-20",
+   "neu": [
+    "K-REC-01-2",
+    "K-REC-01-3"
+   ],
+   "wiederholen": [
+    "K-REC-01-1"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 3,
+   "minuten": "15-20",
+   "neu": [
+    "K-GRU-01-1",
+    "K-GRU-03-1",
+    "K-GRU-02-1"
+   ],
+   "wiederholen": [
+    "K-REC-01-2",
+    "K-REC-01-3"
+   ],
+   "misch": [],
+   "abend": [
+    "K-NAV-01-1"
+   ]
+  },
+  {
+   "nr": 4,
+   "minuten": "15-20",
+   "neu": [
+    "K-GAS-01-1",
+    "K-SIC-01-1",
+    "K-MOT-01-1"
+   ],
+   "wiederholen": [
+    "K-REC-01-1",
+    "K-GRU-01-1",
+    "K-GRU-03-1",
+    "K-GRU-02-1"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 5,
+   "minuten": "15-20",
+   "neu": [
+    "K-PRO-01-1",
+    "K-PRO-01-2",
+    "K-MAN-01-1"
+   ],
+   "wiederholen": [
+    "K-REC-01-2",
+    "K-REC-01-3",
+    "K-GAS-01-1",
+    "K-SIC-01-1",
+    "K-MOT-01-1"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 6,
+   "minuten": "15-20",
+   "neu": [
+    "K-KVR-02-1",
+    "K-KVR-02-2",
+    "K-FAH-02-1"
+   ],
+   "wiederholen": [
+    "K-GRU-01-1",
+    "K-GRU-03-1",
+    "K-GRU-02-1",
+    "K-PRO-01-1",
+    "K-PRO-01-2",
+    "K-MAN-01-1"
+   ],
+   "misch": [],
+   "abend": [
+    "K-NAV-02-1"
+   ]
+  },
+  {
+   "nr": 7,
+   "minuten": "15-20",
+   "neu": [
+    "K-FAH-02-2",
+    "K-SEE-01-1"
+   ],
+   "wiederholen": [
+    "K-GAS-01-1",
+    "K-SIC-01-1",
+    "K-MOT-01-1",
+    "K-KVR-02-1",
+    "K-KVR-02-2",
+    "K-FAH-02-1"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 8,
+   "minuten": "15-20",
+   "neu": [
+    "K-SEE-01-2",
+    "K-KVR-01-1",
+    "K-HAN-01-1"
+   ],
+   "wiederholen": [
+    "K-REC-01-1",
+    "K-PRO-01-1",
+    "K-PRO-01-2",
+    "K-MAN-01-1",
+    "K-FAH-02-2",
+    "K-SEE-01-1"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 9,
+   "minuten": "15-20",
+   "neu": [
+    "K-MOT-02-1",
+    "K-MOT-02-2"
+   ],
+   "wiederholen": [
+    "K-REC-01-2",
+    "K-REC-01-3",
+    "K-KVR-02-1",
+    "K-KVR-02-2",
+    "K-FAH-02-1",
+    "K-SEE-01-2",
+    "K-KVR-01-1",
+    "K-HAN-01-1"
+   ],
+   "misch": [],
+   "abend": [
+    "K-NAV-02-2"
+   ]
+  },
+  {
+   "nr": 10,
+   "minuten": "15-20",
+   "neu": [
+    "K-LIC-01-1",
+    "K-TAF-01-1"
+   ],
+   "wiederholen": [
+    "K-GRU-01-1",
+    "K-GRU-03-1",
+    "K-GRU-02-1",
+    "K-FAH-02-2",
+    "K-SEE-01-1",
+    "K-MOT-02-1",
+    "K-MOT-02-2"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 11,
+   "minuten": "15-20",
+   "neu": [
+    "K-TAF-01-2",
+    "K-TAF-01-3"
+   ],
+   "wiederholen": [
+    "K-GAS-01-1",
+    "K-SIC-01-1",
+    "K-MOT-01-1",
+    "K-SEE-01-2",
+    "K-KVR-01-1",
+    "K-HAN-01-1",
+    "K-LIC-01-1",
+    "K-TAF-01-1"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 12,
+   "minuten": "15-20",
+   "neu": [
+    "K-KVR-03-1",
+    "K-KVR-03-2"
+   ],
+   "wiederholen": [
+    "K-PRO-01-1",
+    "K-PRO-01-2",
+    "K-MAN-01-1",
+    "K-MOT-02-1",
+    "K-MOT-02-2",
+    "K-TAF-01-2",
+    "K-TAF-01-3"
+   ],
+   "misch": [],
+   "abend": [
+    "K-GEZ-01-1"
+   ]
+  },
+  {
+   "nr": 13,
+   "minuten": "15-20",
+   "neu": [
+    "K-SIG-01-1",
+    "K-SIG-01-2",
+    "K-ANK-01-1"
+   ],
+   "wiederholen": [
+    "K-KVR-02-1",
+    "K-KVR-02-2",
+    "K-FAH-02-1",
+    "K-LIC-01-1",
+    "K-TAF-01-1",
+    "K-KVR-03-1",
+    "K-KVR-03-2"
+   ],
+   "misch": [
+    {
+     "titel": "Wer weicht aus?",
+     "bausteine": [
+      "K-KVR-01-1",
+      "K-KVR-03-1",
+      "K-KVR-03-2"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "minuten": "15-20",
+   "neu": [
+    "K-UMW-01-1",
+    "K-WET-01-1"
+   ],
+   "wiederholen": [
+    "K-FAH-02-2",
+    "K-SEE-01-1",
+    "K-TAF-01-2",
+    "K-TAF-01-3",
+    "K-SIG-01-1",
+    "K-SIG-01-2",
+    "K-ANK-01-1"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 15,
+   "minuten": "15-20",
+   "neu": [
+    "K-WET-01-2",
+    "K-LIC-02-1"
+   ],
+   "wiederholen": [
+    "K-SEE-01-2",
+    "K-KVR-01-1",
+    "K-HAN-01-1",
+    "K-KVR-03-1",
+    "K-KVR-03-2",
+    "K-UMW-01-1",
+    "K-WET-01-1"
+   ],
+   "misch": [],
+   "abend": [
+    "K-GEZ-01-2"
+   ]
+  },
+  {
+   "nr": 16,
+   "minuten": "15-20",
+   "neu": [
+    "K-LIC-02-2",
+    "K-FAH-03-1",
+    "K-FAH-03-2"
+   ],
+   "wiederholen": [
+    "K-MOT-02-1",
+    "K-MOT-02-2",
+    "K-SIG-01-1",
+    "K-SIG-01-2",
+    "K-ANK-01-1",
+    "K-WET-01-2",
+    "K-LIC-02-1"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 17,
+   "minuten": "15-20",
+   "neu": [
+    "K-FAH-01-1",
+    "K-FAH-01-2"
+   ],
+   "wiederholen": [
+    "K-LIC-01-1",
+    "K-TAF-01-1",
+    "K-UMW-01-1",
+    "K-WET-01-1",
+    "K-LIC-02-2",
+    "K-FAH-03-1",
+    "K-FAH-03-2"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 18,
+   "minuten": "15-20",
+   "neu": [
+    "K-LIC-03-1",
+    "K-LIC-03-2"
+   ],
+   "wiederholen": [
+    "K-TAF-01-2",
+    "K-TAF-01-3",
+    "K-WET-01-2",
+    "K-LIC-02-1",
+    "K-FAH-01-1",
+    "K-FAH-01-2"
+   ],
+   "misch": [
+    {
+     "titel": "Schild, Ball oder Kegel?",
+     "bausteine": [
+      "K-TAF-01-1",
+      "K-TAF-01-2",
+      "K-TAF-01-3",
+      "K-FAH-01-1",
+      "K-FAH-01-2"
+     ]
+    }
+   ],
+   "abend": [
+    "K-AIS-01-1"
+   ]
+  },
+  {
+   "nr": 19,
+   "minuten": "15-20",
+   "neu": [
+    "K-FEU-01-1",
+    "K-FEU-01-2"
+   ],
+   "wiederholen": [
+    "K-KVR-03-1",
+    "K-KVR-03-2",
+    "K-LIC-02-2",
+    "K-FAH-03-1",
+    "K-FAH-03-2",
+    "K-LIC-03-1",
+    "K-LIC-03-2"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 20,
+   "minuten": "15-20",
+   "neu": [
+    "K-FEU-01-3",
+    "K-NEB-01-1"
+   ],
+   "wiederholen": [
+    "K-SIG-01-1",
+    "K-SIG-01-2",
+    "K-ANK-01-1",
+    "K-FAH-01-1",
+    "K-FAH-01-2",
+    "K-FEU-01-1",
+    "K-FEU-01-2"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 21,
+   "minuten": "15-20",
+   "neu": [
+    "K-NEB-01-2",
+    "K-SEE-02-1"
+   ],
+   "wiederholen": [
+    "K-UMW-01-1",
+    "K-WET-01-1",
+    "K-LIC-03-1",
+    "K-LIC-03-2",
+    "K-FEU-01-3",
+    "K-NEB-01-1"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 22,
+   "minuten": "15-20",
+   "neu": [
+    "K-VTG-01-1",
+    "K-VTG-01-2"
+   ],
+   "wiederholen": [
+    "K-WET-01-2",
+    "K-LIC-02-1",
+    "K-FEU-01-1",
+    "K-FEU-01-2",
+    "K-NEB-01-2",
+    "K-SEE-02-1"
+   ],
+   "misch": [
+    {
+     "titel": "Welche Tonne ist das?",
+     "bausteine": [
+      "K-SEE-01-1",
+      "K-SEE-01-2",
+      "K-SEE-02-1"
+     ]
+    },
+    {
+     "titel": "Was bedeutet dieses Signal?",
+     "bausteine": [
+      "K-SIG-01-1",
+      "K-SIG-01-2",
+      "K-NEB-01-1",
+      "K-NEB-01-2"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "minuten": "15-20",
+   "neu": [
+    "K-LIC-04-1",
+    "K-LIC-04-2",
+    "K-MAN-05-1"
+   ],
+   "wiederholen": [
+    "K-LIC-02-2",
+    "K-FAH-03-1",
+    "K-FAH-03-2",
+    "K-FEU-01-3",
+    "K-NEB-01-1",
+    "K-VTG-01-1",
+    "K-VTG-01-2"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 24,
+   "minuten": "15-20",
+   "neu": [
+    "K-SIC-02-1",
+    "K-SIC-02-2"
+   ],
+   "wiederholen": [
+    "K-FAH-01-1",
+    "K-FAH-01-2",
+    "K-NEB-01-2",
+    "K-SEE-02-1",
+    "K-LIC-04-1",
+    "K-LIC-04-2",
+    "K-MAN-05-1"
+   ],
+   "misch": [
+    {
+     "titel": "Was ist das für ein Licht?",
+     "bausteine": [
+      "K-LIC-02-1",
+      "K-LIC-02-2",
+      "K-LIC-03-1",
+      "K-LIC-03-2",
+      "K-LIC-04-1",
+      "K-LIC-04-2"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "minuten": "15-20",
+   "neu": [
+    "K-SCW-01-1",
+    "K-SCW-01-2",
+    "K-SCH-01-1"
+   ],
+   "wiederholen": [
+    "K-LIC-03-1",
+    "K-LIC-03-2",
+    "K-VTG-01-1",
+    "K-VTG-01-2",
+    "K-SIC-02-1",
+    "K-SIC-02-2"
+   ],
+   "misch": []
+  },
+  {
+   "nr": 26,
+   "minuten": "15-20",
+   "neu": [
+    "K-NAT-01-1",
+    "K-NAT-01-2"
+   ],
+   "wiederholen": [
+    "K-FEU-01-1",
+    "K-FEU-01-2",
+    "K-LIC-04-1",
+    "K-LIC-04-2",
+    "K-MAN-05-1",
+    "K-SCW-01-1",
+    "K-SCW-01-2",
+    "K-SCH-01-1"
+   ],
+   "misch": []
+  }
+ ]
+}

@@ -94,9 +94,10 @@ function auswertung(letzter) {
 }
 /* 4 Preisbude: drei Boote aus dem Boots-Baukasten */
 function preisbude(letzter) {
-  const rest = treffer - 3;
-  seite(fig('smilla', 340, 352, .85, {flip: true}), `<p style="margin:0 0 6px">${esc(letzter)} <b>${treffer} Treffer.</b> Ein Boot kostet 3 Punkte${rest >= 2 ? ', für die übrigen 2 gibt es eine Verschönerung' : rest === 1 ? '. Ein Punkt bleibt übrig, dafür gibt es leider nichts' : ''}.</p>
-    <div id="rmboote" style="display:flex;gap:6px;overflow-x:auto">${BOOTE.map(([id, n, d]) => `<button class="btn ghost" data-boot="${id}" style="flex:0 0 31%;padding:6px;text-align:center"><div class="rmbild" data-typ="${id}" style="height:86px"></div><b style="font-size:.85rem">${esc(n)}</b><br><small style="font-size:.7rem">${esc(d)}</small></button>`).join('')}</div>`);
+  /* v6.00 (A160, Nutzer: „ein kleines Symbol sehen, wenn man sich den Preis auswählt. Weniger Text, mehr intuitiv“): große Bilder, kurze Namen, Punkte als Münzen */
+  const rest = treffer - 3, muenzen = n => '🪙'.repeat(Math.max(0, n));
+  seite(fig('smilla', 340, 352, .85, {flip: true}), `<p style="margin:0 0 8px;font-size:1.05rem"><b>Wähl dein Boot</b> <span style="float:right">${muenzen(treffer)}</span></p>
+    <div id="rmboote" style="display:flex;gap:6px">${BOOTE.map(([id, n]) => `<button class="btn ghost" data-boot="${id}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;text-align:center;border-radius:14px;min-width:0"><div class="rmbild" data-typ="${id}" style="height:112px;width:100%"></div><b style="font-size:.85rem">${esc(n.replace(/^Die |^Das |^Der /, ''))}</b><br><span style="font-size:.8rem">🪙🪙🪙</span></button>`).join('')}</div>`);
   zeichneBoote();
   app.querySelectorAll('[data-boot]').forEach(b => b.onclick = () => { const typ = b.dataset.boot; if (rest >= 2) return deko(typ); taufe(typ, null); });
 }
@@ -105,12 +106,12 @@ function zeichneBoote() {
   const laden = typeof nachladen === 'function' ? f => nachladen(basis + f) : () => Promise.reject();
   laden('kern.js').then(() => Promise.all(['boot-frieda.js', 'boot-frieda-a.js', 'boot-frieda-b.js'].map(f => laden(f).catch(() => {})))).then(() => {
     app.querySelectorAll('.rmbild').forEach(el => { const def = BOOTKERN.BOOTE[el.dataset.typ]; if (!def) return;
-      const {K, kurs} = BOOTKERN.kamera(200, 140, 'schraeg', 0, def.laenge); K.cy = 78; K.s *= .9;
+      const {K, kurs} = BOOTKERN.kamera(200, 140, 'seite', 0, def.laenge); K.cy = 96; K.s *= 1.25; K.e = .16;   /* von der Seite: so erkennt man das Boot am besten */
       el.innerHTML = `<svg viewBox="0 0 200 140" style="width:100%;height:100%"><rect width="200" height="140" rx="10" fill="#6f9fb0"/>${BOOTKERN.zeichneBoot(K, {typ: el.dataset.typ, x: 0, y: 0, kurs, dinge: {}}, {tinte: true, w: .6, uid: 'rm' + el.dataset.typ}, 0)}</svg>`; });
   }).catch(() => {});
 }
 function deko(typ) {
-  seite('', `<p style="margin:0 0 8px"><b>Noch zwei Punkte.</b> Eine Verschönerung für dein Boot:</p>${DEKO.map(([id, n]) => `<button class="btn ghost wide" data-deko="${id}" style="margin:4px 0">${n}</button>`).join('')}`);
+  seite('', `<p style="margin:0 0 8px;font-size:1.05rem"><b>Noch was Schönes?</b> <span style="float:right">🪙🪙</span></p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${DEKO.map(([id, n]) => { const [ico, ...wort] = n.split(' '); return `<button class="btn ghost" data-deko="${id}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px"><div style="font-size:2.2rem;line-height:1">${ico}</div><small>${esc(wort.join(' '))}</small></button>`; }).join('')}</div>`);
   app.querySelectorAll('[data-deko]').forEach(b => b.onclick = () => taufe(typ, b.dataset.deko));
 }
 /* 5 Harms und die Taufe */
@@ -123,5 +124,5 @@ function taufe(typ, dekoId) {
   app.querySelector('#rmende').onclick = () => ende(true);
 }
 function ende(gewonnen) { cancelAnimationFrame(laeuft); fertig(gewonnen); }
-window.RUMMEL = {start, BOOTE, DEKO};
+window.RUMMEL = {start, BOOTE, DEKO, probePreis: (n = 5) => { treffer = n; preisbude('Treffer!'); }};   /* probePreis nur für Tests und Bilder */
 })();

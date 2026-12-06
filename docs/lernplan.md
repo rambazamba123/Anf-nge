@@ -1,7 +1,7 @@
 # Lernplan: Wie die Fragen in die Geschichte kommen (Vorschlag, 06.12.2026)
 
 > Auftrag A147 (Nutzer, 06.12.2026): „Ich glaube, am besten wir finden einen Mittelweg, bei dem wir alle Blöcke einzeln evaluieren. Und am Ende eine Mischung aus den Blöcken und einer flüssigen Geschichte haben. Geh hier nochmal tief in die Lernforschung … mache einen Vorschlag, was wirklich für menschliches Lernen am besten geeignet ist. Dass man gleich am Anfang die Anmeldung macht, halte ich für sinnvoll.“
-> Gilt als Vorschlag, bis der Nutzer ihn bestätigt. Danach wird er die Grundlage für den neuen Reiseplan (G2, `data/reiseplan.json`) und ersetzt HR65 (große Blöcke) durch HR73.
+> **Freigegeben am 06.12.2026** (Nutzer: „Du baust das jetzt so ein.“, A158). Eingebaut in `data/lernplan.json`, erzeugt und geprüft mit `node tools/lernplan-bauen.js` (Vorab-Prüfung beim Commit): 60 Bausteine am Tag, 6 Abendwachen, 26 Hörtage, alle 285 Fragen genau einmal. Er ist die Grundlage für den neuen Reiseplan (G2) und ersetzt HR65 (große Blöcke) durch HR73.
 
 ## 1. Das Ergebnis in fünf Sätzen
 1. **Kleine Bausteine statt großer Blöcke:** Ein Baustein hat 3 bis 6 Fragen, die zu einer Lage gehören (zum Beispiel „Lichter von Schleppern“), nie 60.
