@@ -22,8 +22,11 @@ html,body{margin:0;height:100%;background:var(--papier);color:var(--text);font:1
 .chip.an{background:var(--chipan);color:#2d1d10;font-weight:700}
 .fuss{position:fixed;left:0;right:0;bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--leiste);border-top:2px solid var(--holz);z-index:5}
 .fuss .reihe{margin:3px 0}
-#panel{position:fixed;left:8px;right:8px;top:118px;max-height:52vh;overflow:auto;background:var(--leiste);border:2px solid var(--holz);border-radius:12px;padding:8px 10px;z-index:6;display:none}
+#panel{position:fixed;left:8px;right:8px;bottom:var(--fuss,118px);max-height:32vh;overflow:auto;background:var(--leiste);border:2px solid var(--holz);border-radius:12px;padding:8px 10px;z-index:6;display:none}
 #panel.auf{display:block}
+#panel .roll{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;white-space:nowrap}
+#panel .roll .chip{flex:0 0 auto}
+#buehne svg#vorn,.korn,.kasch{pointer-events:none}
 #panel h3{margin:8px 0 4px;font-size:14px}
 #panel .zeile{margin-bottom:6px}
 #panel .zeile b{display:block;font-size:12.5px;margin-bottom:3px}
@@ -79,7 +82,7 @@ function je() { const d = BK.BOOTE[Z.typ]; Z.je[Z.typ] = Z.je[Z.typ] || {upgrade
 const BLICKE = [['schraeg', '↗️ Schräg'], ['seite', '↔️ Seite'], ['heck', '⬆️ Heck'], ['bug', '⬇️ Bug'], ['oben', '🔭 Oben'], ['seite-schnitt', '✂️ Schnitt Seite'], ['heck-schnitt', '✂️ Schnitt Heck']];
 const THEMEN = [['upgrades', '⚙️ Upgrades'], ['dinge', '🧰 Dinge'], ['farben', '🎨 Farben'], ['wasser', '🌊 Wasser'], ['nah', '🔍 Nähe']];
 const PALETTE = ['#fbf8f2', '#f3e3c3', '#c0392b', '#e8642c', '#e2b23c', '#2f6f8f', '#1f3b63', '#2f7a4f', '#7a4d2a', '#a9754b', '#3b3f44', '#cfd6db', '#6b8fa8', '#8e3b5c'];
-let offen = null;
+let offen = null, platzW = null;
 
 function chips(el, liste, an, klick) { el.innerHTML = liste.map(([k, n]) => `<button class="chip${an(k) ? ' an' : ''}" data-k="${k}">${n}</button>`).join(''); el.onclick = e => { const b = e.target.closest('[data-k]'); if (b) klick(b.dataset.k); }; }
 function oben() {
@@ -100,9 +103,13 @@ function panel() {
   const reihe = (titel, liste, an, attr) => `<div class="zeile"><b>${titel}</b><div class="reihe">${liste.map(([k, n]) => `<button class="chip${an(k) ? ' an' : ''}" ${attr}="${k}">${n}</button>`).join('')}</div></div>`;
   if (offen === 'upgrades') { for (const [g, u] of Object.entries(d.upgrades || {})) h += reihe(u.name, Object.entries(u.wahl), k => (j.upgrades[g] || u.std) === k, `data-up="${g}" data-w`); if (!h) h = 'Dieses Boot hat keine Upgrades.'; }
   if (offen === 'dinge') {
-    for (const [pid, pl] of Object.entries(d.plaetze || {})) { const passt = Object.values(BK.DINGE).filter(x => x.arten.includes(pl.art));
-      h += reihe(`${pl.name || pid} (${pl.art})`, [['', '– leer'], ...passt.map(x => [x.id, x.name])], k => (j.dinge[pid] || '') === k, `data-pl="${pid}" data-w`); }
-    h += `<div class="reihe"><button class="chip" data-alle="voll">Alles voll</button><button class="chip" data-alle="leer">Alles leer</button></div>`;
+    /* v5.99 (A145, Nutzer: „es verdeckt den Bildschirm und ich kann immer nur eins auswählen“): unten schmal, oben Platz wählen (oder auf dem Boot antippen), darunter mehrere Dinge an- und abwählen */
+    const pl = Object.entries(d.plaetze || {}); if (!d.plaetze[platzW]) platzW = pl.length ? pl[0][0] : null;
+    const auf = pid => [].concat(j.dinge[pid] || []);
+    h += `<div class="zeile"><b>Platz (oder auf dem Boot antippen)</b><div class="roll">${pl.map(([pid, p2]) => `<button class="chip${pid === platzW ? ' an' : ''}" data-pw="${pid}">${p2.name || pid}${auf(pid).length ? ' · ' + auf(pid).length : ''}</button>`).join('')}</div></div>`;
+    if (platzW) { const p2 = d.plaetze[platzW], passt = Object.values(BK.DINGE).filter(x => x.arten.includes(p2.art));
+      h += `<div class="zeile"><b>Dinge für „${p2.name || platzW}“ (mehrere möglich)</b><div class="roll">${passt.map(x => `<button class="chip${auf(platzW).includes(x.id) ? ' an' : ''}" data-dg="${x.id}">${x.name}</button>`).join('')}</div></div>`; }
+    h += `<div class="reihe"><button class="chip" data-alle="voll">Alles voll</button><button class="chip" data-alle="leer">Alles leer</button><button class="chip" data-alle="platz">Dieser Platz leer</button></div>`;
   }
   if (offen === 'farben') for (const [k, n] of Object.entries(d.farbNamen || {})) h += `<div class="zeile"><b>${n}</b><div class="reihe">${PALETTE.map(f => `<button class="farbe${(j.farben[k] || d.farben[k]) === f ? ' an' : ''}" style="background:${f}" data-fa="${k}" data-w="${f}"></button>`).join('')}<button class="chip" data-fa="${k}" data-w="">Standard</button></div></div>`;
   if (offen === 'wasser') {
@@ -115,7 +122,9 @@ function panel() {
   p.innerHTML = h;
   p.onclick = e => { const b = e.target.closest('button'); if (!b) return; const w = b.dataset.w;
     if (b.dataset.up) j.upgrades[b.dataset.up] = w;
-    else if (b.dataset.pl) { if (w) j.dinge[b.dataset.pl] = w; else delete j.dinge[b.dataset.pl]; }
+    else if (b.dataset.pw) platzW = b.dataset.pw;
+    else if (b.dataset.dg) { const l = [].concat(j.dinge[platzW] || []), i = l.indexOf(b.dataset.dg); if (i >= 0) l.splice(i, 1); else l.push(b.dataset.dg); if (l.length) j.dinge[platzW] = l; else delete j.dinge[platzW]; }
+    else if (b.dataset.alle === 'platz') delete j.dinge[platzW];
     else if (b.dataset.fa) { if (w) j.farben[b.dataset.fa] = w; else delete j.farben[b.dataset.fa]; }
     else if (b.dataset.see != null) Z.see = +b.dataset.see; else if (b.dataset.zeit) Z.zeit = b.dataset.zeit; else if (b.dataset.wetter) Z.wetter = b.dataset.wetter; else if (b.dataset.art) Z.art = b.dataset.art;
     else if (b.dataset.nah != null) Z.nah = +b.dataset.nah;
@@ -135,6 +144,7 @@ function bild(now) {
   const {K, kurs} = BK.kamera(W, H, art, Z.nah, d.laenge || 100);
   if (seitlich && Z.nah) K.x = art === 'seite' ? [0, -8, -20][Z.nah] * (d.laenge || 100) / 100 : 0;
   if (seitlich && schnitt) K.cy = H * .5;
+  if (offen) K.cy -= H * .13;   /* Auswahl offen: Boot rückt nach oben, damit es frei bleibt */
   const b = {typ: Z.typ, x: 0, y: 0, kurs, upgrades: j.upgrades, dinge: j.dinge, farben: j.farben, unterwasser: schnitt, fahrt: Z.fahrt};
   const lg = WASSERGL.lage(Z.see, b, t); b.lage = lg;
   const st = {tinte: Z.tinte, w: .75, uid: 'bw'};
@@ -157,11 +167,13 @@ function bild(now) {
     const k1 = kette(iMin, iMax), k2 = kette(iMax, iMin).reverse(), mY = k => k.reduce((a, p) => a + p[1], 0) / k.length, nah = mY(k1) > mY(k2) ? k1 : k2, last = nah[nah.length - 1];
     welt = `<clipPath id="bw-wl"><path d="M-50 -50H${W + 50}V${H + 300}H${BK.r1(last[0])}V${BK.r1(last[1])}${nah.slice().reverse().map(p => `L${BK.r1(p[0])} ${BK.r1(p[1])}`).join('')}V${H + 300}H-50Z"/></clipPath><g clip-path="url(#bw-wl)">${ps}${boot}</g>`;
   } else welt = (seitlich ? '' : BK.schatten(K, b)) + ps + boot;
-  if (Z.plaetze) welt += Object.entries(d.plaetze || {}).map(([pid, pl]) => { const p = ctx0.Pw(pl.u, pl.v, pl.z); return `<circle cx="${BK.r1(p[0])}" cy="${BK.r1(p[1])}" r="4" fill="#e9a23b" stroke="#2d1d10"/><text x="${BK.r1(p[0] + 6)}" y="${BK.r1(p[1] - 4)}" font-size="10" fill="#2d1d10" stroke="#fff" stroke-width="2.5" paint-order="stroke">${pl.name || pid}</text>`; }).join('');
+  if (Z.plaetze || offen === 'dinge') welt += Object.entries(d.plaetze || {}).map(([pid, pl]) => { const p = ctx0.Pw(pl.u, pl.v, pl.z); const an = offen === 'dinge' && pid === platzW; if (offen === 'dinge' && !Z.plaetze) return `<circle data-pw="${pid}" cx="${BK.r1(p[0])}" cy="${BK.r1(p[1])}" r="${an ? 7 : 5}" fill="${an ? '#e9a23b' : '#fff8'}" stroke="#2d1d10" stroke-width="1.4" style="cursor:pointer"/>`; return `<circle data-pw="${pid}" cx="${BK.r1(p[0])}" cy="${BK.r1(p[1])}" r="4" fill="#e9a23b" stroke="#2d1d10"/><text x="${BK.r1(p[0] + 6)}" y="${BK.r1(p[1] - 4)}" font-size="10" fill="#2d1d10" stroke="#fff" stroke-width="2.5" paint-order="stroke">${pl.name || pid}</text>`; }).join('');
   $('#welt').innerHTML = welt;
   const tn = [TINT_Z[Z.zeit], TINT_W[Z.wetter]].filter(Boolean).join(' '); if (tn !== tint) { $('#welt').style.filter = tn; tint = tn; }
   requestAnimationFrame(bild);
 }
+$('#welt').addEventListener('pointerdown', e => {   /* pointerdown: die Bühne wird jedes Bild neu gezeichnet, ein click käme nie an */ const c = e.target.closest('[data-pw]'); if (c && offen === 'dinge') { platzW = c.dataset.pw; panel(); } });
+const fussH = () => document.documentElement.style.setProperty('--fuss', ($('.fuss').offsetHeight + 6) + 'px'); addEventListener('resize', fussH); setTimeout(fussH, 50);
 $('#korn').style.backgroundImage = `url(${KULISSEN.papierBild()})`;
 alles();
 requestAnimationFrame(bild);

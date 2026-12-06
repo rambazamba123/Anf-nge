@@ -48,8 +48,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await schritt('02-deck', page, async () => { await ev(page, () => setTab('deck')); await sleep(700); });
   /* Echte Mausklicks an Deck (nicht nur per Skript): Motor und Steuerrad müssen reagieren */
   /* v5.62: neues Deck: Kajüte und Motor (3D) liegen obenauf und sind antippbar; Kajüte führt nach unten */
-  await schritt('02b-deck-klicks', page, async () => { await ev(page, () => setTab('deck')); await sleep(1500); for (const id of ['kajuete', 'motor']) { const el = await page.$('.dszene [data-go="' + id + '"]'); if (!el) throw new Error('fehlt: ' + id); const bb = await el.boundingBox(); const top = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('[data-go]') ? e.closest('[data-go]').dataset.go : 'nichts'; }, [bb.x + bb.width / 2, bb.y + bb.height / 2]); if (top !== id) throw new Error(id + ' verdeckt von ' + top); }
-    const kb = await (await page.$('.dszene [data-go="kajuete"]')).boundingBox(); await page.mouse.click(kb.x + kb.width / 2, kb.y + kb.height / 2); await sleep(1200); if (!await page.$('.dkaj')) throw new Error('Kajüte öffnet nicht'); await ev(page, () => setTab('deck')); await sleep(500); });
+  /* v5.99 (A154): Das Deck zeigt standardmäßig die Raum-Bühne; die Klickflächen Kajüte und Motor gibt es im bisherigen Bild (S.cfg.deckRaum = false) */
+  await schritt('02b-deck-klicks', page, async () => { await ev(page, () => { delete S.cfg.deckRaum; setTab('deck'); }); await sleep(2500); if (!await page.$('.bbuehne svg.raum') || !await page.$('#drennen')) throw new Error('Deck ohne Raum-Bühne oder ohne Rennen (A154, A155)');
+    await ev(page, () => { S.cfg.deckRaum = false; setTab('deck'); }); await sleep(1500); for (const id of ['kajuete', 'motor']) { const el = await page.$('.dszene [data-go="' + id + '"]'); if (!el) throw new Error('fehlt: ' + id); const bb = await el.boundingBox(); const top = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('[data-go]') ? e.closest('[data-go]').dataset.go : 'nichts'; }, [bb.x + bb.width / 2, bb.y + bb.height / 2]); if (top !== id) throw new Error(id + ' verdeckt von ' + top); }
+    const kb = await (await page.$('.dszene [data-go="kajuete"]')).boundingBox(); await page.mouse.click(kb.x + kb.width / 2, kb.y + kb.height / 2); await sleep(1200); if (!await page.$('.dkaj')) throw new Error('Kajüte öffnet nicht'); await ev(page, () => { delete S.cfg.deckRaum; setTab('deck'); }); await sleep(500); });
   await schritt('03-kajuete', page, async () => { await ev(page, () => setTab('cabin')); await sleep(700); });
   /* 5.12: altes Telefon ruft Kapitän Harms, der holt zur Probeprüfung ab */
   /* v5.82: in der neuen Kajüte fährt die Kamera erst ans Telefon, dann ruft der Knopf Harms (im alten Bild ruft das Telefon direkt) */
@@ -59,7 +61,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   /* v5.90 (A87): Kajüte als Schnitt (kajschnitt.js; Tests sehen sie nur mit S.cfg.kajSchnitt === true): zeichnet, Knotenbrett und Funk antippbar, zurück zur bisherigen */
   await schritt('03h-kajuete-schnitt', page, async () => { await ev(page, () => { S.cfg.kajSchnitt = true; save(); setTab('cabin'); }); await sleep(1800);
     if (!await page.$('.ksch .ks-inhalt [data-was="knoten"]') || !await page.$('.ksch .ks-wand') || !await page.$('.ksch .ks-flaechen path')) throw new Error('Schnitt-Kajüte zeichnet nicht');
-    if ((await page.$$('nav.tabs button')).length !== 2) throw new Error('Leiste hat nicht zwei Knöpfe (A25b)');
+    if ((await page.$$('nav.tabs button')).length !== 3 || !await page.$('nav.tabs button[data-tab="werft"]')) throw new Error('Leiste hat nicht Deck, Kajüte und Werft (A25b, A156)');
     await ev(page, () => document.querySelector('[data-was="funk"] rect[fill="transparent"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await sleep(300);
     await ev(page, () => document.querySelector('[data-was="knoten"] rect[fill="transparent"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await sleep(1500);
     await ev(page, () => { if (typeof stopAll === 'function') stopAll(); setTab('cabin'); }); await sleep(1200); await ev(page, () => document.querySelector('#kswie').click()); await sleep(1500);

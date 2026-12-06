@@ -187,9 +187,15 @@ function zeichneBoot(K, b, st, t) {
   const def = BOOTE[b.typ]; if (!def) return '';
   const ctx = kontext(K, b, st, t, def);
   def.bauen(ctx, b);
-  if (!b.spiegel) for (const [pid, did] of Object.entries(b.dinge || {})) {
-    const pl = def.plaetze[pid], d = DINGE[did]; if (!pl || !d || !d.arten.includes(pl.art)) continue;
-    const R = ctx.rahmen(pl); try { ctx.teil([pl.u, pl.v, pl.z], d.zeichne(ctx, R, pl), pl.dt || 0); } catch (e) { console.warn('Ding', did, e); }
+  /* v5.99 (A145): mehrere Dinge je Platz (Liste); sie stehen nebeneinander längs des Platzes */
+  if (!b.spiegel) for (const [pid, wert] of Object.entries(b.dinge || {})) {
+    const pl0 = def.plaetze[pid]; if (!pl0) continue;
+    const liste = [].concat(wert || []).filter(did => DINGE[did] && DINGE[did].arten.includes(pl0.art)), n = liste.length;
+    liste.forEach((did, k) => {
+      const ab = n > 1 ? (k - (n - 1) / 2) * Math.min(7, Math.max(3.5, (pl0.w || 10) / n)) : 0, dr = pl0.dreh || 0;
+      const pl = ab ? {...pl0, u: pl0.u + Math.cos(dr) * ab, v: pl0.v + Math.sin(dr) * ab} : pl0;
+      const R = ctx.rahmen(pl); try { ctx.teil([pl.u, pl.v, pl.z], DINGE[did].zeichne(ctx, R, pl), pl.dt || 0); } catch (e) { console.warn('Ding', did, e); }
+    });
   }
   ctx.teile.sort((x, y) => y.t - x.t);
   return ctx.basis.join('') + ctx.teile.map(x => x.s).join('');
