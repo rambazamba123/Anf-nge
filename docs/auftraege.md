@@ -164,6 +164,15 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ✓ **A155** (v5.99) Das Rennen mit dem Prüfungsboot (Animation mit Harms) bleibt am Startbild.
 - ✓ **A156** (v5.99) Leiste unten bleibt (in der Folge weg) für Kajüte und Deck wie bisher, aber in Dritteln: ein neues, kleineres Drittel für die Werft (Boot bearbeiten mit den Dingen, die man hat, upgraden).
 
+## B14. Rückmeldung 06.12.2026 (nach v5.99; Wortlaut Nachricht 17)
+- ☐ **A157** Werft in der Leiste: nicht die alte Werft, sondern die, in der man sein Boot verschönert (Boots-Baukasten mit Upgrades und Dingen). Für den Anfang kann man dort auch das Boot wechseln.
+- ☐ **A158** Lernplan freigegeben: „Du baust das jetzt so ein.“
+- ✓ **A159** Folge 0 freigegeben („wird schon so passen“); die Spiele passen.
+- ☐ **A160** Preisbude: kleines Bild beim Auswählen des Preises, weniger Text, mehr intuitiv (sonst wählt man das Boot blind).
+- ☐ **A161** Startseite: das Boot wieder in der Seitenansicht wie früher, mit dem netten Hintergrund mit den Häusern.
+- ☐ **A162** Kajütenskizzen sind gut; anpassen, weil man im Schnitt immer nur eine Seite sieht (etwas gekünstelt).
+- ✓ **A163** „Starte jetzt richtig los.“
+
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).
 - ☐ **A61** Mechanismus fürs Wiederholen über die ganze Reise: genug Neues je Tag, Älteres gezielt dazumischen, so effizient wie möglich. Grundlage: Lernkartei mit Fälligkeit und `harmsRunde` in `kurs.js` (A41).
