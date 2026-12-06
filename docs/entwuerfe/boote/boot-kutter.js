@@ -34,8 +34,8 @@ const R_D = ringVon(-56, 55, .95, t => HB * fD(t), (t, v) => SPRUNG(v));
 const R_O = ringVon(-56.4, 55.1, .95, t => HB * fD(t) * (1 + .03 * (1 - t) ** 3), (t, v) => OBEN(v));
 const R_W = ringVon(-50.5, 49.6, .9, t => HB * fW(t), () => 0);
 const R_U = ringVon(-49.6, 49.2, .8, t => HB * fW(t) * .96, () => -2.2);
-const R_K = ringVon(-47.3, 48, .6, t => HB * fW(t) * .8, t => t < .5 ? -5.6 + 1.6 * (1 - 2 * t) ** 3 : -5.6 + 3.2 * (2 * t - 1) ** 3);
-const R_G = ringVon(-45.2, 44.6, .2, t => HB * fW(t) * .33, t => t < .5 ? -9.6 + 3.2 * (1 - 2 * t) ** 2 : -9.6 + 3.8 * (2 * t - 1) ** 5);
+const R_K = ringVon(-47.6, 48, .6, t => HB * fW(t) * .87, t => t < .5 ? -5 + 1.3 * (1 - 2 * t) ** 3 : -5 + 2.6 * (2 * t - 1) ** 3);
+const R_G = ringVon(-45.4, 44.6, .2, t => HB * fW(t) * .45, t => t < .5 ? -9.6 + 3.2 * (1 - 2 * t) ** 2 : -9.6 + 3.8 * (2 * t - 1) ** 5);
 const R_KIEL = ringVon(-43, 43.8, .2, t => 1.1 * Math.min(1, t * 10, (1 - t) * 14 + .05), (t, v) => KIELZ(v));
 const NR = R_D.length, TR = [N, N + 1, N + 2, N + 3, N + 4, N + 5, N + 6];   /* Spiegel-Punkte im Ring */
 
@@ -227,7 +227,7 @@ function bauen(c, b) {
     c.rumpfTeil(c.text([sd * (wandU(-40.5, z) + .15), -40.5, z], 'HERTHA', 2.2, '#f3ecd8', {sx: f})); }
 
   /* Vorsteven unter Deck (wird vom Deck verdeckt, wo er hinter dem Bug liegt) */
-  { const stv = uw ? [R_KIEL[0], R_G[0], R_K[0], R_W[0], R_D[0]] : [R_U[0], R_W[0], R_D[0]];
+  if (sicht[0].vis || sicht[NR - 1].vis) { const stv = uw ? [R_KIEL[0], R_G[0], R_K[0], R_W[0], R_D[0]] : [R_U[0], R_W[0], R_D[0]];
     let sv = ''; for (let i = 0; i < stv.length - 1; i++) sv += c.rohr(stv[i], stv[i + 1], .34, i < stv.length - 2 ? '#7a3424' : '#24453c');
     c.rumpfTeil(sv); }
 
@@ -481,7 +481,8 @@ function anker(c, up, nah, tNah) {
   let k = c.box(uo - 3, uo - .6, v - .7, v + .7, zo, zo + .9, '#6e4326') + c.rohr([uo - .8, v, zo + .5], ende, .45, '#6e4326');
   k += c.zug([[uo - 2, v - .2, zo + .95], [uo - 1, v - .5, zo + 1.2], [ende[0] - .4, ende[1], ende[2]]], '#2b2b2b', .3);
   c.teil([uo, v, zo], k, vorn ? Math.min(0, tNah - c.Pw(uo, v, zo)[2] - 1.5) : 0);
-  /* Stockanker */
+  /* Stockanker (hängt außen an Steuerbord: nur zeichnen, wenn diese Seite zu uns zeigt) */
+  if (!vorn) return;
   const ua = uo + 2.6, zr = zo - .5, va = v - 1;
   let a = c.scheibe([ua, va, zr + .4], [0, 1, 0], [0, 0, 1], .55, eisen);
   a += c.rohr([ua - 2.2, va, zr - .8], [ua + 2.2, va, zr - .8], .32, '#6e4326');

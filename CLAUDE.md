@@ -261,6 +261,11 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Schnitte** (A123): dieselben Wellen vor dem Boot, durchsichtig, statt einer eigenen Glaswelle.
   - **Frage zum Aufwand** (A124) im Bericht beantwortet.
 
+- [x] v5.97 (06.12.2026) Rückmeldung zu v5.96 (A125–A132, Kajüte bewusst weggelassen):
+  - **Schraube** (A125): im Schnitt Schaft, Getriebe, Antiventilationsplatte und Schraube mit drei Blättern hinter dem Getriebe (`raum.js` `antrieb`); Rauchtest prüft die Blätter.
+  - **Boots-Baukasten als Entwurf** (A127–A130, `docs/entwuerfe/boote.html`, aus den Grafik-Tests über „🚤 Boote“): Kern `boote/kern.js`, Gegenstände `boote/dinge.js` (Leinen, Festmacher, Fender, Rettung, Kisten, Flaggen, Wäscheleine, Tiere), vier Boote mit je 4–6 Upgrade-Gruppen und 11–19 Plätzen: Frieda (heute), Kutter „Hertha“, Flitzer (Konsolenboot), Segler; drei davon von Unteragenten gebaut.
+  - Plan: Messung der Vertonung gestrichen (A132).
+
 ### Jetzt dran
 - **Plan ab v5.97 (Reihenfolge, Stand 05.12.2026):**
   1. **v5.97 abschließen:** drei Boote der Unteragenten (Kutter, Gleiter, Segler) prüfen, `docs/entwuerfe/boote.html` online; der Nutzer wählt Boote, Upgrades, Gegenstände.

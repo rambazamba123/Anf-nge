@@ -129,10 +129,10 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ⏸ **A126** Kajüte größer und kantiger, die Proportionen in die Kajüte übernehmen. In diesem Lauf ausdrücklich weggelassen („Lass das mit der Kajüte in diesem Lauf weg“).
 - ◐ **A127** Das Schiff in 3D mit wechselbaren Gegenständen versehen: gut platzierte Dinge auf dem Rumpf, Leinen usw., im gewünschten (Papier-)Stil, auch die Tiere. → v5.97: Entwurf `docs/entwuerfe/boote.html` mit Gegenstands-Bibliothek (`boote/dinge.js`) auf festen Plätzen jedes Bootes.
 - ◐ **A128** Wenn es weniger Leistung braucht: das Grafik-Beispiel als Datei im Browser. → v5.97: eigene Seite `docs/entwuerfe/boote.html`, nicht in der App.
-- ◐ **A129** Am Schiff arbeiten, mehrere Vorschläge, das ganze Schiff neu denken: mit schnellen Unteragenten drei ganz unterschiedliche Boote. → v5.97: Kutter, Gleiter, Segler (dazu die Frieda von heute zum Vergleich). Urteil des Nutzers offen.
+- ◐ **A129** Am Schiff arbeiten, mehrere Vorschläge, das ganze Schiff neu denken: mit schnellen Unteragenten drei ganz unterschiedliche Boote. → v5.97: Kutter „Hertha“, Flitzer (Konsolenboot), Segler, dazu die Frieda von heute zum Vergleich. Urteil des Nutzers offen.
 - ◐ **A130** Die Boote müssen modular austauschbar sein, mit den Upgrades, die es wirklich gibt, und Gegenständen. → v5.97: gemeinsamer Kern `boote/kern.js` (Kamera, Rumpf, Plätze), jedes Boot ein eigenes Modul mit Upgrades und Plätzen; Gegenstände passen auf jedes Boot.
 - ✓ **A132** Messung der Vertonung (A43) aus dem Plan streichen (Nutzer 06.12.2026: „4. Messung rausstreichen“). → v5.97: aus dem Plan in CLAUDE.md genommen.
-- ☐ **A131** Im nächsten Schritt einbauen, dass das Boot im Spiel gewählt werden kann (hängt mit A40/A51 zusammen: Rummel, Bootstypen als Preis).
+- ☐ **A131** (Kern dafür vorbereiten: Dinge von der Bordwand verdecken lassen, Plätze je Ausbau, Clip-Hilfe; Hinweise der Unteragenten) Im nächsten Schritt einbauen, dass das Boot im Spiel gewählt werden kann (hängt mit A40/A51 zusammen: Rummel, Bootstypen als Preis).
 
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).
