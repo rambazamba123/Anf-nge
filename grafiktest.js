@@ -124,7 +124,7 @@ function knoepfe(liste) {
    der jetzigen Wahl, darunter klappt die Auswahl auf; alles gilt sofort und lässt sich frei kombinieren. Gespeichert (neu, mit Standard, R7):
    S.cfg.raumWasser (Stil, Standard Glasplatten), raumSee (Seegang, Standard 1 = leicht), raumWetter (klar), raumZeit (tag). */
 const look = () => { const c = cfg(), alt = c.raumWetter === 'abend' || c.raumWetter === 'nacht';
-  return {wasser: window.RAUM && RAUM.WASSER[c.raumWasser] ? c.raumWasser : 'papier', kamm: c.raumKamm || 'rund', dichte: c.raumDichte != null ? c.raumDichte : 1, see: c.raumSee != null ? c.raumSee : 1, wetter: alt ? 'klar' : (c.raumWetter || 'klar'), zeit: c.raumZeit || (alt ? c.raumWetter : 'tag')}; };
+  return {wasser: window.RAUM && RAUM.WASSER[c.raumWasser] ? c.raumWasser : 'papier', kamm: c.raumKamm || 'auto', dichte: c.raumDichte != null ? c.raumDichte : 1, see: c.raumSee != null ? c.raumSee : 1, wetter: alt ? 'klar' : (c.raumWetter || 'klar'), zeit: c.raumZeit || (alt ? c.raumWetter : 'tag')}; };
 const stilKnopf = () => ['stil', stil() === 'laviert' ? '🖋️ Feder laviert' : '💧 Weich', true, b => { cfg().raumStil = stil() === 'laviert' ? 'weich' : 'laviert'; save(); if (B) B.stil(stil()); b.textContent = stil() === 'laviert' ? '🖋️ Feder laviert' : '💧 Weich'; }];
 let umOffen = null;
 /* themen: [{id, icon, name, wahl: [[wert, text]], jetzt(), setzen(wert)}] */

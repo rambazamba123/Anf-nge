@@ -266,9 +266,11 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Boots-Baukasten als Entwurf** (A127–A130, `docs/entwuerfe/boote.html`, aus den Grafik-Tests über „🚤 Boote“): Kern `boote/kern.js`, Gegenstände `boote/dinge.js` (Leinen, Festmacher, Fender, Rettung, Kisten, Flaggen, Wäscheleine, Tiere), vier Boote mit je 4–6 Upgrade-Gruppen und 11–19 Plätzen: Frieda (heute), Kutter „Hertha“, Flitzer (Konsolenboot), Segler; drei davon von Unteragenten gebaut.
   - Plan: Messung der Vertonung gestrichen (A132).
 
+- [x] v5.98 (06.12.2026) Antworten zu v5.97 (A133–A137): Kammform „Nach Seegang“ als Standard (rund bei ruhiger und mittlerer See, spitz bei rauer See); zwei Vorschläge für die neue Frieda mit Platz für vier: **A** Stahl-Motorkreuzer 9 m (Steuerhaus, Achtercockpit mit U-Bank, Diesel, Flybridge, Davits), **B** Kajütboot 7,6 m (Retro, Fahrer- und Beifahrersitz, Heckbank, Außenborder mit Steuerrad, Kuchenbude); alte Frieda bleibt Standard.
+
 ### Jetzt dran
 - **Plan ab v5.97 (Reihenfolge, Stand 05.12.2026):**
-  1. **v5.97 abschließen:** drei Boote der Unteragenten (Kutter, Gleiter, Segler) prüfen, `docs/entwuerfe/boote.html` online; der Nutzer wählt Boote, Upgrades, Gegenstände.
+  1. **Wahl des Nutzers:** neue Frieda A oder B (oder beide als Auswahl beim Start, A134).
   2. **Boot im Spiel wählbar (A131):** `raum.js` zeichnet über `BOOTKERN`; Spielstand-Feld `S.cfg.boot` (Standard `frieda`, R7) mit Upgrades und Dingen; Crew-Plätze und Wege je Boot; Werft mit Bootswahl; Filmbühne `[[ORT: raum-…]]` nimmt das gewählte Boot; Standard für Papier-Art, Kamm, Dichte festlegen.
   3. **Kajüte nach dem Boot (A126, K1–K4):** größer, kantiger, Proportionen vom gewählten Boot; `kajschnitt.js` je Bootstyp.
   4. **G2 Reiseplan neu**, **G3 Tag 1 auf der Raum-Bühne**, **G5 Folge 0** mit Rummel, auf dem man das Boot gewinnt (A40/A51 = Bootswahl).

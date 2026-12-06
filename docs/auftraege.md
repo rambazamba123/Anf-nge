@@ -134,6 +134,13 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ✓ **A132** Messung der Vertonung (A43) aus dem Plan streichen (Nutzer 06.12.2026: „4. Messung rausstreichen“). → v5.97: aus dem Plan in CLAUDE.md genommen.
 - ☐ **A131** (Kern dafür vorbereiten: Dinge von der Bordwand verdecken lassen, Plätze je Ausbau, Clip-Hilfe; Hinweise der Unteragenten) Im nächsten Schritt einbauen, dass das Boot im Spiel gewählt werden kann (hängt mit A40/A51 zusammen: Rummel, Bootstypen als Preis).
 
+## B11. Antworten 06.12.2026 (nach v5.97)
+- ✓ **A133** Die jetzigen Boote reichen. Solange alles tauschbar bleibt, kümmern wir uns später um die Boote. Standard bleibt erstmal die Frieda.
+- ☐ **A134** Am Anfang kann man sich seine Frieda aussuchen (Bootstyp wählen, sie heißt Frieda). Gehört zum Einbau A131.
+- ◐ **A135** Wasser: Papier; bei ruhiger und meist bei mittlerer See runde Kämme, bei rauer See und bei Bedarf spitz. → v5.98: Kammform „Nach Seegang“ als Standard (raum.js `kammFuer`), von Hand umschaltbar.
+- ✓ **A136** Der Segler kommt erst mit dem SKS; zum Testen bleibt er dabei.
+- ◐ **A137** Noch ein Boot bauen: die alte Frieda behalten und eine neue Frieda bauen, Platz für 4 Personen an Bord, zwei Top-Vorschläge. → v5.98: „Neue Frieda A“ (Stahl-Motorkreuzer) und „Neue Frieda B“ (Kajütboot) im Boots-Entwurf. Wahl des Nutzers offen.
+
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).
 - ☐ **A61** Mechanismus fürs Wiederholen über die ganze Reise: genug Neues je Tag, Älteres gezielt dazumischen, so effizient wie möglich. Grundlage: Lernkartei mit Fälligkeit und `harmsRunde` in `kurs.js` (A41).

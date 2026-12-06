@@ -55,6 +55,8 @@ html,body{margin:0;height:100%;background:var(--papier);color:var(--text);font:1
 <script src="boote/kern.js"></script>
 <script src="boote/dinge.js" onerror="0"></script>
 <script src="boote/boot-frieda.js"></script>
+<script src="boote/boot-frieda-a.js" onerror="0"></script>
+<script src="boote/boot-frieda-b.js" onerror="0"></script>
 <script src="boote/boot-kutter.js" onerror="0"></script>
 <script src="boote/boot-gleiter.js" onerror="0"></script>
 <script src="boote/boot-segler.js" onerror="0"></script>
@@ -64,11 +66,11 @@ html,body{margin:0;height:100%;background:var(--papier);color:var(--text);font:1
 const BK = window.BOOTKERN, $ = s => document.querySelector(s);
 const W = 400, H = 860;
 /* Zustand (je Gerät gemerkt, ohne Speicher geht es auch) */
-const STD = {typ: 'frieda', blick: 'schraeg', nah: 0, see: 1, zeit: 'tag', wetter: 'klar', art: 'papier', kamm: 'rund', dichte: 1, tinte: true, plaetze: false, fahrt: false, je: {}};
+const STD = {typ: 'frieda', blick: 'schraeg', nah: 0, see: 1, zeit: 'tag', wetter: 'klar', art: 'papier', kamm: 'auto', dichte: 1, tinte: true, plaetze: false, fahrt: false, je: {}};
 let Z = STD;
 try { Z = Object.assign({}, STD, JSON.parse(localStorage.getItem('boote-wahl') || '{}')); } catch (e) {}
 const merken = () => { try { localStorage.setItem('boote-wahl', JSON.stringify(Z)); } catch (e) {} };
-const reihenfolge = ['frieda', 'kutter', 'gleiter', 'segler'];
+const reihenfolge = ['frieda', 'friedaA', 'friedaB', 'kutter', 'gleiter', 'segler'];
 const typen = () => [...reihenfolge.filter(k => BK.BOOTE[k]), ...Object.keys(BK.BOOTE).filter(k => !reihenfolge.includes(k))];
 if (!BK.BOOTE[Z.typ]) Z.typ = 'frieda';
 /* je Boot: Upgrades, Dinge, Farben */
@@ -141,7 +143,7 @@ function bild(now) {
   if (seitlich) { hY = schnitt ? BK.P(K, 0, 0, 0)[1] - 60 : H * [.34, .3, .27][Z.nah]; eW = Math.atan(Math.max(20, K.cy - hY) / (K.s * K.D)); }
   const ctx0 = BK.kontext(K, b, {}, t, d), wl = d.wasserlinie || [[0, -50], [18, 0], [0, 50], [-18, 0]];
   const frontY = Math.max(...wl.map(([u, v]) => ctx0.W(u, v, 0)[1])) - 3;
-  const r = KULISSEN.zeichne(K, {P: BK.P, hoehe: WASSERGL.hoehe, t, uid: 'bv', see: Z.see, zeit: Z.zeit, wetter: Z.wetter, art: Z.art, kamm: Z.kamm, dichte: Z.dichte, seite: seitlich, hY, eW, frontY: seitlich ? frontY : 1e9, schnitt: seitlich && schnitt, lichter: []});
+  const r = KULISSEN.zeichne(K, {P: BK.P, hoehe: WASSERGL.hoehe, t, uid: 'bv', see: Z.see, zeit: Z.zeit, wetter: Z.wetter, art: Z.art, kamm: Z.kamm === 'auto' ? (Z.see >= 3 ? 'spitz' : 'rund') : Z.kamm, dichte: Z.dichte, seite: seitlich, hY, eW, frontY: seitlich ? frontY : 1e9, schnitt: seitlich && schnitt, lichter: []});
   $('#hinten').innerHTML = r.hinten; $('#vorn').innerHTML = r.vorn;
   /* Boot mit Papier-Schatten; von der Seite schneidet die Wasserlinie den Rumpf ab */
   let boot = '';
