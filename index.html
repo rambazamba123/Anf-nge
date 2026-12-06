@@ -303,6 +303,11 @@ nav.tabs .in{max-width:560px;margin:0 auto;display:flex}
 nav.tabs button{flex:1;border:0;background:none;padding:8px 0 10px;min-height:66px;color:#e9dcc4;font:700 .82rem var(--bfont);display:flex;flex-direction:column;align-items:center;gap:3px}
 nav.tabs button[aria-current="page"]{color:var(--lamp)}
 nav.tabs svg{width:26px;height:26px}
+nav.tabs button.tabwerft{flex:.6;font-size:.74rem}
+.setgruppe,.set details.werkstatt{background:var(--card,#fffaf0);border-radius:14px;margin:10px 0;padding:2px 10px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.setgruppe>summary,.set details.werkstatt>summary{display:flex;gap:10px;align-items:center;padding:10px 0;cursor:pointer;list-style:none}
+.setgruppe summary small,.set details.werkstatt summary small{display:block;font-weight:400;opacity:.75;font-size:.8rem}
+.sgi{font-size:1.5rem;width:34px;text-align:center}
 /* Einstellungen */
 .set h2{margin-top:22px}
 .voice-row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
@@ -560,10 +565,12 @@ html[data-motion="less"] *{animation:none!important;transition:none!important}
   <button data-tab="deck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c3 2 6 2 9 0s6-2 9 0M12 3v11M12 4l6 8h-6"/></svg>Deck</button>
   <button data-tab="cabin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="6"/><circle cx="12" cy="11" r="3"/><path d="M12 2v3M12 17v5"/></svg>Kajüte</button>
   <!-- v5.90 (A25b, Nutzer 04.12.2026 [83]): „Frei üben“ entfällt in der Leiste; man übt frei in der Bibliothek der Kajüte -->
+  <!-- v5.99 (A156, Nutzer 06.12.2026): Leiste in Dritteln, ein kleineres drittes Feld für die Werft (Boot bearbeiten, upgraden) -->
+  <button data-tab="werft" class="tabwerft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M7 11h10M5 15c1 4 4 5 7 5s6-1 7-5"/></svg>Werft</button>
 </div></nav>
 <script>
 (function () {
-  window.__ver = "5.98";
+  window.__ver = "5.99";
   function bar(msg) {
     var b = document.getElementById('errbar');
     if (!b) { b = document.createElement('div'); b.id = 'errbar'; b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;background:#8a1f17;color:#fff;padding:10px 12px;font:14px/1.4 sans-serif;max-height:45vh;overflow:auto'; b.innerHTML = '<b>Skipper v4.2 hat ein Problem. Mach bitte einen Screenshot davon.</b>'; (document.body || document.documentElement).appendChild(b); }
@@ -2817,7 +2824,7 @@ function setTab(t) {
   const leiste = ['deck', 'cabin', 'frei'].includes(t); $('#tabs').classList.toggle('hidden', !leiste); document.body.classList.toggle('mittabs', leiste);
   window.scrollTo(0, 0);
 }
-document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => { AUD.click(); lernHeim = null; setTab(b.dataset.tab); });
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => { AUD.click(); if (b.dataset.tab === 'werft') { if (window.BORD && BORD.stumm) BORD.stumm(); return werftOeffnen(); } lernHeim = null; setTab(b.dataset.tab); });
 /* ---------- V26: Meine Prüfungen (schein.js), Crew-Schein, Lern-Heimat ----------
    Der Crew-Schein (beim Start gewählt) ist an Bord aktiv. In „Meine Prüfungen“ kann man jeden Schein lernen (S.lernSchein). */
 let lernHeim = null, scheinP = null;
@@ -4147,7 +4154,10 @@ function renderSettings() {
   <details class="werkstatt" id="werkstatt"><summary><b>🔧 Werkstatt</b> <span class="small muted">KI, Schlüssel, Stimmen erzeugen, Casting, Protokoll</span></summary>
   <div class="card"><b>🧪 Grafik-Tests</b><p class="small muted" style="margin:4px 0 8px">Neu zum Ausprobieren: Welt schräg von oben, Startbild „Leinen los“, Crew läuft übers Boot, Kajüte als Schnitt. Jeder Test mit „Vorher“.</p><button class="btn" id="grafiktest">Öffnen</button></div>
   <div class="card"><b>🎙️ Moin-Hörprobe</b><p class="small muted" style="margin:4px 0 8px">Zehn Begrüßungen der Crew zum Vergleichen, neu mit Eleven v4. Mit ♥ wählen, was bleibt.</p><button class="btn ghost" id="moinprobe">Anhören</button></div>
+  <div class="card"><b>🎡 Rummel (Folge 0, Entwurf)</b><p class="small muted" style="margin:4px 0 8px">Buden, fünf Würfe, ein Boot gewinnen, Harms trifft man. Einfache Probe, die Geschichte steht in docs/folge-0.md.</p><button class="btn ghost" id="wsrummel">🎡 Zum Rummel</button></div>
+  <div class="card"><b>🎬 Filmprobe und alte Probefolge</b><p class="small muted" style="margin:4px 0 8px">„Leise raus“ in drei Fassungen und die alte Probefolge „Schleuse mit Quirin“ (früher an Deck).</p><div class="row"><button class="btn ghost" id="wsfilm">🎬 Filmprobe</button><button class="btn ghost" id="wsprobe">Alte Probefolge</button></div></div>
   <div class="card"><b>🗄️ Alte Folgen und Tests</b><p class="small muted" style="margin:4px 0 8px">3D-Folgen, Rohbau, alter Probetag, Test Wiedersehen, Test Bühne, Crew-Gespräche. Nur zum Vergleichen.</p><button class="btn ghost" id="altefolgen">Öffnen</button></div>
+  <div class="card"><label for="deckraum" style="margin-top:0">Deck</label>${sel('deckraum', [['neu', 'Neu: Raum-Bühne im Papier-Stil (Standard)'], ['alt', 'Bisher: Glasbühne am Liegeplatz']], c.deckRaum === false ? 'alt' : 'neu')}</div>
   <div class="card"><label for="altbord" style="margin-top:0">Deck und Kajüte</label>${sel('altbord', [['neu', 'Neu: Glasbühne zum Wischen (Standard)'], ['alt', 'Alt: das bisherige Bild, zum Vergleichen']], c.altesBord ? 'alt' : 'neu')}<p class="small muted" style="margin:6px 0 0">Wenn das neue Bild auf deinem Handy ruckelt oder etwas fehlt, kannst du hier zurückschalten.</p></div>
   <div class="card ki"><b>✦ Mit der KI-Crew klönen</b><p class="small muted" style="margin:4px 0 8px">Freies Gespräch mit eigenem Schlüssel. Nicht Teil der Reise, dort ist alles fest geschrieben.</p><button class="btn ki" id="toklon">Gespräch öffnen</button></div>
 
@@ -4215,9 +4225,21 @@ function renderSettings() {
   <div class="card dev" id="stcard"><p class="small" style="margin:0 0 10px">Prüft Browser, Mikrofon, beide Schlüssel, Stimmen und Ton. Kostet etwa 20 ElevenLabs-Credits und einen Bruchteil eines Cents bei Anthropic.</p>
     <button class="btn wide ki" id="strun">Selbsttest starten</button><div id="stout" style="margin-top:10px"></div></div>
   </details></div>`;
+  /* v5.99 (A146, Nutzer 06.12.2026: „Einstellungen … grafisch logisch aufgebaut und kommentiert“): jede Gruppe zum Aufklappen mit Symbol und einem Satz, wofür sie da ist */
+  { const ERKL = {'Schein und Prüfung': ['🎯', 'Welcher Schein, wann die Prüfung, wie dich die Crew anredet'], 'Ton und Wetter': ['🔊', 'Lautstärke, Wetter, Schrift, Helligkeit und was die Crew beim Lernen sagt'], '⚓ Werft: Boot und Crew': ['⚓', 'Dein Boot, sein Name und die Crew (auch unten in der Leiste)'], 'Sonstiges': ['🧰', 'Rundgang, Sicherung, Datenschutz, zurücksetzen']};
+    const wurzel = app.querySelector('.set');
+    [...wurzel.children].filter(e => e.tagName === 'H2').forEach(h => { const t = h.textContent.trim(), [ico, satz] = ERKL[t] || ['•', ''];
+      const d = document.createElement('details'); d.className = 'setgruppe'; d.innerHTML = `<summary><span class="sgi">${ico}</span><span><b>${esc(t.replace(/^⚓\s*/, ''))}</b><small>${esc(satz)}</small></span></summary>`;
+      let n = h.nextElementSibling; while (n && n.tagName !== 'H2' && n.tagName !== 'DETAILS') { const m = n.nextElementSibling; d.appendChild(n); n = m; }
+      h.replaceWith(d); });
+    const w = app.querySelector('#werkstatt summary'); if (w) w.innerHTML = '<span class="sgi">🔧</span><span><b>Werkstatt</b><small>Grafik-Tests, Moin-Hörprobe, alte Folgen und Tests, KI, Schlüssel, Stimmen, Protokoll</small></span>';
+    const rm = $('#wsrummel'); if (rm) rm.onclick = () => nachladen('rummel.js').then(() => RUMMEL.start(() => setTab('deck'))).catch(() => toast('Der Rummel ließ sich nicht laden.'));
+    const fs = $('#wsfilm'); if (fs) fs.onclick = () => { if (typeof filmWahl === 'function') filmWahl(); };
+    const pr = $('#wsprobe'); if (pr) pr.onclick = () => nachladen('kurs.js').then(() => KURS.oeffnen('probe')).catch(() => toast('Die Folge ließ sich nicht laden.')); }
   app.querySelectorAll('.crewpick svg').forEach(s => s.style.width = '64px');
   app.querySelectorAll('.card > div > svg.ch').forEach(s => { s.style.width = '64px'; s.style.flex = 'none'; });
   $('#back').onclick = () => setTab(tab);
+  { const dr = $('#deckraum'); if (dr) dr.onchange = () => { S.cfg.deckRaum = dr.value !== 'alt'; save(); }; }
   app.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { S.crew[b.dataset.role] = b.dataset.id; save(); AUD.unlock(); renderSettings(); setTimeout(() => VOX.say(b.dataset.id, lineOf(b.dataset.id, 'tap', 0), 'fixed'), 200); });
   const keyBind = (inp, btn, del, out, setter, getter, test) => {
     $(inp).onfocus = () => { if ($(inp).value.startsWith('••')) $(inp).value = ''; };
@@ -5126,7 +5148,7 @@ function renderFrei() {
     ['🎓', 'Prüfung', 'Stand und Probeprüfung', [['📋', 'Meine Prüfungen', 'Stand je Thema, wie in der Prüfung aufgebaut', () => meinePruefungen()],
       ['📞', 'Probeprüfung', 'Kapitän Harms prüft', () => harmsKommt()]]]
   ];
-  const Z = [['🎧', 'Hörreise: alle Folgen', () => hoerreiseWahl()], ['🎲', 'Spielekiste', () => gamesHub()], ['🗄️', 'Alte Folgen und Tests', () => alteFolgen()]];
+  const Z = [['🎧', 'Hörreise: alle Folgen', () => hoerreiseWahl()], ['🎲', 'Spielekiste', () => gamesHub()]];   /* v5.99 (A141): „Alte Folgen und Tests“ nur noch in der Werkstatt */
   app.innerHTML = `<div class="topbar"><span class="tag">Frei üben</span><span></span><button class="coursechip" id="crs" aria-label="Schein wechseln">${esc(COURSE.short)}</button></div>
     <p class="small muted" style="margin:4px 0 10px">Alles ohne Reise, jederzeit. Was als Nächstes dran ist, steht an Deck.</p>
     <div class="freik">${K.map(([ico, t, d], i) => `<button class="freikachel" data-k="${i}"><span class="fki">${ico}</span><b>${esc(t)}</b><small>${esc(d)}</small></button>`).join('')}</div>
@@ -5233,7 +5255,7 @@ function alteFolgen() {
 function hockerWahl() {
   if (bgChat) return bgStop();
   if (window.DECK) return DECK.funkStart();
-  const w = sheet(`<h3 style="margin-top:0">🛋️ Hinsetzen</h3><p class="small muted" style="margin:0 0 8px">🎧 Hörreise. Ohne echte Stimmen liest die Gratis-Stimme des Handys, zum Testen.</p>${hoerreiseKnoepfe()}${menuBtn('kurs:test-wiedersehen', '🧪 Test: Wiedersehen W1–W9', 'Neun kurze Szenen zum Ausprobieren, am besten interaktiv')}${menuBtn('animtest', '🧪 Test: Bühne der Animationen', 'Hochformat oder näher rangezoomt, je drei Beispiele')}${menuBtn('alt', '🗄️ Alte Folgen und Tests', '3D-Folgen, Rohbau, alter Probetag, Kajütenfunk-Probe, Crew-Gespräche')}`);
+  const w = sheet(`<h3 style="margin-top:0">🛋️ Hinsetzen</h3><p class="small muted" style="margin:0 0 8px">🎧 Hörreise. Ohne echte Stimmen liest die Gratis-Stimme des Handys, zum Testen.</p>${hoerreiseKnoepfe()}`);   /* v5.99 (A141): Tests und alte Folgen nur noch in der Werkstatt */
   w.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { closeSheet(); if (b.dataset.m === 'alt') return alteFolgen(); if (b.dataset.m === 'animtest') return nachladen('anim.js').then(() => ANIM.seite('test')).catch(() => toast('Die Animationen ließen sich nicht laden.')); hoerreiseOeffnen(b.dataset.m.slice(5)); });
 }
 async function bgSit() {

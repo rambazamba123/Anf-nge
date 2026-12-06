@@ -268,12 +268,21 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
 
 - [x] v5.98 (06.12.2026) Antworten zu v5.97 (A133–A137): Kammform „Nach Seegang“ als Standard (rund bei ruhiger und mittlerer See, spitz bei rauer See); zwei Vorschläge für die neue Frieda mit Platz für vier: **A** Stahl-Motorkreuzer 9 m (Steuerhaus, Achtercockpit mit U-Bank, Diesel, Flybridge, Davits), **B** Kajütboot 7,6 m (Retro, Fahrer- und Beifahrersitz, Heckbank, Außenborder mit Steuerrad, Kuchenbude); alte Frieda bleibt Standard.
 
+- [x] v5.99 (06.12.2026) Entscheidungen vom 06.12.2026 (A138–A156, Wortlaut Nachrichten 15 und 16):
+  - **Deck im Papier-Stil** (A154): oben die Raum-Bühne mit fahrender Frieda (Boot antippen = nächste Folge), darunter Smilla, Weiter und das Rennen mit Harms (A155); Werkstatt-Schalter „Deck: bisher“ (`S.cfg.deckRaum`). Das eigene Startbild „Leinen los“ entfällt.
+  - **Leiste in Dritteln** (A156): Deck, Kajüte und kleiner die Werft. **Einstellungen** in Gruppen zum Aufklappen mit Symbol und Erklärung (A146). **Tests und alte Folgen** nur noch in der Werkstatt (A141).
+  - **Boots-Seite** (A145): Gegenstände unten schmal, Platz auf dem Boot antippen, mehrere je Platz.
+  - **Lernplan nach Lernforschung** (A147, `docs/lernplan.md`): Bausteine von 3–6 Fragen, jeder Block einzeln bewertet, Regeln LP1–LP8; neue Regeln HR71 (Hörtag 15–20 Minuten), HR72 (erste Folge 5 Minuten), HR73 (Mittelweg).
+  - **Folge 0** (A140, A153): Story-Entwurf `docs/folge-0.md`, Rummel-Probe `rummel.js` (drei Buden, fünf Würfe, unter drei Treffern nochmal, Boot für 3 Punkte, Verschönerung für 2, Harms, Taufe), Werkstatt → „🎡 Rummel“; `S.boot` (neues Feld).
+  - Running Gags festgelegt (A150), F-Fragen beantwortet (A151).
+
 ### Jetzt dran
-- **Plan ab v5.97 (Reihenfolge, Stand 05.12.2026):**
-  1. **Wahl des Nutzers:** neue Frieda A oder B (oder beide als Auswahl beim Start, A134).
-  2. **Boot im Spiel wählbar (A131):** `raum.js` zeichnet über `BOOTKERN`; Spielstand-Feld `S.cfg.boot` (Standard `frieda`, R7) mit Upgrades und Dingen; Crew-Plätze und Wege je Boot; Werft mit Bootswahl; Filmbühne `[[ORT: raum-…]]` nimmt das gewählte Boot; Standard für Papier-Art, Kamm, Dichte festlegen.
-  3. **Kajüte nach dem Boot (A126, K1–K4):** größer, kantiger, Proportionen vom gewählten Boot; `kajschnitt.js` je Bootstyp.
-  4. **G2 Reiseplan neu**, **G3 Tag 1 auf der Raum-Bühne**, **G5 Folge 0** mit Rummel, auf dem man das Boot gewinnt (A40/A51 = Bootswahl).
+- **Plan ab v5.99 (Reihenfolge, Stand 06.12.2026):**
+  1. **Antworten des Nutzers:** Lernplan (`docs/lernplan.md`), Folge 0 (`docs/folge-0.md`), Kajüte K1 (eine Aufteilung für alle Boote, A149).
+  2. **G5 Folge 0 als Skript** nach Freigabe (Schreibkarte, Lektorat) und Rummel verfeinern; erster Start mit Rummel statt Kennenlernen-Vorspann.
+  3. **Boot im Spiel wählbar (A131, A134):** Raum-Bühne zeichnet das gewählte Boot (`S.boot`), Crew-Plätze je Boot, Werft mit Bootswahl und Dingen; Kern-Hinweise der Unteragenten (Verdeckung, Plätze je Ausbau).
+  4. **Kajüte** (A149): eine Aufteilung, Beiboot mit Außenborder.
+  5. **G2 Reiseplan** nach dem Lernplan, dann **G3 Tag 1** neu (erste Folge 5 Minuten, Anmeldung zuerst).
 - **Nach v5.88:** Urteil des Nutzers zu den vier Grafik-Tests (was bleibt, was anders), dann in Filmfolgen und App übernehmen; offen aus G1: Leiste ohne „Frei üben“ (A25b), Messung der Vertonung (A43).
 - **Nach v5.87:** Antworten auf F1–F12 (Überblick Fassung 2) und die Moin-Wahl abwarten; dann **G1 Grafik-Tests** (`docs/fahrplan.md`, Aufträge A57, A7, A33, A13/A14, A15, A43 in `docs/auftraege.md`). Alles Offene steht in `docs/auftraege.md`; die Einträge unten sind älter und teils überholt.
 - **Überblick zum Drucken (04.12.2026):** `docs/ueberblick/regelwerk-ueberblick.pdf` (A4, 577 nummerierte Punkte aus allen Regel-Dateien; dieselben Nummern in der `.md`). Der Nutzer liest es und meldet Änderungen mit Nummer („Nr. 245 …“); Claude ordnet sie über die `.md` zu und trägt sie an der Quelle ein.

@@ -141,6 +141,29 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ✓ **A136** Der Segler kommt erst mit dem SKS; zum Testen bleibt er dabei.
 - ◐ **A137** Noch ein Boot bauen: die alte Frieda behalten und eine neue Frieda bauen, Platz für 4 Personen an Bord, zwei Top-Vorschläge. → v5.98: „Neue Frieda A“ (Stahl-Motorkreuzer) und „Neue Frieda B“ (Kajütboot) im Boots-Entwurf. Wahl des Nutzers offen.
 
+## B12. Rückmeldung 06.12.2026 (nach v5.98; Wortlaut Nachricht 15)
+- ◐ **A138** Frage zu G2: Macht der Reiseplan mit Wissens-Blöcken Sinn? Fragethemen suchen, Beispiele nennen. → im Chat beantwortet (Beispiele aus `data/sbf.json`).
+- ◐ **A139** (HR72 eingetragen; gilt ab G3) Neue Regel: Die erste Folge ist nur 5 Minuten lang und kein Intro mehr, sondern geht richtig los; weniger Fragen, gemütlich in die Folge starten.
+- ◐ **A140** (ergänzt in A153; v5.99: Story-Entwurf docs/folge-0.md, Rummel-Probe rummel.js) G5 zuerst: Dosenwerfen auf dem Rummel mit 5 Versuchen, jeder Treffer ein Punkt; ein Boot kostet 3 Punkte, für die übrigen 2 gibt es eine Verschönerung; wer nur 3 trifft, bekommt das Boot ohne Extras.
+- ✓ **A141** (v5.99: Tests und alte Folgen nur noch in der Werkstatt) App aufräumen: veraltete Tests in die Werkstatt.
+- ✓ **A142** Fragen beantworten: Wo ist die Moin-Hörprobe (A67)? Was ist K1–K4? Welche Running Gags stehen zur Auswahl? → im Chat beantwortet.
+- ✓ **A143** Die Fragen F1–F12 im Chat zum Beantworten aufschreiben. → im Chat.
+- ✓ **A144** Neue Frieda: A und B beide zur Auswahl.
+- ✓ **A145** (v5.99) Boots-Seite: Gegenstände lassen sich schwer testen, die Auswahl verdeckt den Bildschirm und man kann immer nur eins auswählen.
+- ✓ **A146** (geklärt in A154–A156, v5.99) Den Stil in die App einbauen; die untere Leiste immer beibehalten; am Startbild das „Rennen“, wenn man die Folge abspielt (genauer klären); Einstellungen hinter einem Einstellungssymbol, dort grafisch logisch aufgebaut und kommentiert.
+
+## B13. Entscheidungen 06.12.2026 (Wortlaut Nachricht 16)
+- ◐ **A147** (v5.99: Vorschlag docs/lernplan.md, wartet auf Freigabe) G2 Mittelweg: nicht 60 Fragen in einem Block. Jeden Block einzeln bewerten, am Ende eine Mischung aus Blöcken und flüssiger Geschichte. Gründlich in die Lernforschung gehen und vorschlagen, was für menschliches Lernen am besten ist. Die Anmeldung gleich am Anfang ist sinnvoll.
+- ✓ **A148** (ab v5.99 im Bericht) Links zu Entwurfsseiten wieder direkt im Chat zum Anklicken (wie früher).
+- ☐ **A149** Kajüte: eine Aufteilung für alle Boote (nicht je Boot eine eigene). Gesteuert wird je nach Boot (Rad oder Pinne). Dazu ein kleines Beiboot mit Außenborder zum Üben (geprüft wird meist mit Außenborder); es ist nicht von Anfang an dabei, mit ihm fährt man z. B. den Hafen an. K4 (WC) entfällt.
+- ✓ **A150** Running Gags: Hinnerks unmoderne Witze, Smillas Konter, Backbords Unfug; dazu die Sprüche, mit denen die Crew dich blöd anredet. Der Rest kommt mit Besuch und Geschichte; sonst sinnvolle Geschichten mit Erfahrung.
+- ✓ **A151** F3 entfällt (Smillas Wechsel aufs Segelschiff). F4 bleibt (Harmsoog als Ziel). F5 entfällt (keine Frist), die Story und ihre Aufteilung werden neu überlegt. F6 erledigt; auch die alte Frieda ist wählbar (drei zur Wahl). F7, F8, F11 wie vorgeschlagen. F9: Quirin als längerer Gast im Binnenteil, Jasper vermutlich nicht nötig. F12 entfällt.
+- ✓ **A152** (HR71) Folgen eher 15 bis 20 Minuten lang (viel Info).
+- ◐ **A153** (v5.99: rummel.js) Rummel: Wer weniger als 3 trifft, versucht es nochmal; nicht zu schwer. Vielleicht ein besseres Spiel als Dosenwerfen, oder mehrere Buden zur Auswahl; das Boot gibt es nur an einer Bude. Rummel, Werft usw. müssen noch nicht perfekt sein: einfache Animationen, es geht um die Story und wie man in der Geschichte landet.
+- ✓ **A154** (v5.99) Den Stil in die App einbauen: Raum-Bühne mit Papier-Wasser und gewähltem Boot als Startbild an Deck.
+- ✓ **A155** (v5.99) Das Rennen mit dem Prüfungsboot (Animation mit Harms) bleibt am Startbild.
+- ✓ **A156** (v5.99) Leiste unten bleibt (in der Folge weg) für Kajüte und Deck wie bisher, aber in Dritteln: ein neues, kleineres Drittel für die Werft (Boot bearbeiten mit den Dingen, die man hat, upgraden).
+
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).
 - ☐ **A61** Mechanismus fürs Wiederholen über die ganze Reise: genug Neues je Tag, Älteres gezielt dazumischen, so effizient wie möglich. Grundlage: Lernkartei mit Fälligkeit und `harmsRunde` in `kurs.js` (A41).

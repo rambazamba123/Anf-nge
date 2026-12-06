@@ -611,6 +611,7 @@ function buehne(el, o = {}) {
   }
   function tick(now) {
     if (!lauf) return;
+    if (!el.isConnected) { lauf = false; return; }   /* v5.99: Bühne verlassen (z. B. Deck gewechselt), Schleife endet von selbst */
     const t = (now - t0) / 1000, dt = Math.min(.1, t - letzt);
     if (leicht && t - letzt < 1 / 30) { requestAnimationFrame(tick); return; }
     letzt = t;

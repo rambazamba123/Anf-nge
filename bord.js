@@ -355,7 +355,7 @@
     return `<div class="brunde"><div class="bfolge"><small>${r.alle ? 'Alle Folgen gehört' : 'Weiter mit der Crew'} · Folge ${r.nr || ''}</small><b>${r.titel || 'Hörreise'}</b></div>
       <button class="bplay" data-runde="play" aria-label="Folge starten">▶</button>
       <div class="bschalter"><button data-runde="reden" aria-pressed="${reden}">🗣️ mitsprechen</button><button data-runde="ohr" aria-pressed="${!reden}">👂 nur hören</button><button data-runde="harms" aria-pressed="${harms}">Harms ${harms ? 'an' : 'aus'}</button></div>
-      <div class="bmehr"><button data-runde="andere">Andere Folge</button><button data-runde="film">🎬 Filmprobe</button></div></div>`;
+      <div class="bmehr"><button data-runde="andere">Andere Folge</button></div></div>`;
   }
   function rundeKnopf(k) {
     try { AUD.unlock(); AUD.click(); } catch (e) {}

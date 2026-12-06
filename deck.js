@@ -157,7 +157,8 @@
     deck.neu = false;
     /* v5.88 (Grafik-Tests, A33): neues Startbild „Leinen los“ vor dem Deck, nur wenn in den Grafik-Tests eingeschaltet (S.cfg.startNeu, Standard aus); einmal je App-Start, „Deck wie bisher“ führt zurück */
     /* v5.89 (Nutzer: „Und es kommt auf den Startbildschirm.“): Standard an; aus nur mit S.cfg.startNeu === false; automatische Tests (navigator.webdriver) sehen es nur, wenn ausdrücklich an */
-    if (!window.__startbildGezeigt && (S.cfg && S.cfg.startNeu === true || !(S.cfg && S.cfg.startNeu === false) && !navigator.webdriver)) { window.__startbildGezeigt = true; return nachladen('grafiktest.js').then(() => GRAFIKTEST.startbild(() => setTab('deck'))).catch(() => setTab('deck')); }
+    /* v5.99 (A154): Das Deck zeigt selbst die Raum-Bühne; das eigene Startbild „Leinen los“ kommt nur noch, wenn das Deck auf „bisher“ steht */
+    if (S.cfg.deckRaum === false && !window.__startbildGezeigt && (S.cfg && S.cfg.startNeu === true || !(S.cfg && S.cfg.startNeu === false) && !navigator.webdriver)) { window.__startbildGezeigt = true; return nachladen('grafiktest.js').then(() => GRAFIKTEST.startbild(() => setTab('deck'))).catch(() => setTab('deck')); }
     if (bordGeht()) return deckNeu(wer, vonHand);
     /* Die Szene bekommt das Format ihres Kastens: nichts wird seitlich abgeschnitten (sonst fehlt auf schmalen Handys der Motor), oben und unten gibt es mehr Himmel und Meer */
     const szeneFuer = h => { const hz = h * .55, hot = `<rect class="dhot" data-go="kajuete" x="36" y="${(hz - 20).toFixed(1)}" width="28" height="15" rx="3"/><rect class="dhot" data-go="motor" x="83" y="${(hz - 13).toFixed(1)}" width="10" height="20" rx="3"/>`; return Z().szene({h, stim: st, fig, hot}); };
@@ -165,14 +166,14 @@
       <button class="dempf" id="dempf">${gesicht(wer, 46)}<span><b>${TITEL[S.deckTitel]}</b></span><span class="dpf">›</span></button>
       ${weiterKnopf()}
       ${rennen()}
-      <button class="gear dgear" id="gear" aria-label="Einstellungen">${ic('zahn', '')}</button><button class="dgear dwerft" id="dwerft" aria-label="Werft: Boot und Crew">⚓</button></div>`;
+      <button class="gear dgear" id="gear" aria-label="Einstellungen">${ic('zahn', '')}</button></div>`;
     const box = app.querySelector('.dszene'); if (box.clientWidth) { const h = Math.max(70, Math.round(100 * box.clientHeight / box.clientWidth)); if (h !== 100) box.innerHTML = szeneFuer(h); }
     $('#dempf').onclick = () => { AUD.unlock(); AUD.click(); happen(); };
     const dw = $('#dweiter'); if (dw) dw.onclick = () => { AUD.unlock(); AUD.click(); if (dw.dataset.alle) return hoerreiseWahl(); hoerreiseOeffnen(dw.dataset.id); };
     const da = $('#dabend'); if (da) da.onclick = () => { AUD.unlock(); AUD.click(); naviFolgeOeffnen('nf1'); };
     $('#drennen').onclick = () => { AUD.unlock(); AUD.click(); if (!examIsoOf(S.course)) return zieleOeffnen(() => setTab('deck')); statistik(); };
     $('#gear').onclick = () => { AUD.click(); returnTo = 'deck'; renderSettings(); };
-    $('#dwerft').onclick = () => { AUD.click(); werftOeffnen(); };
+    if ($('#dwerft')) $('#dwerft').onclick = () => { AUD.click(); werftOeffnen(); };
     app.querySelectorAll('.dszene [data-go]').forEach(el => el.addEventListener('click', e => { e.stopPropagation(); AUD.unlock(); if (el.dataset.go === 'kajuete') goBelow(); else nachladen('welt.js').then(() => WELT.seite()).catch(fehlt); }));
     app.querySelectorAll('.dszene .ch[data-ch]').forEach(g => g.addEventListener('click', e => { e.stopPropagation(); AUD.unlock(); if (CREW[g.dataset.ch]) charMenu(g.dataset.ch); }));
     requestAnimationFrame(() => setTimeout(() => app.querySelectorAll('.drbt').forEach(b => b.classList.add('da')), 150));
@@ -205,15 +206,24 @@
     const t = weiterTeile();
     app.innerHTML = `<div class="ddeck bdeck"><div class="dszene bbuehne"></div>
       <div class="bunten"><div class="bpaar"><button class="dempf bkarte" id="dempf">${kopf(wer, 40)}<span><small>${wer === 'hinnerk' ? 'Hinnerk' : 'Smilla'}</small><b>${TITEL[S.deckTitel]}</b></span></button>${t.weiter}</div>${t.abend}${rennenNeu()}</div>
-      <button class="gear dgear" id="gear" aria-label="Einstellungen">${ic('zahn', '')}</button><button class="dgear dwerft" id="dwerft" aria-label="Werft: Boot und Crew">⚓</button><button class="dgear dtest" id="dtest" aria-label="Grafik-Tests">🧪</button></div>`;
-    $('#dtest').onclick = () => { AUD.click(); BORD.stumm(); nachladen('grafiktest.js').then(() => GRAFIKTEST.seite(null, () => setTab('deck'))).catch(() => toast('Die Grafik-Tests ließen sich nicht laden.')); };
+      <button class="gear dgear" id="gear" aria-label="Einstellungen">${ic('zahn', '')}</button></div>`;
+    if ($('#dtest')) $('#dtest').onclick = () => { AUD.click(); BORD.stumm(); nachladen('grafiktest.js').then(() => GRAFIKTEST.seite(null, () => setTab('deck'))).catch(() => toast('Die Grafik-Tests ließen sich nicht laden.')); };
     $('#dempf').onclick = () => { AUD.unlock(); AUD.click(); BORD.stumm(); happen(); };
     const dw = $('#dweiter'); if (dw) dw.onclick = () => { AUD.unlock(); AUD.click(); BORD.stumm(); if (dw.dataset.alle) return hoerreiseWahl(); hoerreiseOeffnen(dw.dataset.id); };
     const da = $('#dabend'); if (da) da.onclick = () => { AUD.unlock(); AUD.click(); BORD.stumm(); naviFolgeOeffnen('nf1'); };
     $('#drennen').onclick = () => { AUD.unlock(); AUD.click(); BORD.stumm(); if (!examIsoOf(S.course)) return zieleOeffnen(() => setTab('deck')); statistik(); };
     $('#gear').onclick = () => { AUD.click(); BORD.stumm(); returnTo = 'deck'; renderSettings(); };
-    $('#dwerft').onclick = () => { AUD.click(); BORD.stumm(); werftOeffnen(); };
+    if ($('#dwerft')) $('#dwerft').onclick = () => { AUD.click(); BORD.stumm(); werftOeffnen(); };
     const anlegen = !!document.querySelector('.tapzone');
+    /* v5.99 (A154, Nutzer 06.12.2026: „Baue den Stil dann in die App ein“): oben die Raum-Bühne im Papier-Stil, die Frieda fährt; Boot antippen = Leinen los (nächste Folge).
+       Smilla, Weiter, Abendwache und das Rennen mit Harms (A155) bleiben darunter. Zurück zum bisherigen Bild: Werkstatt → „Deck: bisher“ (S.cfg.deckRaum = false). */
+    if (S.cfg.deckRaum !== false && !anlegen) {
+      const el = app.querySelector('.bbuehne'), c = S.cfg, los = () => { AUD.unlock(); AUD.click(); BORD.stumm(); const n = hoerreiseNaechste(); if (HOERREISE[n]) hoerreiseOeffnen(HOERREISE[n][0]); };
+      nachladen('raum.js').then(() => { if (!el.isConnected) return; RAUM.buehne(el, {szene: 'fahrt', stil: c.raumStil === 'weich' ? 'weich' : 'laviert', wasser: c.raumWasser, kamm: c.raumKamm, dichte: c.raumDichte, see: c.raumSee != null ? c.raumSee : 1, wetter: c.raumWetter || 'klar', zeit: c.raumZeit || 'tag', zoom: 2.3, mitte: .5, neigung: .6, tippBoot: los}); })
+        .catch(() => BORD.deck(app.querySelector('.bdeck'), {vonHand: false, kajuete: () => goBelow(), motor: () => {}}));
+      requestAnimationFrame(() => setTimeout(() => { const r = $('#drennen'); if (r) r.classList.add('da'); }, 250));
+      return;
+    }
     BORD.deck(app.querySelector('.bdeck'), {vonHand: vonHand && !anlegen && AUD.ready, kajuete: () => { AUD.unlock(); BORD.stumm(); goBelow(); }, motor: () => { AUD.unlock(); BORD.stumm(); nachladen('welt.js').then(() => WELT.seite()).catch(fehlt); }});
     requestAnimationFrame(() => setTimeout(() => { const r = $('#drennen'); if (r) r.classList.add('da'); }, 250));
   }
@@ -287,14 +297,14 @@
         <div class="dkipp"><button data-k="reden" aria-pressed="${reden}" aria-label="hören und laut antworten">${ic('reden', '')}</button><button data-k="ohr" aria-pressed="${!reden}" aria-label="nur hören">${ic('ohr', '')}</button></div>
         <button class="dharms" id="dharms" aria-pressed="${harms}" aria-label="Harms am Ende: ${harms ? 'an' : 'aus'}">${ic('harms', '')}</button>
         <button class="dplay" id="dplay" aria-label="Folge starten">${ic('play', '')}</button>
-        <div class="dfmehr"><button class="linkbtn" id="dfilm">🎬 Filmprobe: Leise raus (3 Fassungen)</button><button class="linkbtn" id="dandere">Andere Folge</button><button class="linkbtn" id="dprobe">Alte Probefolge: Schleuse mit Quirin</button></div></div>`;
+        <div class="dfmehr"><button class="linkbtn" id="dandere">Andere Folge</button></div></div>`;
       $('#dzur').onclick = () => { AUD.click(); setTab('cabin'); };
       app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { AUD.click(); S.cfg.zuruf = b.dataset.k === 'reden'; save(); zeichnen(); });
       $('#dharms').onclick = () => { AUD.click(); k.harms = !harms; save(); zeichnen(); };
       $('#dplay').onclick = () => { AUD.unlock(); AUD.click(); k.modus = 'auto'; save(); hoerreiseOeffnen(fid); };
       $('#dandere').onclick = () => { AUD.click(); hoerreiseWahl(); };
-      $('#dfilm').onclick = () => { AUD.click(); if (typeof filmWahl === 'function') filmWahl(); };
-      $('#dprobe').onclick = () => { AUD.click(); nachladen('kurs.js').then(() => KURS.oeffnen('probe')).catch(fehlt); };
+      if ($('#dfilm')) $('#dfilm').onclick = () => { AUD.click(); if (typeof filmWahl === 'function') filmWahl(); };
+      if ($('#dprobe')) $('#dprobe').onclick = () => { AUD.click(); nachladen('kurs.js').then(() => KURS.oeffnen('probe')).catch(fehlt); };
     };
     zeichnen();
   }

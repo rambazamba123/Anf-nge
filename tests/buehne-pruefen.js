@@ -176,8 +176,12 @@ const lage = p => p.evaluate(() => Object.fromEntries([...document.querySelector
     await p.addInitScript(x => { if (!sessionStorage.getItem('i')) { localStorage.clear(); localStorage.setItem('skipper-sbfsee-v1', x); sessionStorage.setItem('i', '1'); } }, JSON.stringify({...STAND, intros: {schein_sbf: 1}}));
     await p.goto('http://localhost:8765/index.html'); await sleep(2500);
     const tz = await p.$('.tapzone'); if (tz) { await tz.click(); await sleep(600); }
-    await p.evaluate(() => setTab('deck')); await sleep(2500);
-    const d0 = await p.evaluate(() => { const hot = id => { const e = document.querySelector('.bdeck [data-go="' + id + '"]'); if (!e) return 'fehlt'; const r = e.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t && t.closest('[data-go]') === e ? 'ok' : 'verdeckt'; };
+    /* v5.99 (A154): Standard-Deck ist die Raum-Bühne mit Rennen; die Glasbühne prüfen wir weiter über „Deck: bisher“ */
+    await p.evaluate(() => { delete S.cfg.deckRaum; setTab('deck'); }); await sleep(2500);
+    const dr = await p.evaluate(() => ({raum: !!document.querySelector('.bdeck .bbuehne svg.raum'), rennen: !!document.querySelector('#drennen .brsvg'), leiste: document.querySelectorAll('nav.tabs button').length}));
+    dr.raum && dr.rennen && dr.leiste === 3 ? ok('Deck neu: Raum-Bühne im Papier-Stil, Rennen mit Harms, Leiste Deck · Kajüte · Werft') : schlecht('Deck neu ' + JSON.stringify(dr));
+    await p.evaluate(() => { S.cfg.deckRaum = false; setTab('deck'); }); await sleep(2500);
+    const d0 =await p.evaluate(() => { const hot = id => { const e = document.querySelector('.bdeck [data-go="' + id + '"]'); if (!e) return 'fehlt'; const r = e.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t && t.closest('[data-go]') === e ? 'ok' : 'verdeckt'; };
       return {deck: !!document.querySelector('.bdeck .bbuehne .fb'), kaj: hot('kajuete'), motor: hot('motor'), rennen: !!document.querySelector('#drennen .brsvg'), paar: document.querySelectorAll('.bpaar > .bkarte').length}; });
     d0.deck && d0.kaj === 'ok' && d0.motor === 'ok' && d0.rennen && d0.paar === 2 ? ok('Deck in der App: Glasbühne, Kajüte und Motor antippbar, Zettel und Weiter nebeneinander, Rennen im Zeichenstil') : schlecht('Deck ' + JSON.stringify(d0));
     const dk = await p.evaluate(async () => { FILMB.sprecher('HINNERK'); FILMB.pegel(.9); await new Promise(r => setTimeout(r, 450));
