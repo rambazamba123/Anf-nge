@@ -183,7 +183,7 @@ function bauen(c, b) {
       wand.push({t: q.reduce((x, p) => x + P(p)[2], 0) / 4, s: c.flaeche(q, F('innen'), n)}); }
     s += sortiert(wand);
     /* Stufe vor der Steuerhaustür */
-    s += c.box(-3.2, 3.2, 18.1, 20.6, COCK, 10.3, F('teak')) + c.box(-3.2, 3.2, 18.1, 19.2, 10.3, 11.9, F('teak'));
+    s += c.box(-2.6, 2.6, 18.1, 20.4, COCK, 10.2, F('holz'), F('teak')) + c.box(-2.6, 2.6, 18.1, 19.2, 10.2, 11.9, F('holz'), F('teak'));
     /* U-Bank: zwei Seitenbänke und die Bank am Heck, mit Polstern */
     const bank = ring => c.loft(ring.map(([u, v]) => [u, v, COCK]), ring.map(([u, v]) => [u, v, SITZ]), F('innen')) + c.loft(ring.map(([u, v]) => [u, v, SITZ]), ring.map(([u, v]) => [u, v, POL]), F('polster')) + c.deckel(ring.map(([u, v]) => [u, v, POL]), F('polster'));
     const bs = [22, 30, 38, 45.2], baenke = [];
@@ -239,7 +239,6 @@ function bauen(c, b) {
       const a = [ua, va, SPRUNG(va)], e = [ue, ve, SPRUNG(ve)], a2 = [ua, va, SPRUNG(va) + SUELL], e2 = [ue, ve, SPRUNG(ve) + SUELL];
       let nA = BK.norm([e[1] - a[1], -(e[0] - a[0]), 0]); const m = mitte([a, e]);
       if (nA[0] * m[0] + nA[1] * (m[1] - 34) < 0) nA = nA.map(x => -x);    /* nach außen */
-      if (va === 18 && ve === 18 && Math.abs(ua) > 1) { /* vorne: Stück mit Stufe in der Mitte */ }
       let s = c.zuUns(nA) ? c.flaeche([a, e, e2, a2], F('haus'), nA) : c.flaeche([a, e, e2, a2], F('innen'), nA.map(x => -x));
       const o = x => [x[0] + nA[0] * .45, x[1] + nA[1] * .45, x[2] + .02], ii = x => [x[0] - nA[0] * .45, x[1] - nA[1] * .45, x[2] + .02];
       s += c.flaeche([ii(a2), ii(e2), o(e2), o(a2)], F('holz'), [0, 0, 1]);
@@ -256,7 +255,7 @@ function bauen(c, b) {
       const Pq = (s, k) => BK.mix(BK.mix(a, e, s), BK.mix(d, o2, s), k);
       let s = c.flaeche([Pq(0, 0), Pq(1, 0), Pq(1, .1), Pq(0, .1)], F('holz'));
       if (Math.abs(n[0]) < .6) return s;
-      const len = Math.hypot(e[0] - a[0], e[1] - a[1]), ks = len > 9 ? [.3, .72] : len > 5 ? [.5] : [];
+      const len = Math.hypot(e[0] - a[0], e[1] - a[1]), ks = len > 9 ? [.3, .72] : len > 7 ? [.5] : [];
       for (const k of ks) { const m = Pq(k, .56), m1 = m.map((x, i) => i === 0 ? x + n[0] * .1 : x), m2 = m.map((x, i) => i === 0 ? x + n[0] * .18 : x);
         const ax = BK.norm([e[0] - a[0], e[1] - a[1], 0]).map(x => x * 1.9);
         s += c.scheibe(m1, ax, [0, 0, 1], 1.15, DUN, 16) + c.scheibe(m2, ax.map(x => x * .86), [0, 0, 1], .85, F('fenster'), 16); }
@@ -319,7 +318,7 @@ function bauen(c, b) {
     c.teil([u, v, z + 1], zyl(u, v, z, z + 1.4, .55, MET) + zyl(u, v, z + 1.4, z + 1.9, 1.35, '#c9ced2')); }
   /* Hecklicht auf der Spiegelkante */
   { const p = [0, 54.2, SPRUNG(54) + .1]; const s = c.box(-1.1, 1.1, 53.5, 54.4, p[2], p[2] + .5, MET) + laterne(c, [0, 54.3, p[2] + 1.3], [0, 1, 0], '#fff4c8');
-    if (vonAchtern) c.teil(p, s); else c.teil(p, s); }
+    c.teil(p, s); }
 
   /* ===== 8. Heck: Badeplattform mit Leiter, Davits mit Schlauchboot ===== */
   {
@@ -337,13 +336,13 @@ function bauen(c, b) {
   if (up.beiboot === 'davits') {
     let s = '';
     for (const sd of [1, -1]) { const u = sd * 9.2;
-      s += rohrZug([[u, 52.4, SPRUNG(52.4)], [u, 52.9, 20.5], [u, 55.6, 23], [u, 59.4, 23.2], [u, 61.4, 21.6]], .42, MET) + c.box(u - .5, u + .5, 52, 52.9, SPRUNG(52.4), SPRUNG(52.4) + .4, MET);
-      s += c.linie([u, 61.3, 21.2], [u * .92, 61, 17.4], '#e8dfc4', .22) + c.box(u - .35, u + .35, 61, 61.7, 20.6, 21.4, DUN); }
+      s += rohrZug([[u, 52.4, SPRUNG(52.4)], [u, 52.9, 21], [u, 55.8, 24], [u, 60.4, 24.2], [u, 62.8, 22.6]], .42, MET) + c.box(u - .5, u + .5, 52, 52.9, SPRUNG(52.4), SPRUNG(52.4) + .4, MET);
+      s += c.linie([u, 62.7, 22.2], [u * .92, 62.6, 19], '#e8dfc4', .22) + c.box(u - .35, u + .35, 62.4, 63.1, 21.6, 22.4, DUN); }
     /* Schlauchboot quer am Heck */
-    const el = (k, z, dv = 0) => Array.from({length: 18}, (_, i) => { const w = i / 18 * Math.PI * 2; return [10.6 * k * Math.cos(w), 61 + dv + 3.7 * k * Math.sin(w), z]; });
-    s += c.deckel(el(.78, 15.6), '#7d7a72') + c.rumpf(el(.93, 14.2), el(1, 16.2), '#d9d3c5', {baender: [[.45, .62, '#e8642c']]});
-    { const a = el(1, 16.2).map(P), i = el(.74, 16.2).map(P); s += `<path d="${BK.pfad(a)}${BK.pfad(i)}" fill="#e3ddcf" fill-rule="evenodd"${c.tin(.8)}/>`; }
-    s += c.box(-1.4, 1.4, 63.6, 64.9, 14.6, 16.8, '#4a4f55');
+    const el = (k, z, dv = 0) => Array.from({length: 18}, (_, i) => { const w = i / 18 * Math.PI * 2; return [10.6 * k * Math.cos(w), 62.6 + dv + 3.7 * k * Math.sin(w), z]; });
+    s += c.deckel(el(.78, 17.2), '#7d7a72') + c.rumpf(el(.93, 15.8), el(1, 17.8), '#d9d3c5', {baender: [[.45, .62, '#e8642c']]});
+    { const a = el(1, 17.8).map(P), i = el(.74, 17.8).map(P); s += `<path d="${BK.pfad(a)}${BK.pfad(i)}" fill="#e3ddcf" fill-rule="evenodd"${c.tin(.8)}/>`; }
+    s += c.box(-1.4, 1.4, 65.2, 66.5, 16.2, 18.4, '#4a4f55');
     amHeck([0, 59, 18], s);
   }
 
@@ -367,7 +366,7 @@ function bauen(c, b) {
 
   /* ===== 10. Mast mit Lichtern, Radar oder Antenne ===== */
   {
-    const mv = PL.mast.v, z0 = fly ? Z1 : Z1, z1 = PL.mast.z - .5;
+    const mv = PL.mast.v, z0 = Z1, z1 = PL.mast.z - .5;
     let s = c.box(-1, 1, mv - 1, mv + 1, z0, z0 + .5, MET) + c.rohr([0, mv, z0], [0, mv, z1], .5, '#f1ede4');
     s += laterne(c, [0, mv - .4, z1 - 3.2], [0, -1, 0], '#fff8d8') + zyl(0, mv, z1, z1 + 1, .5, '#fff4d0') + c.scheibe([0, mv, z1 + 1.1], [1, 0, 0], [0, 1, 0], .55, '#26292d');
     if (up.elektronik === 'radar') {
@@ -382,7 +381,7 @@ function bauen(c, b) {
   if (uw) {
     const zW = -8.7, vS = 41.6, rS = up.motor === 'd75' ? 2.9 : 2.5, nB = up.motor === 'd75' ? 4 : 3;
     c.teil([0, 41, -11], c.box(-.7, .7, 34.6, 47.4, -10.9, -10.2, '#2a3440'), 1);
-    c.teil([0, 37, zW], c.rohr([0, 31, -8], [0, vS - .8, zW], .4, '#9aa1a6') + c.rohr([0, 33.8, -8.3], [0, 35.2, -8.4], .75, '#c9a24a'), 1);
+    c.teil([0, 37, zW], c.rohr([0, 31, -8], [0, vS - .8, zW], .4, '#9aa1a6') + c.rohr([0, 33.8, -8.3], [0, 35.2, -8.4], .7, '#5a6168'), 1);
     c.teil([0, 39, -7.5], platte(c, [[38.4, -5.6], [39.6, -5.6], [39.9, -8.5], [39.1, -8.9]], .3, '#2a3440'), .5);
     c.teil([0, vS, zW], c.schraube({v: vS, z: zW, r: rS, n: nB, dreh: b.fahrt ? c.t * 9 : .4}), -1);
     const rud = [[44.2, -3.6], [47.6, -3.4], [49, -5], [49.2, -9.4], [48.2, -10.3], [44.2, -10.3]];
