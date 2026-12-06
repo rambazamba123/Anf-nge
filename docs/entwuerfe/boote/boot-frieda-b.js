@@ -122,7 +122,7 @@ BK.neuesBoot({
       const y = [-Math.sin(pl.dreh || 0), Math.cos(pl.dreh || 0), 0];
       let sichtbar = true;
       if (pl.art === 'wand' || pl.art === 'reling') sichtbar = c.zuUns(y);
-      else if (pl.art === 'klampe') sichtbar = c.zuUns(y) || !flach;
+      else if (pl.art === 'klampe') sichtbar = !flach || ((pl.v > 10 ? !vonVorn : pl.v < -10 ? !vonAchtern : true) && (Math.abs(pl.u) < 1 || c.zuUns(y) || K.art === 'seite'));
       else if (pl.art === 'spiegel') sichtbar = sicht([0, 1, 0]) < .05;
       else if (pl.art === 'heck') sichtbar = !vonVorn;
       else if (pl.art === 'cockpit') sichtbar = !flach || (pl.z > 12 && K.art === 'seite');
@@ -145,7 +145,7 @@ BK.neuesBoot({
 
     /* ===== 2. Kajüte: Wände (Holzleiste oben), Dach mit Handläufen, Vorluk, Bullaugen oder Fensterband, Tür ===== */
     {
-      let s = c.rumpf(KAB_U, KAB_O, F('rumpf'), {baender: [[.84, .92, HOLZ]]}) + c.loft(DACH_U, DACH_O, F('dach')) + c.deckel(DACH_O, F('dach'));
+      let s = c.rumpf(KAB_U, KAB_O, F('rumpf'), {baender: [[.84, .92, HOLZ]]}) + c.rumpf(DACH_U, DACH_O, F('dach')) + c.deckel(DACH_O, F('dach'));
       const zt = DACHZ + .8;
       /* Handläufe aus Holz */
       for (const sd of [-1, 1]) { const u = sd * 8.6, fuss = [-20, -12, -4];
@@ -378,9 +378,10 @@ BK.neuesBoot({
       const zm = z0 + (z1 - z0) * .55;
       let s = c.box(-2.4, 2.4, SPIEGEL - .2, 47.8, 8.8, 12.2, '#55595e') + c.box(-1.8, 1.8, 47.6, 51.4, 3, z0 + .2, '#4a4f55');
       s += c.rumpf(hr(z0, .74), hr(zm, 1), F('motor')) + c.rumpf(hr(zm, 1), hr(z1 - .8, .9, .3), F('motor'), {baender: [[.16, .4, F('streifen')]]}) + c.rumpf(hr(z1 - .8, .9, .3), hr(z1, .62, .5), F('motor')) + c.deckel(hr(z1, .62, .5), F('motor'));
-      const zt = zm + (z1 - zm) * .3, ps = gr ? '90' : '40';
-      for (const sd of [-1, 1]) if (sicht([sd, 0, 0]) < -.55) s += c.text([sd * mw * 1.02, vm, zt - .8], ps, 2, '#f4efe2', {sx: .9});
-      if (sicht([0, 1, 0]) < -.55) s += c.text([0, v1 + .05, zt - .8], ps, 2, '#f4efe2');
+      const ps = gr ? '90' : '40';
+      const zl = zm + 1.55;
+      for (const sd of [-1, 1]) if (sicht([sd, 0, 0]) < -.55) s += c.text([sd * mw * 1.02, vm, zl], ps, 1.7, '#f4efe2', {sx: .9});
+      if (sicht([0, 1, 0]) < -.55) s += c.text([0, v1 + .05, zl], ps, 1.7, '#f4efe2');
       /* Fernschaltung: Kabel vom Spiegel zum Motor */
       s += c.zug([[-1.2, SPIEGEL, 11.2], [-1.6, 47, 12.6], [-1.4, 48.2, z0 + .8]], '#26292d', .28);
       s += c.rohr([0, vs, 3], [0, vs, uw ? -7 : -1], 1.1, F('motor'));
@@ -429,6 +430,12 @@ BK.neuesBoot({
     for (const sd of [-1, 1]) if (c.zuUns([sd, -.45, .3])) {
       const v = -37, z = SPRUNG(v) - 1.4, m = [sd * (wandU(v, z) + .15), v, z], a1 = BK.norm([sd * .55, .83, 0]), aus = [sd * .83, -.55, 0];
       svg += c.scheibe(m, a1, [0, 0, 1], 1.05, '#26292d', 10) + c.scheibe(m.map((x, i) => x + aus[i] * .12), a1, [0, 0, 1], .72, sd > 0 ? '#3fae5a' : '#d8433a', 10);
+    }
+    /* Name klein vorn an beiden Seiten (nur, wenn die Seite gut zu sehen ist) */
+    const nmB = ((window.BOOT && BOOT.name && BOOT.name()) || 'FRIEDA').toUpperCase();
+    for (const sd of [-1, 1]) if (sicht([sd, 0, 0]) < -.6) {
+      const z = 5, v = -31, p0 = c.Pw(sd * (wandU(v, z) + .1), v, z), p1 = c.Pw(sd * (wandU(v + 1, z) + .1), v + 1, z), sx = Math.abs(p1[0] - p0[0]) / p0[3];
+      if (sx > .6) svg += c.text([sd * (wandU(v, z) + .1), v, z], nmB, 2, F('unterwasser'), {sx, font: 'Georgia,serif'});
     }
     /* Name und Heimathafen am Spiegel, links und rechts vom Motor */
     if (vonAchtern) {
