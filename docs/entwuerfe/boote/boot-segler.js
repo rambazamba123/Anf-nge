@@ -174,14 +174,18 @@ const DEF = BK.neuesBoot({
     c.rumpfTeil(auf([[-2.5, -45.4], [2.5, -45.4], [3.6, -39.6], [-3.6, -39.6]], v => SPRUNG(v) + .05, '#d6c7a3'));
 
     /* ===== 3. Cockpit: Süll innen, Fußraum mit Gräting, Bänke aus Teak, Süll außen ===== */
+    /* Alles im Cockpit liegt unter dem Süll und ist nur durch die Öffnung zu sehen: eine Maske aus dem Süllrand, damit es nicht durch Bordwand und Spiegel scheint */
+    const ckId = (c.st.uid || 'bk') + 'sgck', rand = [[-CK.u, CK.v0], [CK.u, CK.v0], [CK.u, CK.v1], [-CK.u, CK.v1]];
+    const maske = svg => `<g clip-path="url(#${ckId})">${svg}</g>`;
     const well = [[-CK.w, CK.wv0], [CK.w, CK.wv0], [CK.w, CK.wv1], [-CK.w, CK.wv1]];
-    c.rumpfTeil(innen([[-CK.u, CK.v0], [CK.u, CK.v0], [CK.u, CK.v1], [-CK.u, CK.v1]], bankZ, suellZ, F('rumpf')));
-    c.rumpfTeil(auf(well, bodenZ, '#c9a679') + [-4.2, -1.4, 1.4, 4.2].map(u => c.linie([u, CK.wv0 + .6, bodenZ(CK.wv0)], [u, CK.wv1 - .6, bodenZ(CK.wv1)], '#9c7448', .22)).join(''));
-    c.rumpfTeil(innen(well, bodenZ, bankZ, '#efe7d4'));
-    let baenke = auf([[-CK.u, CK.v0], [CK.u, CK.v0], [CK.w, CK.wv0], [-CK.w, CK.wv0]], bankZ, HOLZ) + auf([[-CK.w, CK.wv1], [CK.w, CK.wv1], [CK.u, CK.v1], [-CK.u, CK.v1]], bankZ, HOLZ);
-    for (const sd of [-1, 1]) baenke += auf([[sd * CK.w, CK.wv0], [sd * CK.u, CK.v0], [sd * CK.u, CK.v1], [sd * CK.w, CK.wv1]], bankZ, HOLZ)
+    let ck = `<clipPath id="${ckId}"><path d="${c.pfad(rand.map(([u, v]) => c.Pw(u, v, suellZ(v))))}"/></clipPath>`;
+    ck += innen(rand, bankZ, suellZ, F('rumpf'));
+    ck += auf(well, bodenZ, '#c9a679') + [-4.2, -1.4, 1.4, 4.2].map(u => c.linie([u, CK.wv0 + .6, bodenZ(CK.wv0)], [u, CK.wv1 - .6, bodenZ(CK.wv1)], '#9c7448', .22)).join('');
+    ck += innen(well, bodenZ, bankZ, '#efe7d4');
+    ck += auf([[-CK.u, CK.v0], [CK.u, CK.v0], [CK.w, CK.wv0], [-CK.w, CK.wv0]], bankZ, HOLZ) + auf([[-CK.w, CK.wv1], [CK.w, CK.wv1], [CK.u, CK.v1], [-CK.u, CK.v1]], bankZ, HOLZ);
+    for (const sd of [-1, 1]) ck += auf([[sd * CK.w, CK.wv0], [sd * CK.u, CK.v0], [sd * CK.u, CK.v1], [sd * CK.w, CK.wv1]], bankZ, HOLZ)
       + [8.7, 10.4].map(u => c.linie([sd * u, CK.v0 + 1, bankZ(CK.v0 + 1)], [sd * u, CK.v1 - 1, bankZ(CK.v1 - 1)], '#83582f', .2)).join('');
-    c.rumpfTeil(baenke);
+    c.rumpfTeil(ck.replace('</clipPath>', '</clipPath>' + '<g clip-path="url(#' + ckId + ')">') + '</g>');
     const sa = [[-12.8, 12], [12.8, 12], [12.8, 40.8], [-12.8, 40.8]];
     c.rumpfTeil(c.loft(sa.map(([u, v]) => [u, v, SPRUNG(v) - .1]), sa.map(([u, v]) => [u, v, suellZ(v)]), F('rumpf')));
     let suell = auf([[-CK.u, CK.v1], [CK.u, CK.v1], [12.8, 40.8], [-12.8, 40.8]], suellZ, HOLZ);
@@ -230,10 +234,8 @@ const DEF = BK.neuesBoot({
       c.teil([sd * 12.5, 22.5, wz], c.rohr([sd * 12.5, 22.5, wz], [sd * 12.5, 22.5, wz + 1.5], .95, MET) + c.scheibe([sd * 12.5, 22.5, wz + 1.5], [1, 0, 0], [0, 1, 0], .95, '#c9d0d4'));
     }
     /* Ruderschaft und Pinne liegen im Cockpit unter dem Süll: nur durch die Cockpitöffnung sichtbar (sonst schienen sie durch Spiegel und Bordwand) */
-    const ckId = (c.st.uid || 'bk') + 'sgck', rand = [[-CK.u, CK.v0], [CK.u, CK.v0], [CK.u, CK.v1], [-CK.u, CK.v1]].map(([u, v]) => c.Pw(u, v, suellZ(v)));
-    c.teil([0, 33, 10], `<clipPath id="${ckId}"><path d="${c.pfad(rand)}"/></clipPath><g clip-path="url(#${ckId})">`
-      + c.rohr([0, 39, bodenZ(39)], [0, 39, bankZ(39) + .8], .7, MET) + c.rohr([0, 39, bankZ(39) + .8], [-1.4, 27.2, bankZ(27) + 2.9], .42, HOLZ)
-      + c.rohr([-1.4, 27.2, bankZ(27) + 2.9], [-1.55, 26.6, bankZ(27) + 3], .5, '#2b2b2b') + '</g>');
+    c.teil([0, 33, 10], maske(c.rohr([0, 39, bodenZ(39)], [0, 39, bankZ(39) + .8], .7, MET) + c.rohr([0, 39, bankZ(39) + .8], [-1.4, 27.2, bankZ(27) + 2.9], .42, HOLZ)
+      + c.rohr([-1.4, 27.2, bankZ(27) + 2.9], [-1.55, 26.6, bankZ(27) + 3], .5, '#2b2b2b')));
 
     /* ===== 6. Mast, Salinge, Wanten, Vorstag, Achterstag, Laternen ===== */
     const FT = [0, MV - .7, 105], FB = [0, -49.3, SPRUNG(-49.3) + .9], vs = f => c.mix(FB, FT, f);
