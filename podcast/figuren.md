@@ -56,6 +56,7 @@
 - Sagt nur Quatsch und plappert nach. Den Merksatz sagt Smilla, Klabauter wiederholt ihn als Echo; so bleibt er hängen, ohne dass Klabauter etwas erklärt. Höchstens drei Einwürfe je Folge (bleibt).
 
 ### 0a.6 Running Gags: höchstens drei für die ganze Reise
+- **Entschieden 06.12.2026 (Nutzer, A150):** (1) Hinnerks unmoderne Witze, (2) Smillas Konter darauf, (3) Backbords Unfug. Dazu die Sprüche, mit denen die Crew dich blöd anredet („Badewannen-Kapitän“). Der Rest kommt mit Besuch und Geschichte; sonst sinnvolle Geschichten mit Erfahrung. „Hinnerk sieht schlecht“ bleibt eine Eigenschaft, die ab und zu vorkommt, aber kein ständiger Gag mehr. Die Liste unten ist damit Vorrat.
 - **Gesetzt:** Hinnerk sieht schlecht und gibt es nicht zu (er hält die Karte auf Armlänge, verwechselt Dinge, „dat Licht is falsch montiert“).
 - **Der Nutzer wählt die übrigen** (höchstens zwei). Vorschläge aus den Unterlagen:
   - (a) Warum heißt das Boot Frieda? Jedes Mal eine andere Antwort (§11a).
