@@ -372,7 +372,9 @@ function figurenId(figuren, id, blick2, pose, gang) {
 const zufall = (a, b) => { const h = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return h - Math.floor(h); };
 /* v5.96 (A122, Nutzer 05.12.2026: „Arbeite an diesem Stil weiter, lösch die anderen Stile“): Wasser nur noch im Papier-Stil (kulissen.js) mit vier Arten */
 const WASSER = {papier: 'Papiertheater', schere: 'Scherenschnitt', karton: 'Bemalter Karton', pastell: 'Kinderbuch-Papier'};
-const KAMM = {rund: 'Rund', spitz: 'Spitz', locke: 'Mit Locke'};
+/* v5.98 (A135, Nutzer 06.12.2026: „bei ruhiger See und meist bei mittlerer rund, bei rauer See und bei Bedarf spitz“): Standard „auto“ */
+const KAMM = {auto: 'Nach Seegang', rund: 'Rund', spitz: 'Spitz', locke: 'Mit Locke'};
+const kammFuer = (k, see) => k === 'auto' ? (see >= 3 ? 'spitz' : 'rund') : k;
 const WETTER = {klar: 'Klar', dunst: 'Diesig', nebel: 'Nebel', regen: 'Regen'};
 const ZEIT = {morgen: 'Morgen', tag: 'Tag', abend: 'Abend', nacht: 'Nacht'};
 const SEE = ['Spiegelglatt', 'Leicht', 'Mittel', 'Rau'];
@@ -504,7 +506,7 @@ function buehne(el, o = {}) {
   const figuren = new Map();
   const K = {x: 0, y: 0, yaw: o.yaw != null ? o.yaw : -.22, e: o.neigung || .86, D: 1400, s: o.zoom || 1.35, W, H, cy: H * (o.mitte || .5)};
   /* v5.93 (A105): Stil, Seegang, Wetter und Tageszeit frei kombinierbar; alte Werte „abend“ und „nacht“ beim Wetter werden zur Tageszeit (R7) */
-  let wasserW = WASSER[o.wasser] ? o.wasser : 'papier', kammW = KAMM[o.kamm] ? o.kamm : 'rund', dichteW = o.dichte != null ? Math.max(0, Math.min(2, o.dichte | 0)) : 1, wetterW = 'klar', zeitW = ZEIT[o.zeit] ? o.zeit : 'tag', seeW = o.see != null ? Math.max(0, Math.min(3, o.see | 0)) : 1;
+  let wasserW = WASSER[o.wasser] ? o.wasser : 'papier', kammW = KAMM[o.kamm] ? o.kamm : 'auto', dichteW = o.dichte != null ? Math.max(0, Math.min(2, o.dichte | 0)) : 1, wetterW = 'klar', zeitW = ZEIT[o.zeit] ? o.zeit : 'tag', seeW = o.see != null ? Math.max(0, Math.min(3, o.see | 0)) : 1;
   const wetterSetzen = v => { if (v === 'abend' || v === 'nacht') { zeitW = v; wetterW = 'klar'; } else if (WETTER[v]) wetterW = v; };
   wetterSetzen(o.wetter);
   let stil = o.stil || 'laviert', szene = o.szene || 'hafen', lauf = true, t0 = performance.now(), letzt = 0, spur = [], msSumme = 0, msN = 0, dtSumme = 0, dtN = 0, leicht = !!o.leicht;
@@ -575,7 +577,7 @@ function buehne(el, o = {}) {
       else if (ans) { hY = P(K, frieda.x, frieda.y, 0)[1] - 60; eW = Math.atan(Math.max(20, K.cy - hY) / (K.s * K.D)); }
       const frontY = Math.max(...RING.map(([u, v]) => frieda.y + u * s2 + v * c)) - 3;
       const li = lichtW.map(l => { const a = P(K, l.w[0], l.w[1], 0), b = P(K, l.w[0], l.w[1], -l.w[2]); return {x: a[0], y: a[1], y2: b[1], farbe: l.farbe}; });
-      const r = KULISSEN.zeichne(K, {P, hoehe: WASSERGL.hoehe, t, uid, see: seeW, zeit: zeitW, wetter: wetterW, art: wasserW, kamm: kammW, dichte: dichteW, seite: ans, hY, eW, frontY: ans ? frontY : 1e9, schnitt: ans && !wblick, lichter: li});
+      const r = KULISSEN.zeichne(K, {P, hoehe: WASSERGL.hoehe, t, uid, see: seeW, zeit: zeitW, wetter: wetterW, art: wasserW, kamm: kammFuer(kammW, seeW), dichte: dichteW, seite: ans, hY, eW, frontY: ans ? frontY : 1e9, schnitt: ans && !wblick, lichter: li});
       hintenEl.innerHTML = r.hinten; vornEl.innerHTML = r.vorn;
     }
     see.setAttribute('fill', kul ? 'none' : (ans ? 'url(#raum-himmel)' : 'url(#raum-see)'));
