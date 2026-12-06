@@ -61,7 +61,7 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ◐ **A53** (v5.90: Schnitt-Kajüte im Stil Feder laviert, neu gezeichnet, Knotenbrett mit den echten Knotenbildern; wartet auf dein Urteil) Die Kajüte im neuen Stil.
 - ◐ **A24b** (v5.90 in der App: SKS · Spiele · Lern-Mitte · Spiele · Funk/Pyro · Motor; Funk, Pyro und gesperrter SKS machen „Quak“; die Motorkunde selbst fehlt noch) Neue Ordnung der Kajüte einbauen (Konzept aus A24), Funk/Pyro ausgegraut mit „Quak“.
 - ✓ **A25b** Leiste unten ohne „Frei üben“ einbauen; Deck startet die Folge. → v5.90: Leiste „Deck · Kajüte“; Frei üben über die Bibliothek der Kajüte (in der bisherigen Kajüte über die Seekiste); auf der Seite „Frei üben“ leuchtet „Kajüte“.
-- ☐ **A43** Eine kurze Szene von etwa 3 Minuten aus einer bestehenden Folge vertonen, um Credits pro Minute und den Klang zu messen; der Nutzer prüft den Verbrauch. Die echte Vertonung erst nach dem Umbau (A16).
+- ✗ **A43** (gestrichen 06.12.2026, A132) Eine kurze Szene von etwa 3 Minuten aus einer bestehenden Folge vertonen, um Credits pro Minute und den Klang zu messen; der Nutzer prüft den Verbrauch. Die echte Vertonung erst nach dem Umbau (A16).
 
 ## B2. Rückmeldung zu den Grafik-Tests (04.12.2026, nach v5.88; Wortlaut Nachricht 5)
 - ✓ **A80** „Der Bildschirm flackert.“ → v5.89: Ursache gefunden und behoben (beim Gehen wurde der ganze Figuren-Vorrat bei jedem neuen Schritt neu geschrieben, dann blitzten alle Figuren kurz weg; jetzt werden neue Figuren nur angehängt). ❓ Bitte am Handy prüfen, ob es weg ist; sonst Stil „💧 Weich“ testen (ohne Tusche-Filter).
@@ -131,6 +131,7 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ◐ **A128** Wenn es weniger Leistung braucht: das Grafik-Beispiel als Datei im Browser. → v5.97: eigene Seite `docs/entwuerfe/boote.html`, nicht in der App.
 - ◐ **A129** Am Schiff arbeiten, mehrere Vorschläge, das ganze Schiff neu denken: mit schnellen Unteragenten drei ganz unterschiedliche Boote. → v5.97: Kutter, Gleiter, Segler (dazu die Frieda von heute zum Vergleich). Urteil des Nutzers offen.
 - ◐ **A130** Die Boote müssen modular austauschbar sein, mit den Upgrades, die es wirklich gibt, und Gegenständen. → v5.97: gemeinsamer Kern `boote/kern.js` (Kamera, Rumpf, Plätze), jedes Boot ein eigenes Modul mit Upgrades und Plätzen; Gegenstände passen auf jedes Boot.
+- ✓ **A132** Messung der Vertonung (A43) aus dem Plan streichen (Nutzer 06.12.2026: „4. Messung rausstreichen“). → v5.97: aus dem Plan in CLAUDE.md genommen.
 - ☐ **A131** Im nächsten Schritt einbauen, dass das Boot im Spiel gewählt werden kann (hängt mit A40/A51 zusammen: Rummel, Bootstypen als Preis).
 
 ## C. Danach: Reiseplan und Geschichte neu
