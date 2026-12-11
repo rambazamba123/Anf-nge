@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crew bei Wind und Wetter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Entwurf v6.01 (A168, Nutzer 11.12.2026): „Die Crew wird nochmal besser ausgearbeitet. Auch hier im Browser. Aussehen unter Deck, auf Deck,
+   bei verschiedenen Wetterlagen. Bilder der Crew genügen.“
+   Neu gezeichnet, nur Standbilder (kein Gelenk-Gerüst wie in figuren.js), Stil Feder laviert: Sepia-Strich, Wasserfarbe, leichtes Zittern.
+   Figuren nach CLAUDE.md §3 und podcast/figuren.md §0a: Hinnerk alte Legende (Walross-Schnauzer, Punktaugen, sieht schlecht), Smilla junge Skipperin
+   (Lehrbuch, Zopf, Sommersprossen; jugendfrei), Backbord rot getigert (Halsband von ihr aus links rot, rechts grün), Klabauter Papagei. */
+:root{--bg:#e8e2d3;--paper:#fbf6ec;--ink:#2a2019;--muted:#6c5f52;--line:#e1d5bf;--sea:#2d5f6a;--accent:#f0a23a;--chip:#f3ece0;
+  --hfont:"Baloo 2","Trebuchet MS",sans-serif;--bfont:"Nunito","Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15212a;--paper:#22303a;--ink:#f1e8d8;--muted:#a9b3b6;--line:#344854;--sea:#7fb3bd;--accent:#f3b04f;--chip:#2b3a45}}
+:root[data-theme="dark"]{--bg:#15212a;--paper:#22303a;--ink:#f1e8d8;--muted:#a9b3b6;--line:#344854;--sea:#7fb3bd;--accent:#f3b04f;--chip:#2b3a45}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+body{color:var(--ink);font-family:var(--bfont);font-size:15px;line-height:1.5;padding:16px max(16px,env(safe-area-inset-right,0px)) 90px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--hfont);font-size:28px;line-height:1.05;margin:0}
+h2{font-family:var(--hfont);font-size:19px;line-height:1.1;margin:0;flex:1}
+p{margin:0}.lead{color:var(--muted)}
+.eyebrow{font-family:var(--hfont);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);font-weight:700}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.kopf{display:flex;align-items:center;gap:8px}
+.nr{font:800 14px var(--hfont);background:var(--sea);color:#fff;border-radius:8px;padding:1px 8px}
+.herz,.lupe{border:1px solid var(--line);background:var(--chip);color:#b5373a;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;flex:none}
+.lupe{color:var(--ink)}
+.herz[aria-pressed="true"]{background:#b5373a;color:#fff;border-color:#b5373a}
+.lupe[aria-pressed="true"]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.bild{border-radius:12px;overflow:hidden;background:#f3ecdd}
+.bild svg{display:block;width:100%;height:auto}
+ul{margin:0;padding-left:20px}li{margin:2px 0}
+.klein{font-size:13px;color:var(--muted)}
+textarea{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;padding:8px}
+.leiste{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center}
+.leiste button,.leiste a{font:700 15px var(--bfont);border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:#2a1a05;cursor:pointer;text-decoration:none}
+.leiste a{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Entwurf v6.01 · Auftrag A168</div>
+  <h1>Die Crew bei Wind und Wetter</h1>
+  <p class="lead">Hinnerk, Smilla, Backbord und Klabauter neu gezeichnet, fünfmal angezogen: unter Deck, an Deck bei Sonne, bei frischem Wind, im Regen und nachts. Nur Bilder, noch nichts davon ist in der App. Die Lupe 🔍 zeigt die Gesichter groß.</p>
+  <div id="bilder" style="display:flex;flex-direction:column;gap:12px"></div>
+  <section>
+    <h2>Deine Meinung</h2>
+    <p class="klein">♥ bei den Bildern, die dir gefallen. Schreib dazu, was anders werden soll (Beispiel: „Hinnerk dicker, Smilla älter, Backbord frecher“), und kopier es in den Chat.</p>
+    <textarea id="notiz" placeholder="Was soll anders sein?"></textarea>
+  </section>
+</div>
+<div class="leiste"><a href="../../index.html">↩ Zur App</a><button id="kopie">📋 Auswahl kopieren</button></div>
+<script>
+/* ---------- Zeichenhilfen ---------- */
+const T = '#5a3a22', f1 = n => (Math.round(n * 10) / 10).toString();
+/* Schlauch entlang einer Bézierkurve (Arme, Beine, Zopf): a Start, c Knick, b Ende, w0/w1 Breite */
+function rohr(a, c, b, w0, w1) {
+  const L = [], R = [];
+  for (let i = 0; i <= 14; i++) {
+    const t = i / 14, m = 1 - t, x = m * m * a[0] + 2 * m * t * c[0] + t * t * b[0], y = m * m * a[1] + 2 * m * t * c[1] + t * t * b[1];
+    const dx = 2 * m * (c[0] - a[0]) + 2 * t * (b[0] - c[0]), dy = 2 * m * (c[1] - a[1]) + 2 * t * (b[1] - c[1]), l = Math.hypot(dx, dy) || 1, w = (w0 + (w1 - w0) * t) / 2;
+    L.push([x - dy / l * w, y + dx / l * w]); R.push([x + dy / l * w, y - dx / l * w]);
+  }
+  const p = q => q.map(v => f1(v[0]) + ' ' + f1(v[1]));
+  return 'M' + p(L).join(' L') + ' L' + p(R.reverse()).join(' L') + 'Z';
+}
+/* Ein gemaltes Teil: Farbe, darüber Lavur (Volumen von links dunkel nach rechts hell), darüber der Federstrich */
+function teil(d, farbe, o = {}) {
+  return `<path d="${d}" fill="${farbe}"${o.op ? ` opacity="${o.op}"` : ''}/>` + (o.vol === false ? '' : `<path d="${d}" fill="url(#${o.vol || 'vol'})"/>`) +
+    (o.strich === false ? '' : `<path d="${d}" fill="none" stroke="${o.sf || T}" stroke-width="${o.w || 1.4}" stroke-linejoin="round" stroke-linecap="round"/>`);
+}
+const linie = (d, w = 1.2, f = T, op = 1) => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${op < 1 ? ` opacity="${op}"` : ''}/>`;
+const kreis = (x, y, r, f, o = {}) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${o.op ? ` opacity="${o.op}"` : ''}${o.strich ? ` stroke="${T}" stroke-width="${o.w || 1.2}"` : ''}/>`;
+const ell = (x, y, rx, ry, f, o = {}) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"${o.op ? ` opacity="${o.op}"` : ''}${o.strich !== false ? ` stroke="${T}" stroke-width="${o.w || 1.2}"` : ''}/>`;
+const spiegel = (d, um) => d.replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (s, x, y) => f1(2 * um - +x) + ' ' + y);
+let uidN = 0;
+/* Streifen in einer Form (Fischerhemd, Ringelshirt) */
+function streifen(d, grund, farbe, abst, dicke, y0, y1) {
+  const id = 'st' + (uidN++);
+  let s = `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${grund}"/><g clip-path="url(#${id})">`;
+  for (let y = y0; y < y1; y += abst) s += `<rect x="-90" y="${y}" width="180" height="${dicke}" fill="${farbe}" opacity=".9"/>`;
+  return s + `</g><path d="${d}" fill="url(#vol)"/><path d="${d}" fill="none" stroke="${T}" stroke-width="1.4" stroke-linejoin="round"/>`;
+}
+const HAUT = '#efc19c', HAUT_S = '#f4caa6', WANGE = '#e8806e';
+
+/* ---------- Käpt'n Hinnerk (Füße bei y 0, rund 210 hoch mit Mütze) ----------
+   o: kleid troyer | fischer | oel | nacht · hut elb | suedwester | ohne · weste · schal · hand becher | pfeife | muetze | taschen | lampe · fuss pantoffel | schuh | stiefel · wind 0..1 */
+function hinnerk(o) {
+  const K = {troyer: '#34465f', fischer: '#f4f1e8', oel: '#f0c23a', nacht: '#27344b'}[o.kleid], hose = o.kleid === 'oel' ? '#e9b52c' : o.kleid === 'fischer' ? '#3e4552' : '#5a4636';
+  let s = '';
+  /* Beine und Füße */
+  s += teil(rohr([-17, -66], [-19, -36], [-19, -12], 25, 21), hose) + teil(rohr([17, -66], [19, -36], [20, -12], 25, 21), hose);
+  if (o.fuss === 'stiefel') {
+    const st = o.kleid === 'oel' ? '#2f3b33' : '#2f3b33';
+    s += teil('M-31 0 L-31 -30 Q-19 -34 -7 -30 L-6 -6 Q-6 0 -12 0Z', st) + teil('M7 0 L7 -30 Q19 -34 31 -30 L33 -6 Q33 0 26 0Z', st);
+    s += linie('M-31 -26 Q-19 -29 -7 -26', 1, '#9fb0a3') + linie('M7 -26 Q19 -29 31 -26', 1, '#9fb0a3');
+  } else if (o.fuss === 'pantoffel') {
+    s += teil('M-36 0 Q-37 -12 -22 -13 Q-6 -13 -5 -4 L-5 0Z', '#8a3b2e') + teil('M6 0 L6 -5 Q8 -13 22 -13 Q38 -12 37 0Z', '#8a3b2e');
+    s += linie('M-33 -7 Q-22 -11 -9 -7', 1.2, '#e9d9b0') + linie('M10 -7 Q22 -11 34 -7', 1.2, '#e9d9b0');
+    s += `<rect x="-29" y="-24" width="20" height="11" fill="#ece3d2" stroke="${T}" stroke-width="1"/><rect x="10" y="-24" width="20" height="11" fill="#ece3d2" stroke="${T}" stroke-width="1"/>`;
+  } else s += teil('M-35 0 Q-36 -11 -22 -13 Q-6 -14 -5 -4 L-5 0Z', '#4a3528') + teil('M6 0 L6 -4 Q7 -14 22 -13 Q37 -11 36 0Z', '#4a3528');
+  /* Linker Arm (vom Betrachter) hängt, bei Taschen in der Tasche */
+  const armL = o.hand === 'taschen' ? rohr([-44, -138], [-60, -108], [-50, -86], 23, 18) : rohr([-44, -138], [-63, -112], [-57, -86], 23, 18);
+  /* Rumpf mit Bauch */
+  const rumpf = o.kleid === 'oel' ? 'M-40 -147 C-58 -136 -64 -98 -52 -70 C-50 -62 -44 -56 -40 -54 L42 -54 C48 -58 54 -64 56 -72 C66 -100 60 -136 42 -147 C20 -155 -18 -155 -40 -147Z'
+    : 'M-38 -146 C-56 -136 -62 -100 -50 -78 C-44 -66 -36 -62 -30 -60 L32 -60 C40 -62 50 -68 54 -80 C64 -102 58 -136 40 -146 C20 -154 -18 -154 -38 -146Z';
+  const aermel = o.kleid === 'fischer' ? '#f4f1e8' : K;
+  if (o.kleid === 'fischer') s += streifen(armL, aermel, '#35598c', 9, 4, -140, -96) + teil(rohr([-58, -100], [-60, -92], [-57, -86], 16, 15), HAUT);
+  else s += teil(armL, aermel);
+  if (o.hand !== 'taschen') s += teil('M-64 -88 C-66 -78 -58 -72 -51 -76 C-47 -80 -48 -88 -53 -90 C-58 -92 -62 -91 -64 -88Z', HAUT);
+  if (o.kleid === 'fischer') s += streifen(rumpf, '#f4f1e8', '#35598c', 10, 4.5, -150, -58);
+  else s += teil(rumpf, K);
+  if (o.kleid === 'troyer') { for (let x = -46; x <= 50; x += 4) s += linie(`M${x} -67 L${x + .5} -61`, .8, '#7f93b0', .8); s += linie('M-48 -68 Q2 -72 52 -68', 1, T, .6); }
+  if (o.kleid === 'oel') s += linie('M2 -146 L2 -56', 1.2, T, .7) + linie('M-36 -96 Q-24 -92 -16 -96', 1.1, T, .6) + linie('M20 -96 Q30 -92 40 -96', 1.1, T, .6) + [-128, -110, -92, -74].map(y => `<rect x="-1" y="${y}" width="6" height="3" rx="1" fill="#6b4a2a"/>`).join('');
+  if (o.kleid === 'nacht') s += `<path d="M-52 -96 L56 -96" stroke="#d9dde2" stroke-width="5" opacity=".9"/><path d="M-52 -96 L56 -96" stroke="${T}" stroke-width=".8" opacity=".5"/>`;
+  /* Hosenbund sichtbar außer beim Ölzeug */
+  if (o.kleid !== 'oel') s += teil('M-31 -62 L33 -62 L33 -56 L-31 -56Z', hose, {vol: false});
+  /* Rettungsweste (Automatikweste): zwei Schläuche über der Brust, Gurt */
+  if (o.weste) {
+    const wl = 'M-24 -150 C-36 -140 -38 -112 -29 -97 L-14 -99 C-19 -116 -19 -136 -9 -147Z';
+    s += teil(wl, '#d8402f') + teil(spiegel(wl, 2), '#d8402f') + teil('M-50 -101 L54 -101 L54 -94 L-50 -94Z', '#3a3f46', {vol: false}) + `<rect x="-3" y="-103" width="10" height="11" rx="2" fill="#c9ccd0" stroke="${T}" stroke-width="1"/>`;
+    s += linie('M-28 -134 L-22 -130', 1.6, '#f6e7a4') + linie('M32 -134 L26 -130', 1.6, '#f6e7a4');
+    if (o.licht) s += kreis(-26, -120, 9, '#fff6a8', {op: .45}) + kreis(-26, -120, 3, '#fffbe0', {strich: true, w: .8});
+  }
+  /* Schal im Wind */
+  if (o.schal) s += teil(`M-22 -150 Q2 -138 26 -150 L28 -142 Q2 -128 -24 -142Z`, '#b8392e') + teil(`M20 -144 C${36 + o.wind * 10} -150 ${50 + o.wind * 18} -146 ${62 + o.wind * 24} -${152 - o.wind * 6} L${60 + o.wind * 24} -${140 - o.wind * 4} C${46 + o.wind * 16} -136 34 -136 22 -136Z`, '#b8392e') + linie(`M${44 + o.wind * 14} -145 l2 7 M${52 + o.wind * 18} -146 l2 7`, 1.6, '#f2ece0');
+  /* Rechter Arm je nach Haltung */
+  const armR = {becher: rohr([44, -138], [68, -112], [40, -100], 23, 18), pfeife: rohr([44, -138], [66, -110], [32, -92], 23, 18), muetze: rohr([44, -138], [74, -160], [40, -194], 21, 17),
+    taschen: rohr([44, -138], [64, -108], [54, -86], 23, 18), lampe: rohr([44, -138], [72, -122], [66, -104], 23, 18)}[o.hand];
+  if (o.kleid === 'fischer') s += streifen(armR, '#f4f1e8', '#35598c', 9, 4, -150, -96);
+  else s += teil(armR, aermel);
+  const hand = {becher: [36, -101], pfeife: [28, -92], muetze: [38, -196], lampe: [66, -103]}[o.hand];
+  if (o.hand === 'becher') s += teil('M24 -116 L40 -116 L39 -96 Q32 -93 25 -96Z', '#f6f2e8') + linie('M25 -110 L39 -110', 2.4, '#3b6ea5') + linie('M40 -112 Q47 -108 39 -102', 1.6) + linie('M29 -122 q-3 -5 0 -10 M34 -121 q3 -6 0 -11', 1, '#9a8d80', .8);
+  if (o.hand === 'lampe') s += teil('M62 -110 L84 -108 L84 -100 L62 -98Z', '#3b3f46') + teil('M84 -111 L90 -112 L90 -96 L84 -97Z', '#c9ccd0');
+  if (hand) s += teil(`M${hand[0] - 8} ${hand[1] + 2} C${hand[0] - 8} ${hand[1] + 10} ${hand[0] + 4} ${hand[1] + 11} ${hand[0] + 8} ${hand[1] + 4} C${hand[0] + 10} ${hand[1] - 2} ${hand[0] + 6} ${hand[1] - 8} ${hand[0]} ${hand[1] - 8} C${hand[0] - 6} ${hand[1] - 8} ${hand[0] - 9} ${hand[1] - 4} ${hand[0] - 8} ${hand[1] + 2}Z`, HAUT);
+  /* Kragen vom Ölzeug steht hoch */
+  if (o.kleid === 'oel') s += teil('M-28 -160 Q2 -140 32 -160 L34 -146 Q2 -130 -30 -146Z', '#e5b22c');
+  if (o.kleid === 'troyer') s += teil('M-24 -158 Q2 -144 28 -158 L30 -148 Q2 -136 -26 -148Z', K) + linie('M2 -146 L2 -138', 1.4, '#c9ccd0');
+  /* Kopf */
+  s += ell(-24, -172, 5, 8, HAUT) + ell(28, -172, 5, 8, HAUT);
+  s += teil('M-25 -174 C-26 -196 -12 -201 2 -201 C18 -201 30 -194 29 -174 C29 -160 18 -148 2 -148 C-14 -148 -25 -160 -25 -174Z', HAUT);
+  /* Haarkranz (ohne Mütze sichtbar), Glatze glänzt */
+  if (o.hut === 'ohne') s += teil('M-27 -168 C-33 -176 -31 -190 -22 -192 C-26 -184 -24 -176 -21 -170Z', '#f1ece2') + teil(spiegel('M-27 -168 C-33 -176 -31 -190 -22 -192 C-26 -184 -24 -176 -21 -170Z', 2), '#f1ece2') + ell(8, -194, 6, 2.5, '#fff', {strich: false, op: .55});
+  /* Augen (Punktaugen), buschige Brauen, Wangen */
+  s += kreis(-9, -177, 2.7, '#1d140e') + kreis(13, -177, 2.7, '#1d140e');
+  const braue = 'M-18 -183 C-14 -191 -4 -191 -1 -185 C-6 -187 -12 -186 -18 -183Z';
+  s += teil(braue, '#f6f2ea', {vol: false, w: 1}) + teil(spiegel(braue, 2), '#f6f2ea', {vol: false, w: 1});
+  s += kreis(-15, -165, 5.5, WANGE, {op: .35}) + kreis(19, -165, 5.5, WANGE, {op: .35});
+  /* Bart, Walross-Schnauzer, Knollennase */
+  s += teil('M-25 -173 C-28 -150 -16 -134 2 -132 C20 -134 32 -150 29 -173 C24 -160 14 -155 2 -155 C-10 -155 -20 -160 -25 -173Z', '#f3eee4', {vol: 'volgrau'});
+  s += linie('M-12 -146 q2 4 0 8 M2 -142 q2 4 0 8 M15 -146 q-2 4 0 8', .8, '#b9b2a6');
+  if (o.hand === 'pfeife') s += teil('M14 -151 L30 -146 L31 -143 L15 -147Z', '#5b3a22') + teil('M27 -152 L37 -152 L36 -138 Q32 -135 28 -138Z', '#7a4a28');
+  s += teil('M-18 -155 C-16 -165 -4 -165 2 -160 C8 -165 20 -165 23 -155 C24 -147 18 -143 14 -147 C10 -151 6 -153 2 -152 C-2 -153 -6 -151 -10 -147 C-14 -143 -20 -147 -18 -155Z', '#f8f5ee', {vol: 'volgrau'});
+  s += ell(3, -166, 7.5, 6.5, '#e79a82') + ell(5, -168, 2.5, 1.6, '#fff', {strich: false, op: .6});
+  /* Mützen */
+  if (o.hut === 'elb') {
+    const kipp = o.wind ? ` transform="rotate(${-4 * o.wind} 2 -195)"` : '';
+    s += `<g${kipp}>` + teil('M-31 -196 C-34 -212 36 -214 35 -196 C20 -199 -16 -199 -31 -196Z', '#25304a') + teil('M-26 -188 L30 -188 L31 -198 L-27 -198Z', '#25304a') +
+      linie('M-25 -191 L30 -191', 1.4, '#c9a03c') + kreis(3, -194, 2.6, '#d9b24c', {strich: true, w: .7}) + teil('M-21 -188 C-10 -180 22 -180 32 -188 C22 -184 -8 -184 -21 -188Z', '#14181f') + '</g>';
+  }
+  if (o.hut === 'suedwester') s += teil('M-25 -193 C-27 -219 31 -221 31 -193Z', '#f0c23a') + teil('M-42 -189 C-32 -200 38 -200 46 -187 C40 -181 -36 -181 -42 -189Z', '#e8b52c') + linie('M-22 -176 Q-26 -158 -18 -146 M26 -176 Q30 -158 22 -146', 1, '#6b4a2a');
+  if (o.stirn) s += linie('M-25 -186 Q2 -192 29 -186', 3, '#2b2b2b') + ell(3, -190, 5, 4, '#fff7c2', {w: 1});
+  return s;
+}
+
+/* ---------- Smilla (Füße bei y 0, rund 168 hoch) ----------
+   o: kleid pulli | ringel | jacke | oel | nacht · haar zopf | dutt · muetze · kapuze · brille (Sonnenbrille im Haar) · weste · licht · stirn
+   hand buch | winken | huefte | fernglas · fuss socken | schuh | stiefel · wind 0..1 */
+function smilla(o) {
+  const K = {pulli: '#e2b23c', ringel: '#f6f2ea', jacke: '#c8503c', oel: '#cf4b3a', nacht: '#2b3a52'}[o.kleid], hose = o.kleid === 'oel' ? '#c4463a' : '#3d4f6e', HAAR = '#b8582c';
+  let s = '';
+  /* Haar hinten */
+  if (!o.kapuze) s += teil('M-24 -140 C-26 -170 26 -172 26 -140 C25 -128 20 -121 17 -118 L-17 -118 C-21 -124 -24 -131 -24 -140Z', HAAR);
+  /* Beine, Füße */
+  s += teil(rohr([-10, -76], [-12, -40], [-11, -11], 16, 12), hose) + teil(rohr([10, -76], [12, -40], [12, -11], 16, 12), hose);
+  if (o.kleid === 'ringel') s += teil(rohr([-11, -26], [-11, -18], [-11, -11], 12, 11), HAUT_S) + teil(rohr([12, -26], [12, -18], [12, -11], 12, 11), HAUT_S);
+  if (o.fuss === 'stiefel') s += teil('M-20 0 L-19 -26 Q-11 -29 -3 -26 L-2 -5 Q-2 0 -7 0Z', '#e2b23c') + teil('M3 0 L3 -26 Q11 -29 19 -26 L21 -5 Q21 0 15 0Z', '#e2b23c');
+  else if (o.fuss === 'socken') s += teil('M-22 0 Q-23 -10 -13 -12 L-4 -12 L-3 0Z', '#efe6d4') + teil('M4 0 L4 -12 L14 -12 Q24 -10 23 0Z', '#efe6d4') + linie('M-18 -9 L-4 -9 M5 -9 L19 -9', 2, '#c8503c');
+  else s += teil('M-23 0 Q-24 -9 -13 -11 Q-3 -11 -3 -3 L-3 0Z', o.kleid === 'ringel' ? '#7a5534' : '#3a3a3a') + teil('M4 0 L4 -3 Q4 -11 14 -11 Q25 -9 24 0Z', o.kleid === 'ringel' ? '#7a5534' : '#3a3a3a');
+  /* Arme und Rumpf */
+  const weit = o.kleid === 'pulli' || o.kleid === 'oel' || o.kleid === 'nacht';
+  const rumpf = weit ? 'M-26 -119 C-34 -108 -31 -88 -27 -72 L27 -72 C31 -88 34 -108 26 -119 C13 -126 -13 -126 -26 -119Z'
+    : 'M-24 -118 C-30 -110 -25 -96 -18 -88 C-20 -82 -23 -78 -22 -74 L22 -74 C23 -78 20 -82 18 -88 C25 -96 30 -110 24 -118 C12 -124 -12 -124 -24 -118Z';
+  const armL = {huefte: rohr([-25, -114], [-48, -98], [-24, -82], 14, 11), buch: rohr([-25, -114], [-38, -92], [-31, -76], 14, 11), winken: rohr([-25, -114], [-38, -92], [-31, -76], 14, 11),
+    fernglas: rohr([-25, -114], [-36, -94], [-8, -98], 14, 11), taschen: rohr([-25, -114], [-36, -94], [-28, -78], 14, 11)}[o.hand];
+  const aermel = K;
+  if (o.kleid === 'ringel') s += streifen(armL, '#f6f2ea', '#c8503c', 7, 3, -120, -90);
+  else s += teil(armL, aermel);
+  const handL = {huefte: [-24, -82], buch: [-31, -74], winken: [-31, -74], taschen: null, fernglas: null}[o.hand];
+  if (handL) s += kreis(handL[0], handL[1], 5, HAUT_S, {strich: true});
+  if (o.kleid === 'ringel') s += streifen(rumpf, '#f6f2ea', '#c8503c', 8, 3.5, -124, -70);
+  else s += teil(rumpf, K);
+  if (o.kleid === 'pulli') { for (let x = -24; x <= 26; x += 3.5) s += linie(`M${x} -78 L${x} -72`, .7, '#a87f1e', .8); s += teil('M-12 -122 Q0 -114 12 -122 L13 -116 Q0 -108 -13 -116Z', K); }
+  if (o.kleid === 'jacke' || o.kleid === 'oel' || o.kleid === 'nacht') s += linie('M0 -120 L0 -73', 1.1, o.kleid === 'nacht' ? '#c9ccd0' : T, .7) + teil('M-13 -124 Q0 -114 13 -124 L14 -114 Q0 -106 -14 -114Z', K);
+  if (o.kleid === 'nacht') s += `<path d="M-30 -92 L30 -92" stroke="#d9dde2" stroke-width="4"/>`;
+  if (!weit) s += teil('M-22 -76 L22 -76 L22 -71 L-22 -71Z', hose, {vol: false});
+  if (o.weste) {
+    const wl = 'M-15 -122 C-23 -114 -24 -96 -18 -86 L-8 -88 C-11 -100 -11 -112 -5 -120Z';
+    s += teil(wl, '#2d3e5c') + teil(spiegel(wl, 0), '#2d3e5c') + linie('M-18 -110 L-13 -107 M18 -110 L13 -107', 1.4, '#f2d36b') + teil('M-29 -89 L29 -89 L29 -84 L-29 -84Z', '#3a3f46', {vol: false});
+    if (o.licht) s += kreis(16, -102, 8, '#fff6a8', {op: .45}) + kreis(16, -102, 2.6, '#fffbe0', {strich: true, w: .8});
+  }
+  /* Rechter Arm */
+  const armR = {huefte: rohr([25, -114], [40, -92], [32, -76], 14, 11), buch: rohr([25, -114], [40, -96], [14, -96], 14, 11), winken: rohr([25, -114], [46, -126], [40, -152], 14, 11),
+    fernglas: rohr([25, -114], [36, -94], [10, -98], 14, 11), taschen: rohr([25, -114], [36, -94], [28, -78], 14, 11)}[o.hand];
+  if (o.kleid === 'ringel') s += streifen(armR, '#f6f2ea', '#c8503c', 7, 3, -160, -90);
+  else s += teil(armR, aermel);
+  if (o.hand === 'buch') s += teil('M-6 -110 L18 -106 L16 -84 L-8 -88Z', '#2f5d7c') + linie('M-2 -104 L13 -101 M-3 -99 L12 -96', 1, '#e8dcc0') + kreis(14, -96, 5, HAUT_S, {strich: true});
+  if (o.hand === 'winken') s += teil('M34 -160 C33 -152 40 -148 45 -151 C49 -154 48 -162 44 -164 C40 -166 35 -165 34 -160Z', HAUT_S) + linie('M50 -168 q4 4 2 9 M54 -162 q3 3 1 7', 1, T, .6);
+  if (o.hand === 'huefte') s += kreis(32, -74, 5, HAUT_S, {strich: true});
+  if (o.hand === 'fernglas') s += teil('M-14 -106 L-1 -106 L-1 -92 L-14 -92Z', '#2b2b2b') + teil('M1 -106 L14 -106 L14 -92 L1 -92Z', '#2b2b2b') + linie('M-12 -106 Q0 -132 12 -106', .9, '#2b2b2b') + kreis(-8, -94, 4.5, HAUT_S, {strich: true}) + kreis(9, -94, 4.5, HAUT_S, {strich: true});
+  /* Hals, Kopf */
+  s += teil('M-6 -124 L6 -124 L6 -116 Q0 -113 -6 -116Z', HAUT_S, {vol: false});
+  if (o.kapuze) s += teil('M-28 -138 C-30 -172 30 -174 30 -138 C30 -126 24 -118 18 -116 L-18 -116 C-24 -118 -28 -126 -28 -138Z', K);
+  if (!o.kapuze) s += ell(-21, -141, 3.5, 6, HAUT_S) + ell(22, -141, 3.5, 6, HAUT_S);
+  s += teil('M-21 -143 C-22 -162 -10 -166 0 -166 C12 -166 22 -161 22 -143 C22 -130 12 -120 0 -120 C-12 -120 -21 -130 -21 -143Z', HAUT_S);
+  /* Gesicht */
+  s += kreis(-8, -143, 2.4, '#1d140e') + kreis(9, -143, 2.4, '#1d140e') + linie('M-11 -146 l-2 -2 M12 -146 l2 -2', 1);
+  s += linie('M-12 -151 Q-8 -154 -4 -152 M5 -152 Q9 -154 13 -151', 1.3, '#8c3f1f');
+  s += linie('M0 -140 q3 3 0 5', 1.1) + kreis(1, -136, 1.6, WANGE, {op: .5});
+  s += linie('M-6 -129 Q1 -124 8 -129', 1.3);
+  s += kreis(-12, -134, 4.5, WANGE, {op: .3}) + kreis(13, -134, 4.5, WANGE, {op: .3});
+  [[-14, -138], [-10, -136], [-12, -133], [11, -138], [15, -136], [13, -133], [-4, -138], [4, -138]].forEach(([x, y]) => { s += kreis(x, y, .9, '#b06a3f', {op: .8}); });
+  /* Kapuze: Rand vorn rahmt das Gesicht, ein paar Strähnen schauen heraus */
+  if (o.kapuze) s += teil('M-20 -150 C-18 -168 18 -170 21 -150 C14 -158 6 -160 0 -159 C-8 -160 -15 -157 -20 -150Z', HAAR) + teil('M-25 -140 C-27 -166 -14 -173 0 -173 C14 -173 28 -166 26 -140 C24 -128 20 -124 18 -122 L22 -120 C30 -128 32 -146 30 -156 C26 -172 14 -178 0 -178 C-14 -178 -28 -172 -30 -156 C-32 -146 -30 -128 -22 -120 L-18 -122 C-21 -126 -24 -130 -25 -140Z', '#b93f30') + linie('M-6 -122 L-8 -112 M7 -122 L9 -112', 1.2, '#f2ece0');
+  /* Haar vorn */
+  if (!o.kapuze) s += teil('M-22 -146 C-22 -166 10 -172 24 -149 C14 -160 2 -158 -4 -152 C-9 -158 -17 -154 -22 -146Z', HAAR);
+  if (o.haar === 'dutt' && !o.muetze && !o.kapuze) s += teil('M-8 -168 C-10 -180 12 -182 12 -168 C8 -164 -4 -164 -8 -168Z', HAAR) + linie('M-6 -170 Q2 -176 10 -170', .8, '#7c3618');
+  if (o.haar === 'zopf' && !o.kapuze) {
+    const w = o.wind || 0, ende = [22 + w * 36, -96 - w * 34], knick = [28 + w * 24, -112 - w * 20];
+    s += teil(rohr([18, -126], knick, ende, 11, 7), HAAR);
+    for (let i = 1; i < 6; i++) { const t = i / 6, m = 1 - t, x = m * m * 18 + 2 * m * t * knick[0] + t * t * ende[0], y = m * m * -126 + 2 * m * t * knick[1] + t * t * ende[1]; s += linie(`M${f1(x - 4)} ${f1(y - 1)} Q${f1(x)} ${f1(y + 3)} ${f1(x + 4)} ${f1(y - 1)}`, .8, '#7c3618'); }
+    s += kreis(ende[0], ende[1], 3, '#2f6f8f', {strich: true, w: .8}) + teil(`M${f1(ende[0] - 4)} ${f1(ende[1] + 2)} L${f1(ende[0] + w * 6)} ${f1(ende[1] + 10 - w * 4)} L${f1(ende[0] + 5)} ${f1(ende[1] + 2)}Z`, HAAR, {vol: false, w: 1});
+  }
+  if (o.brille) s += ell(-8, -160, 6, 3.6, '#2b2b2b', {w: .8}) + ell(9, -160, 6, 3.6, '#2b2b2b', {w: .8}) + linie('M-2 -160 L3 -160', 1, '#2b2b2b');
+  if (o.muetze) s += teil('M-23 -148 C-24 -172 24 -174 24 -148 Z', '#2f6f8f') + teil('M-24 -151 L24 -151 L24 -144 L-24 -144Z', '#285f7a') + kreis(1 + (o.wind || 0) * 5, -173, 6, '#f2ece0', {strich: true});
+  if (o.stirn) s += linie('M-22 -151 Q0 -157 23 -151', 2.6, '#2b2b2b') + ell(1, -155, 4.5, 3.5, '#fff7c2', {w: 1});
+  return s;
+}
+
+/* ---------- Backbord (rot getigert, Halsband: von ihr aus links rot, rechts grün) ---------- */
+function katze(art) {
+  const FELL = '#e08a3c', STR = '#a9531e', BAUCH = '#f7e1c0';
+  let s = '';
+  const kopf = (x, y, aug, gr = 1) => {
+    let k = teil(`M${x - 11 * gr} ${y - 4 * gr} L${x - 9 * gr} ${y - 17 * gr} L${x - 2 * gr} ${y - 9 * gr}Z`, FELL, {vol: false, w: 1.1}) + teil(`M${x + 11 * gr} ${y - 4 * gr} L${x + 9 * gr} ${y - 17 * gr} L${x + 2 * gr} ${y - 9 * gr}Z`, FELL, {vol: false, w: 1.1});
+    k += ell(x, y, 12 * gr, 10.5 * gr, FELL) + linie(`M${x - 3} ${y - 9} l1 4 M${x} ${y - 10} l0 4 M${x + 3} ${y - 9} l-1 4`, 1.1, STR);
+    k += ell(x, y + 4 * gr, 6 * gr, 4 * gr, BAUCH, {strich: false}) + `<path d="M${x - 1.6} ${y + 1} L${x + 1.6} ${y + 1} L${x} ${y + 3}Z" fill="#d9776f"/>`;
+    if (aug === 'zu') k += linie(`M${x - 7} ${y - 2} q2.5 2 5 0 M${x + 2} ${y - 2} q2.5 2 5 0`, 1.1);
+    else if (aug === 'schlitz') k += linie(`M${x - 7} ${y - 2} l5 1 M${x + 2} ${y - 1} l5 -1`, 1.3);
+    else if (aug === 'grummel') k += kreis(x - 4.5, y - 1, 2, '#3a5a2a') + kreis(x + 4.5, y - 1, 2, '#3a5a2a') + linie(`M${x - 7} ${y - 4} l5 1.5 M${x + 2} ${y - 2.5} l5 -1.5`, 1.3);
+    else if (aug === 'leucht') k += kreis(x - 4.5, y - 1, 5, '#d8f27a', {op: .35}) + kreis(x + 4.5, y - 1, 5, '#d8f27a', {op: .35}) + ell(x - 4.5, y - 1, 2.6, 2.6, '#e4f58c', {w: .6}) + ell(x + 4.5, y - 1, 2.6, 2.6, '#e4f58c', {w: .6}) + linie(`M${x - 4.5} ${y - 3} l0 4 M${x + 4.5} ${y - 3} l0 4`, 1, '#1d140e');
+    else k += kreis(x - 4.5, y - 1, 2, '#3a5a2a') + kreis(x + 4.5, y - 1, 2, '#3a5a2a') + kreis(x - 4, y - 1.6, .6, '#fff') + kreis(x + 5, y - 1.6, .6, '#fff');
+    k += linie(`M${x - 6} ${y + 3} l-9 -1 M${x - 6} ${y + 4.5} l-9 2 M${x + 6} ${y + 3} l9 -1 M${x + 6} ${y + 4.5} l9 2`, .6, T, .7);
+    return k;
+  };
+  const halsband = (x, y, leucht) => teil(`M${x - 8} ${y} Q${x} ${y + 4} ${x + 8} ${y} L${x + 8} ${y + 2.6} Q${x} ${y + 6.6} ${x - 8} ${y + 2.6}Z`, '#2d4a7a', {vol: false, w: .8}) +
+    (leucht ? kreis(x + 6, y + 6, 6, '#ff4a3d', {op: .4}) + kreis(x - 6, y + 6, 6, '#3ddc6a', {op: .4}) : '') + kreis(x + 6, y + 5.5, 2.2, '#ff4a3d', {strich: true, w: .6}) + kreis(x - 6, y + 5.5, 2.2, '#3ddc6a', {strich: true, w: .6});
+  if (art === 'kissen') {
+    s += teil('M-34 0 C-38 -14 38 -14 34 0 C24 5 -24 5 -34 0Z', '#9c3b3b') + linie('M-20 -6 Q0 -9 20 -6', .8, '#e8c4a0', .7);
+    s += teil('M-22 -8 C-26 -28 20 -32 24 -12 C26 -6 18 -4 10 -5 L-18 -5Z', FELL) + linie('M-10 -24 q3 6 0 12 M0 -26 q3 6 0 12 M10 -24 q3 6 0 12', 1.3, STR);
+    s += teil(rohr([22, -10], [10, 0], [-14, -4], 7, 4), FELL) + linie('M8 -4 l0 -3 M0 -3 l0 -3', 1, STR);
+    s += kopf(-16, -15, 'zu', .9) + `<text x="-30" y="-36" font-family="Baloo 2" font-size="12" fill="${T}" opacity=".7">z z</text>`;
+  } else if (art === 'sonne') {
+    s += teil('M-30 -4 C-30 -18 26 -20 28 -6 C28 0 -26 2 -30 -4Z', FELL) + ell(0, -10, 18, 6, BAUCH, {strich: false});
+    s += teil(rohr([-14, -14], [-18, -26], [-12, -32], 6, 5), FELL) + teil(rohr([-2, -16], [0, -28], [6, -32], 6, 5), FELL) + teil(rohr([12, -14], [16, -24], [22, -26], 6, 5), FELL);
+    s += teil(rohr([28, -6], [40, -4], [44, -16], 6, 4), FELL) + kopf(-36, -10, 'zu', .9) + linie('M-48 -22 q-2 -4 1 -7', 1, T, .5);
+  } else if (art === 'wind') {
+    s += teil('M-26 0 C-30 -12 -14 -20 4 -20 C20 -20 28 -12 26 0Z', FELL) + linie('M-10 -18 q2 6 0 12 M2 -19 q2 6 0 12 M14 -17 q2 6 0 12', 1.2, STR);
+    s += teil(rohr([24, -4], [36, -8], [46, -6], 6, 3), FELL) + kopf(-26, -12, 'schlitz', .95);
+    s += teil('M-36 -20 L-44 -22 L-37 -15Z', FELL, {w: 1}) + teil('M-16 -20 L-8 -24 L-14 -15Z', FELL, {w: 1});
+    s += linie('M8 -22 l8 -3 M14 -20 l9 -2 M-2 -22 l8 -4', 1, STR, .8) + halsband(-26, -4, false);
+  } else {
+    const nass = art === 'nass';
+    const leib = nass ? 'M-14 0 C-16 -6 -18 -10 -15 -14 L-17 -18 L-13 -20 L-14 -26 L-9 -27 L-8 -33 L-2 -32 L2 -36 L6 -31 L11 -31 L12 -25 L16 -22 L14 -16 L17 -10 L14 -4 C14 -2 12 0 8 0Z' : 'M-14 0 C-18 -12 -14 -30 -4 -34 C6 -34 14 -24 14 -10 C14 -4 12 0 8 0Z';
+    s += teil(rohr([10, -2], [28, -2], [24, -20], 6, 4), FELL) + teil(leib, nass ? '#c97a36' : FELL) + ell(0, -12, 7, 10, BAUCH, {strich: false, op: .9});
+    s += linie('M-12 -20 q4 2 6 -1 M-12 -12 q4 2 6 -1', 1.2, STR) + teil('M-10 0 C-10 -4 -4 -4 -4 0Z', BAUCH, {vol: false, w: 1}) + teil('M3 0 C3 -4 9 -4 9 0Z', BAUCH, {vol: false, w: 1});
+    s += kopf(0, -40, nass ? 'grummel' : 'leucht') + halsband(0, -31, !nass);
+    if (nass) s += [[-18, -46], [16, -50], [-10, -60], [22, -30], [-22, -22]].map(([x, y]) => `<path d="M${x} ${y} q-2 4 0 5 q2 -1 0 -5Z" fill="#8fc0dd" stroke="${T}" stroke-width=".6"/>`).join('') + ell(0, 1, 22, 3, '#8fb4c8', {strich: false, op: .6});
+  }
+  return s;
+}
+
+/* ---------- Klabauter (Papagei) auf seiner Stange ---------- */
+function papagei(art) {
+  let s = linie('M-16 0 L16 0', 4, '#7a4a28');
+  if (art === 'schlaf') {
+    s += teil('M-12 -2 C-16 -24 14 -28 12 -2Z', '#4f9a47') + teil('M-4 -6 C-10 -22 10 -30 14 -12 C12 -6 4 -4 -4 -6Z', '#2f7038') + teil('M-10 -20 C-12 -30 2 -32 2 -24 C0 -20 -6 -18 -10 -20Z', '#d9412f');
+    s += teil(rohr([2, -3], [4, 10], [0, 22], 8, 3), '#2f7038') + `<text x="10" y="-30" font-family="Baloo 2" font-size="11" fill="${T}" opacity=".7">z</text>`;
+  } else {
+    const zaus = art === 'wind';
+    s += teil(rohr([0, -4], [2, 10], [-2, 24], 9, 3), '#2f7038');
+    s += teil(zaus ? 'M-12 -2 C-16 -16 -14 -26 -2 -28 L2 -31 L4 -27 L10 -28 L9 -22 L14 -18 L11 -12 L13 -2Z' : 'M-12 -2 C-16 -18 -12 -28 0 -28 C10 -28 14 -18 12 -2Z', '#4f9a47');
+    s += ell(0, -10, 6, 8, '#7fbf63', {strich: false}) + teil(zaus ? 'M2 -24 C14 -24 22 -14 28 -16 C22 -8 12 -6 6 -8Z' : 'M2 -24 C12 -22 14 -10 8 -4 C4 -10 2 -16 2 -24Z', '#2f7038');
+    s += teil('M-10 -26 C-12 -42 12 -44 12 -28 C10 -24 -6 -22 -10 -26Z', '#d9412f') + kreis(4, -34, 2.2, '#fff', {strich: true, w: .7}) + kreis(4.5, -34, 1.1, '#1d140e');
+    s += teil('M10 -34 C18 -34 20 -26 14 -22 C14 -26 12 -28 9 -28Z', '#f0b33a');
+    if (art === 'regen') s += teil('M-12 -40 C-12 -52 14 -52 14 -40Z', '#f0c23a') + teil('M-20 -38 C-12 -44 20 -44 24 -36 C16 -34 -14 -34 -20 -38Z', '#e8b52c');
+    if (art === 'sonne') s += `<text x="16" y="-44" font-family="Baloo 2" font-size="10" fill="${T}" opacity=".8">Moin!</text>`;
+    if (zaus) s += linie('M-18 -20 l-6 -1 M-18 -12 l-7 0', 1, T, .5);
+  }
+  s += linie('M-4 -2 l0 3 M4 -2 l0 3', 1.6, '#6b6b6b');
+  return s;
+}
+
+/* ---------- Hintergründe (400 × 300, Boden bei y 272) ---------- */
+function grund(lage) {
+  let s = '';
+  if (lage === 'unterdeck') {
+    s += `<rect width="400" height="300" fill="#b98a5c"/>`;
+    for (let x = 0; x < 400; x += 26) s += `<rect x="${x}" y="0" width="25" height="272" fill="${x % 52 ? '#c39465' : '#b5875a'}"/>` + linie(`M${x} 0 L${x} 272`, .8, '#7a5233', .5);
+    s += `<circle cx="300" cy="80" r="26" fill="#8fb7c9" stroke="#c9a24a" stroke-width="7"/><circle cx="300" cy="80" r="26" fill="none" stroke="${T}" stroke-width="1"/>`;
+    s += `<radialGradient id="lampe" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><circle cx="190" cy="40" r="150" fill="url(#lampe)"/>`;
+    s += linie('M190 0 L190 22', 1.2) + teil('M180 22 L200 22 L203 42 L177 42Z', '#c9a24a') + kreis(190, 46, 6, '#fff3c4');
+    s += teil('M0 214 L400 214 L400 236 L0 236Z', '#9c3b3b') + `<rect y="236" width="400" height="64" fill="#7a5233"/>` + linie('M0 272 L400 272', 1.2, T, .6);
+    s += teil('M340 236 L344 206 L360 206 L364 236Z', '#6b4a2a') + linie('M352 206 L352 170', 3, '#7a4a28');
+  } else {
+    const himmel = {sonne: ['#bfe0f0', '#eaf5f8'], wind: ['#9fb6c6', '#dbe4e8'], regen: ['#8f9ba3', '#c3cacd'], nacht: ['#152238', '#2c3f5c']}[lage], see = {sonne: '#4f8fa8', wind: '#3f6f84', regen: '#4d6570', nacht: '#1c2c40'}[lage];
+    s += `<linearGradient id="h-${lage}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${himmel[0]}"/><stop offset="1" stop-color="${himmel[1]}"/></linearGradient><rect width="400" height="300" fill="url(#h-${lage})"/>`;
+    if (lage === 'sonne') s += kreis(330, 56, 22, '#fff3b0') + kreis(330, 56, 34, '#fff3b0', {op: .3});
+    if (lage === 'nacht') { s += kreis(320, 54, 16, '#f4ecd0') + kreis(326, 50, 14, '#2c3f5c', {op: .0}); for (let i = 0; i < 30; i++) s += kreis((i * 137) % 400, (i * 53) % 150, i % 3 ? .8 : 1.3, '#fffbe6', {op: .8}); }
+    if (lage === 'wind') for (let i = 0; i < 6; i++) s += linie(`M${(i * 71) % 360} ${30 + i * 18} q30 -6 60 0 t60 0`, 1.2, '#f4f6f6', .7);
+    s += `<rect y="150" width="400" height="80" fill="${see}"/>`;
+    for (let i = 0; i < 9; i++) s += linie(`M${(i * 53) % 400} ${160 + (i * 17) % 60} q8 -4 16 0`, 1.2, lage === 'nacht' ? '#5c7390' : '#e8f2f4', lage === 'wind' ? .95 : .6);
+    s += `<rect y="222" width="400" height="78" fill="${lage === 'nacht' ? '#5b4a3a' : '#caa77a'}"/>`;
+    for (let x = 0; x < 400; x += 22) s += linie(`M${x} 222 L${x - 16} 300`, .7, T, .35);
+    s += linie('M0 186 L400 186', 2.4, '#d7dadc') + linie('M0 206 L400 206', 1.6, '#d7dadc');
+    for (let x = 20; x < 400; x += 76) s += linie(`M${x} 186 L${x} 224`, 3, '#c9ccd0');
+    if (lage === 'nacht') s += kreis(20, 182, 14, '#ff4a3d', {op: .25}) + kreis(20, 182, 4, '#ff6a5d') + kreis(390, 182, 14, '#3ddc6a', {op: .25}) + kreis(390, 182, 4, '#5df08a');
+    s += linie('M0 272 L400 272', 1, T, .25);
+  }
+  return s;
+}
+function oben(lage) {
+  let s = '';
+  if (lage === 'regen') { for (let i = 0; i < 70; i++) { const x = (i * 97) % 420 - 10, y = (i * 61) % 300; s += linie(`M${x} ${y} l-6 16`, 1, '#e8f0f4', .55); } s += `<rect width="400" height="300" fill="#6c7f8a" opacity=".12"/>`; }
+  if (lage === 'nacht') s += `<rect width="400" height="300" fill="#0d1a33" opacity=".38"/><path d="M208 166 L400 70 L400 150 Z" fill="#fff6c4" opacity=".22"/>`;
+  if (lage === 'wind') s += `<rect width="400" height="300" fill="#9fb6c6" opacity=".06"/>`;
+  return s;
+}
+
+/* ---------- Die fünf Lagen ---------- */
+const LAGEN = [
+  {id: 'unterdeck', name: 'Unter Deck, abends', h: {kleid: 'troyer', hut: 'ohne', hand: 'becher', fuss: 'pantoffel'}, s: {kleid: 'pulli', haar: 'dutt', hand: 'buch', fuss: 'socken'}, k: 'kissen', p: 'stange',
+    text: ['Hinnerk: Troyer, Mütze ab (der weiße Haarkranz kommt raus), Filzpantoffeln, Kaffee.', 'Smilla: dicker Strickpulli, Dutt, Wollsocken, das Lehrbuch unter dem Arm.', 'Backbord schläft auf dem roten Kissen der Sitzecke. Klabauter sitzt auf seiner Stange (erst ab Folge 1-6).']},
+  {id: 'sonne', name: 'An Deck bei Sonne', h: {kleid: 'fischer', hut: 'elb', hand: 'pfeife', fuss: 'schuh'}, s: {kleid: 'ringel', haar: 'zopf', brille: true, hand: 'winken', fuss: 'schuh'}, k: 'sonne', p: 'sonne',
+    text: ['Hinnerk: gestreiftes Fischerhemd, Elbsegler, kalte Pfeife.', 'Smilla: Ringelshirt, Sonnenbrille im Haar, Bootsschuhe, winkt.', 'Backbord liegt auf dem Rücken in der Sonne. Klabauter: „Moin!“']},
+  {id: 'wind', name: 'Frischer Wind', h: {kleid: 'troyer', hut: 'elb', hand: 'muetze', fuss: 'schuh', weste: true, schal: true, wind: 1}, s: {kleid: 'jacke', haar: 'zopf', muetze: true, hand: 'huefte', fuss: 'schuh', weste: true, wind: 1}, k: 'wind', p: 'wind',
+    text: ['Hinnerk hält die Mütze fest, Schal weht, Rettungsweste über dem Troyer.', 'Smilla: rote Segeljacke, Wollmütze, Zopf im Wind, Weste (sie besteht darauf, er murrt).', 'Backbord duckt sich mit angelegten Ohren, Klabauter ist zerzaust.']},
+  {id: 'regen', name: 'Regen', h: {kleid: 'oel', hut: 'suedwester', hand: 'taschen', fuss: 'stiefel', weste: true}, s: {kleid: 'oel', kapuze: true, hand: 'taschen', fuss: 'stiefel', weste: true}, k: 'nass', p: 'regen',
+    text: ['Hinnerk: gelbes Ölzeug, Südwester, Gummistiefel, Hände in den Taschen.', 'Smilla: rotes Ölzeug mit Kapuze, gelbe Gummistiefel.', 'Backbord ist pitschnass und beleidigt. Klabauter trägt einen kleinen Südwester.']},
+  {id: 'nacht', name: 'Nachtfahrt', h: {kleid: 'nacht', hut: 'elb', hand: 'lampe', fuss: 'schuh', weste: true, licht: true}, s: {kleid: 'nacht', haar: 'zopf', muetze: true, stirn: true, hand: 'fernglas', fuss: 'schuh', weste: true, licht: true}, k: 'nacht', p: 'schlaf',
+    text: ['Hinnerk: dunkle Jacke mit Reflexstreifen, Weste mit Blinklicht, Taschenlampe.', 'Smilla: Stirnlampe, Fernglas, Weste mit Licht.', 'Backbords Augen leuchten, und ihr Halsband zeigt Rot und Grün wie die Seitenlaternen. Klabauter schläft.']}
+];
+function szene(L) {
+  return `<svg viewBox="0 0 400 300" data-voll="0 0 400 300" data-nah="58 50 230 150" role="img" aria-label="Crew: ${L.name}">
+  <defs><linearGradient id="vol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#46230a" stop-opacity=".32"/><stop offset=".42" stop-color="#46230a" stop-opacity="0"/><stop offset=".78" stop-color="#fffbe8" stop-opacity=".16"/><stop offset="1" stop-color="#fffbe8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="volgrau" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5f584e" stop-opacity=".28"/><stop offset=".5" stop-color="#5f584e" stop-opacity="0"/></linearGradient>
+  <filter id="lav-${L.id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+  <filter id="papier-${L.id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .09 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
+  <g filter="url(#lav-${L.id})">${grund(L.id)}
+    ${L.id === 'unterdeck' ? `<g transform="translate(352 170)">${papagei('normal')}</g>` : `<g transform="translate(362 222)">${papagei(L.p)}</g>`}
+    <g transform="translate(118 272)">${hinnerk(L.h)}</g>
+    <g transform="translate(236 272)">${smilla(L.s)}</g>
+    <g transform="translate(${L.id === 'unterdeck' ? '300 236' : '306 272'})">${katze(L.k)}</g>
+    ${oben(L.id)}</g>
+  <rect width="400" height="300" filter="url(#papier-${L.id})" fill="#000"/>
+  </svg>`;
+}
+const fav = new Set();
+document.getElementById('bilder').innerHTML = LAGEN.map((L, i) => `<section>
+  <div class="kopf"><span class="nr">${i + 1}</span><h2>${L.name}</h2><button class="lupe" data-id="${L.id}" aria-pressed="false" aria-label="Gesichter groß">🔍</button><button class="herz" data-id="${L.id}" aria-pressed="false" aria-label="Favorit">♥</button></div>
+  <div class="bild" id="b-${L.id}">${szene(L)}</div>
+  <ul class="klein">${L.text.map(t => `<li>${t}</li>`).join('')}</ul></section>`).join('');
+document.getElementById('bilder').addEventListener('click', e => {
+  const h = e.target.closest('.herz'), l = e.target.closest('.lupe');
+  if (h) { const id = h.dataset.id; fav.has(id) ? fav.delete(id) : fav.add(id); h.setAttribute('aria-pressed', fav.has(id)); }
+  if (l) { const an = l.getAttribute('aria-pressed') !== 'true', sv = document.querySelector(`#b-${l.dataset.id} svg`); l.setAttribute('aria-pressed', an); sv.setAttribute('viewBox', an ? sv.dataset.nah : sv.dataset.voll); }
+});
+document.getElementById('kopie').addEventListener('click', () => {
+  const t = `Crew-Bilder (Entwurf v6.01): Favoriten ${[...fav].join(', ') || 'keine'}. ${document.getElementById('notiz').value.trim()}`;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => alert('Kopiert. Füge es im Chat ein.'), () => prompt('Zum Kopieren:', t));
+});
+</script>
+</body>
+</html>

@@ -282,9 +282,15 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Preisbude** mit großen Bootsbildern von der Seite und Münzen statt Text (A160); behoben: Die Bilder waren gestaucht und unsichtbar.
   - **Lernplan eingebaut** (A158): `data/lernplan.json` aus `tools/lernplan-bauen.js`, Prüfung beim Commit.
 
+- [x] v6.01 (11.12.2026) Nachricht 18 (A164–A168):
+  - **Ganze Crew an Deck** (A166): auf den Werft-Booten steuert Hinnerk, Smilla steht auf einem eigenen Platz (vorher verdeckte er sie), Backbord liegt vorn, auch auf der alten Frieda.
+  - **Kajüte im Schnitt** (A165, A162): fünf Aufteilungen A–E nur als Kästen in echten Maßen, Schnitt und Grundriss, Kunstgriffe gezählt (`docs/entwuerfe/kajuete-schnitt.html`).
+  - **Crew-Bilder** (A168): Hinnerk, Smilla, Backbord, Klabauter neu gezeichnet in fünf Lagen (unter Deck, Sonne, Wind, Regen, Nacht; `docs/entwuerfe/crew-bilder.html`).
+  - Frage A164 beantwortet (Boote in den Folgen austauschbar), Umbau der Filmbühne als A167 eingetragen.
+
 ### Jetzt dran
 - **Plan ab v5.99 (Reihenfolge, Stand 06.12.2026):**
-  1. **Kajüte** (A149, A162): eine Aufteilung für alle Boote, schnittgerecht (man sieht nur eine Seite), Beiboot mit Außenborder.
+  1. **Kajüte** (A149, A162, A165): Wahl aus A–E (`docs/entwuerfe/kajuete-schnitt.html`), dann bauen; Beiboot mit Außenborder. **Crew** nach der Rückmeldung zu `docs/entwuerfe/crew-bilder.html` in `figuren.js` übernehmen (A168, A73). **Filmbühne mit Werft-Boot** (A167).
   2. **G5 Folge 0 als Skript** nach Freigabe (Schreibkarte, Lektorat) und Rummel verfeinern; erster Start mit Rummel statt Kennenlernen-Vorspann.
   3. **Boot im Spiel wählbar (A131, A134):** Raum-Bühne zeichnet das gewählte Boot (`S.boot`), Crew-Plätze je Boot, Werft mit Bootswahl und Dingen; Kern-Hinweise der Unteragenten (Verdeckung, Plätze je Ausbau).
   4. **Kajüte** (A149): eine Aufteilung, Beiboot mit Außenborder.

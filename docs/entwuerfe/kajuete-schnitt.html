@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kajüte im Schnitt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Entwurf v6.01 (A165, Nutzer 11.12.2026): „Kajüte. Überarbeite die Vorschläge. Eine Mischung aus Realismus und alles unterbekommen soll es sein.
+   Mach nochmal Varianten, aber ganz wenig Effort in die Ausgestaltung. Erstmal nur Proportionen und Aufteilung.“
+   Grundlage: A149 (eine Aufteilung für alle Boote, gesteuert wird je Boot, Beiboot mit Außenborder, kein WC) und A162 (im Schnitt sieht man nur eine Seite).
+   Maße in Metern, 1 m = 44 px. Wir schauen von Steuerbord hinein, die hintere Wand ist Backbord. */
+:root{--bg:#e8e2d3;--paper:#fbf6ec;--ink:#2a2019;--muted:#6c5f52;--line:#e1d5bf;--sea:#2d5f6a;--accent:#f0a23a;--chip:#f3ece0;
+  --hfont:"Baloo 2","Trebuchet MS",sans-serif;--bfont:"Nunito","Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15212a;--paper:#22303a;--ink:#f1e8d8;--muted:#a9b3b6;--line:#344854;--sea:#7fb3bd;--accent:#f3b04f;--chip:#2b3a45}}
+:root[data-theme="dark"]{--bg:#15212a;--paper:#22303a;--ink:#f1e8d8;--muted:#a9b3b6;--line:#344854;--sea:#7fb3bd;--accent:#f3b04f;--chip:#2b3a45}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+body{color:var(--ink);font-family:var(--bfont);font-size:15px;line-height:1.5;padding:16px max(16px,env(safe-area-inset-right,0px)) 90px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--hfont);font-size:28px;line-height:1.05;margin:0}
+h2{font-family:var(--hfont);font-size:19px;line-height:1.1;margin:0;flex:1}
+p{margin:0}.lead{color:var(--muted)}
+.eyebrow{font-family:var(--hfont);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);font-weight:700}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nr{font:800 14px var(--hfont);background:var(--sea);color:#fff;border-radius:8px;padding:1px 8px}
+.empf{font:700 12px var(--bfont);background:var(--accent);color:#2a1a05;border-radius:999px;padding:2px 9px}
+.herz{border:1px solid var(--line);background:var(--chip);color:#b5373a;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;flex:none}
+.herz[aria-pressed="true"]{background:#b5373a;color:#fff;border-color:#b5373a}
+.skizze{background:#f3ecdd;border-radius:12px;overflow:hidden}
+.skizze svg{display:block;width:100%;height:auto}
+.werte{display:flex;flex-wrap:wrap;gap:5px}
+.werte span{font-size:12.5px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.leg{display:flex;flex-wrap:wrap;gap:5px}
+.leg span{font-size:12px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+ul{margin:0;padding-left:20px}li{margin:2px 0}
+.klein{font-size:13px;color:var(--muted)}
+.plus{color:#2e7d4f}.minus{color:#b5373a}
+textarea{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;padding:8px}
+.leiste{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center}
+.leiste button,.leiste a{font:700 15px var(--bfont);border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:#2a1a05;cursor:pointer;text-decoration:none}
+.leiste a{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.schalter{display:flex;gap:6px;flex-wrap:wrap}
+.schalter button{font:700 13px var(--bfont);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.schalter button[aria-pressed="true"]{background:var(--sea);color:#fff;border-color:var(--sea)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Entwurf v6.01 · Auftrag A165 (A149, A162)</div>
+  <h1>Kajüte im Schnitt: fünf Aufteilungen</h1>
+  <p class="lead">Nur Kästen in echten Maßen, keine Ausgestaltung. Oben der Schnitt, so wie die App ihn zeigt: Wir schauen von der Seite hinein und sehen nur die hintere Wand. Darunter der Grundriss: Was in echt auf der vorderen Seite stünde und für den Schnitt nach hinten geholt wird, trägt einen Pfeil ↑ (ein „Kunstgriff“). Wenige Kunstgriffe = echter, viele = mehr passt hinein.</p>
+
+  <section>
+    <h2>Was überall gleich ist</h2>
+    <ul>
+      <li><b>Eine Kajüte für alle Boote</b> (A149). Außen sind die Boote verschieden lang, innen ist es immer derselbe Raum, rund 6 m lang. Bei der kleinen Frieda ist das etwas geschummelt, bei den großen passt es.</li>
+      <li><b>Gesteuert wird an Deck</b>, je nach Boot mit Pinne oder Rad. Das Feld „Steuer“ im Cockpit ist ein Wechselteil.</li>
+      <li><b>Kein WC</b> (K4 entfällt). <b>Beiboot</b> mit Außenborder kommt später dazu, es hat in jedem Vorschlag einen festen Platz.</li>
+      <li><b>Funk und Pyro</b> sind grau, bis die Kataloge kommen. Die Figur ist 1,80 m groß, damit man die Stehhöhe sieht.</li>
+    </ul>
+    <div class="leg" id="leg"></div>
+  </section>
+
+  <div class="schalter" id="ansicht" role="group" aria-label="Ansicht">
+    <button aria-pressed="true" data-a="beides">Schnitt und Grundriss</button>
+    <button aria-pressed="false" data-a="schnitt">Nur Schnitt</button>
+  </div>
+
+  <div id="varianten" style="display:flex;flex-direction:column;gap:12px"></div>
+
+  <section>
+    <h2>Deine Wahl</h2>
+    <p class="klein">Tipp auf ♥ bei einem oder mehreren Vorschlägen, schreib dazu, was du mischen willst (Beispiel: „E, aber Beiboot wie in C“), und kopier es in den Chat.</p>
+    <textarea id="notiz" placeholder="Was soll anders sein?"></textarea>
+  </section>
+</div>
+<div class="leiste"><a href="../../index.html">↩ Zur App</a><button id="kopie">📋 Auswahl kopieren</button></div>
+<script>
+const F = {
+  runde: ['#d0644a', 'Sitzecke: Hörreise'], lernen: ['#e8b04a', 'Bücher: Frei üben, Prüfungen'], brett: ['#c98a2e', 'Knoten- und Manöverbrett'],
+  navi: ['#4f8fb3', 'Kartentisch: Navigation'], tel: ['#b5373a', 'Telefon: Harms'], funk: ['#8d97a2', 'Funk (grau)'], pyro: ['#e8a070', 'Pyro (grau)'],
+  pantry: ['#7aa35a', 'Pantry: Kaffee, Gas'], spiele: ['#9b6fb8', 'Spielekiste'], koje: ['#b79ad0', 'Koje (Backbord)'], motor: ['#59626b', 'Motor'],
+  steuer: ['#2d5f6a', 'Steuer (je Boot)'], beiboot: ['#3f8f7a', 'Beiboot']
+};
+/* x in m vom Bug, y in m über der Wasserlinie. raeume: Boden und Decke; dinge: Kästen an der hinteren Wand (echt: 'bb' hinten, 'sb' vorn, 'm' Mitte). */
+const V = [
+  {id: 'A', name: 'Klassisch und ehrlich', satz: 'So sind die meisten Kajütboote um 9 m gebaut: vorn die V-Koje, in der Mitte der Salon, am Niedergang gegenüber Pantry und Kartentisch. Der Motor sitzt unter der Treppe.',
+    raeume: [{x0: .5, x1: 2.3, b: .15, d: 1.25, n: 'Vorschiff'}, {x0: 2.3, x1: 6.1, b: -.35, d: 1.5, n: 'Salon'}],
+    dinge: [
+      {f: 'koje', x0: .6, x1: 2.2, y0: .15, y1: .55, echt: 'm'}, {f: 'spiele', x0: 1.2, x1: 2.0, y0: .6, y1: .95, echt: 'bb'},
+      {f: 'lernen', x0: 2.4, x1: 2.9, y0: .2, y1: 1.3, echt: 'bb'},
+      {f: 'runde', x0: 3.0, x1: 4.6, y0: -.35, y1: .25, echt: 'bb'}, {f: 'brett', x0: 3.1, x1: 4.5, y0: .55, y1: 1.2, echt: 'bb'},
+      {f: 'pantry', x0: 4.7, x1: 5.4, y0: -.35, y1: .55, echt: 'bb'}, {f: 'navi', x0: 5.4, x1: 6.05, y0: -.35, y1: .4, echt: 'sb'},
+      {f: 'funk', x0: 5.45, x1: 6.0, y0: .5, y1: .8, echt: 'sb'}, {f: 'tel', x0: 5.5, x1: 5.75, y0: .85, y1: 1.1, echt: 'sb'},
+      {f: 'motor', x0: 6.1, x1: 6.8, y0: -.75, y1: -.1, echt: 'm'}, {f: 'pyro', x0: 7.0, x1: 7.7, y0: .25, y1: .7, echt: 'sb', deck: 1}],
+    deck: {steuer: [7.6, 8.6], beiboot: {wo: 'vordeck', x0: .9, x1: 2.6}}, niedergang: 6.1,
+    plus: ['wirkt wie ein echtes Boot', 'Motor hinter der Treppe: Klappe auf, Motorkunde'], minus: ['Salon eher klein', 'Beiboot auf dem Vordeck verdeckt das Vorluk']},
+  {id: 'B', name: 'Gemütliche Bugrunde', satz: 'Die Hörreise sitzt vorn im Bug: Die V-Koje ist tagsüber eine Sitzecke mit Tisch unter dem Vorluk (wie bei kleinen Booten). Dafür liegt die Koje mit den Spielen achtern unter dem Cockpit.',
+    raeume: [{x0: .5, x1: 2.8, b: .05, d: 1.4, n: 'Bugsalon'}, {x0: 2.8, x1: 5.6, b: -.35, d: 1.5, n: 'Mitte'}, {x0: 5.6, x1: 7.4, b: -.25, d: .55, n: 'Achterkoje'}],
+    dinge: [
+      {f: 'runde', x0: .7, x1: 2.6, y0: .05, y1: .55, echt: 'm'}, {f: 'brett', x0: 1.4, x1: 2.6, y0: .7, y1: 1.25, echt: 'bb'},
+      {f: 'lernen', x0: 2.9, x1: 3.5, y0: .1, y1: 1.3, echt: 'bb'}, {f: 'pantry', x0: 3.6, x1: 4.5, y0: -.35, y1: .55, echt: 'bb'},
+      {f: 'navi', x0: 4.6, x1: 5.5, y0: -.35, y1: .4, echt: 'sb'}, {f: 'funk', x0: 4.7, x1: 5.3, y0: .5, y1: .8, echt: 'sb'}, {f: 'tel', x0: 5.3, x1: 5.5, y0: .85, y1: 1.1, echt: 'sb'},
+      {f: 'koje', x0: 5.8, x1: 7.3, y0: -.25, y1: .05, echt: 'm'}, {f: 'spiele', x0: 6.6, x1: 7.2, y0: .07, y1: .35, echt: 'bb'},
+      {f: 'motor', x0: 7.5, x1: 8.2, y0: -.7, y1: -.1, echt: 'm'}, {f: 'pyro', x0: 7.6, x1: 8.2, y0: .25, y1: .7, echt: 'bb', deck: 1}],
+    deck: {steuer: [7.8, 8.7], beiboot: {wo: 'heck', x0: 8.9, x1: 10.2}}, niedergang: 5.6,
+    plus: ['Runde unter dem Vorluk: Licht von oben, sehr gemütlich', 'Beiboot hängt am Heck (Davits), gut zu sehen'], minus: ['Bugsalon niedriger (1,35 m), Hinnerk muss sich bücken', 'Achterkoje ist nur eine Höhle']},
+  {id: 'C', name: 'Zwei Ebenen', satz: 'Wie ein Motorkreuzer: Der Salon liegt erhöht mit großen Fenstern, darunter der Motorraum. Vorn geht es drei Stufen hinunter in die Koje. Im Schnitt sieht man den Motor unter dem Boden.',
+    raeume: [{x0: .5, x1: 2.6, b: -.3, d: 1.3, n: 'Vorschiff'}, {x0: 2.6, x1: 6.4, b: .35, d: 2.25, n: 'Deckssalon'}, {x0: 3.2, x1: 5.6, b: -.75, d: .25, n: 'Motorraum'}],
+    dinge: [
+      {f: 'koje', x0: .6, x1: 2.4, y0: -.3, y1: .1, echt: 'm'}, {f: 'spiele', x0: 1.3, x1: 2.3, y0: .15, y1: .5, echt: 'bb'},
+      {f: 'runde', x0: 2.8, x1: 4.3, y0: .35, y1: .95, echt: 'bb'}, {f: 'brett', x0: 2.9, x1: 4.2, y0: 1.3, y1: 1.95, echt: 'bb'},
+      {f: 'lernen', x0: 4.4, x1: 4.9, y0: .4, y1: 2.0, echt: 'bb'}, {f: 'pantry', x0: 5.0, x1: 5.7, y0: .35, y1: 1.25, echt: 'bb'},
+      {f: 'navi', x0: 5.7, x1: 6.35, y0: .35, y1: 1.1, echt: 'sb'}, {f: 'funk', x0: 5.75, x1: 6.3, y0: 1.2, y1: 1.5, echt: 'sb'}, {f: 'tel', x0: 5.8, x1: 6.05, y0: 1.55, y1: 1.8, echt: 'sb'},
+      {f: 'motor', x0: 3.6, x1: 5.2, y0: -.7, y1: .15, echt: 'm'}, {f: 'pyro', x0: 6.6, x1: 7.3, y0: .4, y1: .85, echt: 'sb', deck: 1}],
+    deck: {steuer: [7.4, 8.4], beiboot: {wo: 'dach', x0: 3.2, x1: 4.9}}, niedergang: 6.4,
+    plus: ['Salon hell, man sieht beim Lernen das Wasser', 'Motor groß im Bild, gut für die Motorkunde'], minus: ['Boot wird außen hoch und wuchtig', 'passt nicht zur kleinen Frieda']},
+  {id: 'D', name: 'Alles an eine Wand', satz: 'Die Bühnen-Lösung: ein langer, gleich hoher Raum, alles steht nebeneinander an der hinteren Wand wie im Puppenhaus. Am meisten Platz, am wenigsten echt.',
+    raeume: [{x0: .6, x1: 6.6, b: -.35, d: 1.55, n: 'ein Raum'}],
+    dinge: [
+      {f: 'spiele', x0: .8, x1: 1.5, y0: -.1, y1: .5, echt: 'bb'}, {f: 'koje', x0: 1.0, x1: 1.9, y0: .6, y1: .95, echt: 'm'},
+      {f: 'lernen', x0: 1.9, x1: 2.5, y0: -.35, y1: 1.3, echt: 'bb'}, {f: 'runde', x0: 2.6, x1: 4.0, y0: -.35, y1: .25, echt: 'bb'}, {f: 'brett', x0: 2.6, x1: 4.0, y0: .5, y1: 1.3, echt: 'bb'},
+      {f: 'pantry', x0: 4.1, x1: 4.8, y0: -.35, y1: .55, echt: 'sb'}, {f: 'navi', x0: 4.9, x1: 5.7, y0: -.35, y1: .4, echt: 'sb'}, {f: 'tel', x0: 5.0, x1: 5.3, y0: .6, y1: .9, echt: 'sb'},
+      {f: 'funk', x0: 5.8, x1: 6.5, y0: .1, y1: .5, echt: 'sb'}, {f: 'pyro', x0: 5.8, x1: 6.5, y0: .6, y1: 1.0, echt: 'sb'}, {f: 'motor', x0: 5.8, x1: 6.5, y0: -.35, y1: 0, echt: 'm'}],
+    deck: {steuer: [7.5, 8.5], beiboot: {wo: 'heck', x0: 8.9, x1: 10.2}}, niedergang: 6.6,
+    plus: ['alles auf einen Blick, nichts versteckt', 'einfach zu bauen'], minus: ['wirkt wie ein Regal, nicht wie ein Boot', 'Motor unter Deck ganz vorn am Niedergang ist unecht']},
+  {id: 'E', name: 'Mischung', empf: true, satz: 'Wie A, aber mit den besten Ideen der anderen: Runde in der Mitte mit Brettern darüber, Pantry und Kartentisch nebeneinander an der Wand (ein Kunstgriff), Pyro griffbereit im Schrank am Niedergang (wie echt), Motor hinter der Treppe, Beiboot in Davits am Heck.',
+    raeume: [{x0: .5, x1: 2.2, b: .15, d: 1.3, n: 'Vorschiff'}, {x0: 2.2, x1: 6.2, b: -.35, d: 1.55, n: 'Salon'}],
+    dinge: [
+      {f: 'koje', x0: .6, x1: 2.1, y0: .15, y1: .55, echt: 'm'}, {f: 'spiele', x0: 1.2, x1: 2.0, y0: .6, y1: 1.0, echt: 'bb'},
+      {f: 'lernen', x0: 2.3, x1: 2.85, y0: -.2, y1: 1.35, echt: 'bb'},
+      {f: 'runde', x0: 2.95, x1: 4.45, y0: -.35, y1: .25, echt: 'bb'}, {f: 'brett', x0: 3.0, x1: 4.4, y0: .5, y1: 1.3, echt: 'bb'},
+      {f: 'pantry', x0: 4.55, x1: 5.25, y0: -.35, y1: .55, echt: 'bb'}, {f: 'navi', x0: 5.3, x1: 6.15, y0: -.35, y1: .4, echt: 'sb'},
+      {f: 'funk', x0: 5.35, x1: 5.9, y0: .5, y1: .8, echt: 'sb'}, {f: 'tel', x0: 5.9, x1: 6.12, y0: .5, y1: .8, echt: 'sb'},
+      {f: 'pyro', x0: 5.35, x1: 6.1, y0: .9, y1: 1.15, echt: 'm'}, {f: 'motor', x0: 6.2, x1: 6.9, y0: -.75, y1: -.1, echt: 'm'}],
+    deck: {steuer: [7.6, 8.6], beiboot: {wo: 'heck', x0: 8.9, x1: 10.2}}, niedergang: 6.2,
+    plus: ['nur ein Kunstgriff, trotzdem alles sichtbar', 'Salon 4 m lang, Vorschiff klein und gemütlich', 'Beiboot am Heck stört nichts und ist im Bild'], minus: ['Bücherregal und Knotenbrett etwas eng beieinander']}
+];
+const KURZ = {runde: 'Runde', lernen: 'Bücher', brett: 'Bretter', navi: 'Karte', tel: 'Tel', funk: 'Funk', pyro: 'Pyro', pantry: 'Pantry', spiele: 'Spiele', koje: 'Koje', motor: 'Motor'};
+const PX = 44, X0 = 14, W = 476, H = 250, WL = 150;
+const xp = m => X0 + m * PX, yp = m => WL - m * PX, fa = k => F[k][0];
+function rumpf() {
+  /* gleiche Rumpfform für alle: 10 m über alles, Deck bei +0,95 m, Kiel bei −0,9 m */
+  return `<path d="M${xp(0)} ${yp(1.15)} Q${xp(.4)} ${yp(-.3)} ${xp(1.6)} ${yp(-.85)} L${xp(9.3)} ${yp(-.8)} Q${xp(9.8)} ${yp(-.7)} ${xp(9.8)} ${yp(-.1)} L${xp(9.8)} ${yp(.95)} Z" fill="#fbf8f2" stroke="#4a2f1c" stroke-width="1.6"/>`;
+}
+function figur(x, y) {   /* 1,80 m als Strichmännchen */
+  const k = yp(y), h = 1.8 * PX;
+  return `<g stroke="#2a2019" stroke-width="1.6" fill="none" opacity=".75"><circle cx="${x}" cy="${k - h + 6}" r="6"/><path d="M${x} ${k - h + 12} V${k - h * .45} M${x} ${k - h * .45} L${x - 6} ${k} M${x} ${k - h * .45} L${x + 6} ${k} M${x - 9} ${k - h * .72} L${x + 9} ${k - h * .72}"/></g>`;
+}
+function schnitt(v) {
+  let s = `<rect width="${W}" height="${H}" fill="#dfeef2"/><rect y="${WL}" width="${W}" height="${H - WL}" fill="#9cc3cc" opacity=".55"/>` + rumpf();
+  /* Aufbau und Räume */
+  const hoch = Math.max(...v.raeume.map(r => r.d)), r0 = Math.min(...v.raeume.map(r => r.x0)), r1 = Math.max(...v.raeume.map(r => r.x1));
+  s += `<path d="M${xp(r0 + .5)} ${yp(.95)} L${xp(r0 + .9)} ${yp(hoch + .12)} L${xp(Math.min(r1, v.niedergang))} ${yp(hoch + .12)} L${xp(Math.min(r1, v.niedergang))} ${yp(.95)} Z" fill="#fbf8f2" stroke="#4a2f1c" stroke-width="1.6"/>`;
+  for (const r of v.raeume) s += `<rect x="${xp(r.x0)}" y="${yp(r.d)}" width="${(r.x1 - r.x0) * PX}" height="${(r.d - r.b) * PX}" fill="#f1e2c6" stroke="#8a6141" stroke-width="1.4"/>
+    <text x="${xp(r.x0) + 4}" y="${yp(r.d) + 11}" font-size="9" fill="#8a6141" font-family="Nunito">${r.n} · ${(r.d - r.b).toFixed(2).replace('.', ',')} m</text>`;
+  /* Niedergang */
+  const n = v.niedergang;
+  s += `<path d="M${xp(n - .45)} ${yp(-.35)} L${xp(n)} ${yp(.95)}" stroke="#8a6141" stroke-width="3"/>${[0, 1, 2, 3].map(i => `<path d="M${xp(n - .45 + i * .11) - 5} ${yp(-.35 + i * .33)} h10" stroke="#8a6141" stroke-width="2"/>`).join('')}`;
+  /* Cockpit */
+  s += `<path d="M${xp(n + .1)} ${yp(.95)} V${yp(.35)} H${xp(9.6)} V${yp(.95)}" fill="#f1e2c6" stroke="#8a6141" stroke-width="1.4"/>`;
+  for (const d of v.dinge) {
+    const w = (d.x1 - d.x0) * PX, h = (d.y1 - d.y0) * PX, kunst = d.echt === 'sb';
+    s += `<rect x="${xp(d.x0)}" y="${yp(d.y1)}" width="${w}" height="${h}" rx="3" fill="${fa(d.f)}" opacity=".9" stroke="${kunst ? '#2a2019' : 'none'}" stroke-dasharray="${kunst ? '3 2' : ''}"/>`;
+    if (w > 24 && h > 10) s += `<text x="${xp(d.x0) + w / 2}" y="${yp(d.y1) + Math.min(h / 2 + 3, 12)}" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Nunito">${KURZ[d.f]}</text>`;
+  }
+  const st = v.deck.steuer;
+  s += `<rect x="${xp(st[0])}" y="${yp(1.75)}" width="${(st[1] - st[0]) * PX}" height="${1.4 * PX}" rx="4" fill="none" stroke="${fa('steuer')}" stroke-width="2" stroke-dasharray="5 3"/><text x="${xp(st[0]) + 3}" y="${yp(1.75) + 12}" font-size="9" fill="${fa('steuer')}" font-family="Nunito" font-weight="700">Steuer je Boot</text>`;
+  const bb = v.deck.beiboot, by = bb.wo === 'dach' ? Math.max(...v.raeume.map(r => r.d)) + .12 : bb.wo === 'vordeck' ? 1.0 : .7;
+  s += `<path d="M${xp(bb.x0)} ${yp(by + .45)} L${xp(bb.x1)} ${yp(by + .45)} Q${xp(bb.x1)} ${yp(by)} ${xp(bb.x1) - 8} ${yp(by)} L${xp(bb.x0) + 10} ${yp(by)} Q${xp(bb.x0)} ${yp(by + .1)} ${xp(bb.x0)} ${yp(by + .45)}Z" fill="${fa('beiboot')}"/>`;
+  if (bb.wo === 'heck') s += `<path d="M${xp(9.6)} ${yp(1.0)} Q${xp(10.1)} ${yp(1.6)} ${xp(10.2)} ${yp(1.3)}" stroke="#4a2f1c" stroke-width="2" fill="none"/><path d="M${xp(9.6)} ${yp(1.0)} L${xp(9.6)} ${yp(1.6)}" stroke="#4a2f1c" stroke-width="2"/>`;
+  s += figur(xp(3.7), v.raeume.find(r => r.x0 <= 3.7 && r.x1 >= 3.7 && r.d > .5).b);
+  s += `<text x="${W - 6}" y="${H - 6}" text-anchor="end" font-size="9" fill="#2d5f6a" font-family="Nunito">Bug links · 10 m · Gitter 1 m</text>`;
+  for (let m = 0; m <= 10; m++) s += `<path d="M${xp(m)} ${H - 18} v5" stroke="#2d5f6a" stroke-width="1"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schnitt ${v.name}">${s}</svg>`;
+}
+function grundriss(v) {
+  const H2 = 140, M = 70, B = 48;   /* halbe Breite 1,6 m, quer etwas gestaucht */
+  let s = `<rect width="${W}" height="${H2}" fill="#efe6d4"/>`;
+  s += `<path d="M${xp(0)} ${M} Q${xp(1.2)} ${M - B} ${xp(3)} ${M - B} L${xp(9.8)} ${M - B * .92} L${xp(9.8)} ${M + B * .92} L${xp(3)} ${M + B} Q${xp(1.2)} ${M + B} ${xp(0)} ${M}Z" fill="#fbf8f2" stroke="#4a2f1c" stroke-width="1.5"/>`;
+  s += `<path d="M${xp(.8)} ${M - B + 6} L${xp(9.6)} ${M - B * .92 + 4}" stroke="#2a2019" stroke-width="4" opacity=".55"/><text x="${xp(.9)}" y="${M - B - 4}" font-size="9" fill="#2a2019" font-family="Nunito">hintere Wand (Backbord): die sieht man</text>`;
+  s += `<text x="${xp(.9)}" y="${M + B + 12}" font-size="9" fill="#6c5f52" font-family="Nunito">vorn (Steuerbord): weggeschnitten · ↓ Blick von hier</text>`;
+  for (const d of v.dinge) {
+    if (d.deck) continue;
+    const w = (d.x1 - d.x0) * PX, yy = d.echt === 'bb' ? M - B + 10 : d.echt === 'sb' ? M + B * .35 : M - 12;
+    s += `<rect x="${xp(d.x0)}" y="${yy}" width="${w}" height="${d.echt === 'm' ? 24 : 20}" rx="3" fill="${fa(d.f)}" opacity=".85"/>`;
+    if (d.echt === 'sb' && d.f !== 'funk' && d.f !== 'tel') s += `<text x="${xp(d.x0) + w / 2}" y="${yy - 3}" text-anchor="middle" font-size="13" font-weight="800" fill="#2a2019">↑</text>`;
+    if (w > 24 && d.f !== 'funk' && d.f !== 'tel') s += `<text x="${xp(d.x0) + w / 2}" y="${yy + 13}" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Nunito">${KURZ[d.f]}</text>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H2}" role="img" aria-label="Grundriss ${v.name}">${s}</svg>`;
+}
+document.getElementById('leg').innerHTML = Object.values(F).map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
+const fav = new Set();
+function baue() {
+  const nurSchnitt = document.querySelector('#ansicht [aria-pressed="true"]').dataset.a === 'schnitt';
+  document.getElementById('varianten').innerHTML = V.map(v => {
+    const kunst = v.dinge.filter(d => d.echt === 'sb' && d.f !== 'funk' && d.f !== 'tel').length,   /* Funk und Telefon hängen am Kartentisch: zählen mit ihm einmal */ salon = v.raeume.reduce((a, r) => r.d - r.b > 1.7 ? a + (r.x1 - r.x0) : a, 0);
+    return `<section>
+      <div class="kopf"><span class="nr">${v.id}</span><h2>${v.name}</h2>${v.empf ? '<span class="empf">mein Vorschlag</span>' : ''}<button class="herz" data-id="${v.id}" aria-pressed="${fav.has(v.id)}" aria-label="Favorit ${v.id}">♥</button></div>
+      <div class="skizze">${schnitt(v)}</div>${nurSchnitt ? '' : `<div class="skizze">${grundriss(v)}</div>`}
+      <div class="werte"><span>Stehhöhe ab 1,70 m: ${salon.toFixed(1).replace('.', ',')} m lang</span><span>Kunstgriffe ↑: ${kunst}</span><span>Beiboot: ${({vordeck: 'Vordeck', heck: 'Davits am Heck', dach: 'Kajütdach'})[v.deck.beiboot.wo]}</span></div>
+      <p>${v.satz}</p>
+      <ul>${v.plus.map(t => `<li class="plus">${t}</li>`).join('')}${v.minus.map(t => `<li class="minus">${t}</li>`).join('')}</ul>
+    </section>`; }).join('');
+}
+baue();
+document.getElementById('varianten').addEventListener('click', e => { const b = e.target.closest('.herz'); if (!b) return; const id = b.dataset.id; fav.has(id) ? fav.delete(id) : fav.add(id); b.setAttribute('aria-pressed', fav.has(id)); });
+document.getElementById('ansicht').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#ansicht button').forEach(x => x.setAttribute('aria-pressed', x === b)); baue(); });
+document.getElementById('kopie').addEventListener('click', () => {
+  const t = `Kajüte im Schnitt (Entwurf v6.01): Favoriten ${[...fav].join(', ') || 'keine'}. ${document.getElementById('notiz').value.trim()}`;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => alert('Kopiert. Füge es im Chat ein.'), () => prompt('Zum Kopieren:', t));
+});
+</script>
+</body>
+</html>
