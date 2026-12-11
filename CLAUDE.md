@@ -288,10 +288,15 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Crew-Bilder** (A168): Hinnerk, Smilla, Backbord, Klabauter neu gezeichnet in fünf Lagen (unter Deck, Sonne, Wind, Regen, Nacht; `docs/entwuerfe/crew-bilder.html`).
   - Frage A164 beantwortet (Boote in den Folgen austauschbar), Umbau der Filmbühne als A167 eingetragen.
 
+- [x] v6.02 (11.12.2026) Nachrichten 19 und 20 (A169–A175):
+  - **Nur ein Hauptboot:** der Kutter heißt Frieda, mit größerer Kabine (Kajütaufbau mit Bullaugen statt Fischluke), fährt an Deck; die Werft zeigt nur noch Ausbau, Dinge und Farbe. Die anderen Boote bleiben für die Geschichte und in der Werkstatt.
+  - **Rummel gestrichen** (A174). Rad im Steuerhaus, Pinne später im Beiboot.
+  - **Kajüte mit zwei Wänden** (A172, A173, A175): Entwurf `docs/entwuerfe/kajuete-kutter.html`, drei Aufteilungen K1–K3, Bücherbord auf der Hauptwand, Knopf ↻ Umdrehen unten.
+
 ### Jetzt dran
 - **Plan ab v5.99 (Reihenfolge, Stand 06.12.2026):**
-  1. **Kajüte** (A149, A162, A165): Wahl aus A–E (`docs/entwuerfe/kajuete-schnitt.html`), dann bauen; Beiboot mit Außenborder. **Crew** nach der Rückmeldung zu `docs/entwuerfe/crew-bilder.html` in `figuren.js` übernehmen (A168, A73). **Filmbühne mit Werft-Boot** (A167).
-  2. **G5 Folge 0 als Skript** nach Freigabe (Schreibkarte, Lektorat) und Rummel verfeinern; erster Start mit Rummel statt Kennenlernen-Vorspann.
+  1. **Kajüte im Kutter** (A172): Wahl aus K1–K3 (`docs/entwuerfe/kajuete-kutter.html`), dann in der App bauen (zwei Wände, ↻ Umdrehen); Beiboot mit Außenborder. **Crew** nach der Rückmeldung zu `docs/entwuerfe/crew-bilder.html` in `figuren.js` übernehmen (A168, A73). **Filmbühne mit Werft-Boot** (A167).
+  2. ~~G5 Folge 0 mit Rummel~~ gestrichen (A174); der Einstieg wird mit G2/G3 neu gedacht.
   3. **Boot im Spiel wählbar (A131, A134):** Raum-Bühne zeichnet das gewählte Boot (`S.boot`), Crew-Plätze je Boot, Werft mit Bootswahl und Dingen; Kern-Hinweise der Unteragenten (Verdeckung, Plätze je Ausbau).
   4. **Kajüte** (A149): eine Aufteilung, Beiboot mit Außenborder.
   5. **G2 Reiseplan** nach dem Lernplan, dann **G3 Tag 1** neu (erste Folge 5 Minuten, Anmeldung zuerst).

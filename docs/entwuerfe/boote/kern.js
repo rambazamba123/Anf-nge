@@ -133,7 +133,7 @@ function kontext(K, b, st, t, def) {
         const pt = (th, dv) => [u + rho * Math.cos(th), v + dv, z + rho * Math.sin(th)];
         vorn.push(pt(phi + bt, -.55 * bt * rho)); hinten.unshift(pt(phi - bt * .75, .4 * bt * rho)); }
       const pts = [...vorn, ...hinten], mid = Pw(u + Math.cos(phi) * r * .6, v, z + Math.sin(phi) * r * .6);
-      teile.push({t: mid[2], s: `<path d="${pfad(pts.map(p => Pw(...p)))}" fill="${F('bronze')}"${tin(.6)}/>`});
+      teile.push({t: mid[2], s: `<path class="rb-blatt" d="${pfad(pts.map(p => Pw(...p)))}" fill="${F('bronze')}"${tin(.6)}/>`});   /* Klasse wie raum.js (Rauchtest A125) */
     }
     const nb = Pw(u, v + 1.2, z), nv = Pw(u, v - 1.4, z), wN = Math.max(1, 2 * rh * 1.1 * nb[3]);
     const nabe = `<path d="M${r1(nv[0])} ${r1(nv[1])}L${r1(nb[0])} ${r1(nb[1])}" stroke="${st.tinte ? TINTE : '#7a5a1e'}" stroke-width="${r1(wN + (st.tinte ? st.w * 1.2 : 0))}" stroke-linecap="round"/><path d="M${r1(nv[0])} ${r1(nv[1])}L${r1(nb[0])} ${r1(nb[1])}" stroke="#a8812f" stroke-width="${r1(wN)}" stroke-linecap="round"/>`;

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Boots-Baukasten: Kutter „Hertha“ (Entwurf)
+   Boots-Baukasten: Kutter „Frieda“ (seit v6.02 das eine Hauptboot, A169–A171; vorher „Hertha“)
    Kleiner traditioneller Holzkutter, 9 m, Verdränger: breit und bauchig, runde Kimm, kräftiger Sprung, hoher Steven.
-   Mast mit Ladebaum vorn, Fischluke mittschiffs, Steuerhaus achtern, Einbau-Diesel mit Welle:
+   Mast mit Ladebaum vorn, Kajütaufbau mittschiffs (v6.02: der frühere Laderaum ist Wohnraum, A171), Steuerhaus achtern, Einbau-Diesel mit Welle:
    Welle schräg durch den Achtersteven, Schraube dahinter, Ruderblatt hinter der Schraube (A125).
    Aufbau wie boot-frieda.js: 1. Maße und Ringe  2. Plätze  3. bauen()
    ========================================================================== */
@@ -18,7 +18,9 @@ const OBEN = v => SPRUNG(v) + SCH + (v < -32 ? (-32 - v) * .035 : 0);
 const fD = t => t <= .5 ? Math.sin(Math.PI * t) ** .6 : 1 - .44 * ((t - .5) / .5) ** 1.8;   /* Decksumriss */
 const fW = t => t <= .5 ? .98 * Math.sin(Math.PI * t) ** .68 : .98 * (1 - .92 * ((t - .5) / .5) ** 2.2);   /* Wasserlinie */
 const KIELZ = v => -10.6 - 4.4 * (v + 43) / 86.8;                                          /* Kiel hinten tiefer */
-const LUKE = {u: 6.5, v0: -15, v1: 1, z: SPRUNG(-15) + 2.4};                                /* Fischluke, Deckel oben auf z + .5 */
+/* v6.02 (A171, Nutzer 11.12.2026: „Mein Favorit ist der Kutter, etwas größere Kabine machen noch“): statt der Fischluke ein Kajütaufbau
+   über dem früheren Laderaum, länger und breiter, mit Bullaugen. LUKE heißt weiter so, weil Beiboot und Plätze darauf stehen. */
+const LUKE = {u: 8.4, v0: -20, v1: 14, z: SPRUNG(-20) + 9.5};                               /* Kajütaufbau, Dach oben auf z + .5 */
 const HAUS = {u: 9.2, v0: 19.6, v1: 36, z: 30.4};                                           /* Steuerhaus */
 const MAST = {v: -24};
 
@@ -75,8 +77,8 @@ const STD = {motor: 'd30', steuerhaus: 'holz', rumpf: 'kraweel', ladebaum: 'baum
 const KL = Math.PI / 2;
 
 const def = BK.neuesBoot({
-  id: 'kutter', name: 'Kutter „Hertha“', untertitel: 'Holzkutter, 9 m, Verdränger, Einbau-Diesel mit Welle',
-  idee: 'Das gemütliche Arbeitsboot mit Geschichte: langsam, robust, liegt ruhig in der See.',
+  id: 'kutter', name: 'Frieda (Kutter)', untertitel: 'Umgebauter Fischkutter, 9 m, Verdränger, Einbau-Diesel mit Welle',
+  idee: 'Hinnerks alter Fischkutter, zum Wohnboot umgebaut: langsam, robust, liegt ruhig in der See, unter Deck viel Platz.',
   laenge: 112, breite: 42,
   farben: {rumpf: '#2f5f52', schanz: '#efe6cf', streifen: '#e2b23c', unterwasser: '#a5432f', deck: '#dcc8a0', dach: '#f1ead8', haus: '#a8693c',
     holz: '#8a5a33', mast: '#c9975a', fenster: '#86aec9', verdeck: '#5d7f99', metall: '#8d969c', dunkel: '#2f3236'},
@@ -86,7 +88,7 @@ const def = BK.neuesBoot({
     steuerhaus: {name: 'Steuerstand', wahl: {offen: 'Offen mit Sprayhood', holz: 'Steuerhaus aus Holz'}, std: 'holz'},
     rumpf: {name: 'Rumpf', wahl: {kraweel: 'Holz glatt (kraweel)', klinker: 'Holz geklinkert', stahl: 'Stahl genietet'}, std: 'kraweel'},
     ladebaum: {name: 'Ladegeschirr', wahl: {ohne: 'Nur Mast', baum: 'Ladebaum mit Talje', winsch: 'Ladebaum mit Winsch'}, std: 'baum'},
-    beiboot: {name: 'Beiboot', wahl: {ohne: 'Ohne', jolle: 'Holzjolle auf der Luke', schlauch: 'Schlauchboot auf der Luke'}, std: 'ohne'},
+    beiboot: {name: 'Beiboot', wahl: {ohne: 'Ohne', jolle: 'Holzjolle auf dem Kajütdach', schlauch: 'Schlauchboot auf dem Kajütdach'}, std: 'ohne'},
     anker: {name: 'Anker', wahl: {hand: 'Stockanker am Kranbalken', winsch: 'Ankerwinsch mit Bugrolle'}, std: 'hand'}
   },
   wasserlinie: R_W.map(([u, v]) => [u, v]),
@@ -184,7 +186,7 @@ function bauen(c, b) {
   Object.assign(PL.dach, PL_DACH[up.steuerhaus === 'offen' ? 'offen' : 'holz']);
   PL.dach.name = up.steuerhaus === 'offen' ? 'Maschinenkappe' : 'Steuerhausdach';
   PL.luke.z = up.beiboot === 'jolle' ? LUKE.z + 4.6 : up.beiboot === 'schlauch' ? LUKE.z + 1.2 : LUKE.z + .5;
-  PL.luke.name = up.beiboot === 'jolle' ? 'Jolle (kieloben)' : up.beiboot === 'schlauch' ? 'Schlauchboot' : 'Lukendeckel';
+  PL.luke.name = up.beiboot === 'jolle' ? 'Jolle (kieloben)' : up.beiboot === 'schlauch' ? 'Schlauchboot' : 'Kajütdach';
 
   /* 1. Unterwasserschiff: Kiel, Bauch, Kimm (nur im Schnitt), sonst nur ein Streifen Antifouling */
   if (uw) {
@@ -218,13 +220,13 @@ function bauen(c, b) {
     let s = c.flaeche([...top, ...bot.slice().reverse()], F('rumpf'), nSp);
     for (const [k0, k1, fb] of [[0, .065, F('unterwasser')], [.065, .1, '#f3ecd8'], [.77, .82, F('streifen')], [.92, 1, '#5a3820']]) s += fuell(c, [...mk(k0), ...mk(k1).reverse()], fb);
     const f = Math.max(.15, -BK.dot(c.R(nSp), c.bl));
-    s += c.text([0, spiegelV(8.2) + .2, 8.2], 'HERTHA', 2.7, '#f3ecd8', {sx: f}) + c.text([0, spiegelV(6.2) + .2, 6.2], 'KUTTERSHAVEN', 1.2, '#f3ecd8', {sx: f * .95});
+    s += c.text([0, spiegelV(8.2) + .2, 8.2], 'FRIEDA', 2.7, '#f3ecd8', {sx: f}) + c.text([0, spiegelV(6.2) + .2, 6.2], 'KUTTERSHAVEN', 1.2, '#f3ecd8', {sx: f * .95});
     c.rumpfTeil(s);
   }
   /* Name am Bug */
   for (const sd of [1, -1]) { const sp = seitePunkt(R_D, -40.5, sd); if (!sp || !sicht[sp.i].vis) continue;
     const f = Math.max(.15, -BK.dot(c.R(sicht[sp.i].n), c.bl)), z = SPRUNG(-40.5) - 5.2;
-    c.rumpfTeil(c.text([sd * (wandU(-40.5, z) + .15), -40.5, z], 'HERTHA', 2.2, '#f3ecd8', {sx: f})); }
+    c.rumpfTeil(c.text([sd * (wandU(-40.5, z) + .15), -40.5, z], 'FRIEDA', 2.2, '#f3ecd8', {sx: f})); }
 
   /* Vorsteven unter Deck (wird vom Deck verdeckt, wo er hinter dem Bug liegt) */
   if (sicht[0].vis || sicht[NR - 1].vis) { const stv = uw ? [R_KIEL[0], R_G[0], R_K[0], R_W[0], R_D[0]] : [R_U[0], R_W[0], R_D[0]];
@@ -275,13 +277,17 @@ function bauen(c, b) {
   for (const sd of [1, -1]) { const u = sd * (hbO(8) - .3), p = [u, 8, OBEN(8)], t = c.Pw(...p)[2];
     c.teil(p, klampe(c, u, 8), nah[seitePunkt(R_O, 8, sd).i] ? Math.min(0, tNah - t - 1.4) : 0); }
 
-  /* 7. Fischluke mit Deckel */
-  { const g = [[-LUKE.u, LUKE.v0], [LUKE.u, LUKE.v0], [LUKE.u, LUKE.v1], [-LUKE.u, LUKE.v1]];
-    let s = c.loft(g.map(([u, v]) => [u, v, SPRUNG(v)]), g.map(([u, v]) => [u, v, LUKE.z]), F('holz')) + c.deckel(g.map(([u, v]) => [u, v, LUKE.z]), F('holz'));
-    s += c.box(-LUKE.u + .5, LUKE.u - .5, LUKE.v0 + .5, LUKE.v1 - .5, LUKE.z, LUKE.z + .5, '#c49a63');
-    for (let k = 1; k < 6; k++) { const v = LUKE.v0 + .5 + k * (LUKE.v1 - LUKE.v0 - 1) / 6; s += c.zug([[-LUKE.u + .5, v, LUKE.z + .52], [LUKE.u - .5, v, LUKE.z + .52]], 'rgba(90,55,25,.55)', .12); }
-    for (const v of [LUKE.v0 + 3, LUKE.v1 - 3]) s += c.scheibe([0, v, LUKE.z + .55], [1, 0, 0], [0, 1, 0], .55, '#4a4f54');
-    c.teil([0, (LUKE.v0 + LUKE.v1) / 2, LUKE.z], s); }
+  /* 7. Kajütaufbau (v6.02, A171): vorn schmaler, Seiten mit drei Bullaugen, Dach mit Schiebeluke und Handläufen */
+  { const {u: ku, v0, v1, z: kz} = LUKE, g = [[-ku * .62, v0], [ku * .62, v0], [ku, v0 + 6], [ku, v1], [-ku, v1], [-ku, v0 + 6]];
+    let s = c.loft(g.map(([u, v]) => [u, v, SPRUNG(v) - .3]), g.map(([u, v]) => [u, v, kz]), F('haus')) + c.deckel(g.map(([u, v]) => [u, v, kz + .5]), F('dach'));
+    s += c.loft(g.map(([u, v]) => [u, v, kz]), g.map(([u, v]) => [u * 1.03, v + (v < 0 ? -.15 : .15), kz + .5]), F('dach'));
+    for (const sd of [1, -1]) if (c.zuUns([sd, 0, 0])) for (const v of [-8, 0, 8]) {
+      const zm = (OBEN(v) + kz) / 2;   /* über dem Schanzkleid */
+      s += c.scheibe([sd * (ku + .06), v, zm], [0, 1, 0], [0, 0, 1], 1.55, '#c9a24a') + c.scheibe([sd * (ku + .1), v, zm], [0, 1, 0], [0, 0, 1], 1.1, F('fenster')); }
+    if (c.zuUns([0, -1, 0])) for (const u of [-2.6, 2.6]) { const zm = (OBEN(v0) + kz) / 2; s += c.scheibe([u, v0 - .06, zm], [1, 0, 0], [0, 0, 1], 1.2, '#c9a24a') + c.scheibe([u, v0 - .1, zm], [1, 0, 0], [0, 0, 1], .85, F('fenster')); }
+    s += c.box(-2.6, 2.6, v1 - 9, v1 - .6, kz + .5, kz + 1.3, F('holz'));
+    for (const u of [-ku + 1.4, ku - 1.4]) s += c.zug([[u, v0 + 7, kz + 1.1], [u, v1 - 1.5, kz + 1.1]], '#7a4a28', .32);
+    c.teil([0, (v0 + v1) / 2, kz], s); }
 
   /* 8. Lüfter (Hutze) auf dem Vorschiff */
   { const p = [-7, -29, SPRUNG(-29)]; c.teil(p, c.rohr(p, [p[0], p[1], p[2] + 3.4], .7, '#efe6cf') + c.scheibe([p[0], p[1] - .5, p[2] + 3.9], [1, 0, 0], [0, .3, .95], 1.35, '#c0392b') + c.scheibe([p[0], p[1] - .7, p[2] + 3.85], [1, 0, 0], [0, .3, .95], .85, '#2b1d14')); }
@@ -433,8 +439,9 @@ function mastUndBaum(c, up) {
   c.teil([0, v, 30], s);
   if (up.ladebaum === 'ohne') return;
   /* Ladebaum, Hanger, Talje mit Haken */
-  const lb = [0, v + 1, z0 + 7.5], le = [0, -1, 25.5], blk = [0, -1, 24.6], hk = [0, -1, 17.4];
-  let t = c.rohr([0, v + .9, z0 + 6.6], [0, v + .9, z0 + 8.4], .7, '#4a4f54') + c.rohr(lb, le, .55, F('mast'));
+  /* v6.02: höher, damit der Baum über dem neuen Kajütaufbau liegt */
+  const lb = [0, v + 1, z0 + 10], le = [0, -1, 29.5], blk = [0, -1, 28.6], hk = [0, -1, 23.4];
+  let t = c.rohr([0, v + .9, z0 + 9.1], [0, v + .9, z0 + 10.9], .7, '#4a4f54') + c.rohr(lb, le, .55, F('mast'));
   t += c.linie([0, v - .5, 45], le, draht, .18);
   t += c.scheibe(blk, [0, 1, 0], [0, 0, 1], .7, '#6e4326') + c.linie([-.2, blk[1], blk[2]], [-.2, hk[1], hk[2] + 1.6], '#d8c7a0', .16) + c.linie([.2, blk[1], blk[2]], [.2, hk[1], hk[2] + 1.6], '#d8c7a0', .16);
   t += c.scheibe([0, hk[1], hk[2] + 1.6], [0, 1, 0], [0, 0, 1], .55, '#6e4326') + c.zug([[0, -1, hk[2] + 1], [0, -1, hk[2]], [0, -.3, hk[2] - .5], [0, .3, hk[2] + .1]], '#3b3f44', .25);

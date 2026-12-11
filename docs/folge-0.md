@@ -1,5 +1,7 @@
 # Folge 0 und der Einstieg in die Reise (Story-Entwurf, 06.12.2026)
 
+> **Gestrichen am 11.12.2026** (Nutzer: „Scheiß auf den Rummel“, A174). Es gibt nur noch ein Boot, den Kutter Frieda (A169). Der Rummel entfällt; wie der Einstieg stattdessen aussieht, wird mit der neuen Geschichte (G2, G3) entschieden. Der Entwurf bleibt zum Nachlesen.
+
 > Aufträge A140, A153 (Nutzer, 06.12.2026: „G5: Ja, damit fangen wir an … Der Rummel etc., das muss noch nicht perfekt sein. Es geht jetzt darum, dass wir wissen, wie wir dann in der Geschichte landen. Also einfache Animationen. Es geht hauptsächlich um die Story.“), HR72 (erste Folge 5 Minuten), A150 (Running Gags), F2–F12 (Antworten vom 06.12.2026).
 > Das ist der Entwurf der Handlung (Treatment), noch kein fertiges Skript. Das Skript schreibe ich nach deiner Freigabe nach Schreibkarte und Vorlage, mit Lektorat (R15, R17).
 > Spielbar als einfache Probe: Werkstatt → „🎡 Rummel (Folge 0, Entwurf)“ (`rummel.js`).

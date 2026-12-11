@@ -6,6 +6,9 @@
    🚤 Boot · ⚙️ Upgrades · 🧰 Dinge · 🎨 Farben. Gespeichert in S.boot = {typ, je: {typ: {upgrades, dinge, farben}}} (neues Feld, Standard frieda).
    Die alte Werft (werft.js: Figuren, Kleidung, Zeichenstil) liegt in der Werkstatt.
    WERFT2.oeffnen(zurueck) · WERFT2.BOOTE · WERFT2.laden(typ)
+   v6.02 (A169, Nutzer 11.12.2026: „nur ein Hauptboot, das aber mit Extras versehen werden kann“): Das Hauptboot ist der Kutter, er heißt Frieda.
+   Die Werft wechselt keine Boote mehr (Reiter „Boot“ ausgeblendet), alte Wahlen werden still auf den Kutter umgestellt (R7).
+   Die übrigen Boote bleiben für die Geschichte und zum Testen (Werkstatt → Grafik-Tests → 🚤 Boote).
    ========================================================================== */
 (() => {
 'use strict';
@@ -18,14 +21,15 @@ const DATEI = Object.fromEntries([...BOOTE, ...MEHR].map(([id, , f]) => [id, f])
 const PALETTE = ['#fbf8f2', '#f3e3c3', '#c0392b', '#e8642c', '#e2b23c', '#2f6f8f', '#1f3b63', '#2f7a4f', '#7a4d2a', '#a9754b', '#3b3f44', '#cfd6db'];
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 
-function stand() { try { if (!S.boot || typeof S.boot !== 'object') S.boot = {}; if (!S.boot.typ) S.boot.typ = 'frieda'; S.boot.je = S.boot.je || {}; return S.boot; } catch (e) { return {typ: 'frieda', je: {}}; } }
+const HAUPT = 'kutter';
+function stand() { try { if (!S.boot || typeof S.boot !== 'object') S.boot = {}; S.boot.typ = HAUPT; S.boot.je = S.boot.je || {}; return S.boot; } catch (e) { return {typ: HAUPT, je: {}}; } }
 function je(typ) { const b = stand(); b.je[typ] = b.je[typ] || {upgrades: {}, dinge: {}, farben: {}}; const j = b.je[typ]; j.upgrades = j.upgrades || {}; j.dinge = j.dinge || {}; j.farben = j.farben || {}; return j; }
 function laden(typ) {
   const n = f => nachladen(PFAD + f);
   return Promise.all([nachladen('wasser.js'), nachladen('kulissen.js'), n('kern.js')]).then(() => n('dinge.js')).then(() => n(DATEI[typ] || 'boot-frieda.js'));
 }
 
-let app, zurueck, offen = 'boot', platzW = null, blick = 'schraeg', lauf = false, t0 = 0;
+let app, zurueck, offen = 'upgrades', platzW = null, blick = 'schraeg', lauf = false, t0 = 0;
 function oeffnen(zur) {
   zurueck = zur || (() => setTab('deck')); app = document.getElementById('app');
   if (typeof subScreen === 'function') subScreen();
@@ -47,7 +51,7 @@ function aufbauen() {
   </style><div class="w2"><svg id="w2hinten" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice"></svg><svg id="w2welt" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice"></svg>
     <div class="w2kopf"><h1>⚓ Werft</h1><button id="w2zu">Fertig</button></div>
     <div class="w2blick">${[['schraeg', '↗️'], ['seite', '↔️'], ['heck', '⬆️']].map(([k, n]) => `<button data-bl="${k}" class="${k === blick ? 'an' : ''}">${n}</button>`).join('')}</div>
-    <div class="w2unten"><div class="w2tabs">${[['boot', '🚤 Boot'], ['upgrades', '⚙️ Ausbau'], ['dinge', '🧰 Dinge'], ['farben', '🎨 Farbe']].map(([k, n]) => `<button data-tab="${k}" class="${k === offen ? 'an' : ''}">${n}</button>`).join('')}</div><div id="w2inhalt"></div></div></div>`;
+    <div class="w2unten"><div class="w2tabs">${[['upgrades', '⚙️ Ausbau'], ['dinge', '🧰 Dinge'], ['farben', '🎨 Farbe']].map(([k, n]) => `<button data-tab="${k}" class="${k === offen ? 'an' : ''}">${n}</button>`).join('')}</div><div id="w2inhalt"></div></div></div>`;
   app.querySelector('#w2zu').onclick = () => { lauf = false; if (typeof save === 'function') save(); zurueck(); };
   app.querySelectorAll('[data-bl]').forEach(b => b.onclick = () => { blick = b.dataset.bl; app.querySelectorAll('[data-bl]').forEach(x => x.classList.toggle('an', x === b)); });
   app.querySelectorAll('.w2tabs [data-tab]').forEach(b => b.onclick = () => { offen = b.dataset.tab; app.querySelectorAll('.w2tabs [data-tab]').forEach(x => x.classList.toggle('an', x === b)); inhalt(); });
@@ -98,5 +102,5 @@ function bild(now) {
   welt.innerHTML = s;
   requestAnimationFrame(bild);
 }
-window.WERFT2 = {oeffnen, laden, BOOTE, MEHR, DATEI, stand, je};
+window.WERFT2 = {oeffnen, laden, BOOTE, MEHR, DATEI, stand, je, HAUPT};
 })();
