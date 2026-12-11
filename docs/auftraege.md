@@ -170,8 +170,13 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ✓ **A159** Folge 0 freigegeben („wird schon so passen“); die Spiele passen.
 - ✓ **A160** (v6.00) Preisbude: kleines Bild beim Auswählen des Preises, weniger Text, mehr intuitiv (sonst wählt man das Boot blind).
 - ✓ **A161** (v6.00) Startseite: das Boot wieder in der Seitenansicht wie früher, mit dem netten Hintergrund mit den Häusern.
-- ☐ **A162** (nächster Lauf, zusammen mit A149) Kajütenskizzen sind gut; anpassen, weil man im Schnitt immer nur eine Seite sieht (etwas gekünstelt).
+- ◐ **A162** (v6.01 Entwurf) Kajütenskizzen sind gut; anpassen, weil man im Schnitt immer nur eine Seite sieht (etwas gekünstelt). Fünf neue Aufteilungen A–E in `docs/entwuerfe/kajuete-schnitt.html` (A164), Wahl des Nutzers offen.
 - ✓ **A163** „Starte jetzt richtig los.“
+- ✓ **A164** (v6.01, Frage, Nachricht 18) Sind die Boote in den Folgen austauschbar, oder brauchen Folgen mit anderen Booten wieder Rechenleistung? Antwort im Bericht v6.01: Die Folgen sind kein Video, das Handy zeichnet sie beim Abspielen; ein anderes Boot kostet keine Rechenleistung und keine Credits. Heute zeichnet die Filmbühne aber noch die alte Frieda (`boot.js`), das Werft-Boot fährt nur an Deck. Kosten entstehen nur, wenn der gesprochene Text vom Boot abhängt (Pinne oder Rad): dann neutral schreiben oder wenige Sätze doppelt vertonen. Umbau als **A167**.
+- ◐ **A165** (v6.01) Kajüte: Vorschläge überarbeiten, Mischung aus Realismus und alles unterbringen, wieder Varianten, ganz wenig Aufwand in die Ausgestaltung, erst Proportionen und Aufteilung, im Browser zeigen. Entwurf `docs/entwuerfe/kajuete-schnitt.html` (A–E, Schnitt und Grundriss, Kunstgriffe gezählt); wartet auf die Wahl.
+- ✓ **A166** (v6.01) Ganze Crew immer sichtbar an Deck („2. Ja“): Hinnerk steuert, Smilla auf einem eigenen Platz, Backbord vorn (`raum.js` `kitPlaetze`, alte Frieda mit Backbord auf dem Vorschiff).
+- ◐ **A168** (v6.01 Entwurf) Crew besser ausarbeiten, im Browser: Aussehen unter Deck, an Deck, bei verschiedenen Wetterlagen, Bilder genügen. Entwurf `docs/entwuerfe/crew-bilder.html` (fünf Lagen mit Hinnerk, Smilla, Backbord, Klabauter); Rückmeldung offen, danach in `figuren.js` übernehmen (A73).
+- ☐ **A167** (aus A164) Filmbühne zeichnet das Werft-Boot (`S.boot`) statt der festen Frieda; Szenen nennen Plätze (Steuer, Cockpit, Vorschiff) statt Koordinaten; Lehr-Animationen bleiben beim neutralen Boot; Sprechtexte boots-neutral oder kurze Varianten (Pinne/Rad).
 
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).

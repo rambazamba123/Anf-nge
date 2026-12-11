@@ -107,16 +107,31 @@ const FARBE = n => `var(--frieda-${n},${({rumpf: '#fbf8f2', streifen: '#c0392b',
    Die Crew steht auf den Plätzen des Bootes (def.crew). Die alte Frieda (typ „frieda“) bleibt die bisherige, ausführliche Zeichnung. */
 function kitDef() { try { const typ = window.S && S.boot && S.boot.typ; return typ && typ !== 'frieda' && window.BOOTKERN && BOOTKERN.BOOTE[typ] ? BOOTKERN.BOOTE[typ] : null; } catch (e) { return null; } }
 const ringAktiv = () => { const d = kitDef(); return d && d.wasserlinie ? d.wasserlinie.map(([u, v]) => [u / .92, v / .97]) : RING; };
+/* v6.01 (A166, Nutzer 11.12.2026: „Ja“ zur ganzen Crew an Deck): Plätze nach Rolle statt nach Reihenfolge. Vorher stand Smilla am Rad und Hinnerk
+   auf dem Beifahrersitz genau daneben (gleiche Höhe im Boot), von der Seite verdeckte einer den anderen. Jetzt: Hinnerk steuert, Smilla nimmt den
+   nächsten Platz, der in Längsrichtung mindestens 8 Einheiten entfernt ist, Backbord liegt vorn (Vorschiff, Bug) oder auf dem entferntesten Platz. */
+function kitPlaetze(def, leute) {
+  const alle = Object.entries(def.crew || {}).filter(([, p]) => !p.nur).map(([k, p]) => Object.assign({k}, p)), frei = alle.slice(), raus = [];
+  const nimm = pl => { if (pl) frei.splice(frei.indexOf(pl), 1); return pl; };
+  const steuer = nimm(alle.find(p => p.pose === 'rad' || p.pose === 'pinne') || alle.find(p => p.k === 'steuer') || alle[0]);
+  const nahWeg = () => frei.filter(p => !steuer || Math.abs(p.v - steuer.v) >= 8).sort((a, c) => Math.abs(a.v - (steuer ? steuer.v : 0)) - Math.abs(c.v - (steuer ? steuer.v : 0)))[0] || frei[0];
+  const vorn = () => frei.find(p => p.k === 'vorschiff') || frei.find(p => p.k === 'bug') || frei.slice().sort((a, c) => a.v - c.v)[0];
+  const wer = {hinnerk: () => steuer, smilla: nahWeg, backbord: vorn};
+  const ordnung = leute.slice().sort((a, c) => (wer[c.id] ? 1 : 0) - (wer[a.id] ? 1 : 0));
+  for (const m of ordnung) { const pl = m.id === 'hinnerk' ? steuer : nimm((wer[m.id] || nahWeg)()); if (pl) raus.push([m, pl]); }
+  return raus;
+}
 function kitBoot(K, b, st, t, figuren, def) {
   if (b.spiegel) return [{t: P(K, b.x, b.y, 0)[2], s: ''}];   /* ohne Spiegelbild (der Aufrufer liest [0].s) */
   const typ = S.boot.typ, j = (S.boot.je || {})[typ] || {}, Kk = Object.assign({}, K, {art: K.e < .35 ? 'seite' : 'schraeg'});
   const bb = {typ, x: b.x, y: b.y, kurs: b.kurs, lage: b.lage, upgrades: j.upgrades || {}, dinge: j.dinge || {}, farben: j.farben || {}, unterwasser: b.unterwasser, fahrt: b.fahrt};
   let svg = BOOTKERN.zeichneBoot(Kk, bb, {tinte: !!st.laviert, w: st.w || .7, uid: 'rk'}, t);
-  const ctx = BOOTKERN.kontext(Kk, bb, {}, t, def), plaetze = Object.values(def.crew || {}).filter(p => !p.nur);
+  const ctx = BOOTKERN.kontext(Kk, bb, {}, t, def), plaetze = kitPlaetze(def, (b.crew || []).filter(m => !m.weg && !m.wasser));
   const vornLinks = ctx.Pw(0, -20, 10)[0] < ctx.Pw(0, 20, 10)[0];
-  (b.crew || []).filter(m => !m.weg && !m.wasser).forEach((m, i) => { const pl = plaetze[i]; if (!pl) return;
-    const z = pl.z != null ? pl.z : (def.deckZ ? def.deckZ(pl.u, pl.v) : 12), p = ctx.Pw(pl.u, pl.v, z), sc = p[3] * .245 * (m.gross || 1);
-    const id = figurenId(figuren, m.id, 'seite', pl.pose === 'rad' || pl.pose === 'pinne' ? 'steuern' : 'stehen', null);
+  plaetze.forEach(([m, pl]) => {
+    const z = pl.z != null ? pl.z : (def.deckZ ? def.deckZ(pl.u, pl.v) : 12), p = ctx.Pw(pl.u, pl.v, z), sc = p[3] * .23 * (m.gross || 1);
+    const pose = m.id === 'backbord' ? (pl.pose === 'sitzen' ? 'sitzen' : 'liegen') : pl.pose === 'pinne' ? 'pinne' : pl.pose === 'rad' ? 'steuern' : pl.pose === 'sitzen' ? 'sitzen' : 'stehen';
+    const id = figurenId(figuren, m.id, 'seite', pose, null);
     svg += `<use href="#${id}" transform="translate(${r1(p[0])} ${r1(p[1])}) scale(${r1((vornLinks ? -sc : sc) * 1000) / 1000} ${r1(sc * 1000) / 1000})"/>`; });
   return [{t: P(K, b.x, b.y, 0)[2], s: svg}];
 }
@@ -529,7 +544,8 @@ function buehne(el, o = {}) {
   wetterSetzen(o.wetter);
   let stil = o.stil || 'laviert', szene = o.szene || 'hafen', lauf = true, t0 = performance.now(), letzt = 0, spur = [], msSumme = 0, msN = 0, dtSumme = 0, dtN = 0, leicht = !!o.leicht;
   const frieda = {x: -13, y: -170, kurs: 0, fahrt: 0, fender: true, crew: [
-    {id: 'smilla', ort: 'cockpit', u: 6, v: 32, richt: 0}, {id: 'hinnerk', ort: 'steuer', u: -7, v: 41, pose: 'pinne', richt: 0}]};
+    {id: 'smilla', ort: 'cockpit', u: 6, v: 32, richt: 0}, {id: 'hinnerk', ort: 'steuer', u: -7, v: 41, pose: 'pinne', richt: 0},
+    {id: 'backbord', ort: 'vorschiff', u: 2, v: -30, pose: 'liegen', richt: Math.PI / 2}]};   /* v6.01 (A166): Backbord döst auf dem Vorschiff */
   const andere = [{x: -66, y: -150, kurs: .02, farbe: PAUL, ph: 2, fender: true}, {x: 70, y: -204, kurs: -Math.PI / 2 + .03, farbe: CHARTER, ph: 4, fender: true}];
   /* Fahrt im Hafen: aus der Box rückwärts, drehen, zur Einfahrt und eine Runde zurück (Schleife) */
   const ROUTE = [[-13, -170], [-10, -60], [40, 30], [130, 80], [160, 170], [80, 200], [-60, 180], [-140, 90], [-120, -10], [-60, -60], [-18, -120], [-13, -170]];
