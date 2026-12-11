@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kajüte: der Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Entwurf v6.03 (A176, Nutzer 11.12.2026): „Ich würde den Niedergang in das Steuerhaus setzen und das mit dem erhöhten Bereich verbunden. Dort ist auch
+   eine Küche, auf der 2. Seite. Eher Variante 1 … Dass der Motor etwas unten sitzt, ist gut. Am Durchgang zu den Schlafzimmern vorne ist Dusch-WC.
+   Es soll 4 Schlafplätze haben bzw. 1 Master vorn und am Gang hinten zum Motor auf einer Seite ein Stockbett … Bau nochmal den Plan.
+   Wir können das Boot später an die Kajüte anpassen.“ Vorbild: Trawler mit erhöhtem Steuerhaus-Salon (Steuerstand, Runde und Küche auf einer
+   Ebene über dem Motor, vorn hinunter zur Eignerkoje und zum Bad, hinten hinunter in den Gang zum Maschinenraum). Nur Kästen, Maße in Metern. */
+:root{--bg:#e8e2d3;--paper:#fbf6ec;--ink:#2a2019;--muted:#6c5f52;--line:#e1d5bf;--sea:#2d5f6a;--accent:#f0a23a;--chip:#f3ece0;
+  --hfont:"Baloo 2","Trebuchet MS",sans-serif;--bfont:"Nunito","Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15212a;--paper:#22303a;--ink:#f1e8d8;--muted:#a9b3b6;--line:#344854;--sea:#7fb3bd;--accent:#f3b04f;--chip:#2b3a45}}
+:root[data-theme="dark"]{--bg:#15212a;--paper:#22303a;--ink:#f1e8d8;--muted:#a9b3b6;--line:#344854;--sea:#7fb3bd;--accent:#f3b04f;--chip:#2b3a45}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+body{color:var(--ink);font-family:var(--bfont);font-size:15px;line-height:1.5;padding:16px max(16px,env(safe-area-inset-right,0px)) 90px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--hfont);font-size:28px;line-height:1.05;margin:0}
+h2{font-family:var(--hfont);font-size:19px;line-height:1.1;margin:0;flex:1}
+p{margin:0}.lead{color:var(--muted)}
+.eyebrow{font-family:var(--hfont);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);font-weight:700}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nr{font:800 14px var(--hfont);background:var(--sea);color:#fff;border-radius:8px;padding:1px 8px}
+.empf{font:700 12px var(--bfont);background:var(--accent);color:#2a1a05;border-radius:999px;padding:2px 9px}
+.herz{border:1px solid var(--line);background:var(--chip);color:#b5373a;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;flex:none}
+.herz[aria-pressed="true"]{background:#b5373a;color:#fff;border-color:#b5373a}
+.skizze{background:#f3ecdd;border-radius:12px;overflow:hidden}
+.skizze svg{display:block;width:100%;height:auto}
+.werte{display:flex;flex-wrap:wrap;gap:5px}
+.werte span{font-size:12.5px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.leg{display:flex;flex-wrap:wrap;gap:5px}
+.leg span{font-size:12px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+ul{margin:0;padding-left:20px}li{margin:2px 0}
+.klein{font-size:13px;color:var(--muted)}
+.plus{color:#2e7d4f}.minus{color:#b5373a}
+textarea{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;padding:8px}
+.dreh{font:800 17px var(--bfont)!important;padding:13px 22px!important;background:var(--sea)!important;color:#fff!important}
+.skizze svg{transition:transform .18s ease-in}.skizze.dreht svg{transform:scaleX(0)}
+.seite{font:700 12px var(--bfont);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.leiste{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center}
+.leiste button,.leiste a{font:700 15px var(--bfont);border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:#2a1a05;cursor:pointer;text-decoration:none}
+.leiste a{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.schalter{display:flex;gap:6px;flex-wrap:wrap}
+.schalter button{font:700 13px var(--bfont);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.schalter button[aria-pressed="true"]{background:var(--sea);color:#fff;border-color:var(--sea)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Entwurf v6.03 · Auftrag A176</div>
+  <h1>Kajüte: der Plan</h1>
+  <p class="lead">Nach deiner Rückmeldung neu aufgeteilt, nach Variante 1. Das Steuerhaus ist jetzt der erhöhte Salon: Steuerstand, Runde und Küche liegen auf einer Ebene über dem Motor. Von dort geht es vorn hinunter zur großen Koje und zum Bad und hinten hinunter in den Gang mit dem Stockbett und dem Motor. Unten tippst du auf <b>↻ Umdrehen</b> und siehst die andere Wand.</p>
+
+  <section>
+    <div class="kopf"><span class="nr">Plan</span><h2>Frieda, rund 10,5 m</h2><button class="herz" data-id="plan" aria-pressed="false" aria-label="Gefällt mir">♥</button></div>
+    <div class="skizze" id="skizze"></div>
+    <div class="werte" id="werte"></div>
+  </section>
+
+  <section>
+    <h2>So ist es aufgeteilt</h2>
+    <ul>
+      <li><b>Salon im Steuerhaus</b> (erhöht, 2 m Stehhöhe, Fenster rundum). Rein kommst du vom Achterdeck durch die Tür, das ist jetzt der Niedergang.
+        <ul><li><b>Hauptwand:</b> vorn Steuerstand mit Rad, Kartentisch und Telefon, in der Mitte die Runde (Hörreise) mit Knoten- und Manöverbrett darüber, hinten ein schmales Bücherbord.</li>
+        <li><b>Andere Wand:</b> vorn die SKS-Ecke mit Funk, in der Mitte die Küche (Kaffee, Gas), hinten an der Tür der Pyro-Schrank.</li></ul></li>
+      <li><b>Vorn hinunter:</b> drei Stufen in den Durchgang. Auf der anderen Wand das Dusch-WC, auf der Hauptwand Backbords Körbchen. Ganz vorn die große Koje (Master, 2 Plätze).</li>
+      <li><b>Hinten hinunter:</b> eine Treppe aus dem Salon in den Gang unter dem Salon. Auf der anderen Wand das eingebaute Stockbett (2 Plätze), auf der Hauptwand die Spielekiste und der Ölzeug-Schrank. Am Ende des Gangs die Tür zum Motorraum, der Motor sitzt tief.</li>
+      <li><b>Draußen:</b> Achterdeck zum Anlegen und Angeln, das Beiboot mit Außenborder liegt auf dem Salondach.</li>
+    </ul>
+    <div class="leg" id="leg"></div>
+  </section>
+
+  <section>
+    <h2>Gut zu wissen</h2>
+    <ul class="klein">
+      <li>Vier Schlafplätze: Master vorn (2) und Stockbett im Gang (2). Die Runde lässt sich nachts nicht umbauen, das braucht es nicht.</li>
+      <li>Damit das passt, wird die Frieda größer als der Kutter heute: rund 10,5 m statt 9 m, das Vorschiff etwas höher, Kajütaufbau und Steuerhaus werden ein Aufbau. Das Boot baue ich an den Plan an, sobald du ihn freigibst.</li>
+      <li>So sind echte Trawler-Yachten gebaut: oben Steuerstand, Salon und Küche zusammen, vorn die Eignerkabine mit Bad, der Motor unter dem Salon.</li>
+    </ul>
+    <textarea id="notiz" placeholder="Was soll anders sein?"></textarea>
+  </section>
+</div>
+<div class="leiste"><a href="../../index.html">↩</a><button class="dreh" id="dreh">↻ Umdrehen</button><button id="kopie">📋 Kopieren</button></div>
+<script>
+const F = {
+  runde: ['#d0644a', 'Runde: Hörreise'], lernen: ['#e8b04a', 'Bücherbord'], brett: ['#c98a2e', 'Knoten- und Manöverbrett'],
+  navi: ['#4f8fb3', 'Steuerstand, Kartentisch'], tel: ['#b5373a', 'Telefon: Harms'], sks: ['#2f6f8f', 'SKS-Ecke'], funk: ['#8d97a2', 'Funk (grau)'], pyro: ['#e8a070', 'Pyro (grau)'],
+  pantry: ['#7aa35a', 'Küche: Kaffee, Gas'], spiele: ['#9b6fb8', 'Spielekiste'], bett: ['#b79ad0', 'Schlafplatz'], wc: ['#9fc6c9', 'Dusch-WC'], schrank: ['#b9a283', 'Schrank, Körbchen'], motor: ['#59626b', 'Motor'], beiboot: ['#3f8f7a', 'Beiboot']
+};
+/* Räume: x in m vom Bug, b = Boden, d = Decke (m über der Wasserlinie) */
+const RAEUME = [
+  {n: 'Master', x0: .55, x1: 2.3, b: -.25, d: 1.45}, {n: 'Durchgang', x0: 2.3, x1: 3.3, b: -.6, d: 1.3},
+  {n: 'Salon im Steuerhaus', x0: 3.3, x1: 7.5, b: .85, d: 2.85}, {n: 'Gang', x0: 4.3, x1: 6.7, b: -1.0, d: .8}, {n: 'Motor', x0: 6.7, x1: 8.4, b: -1.1, d: .85}];
+/* Dinge: h = Hauptwand, r = andere Wand */
+const H_ = [
+  {f: 'bett', n: 'Master', x0: .7, x1: 2.2, y0: -.25, y1: .3}, {f: 'schrank', n: 'Körbchen', x0: 2.45, x1: 2.95, y0: -.6, y1: -.25},
+  {f: 'navi', n: 'Steuer · Karte', x0: 3.4, x1: 4.25, y0: .85, y1: 1.75}, {f: 'tel', x0: 3.95, x1: 4.25, y0: 1.85, y1: 2.2},
+  {f: 'runde', x0: 5.0, x1: 6.35, y0: .85, y1: 1.45}, {f: 'brett', x0: 5.05, x1: 6.3, y0: 1.75, y1: 2.6}, {f: 'lernen', x0: 6.45, x1: 6.85, y0: 1.05, y1: 2.55},
+  {f: 'spiele', x0: 5.0, x1: 5.9, y0: -1.0, y1: -.55}, {f: 'schrank', n: 'Ölzeug', x0: 6.0, x1: 6.6, y0: -1.0, y1: .6}];
+const R_ = [
+  {f: 'bett', n: 'Master', x0: .7, x1: 2.2, y0: -.25, y1: .3}, {f: 'wc', n: 'Dusch-WC', x0: 2.35, x1: 3.0, y0: -.6, y1: 1.25},
+  {f: 'sks', n: 'SKS', x0: 3.4, x1: 4.25, y0: .85, y1: 1.7}, {f: 'funk', x0: 3.95, x1: 4.25, y0: 1.8, y1: 2.55},
+  {f: 'pantry', n: 'Küche', x0: 5.0, x1: 6.45, y0: .85, y1: 1.75}, {f: 'pyro', x0: 6.6, x1: 7.0, y0: .85, y1: 1.85},
+  {f: 'bett', n: 'Stockbett oben', x0: 5.0, x1: 6.6, y0: -.05, y1: .3}, {f: 'bett', n: 'unten', x0: 5.0, x1: 6.6, y0: -1.0, y1: -.6}];
+const KURZ = {runde: 'Runde', lernen: 'Bücher', brett: 'Bretter', navi: 'Karte', tel: 'Tel', sks: 'SKS', funk: 'Funk', pyro: 'Pyro', pantry: 'Küche', spiele: 'Spiele', bett: 'Koje', wc: 'WC', schrank: 'Schrank', motor: 'Motor'};
+const PX = 40, X0 = 14, W = 450, H = 270, WL = 172;
+let gedreht = false;
+const fa = k => F[k][0];
+function zeichne(r) {
+  const xp = m => r ? W - X0 - m * PX : X0 + m * PX, yp = m => WL - m * PX, rx = (a, b) => Math.min(xp(a), xp(b)), rw = (a, b) => Math.abs(xp(b) - xp(a));
+  const pfad = pts => 'M' + pts.map(([x, y]) => `${xp(x).toFixed(1)} ${yp(y).toFixed(1)}`).join(' L') + 'Z';
+  let s = `<rect width="${W}" height="${H}" fill="#dfeef2"/><rect y="${WL}" width="${W}" height="${H - WL}" fill="#9cc3cc" opacity=".55"/>`;
+  /* Rumpf (vorläufig, wird an den Plan angepasst) */
+  s += `<path d="${pfad([[0, 2.0], [.3, .7], [.8, -.75], [1.8, -1.35], [9.3, -1.6], [10.0, -.6], [10.4, .3], [10.4, 1.35], [9, 1.1], [7.5, 1.05], [5, 1.05], [3, 1.3], [1.2, 1.75]])}" fill="#2f5f52" stroke="#24453c" stroke-width="1.6"/>`;
+  s += `<path d="${pfad([[.15, 2.0], [1.2, 1.75], [3, 1.3], [5, 1.05], [7.5, 1.05], [9, 1.1], [10.35, 1.35], [10.35, 1.05], [9, .82], [7.5, .78], [5, .78], [3, 1.02], [1.2, 1.45], [.3, 1.7]])}" fill="#efe6cf" opacity=".9"/>`;
+  /* Aufbau: erhöhter Salon im Steuerhaus mit schräger Front */
+  s += `<path d="${pfad([[3.15, 1.25], [3.5, 3.0], [7.6, 3.0], [7.6, 1.05]])}" fill="#a8693c" stroke="#5a3820" stroke-width="1.4"/>`;
+  s += `<path d="${pfad([[4.0, 3.05], [6.6, 3.05], [6.75, 3.35], [3.85, 3.35]])}" fill="${fa('beiboot')}"/>`;
+  s += `<path d="M${xp(2.0)} ${yp(1.6)} L${xp(2.0)} ${yp(5.2)}" stroke="#c9975a" stroke-width="3"/>`;
+  /* Räume */
+  for (const q of RAEUME) s += `<rect x="${rx(q.x0, q.x1)}" y="${yp(q.d)}" width="${rw(q.x0, q.x1)}" height="${(q.d - q.b) * PX}" fill="${q.n === 'Motor' ? '#d9d2c4' : '#f1e2c6'}" stroke="#8a6141" stroke-width="1.3"/>` +
+    (q.n !== 'Motor' ? `<text x="${rx(q.x0, q.x1) + 4}" y="${yp(q.d) + 10}" font-size="8.5" fill="#8a6141" font-family="Nunito">${q.n}<tspan x="${rx(q.x0, q.x1) + 4}" dy="9">${(q.d - q.b).toFixed(2).replace('.', ',')} m hoch</tspan></text>` : '');
+  /* Treppen: vorn hinunter (Salon → Durchgang), hinten hinunter (Salon → Gang); Tür aufs Achterdeck */
+  const treppe = (xa, ya, xb, yb, n) => `<path d="M${xp(xa)} ${yp(ya)} L${xp(xb)} ${yp(yb)}" stroke="#8a6141" stroke-width="3"/>` + Array.from({length: n}, (_, i) => { const t = (i + .5) / n, x = xp(xa + (xb - xa) * t), y = yp(ya + (yb - ya) * t); return `<path d="M${x - 5} ${y} h10" stroke="#8a6141" stroke-width="2"/>`; }).join('');
+  s += treppe(3.75, .85, 3.05, -.6, 4) + treppe(4.95, .85, 4.4, -1.0, 5);
+  s += `<rect x="${rx(4.35, 4.95)}" y="${yp(.9)}" width="${rw(4.35, 4.95)}" height="4" fill="#f1e2c6"/>`;
+  s += `<rect x="${rx(7.1, 7.5)}" y="${yp(2.6)}" width="${rw(7.1, 7.5)}" height="${1.75 * PX}" fill="none" stroke="#5a3820" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+  s += `<text x="${(xp(7.1) + xp(7.5)) / 2}" y="${yp(1.6)}" text-anchor="middle" font-size="7.5" fill="#5a3820" font-family="Nunito" transform="rotate(-90 ${(xp(7.1) + xp(7.5)) / 2} ${yp(1.6)})">Tür · Niedergang</text>`;
+  /* Rad am Steuerstand, Motor tief */
+  s += `<circle cx="${xp(3.65)}" cy="${yp(2.15)}" r="9" fill="none" stroke="#2d5f6a" stroke-width="2.4"/><circle cx="${xp(3.65)}" cy="${yp(2.15)}" r="2" fill="#2d5f6a"/>`;
+  s += `<rect x="${rx(6.9, 8.1)}" y="${yp(.15)}" width="${rw(6.9, 8.1)}" height="${1.15 * PX}" rx="4" fill="${fa('motor')}"/><text x="${(xp(6.9) + xp(8.1)) / 2}" y="${yp(-.4)}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Nunito">Motor</text>`;
+  s += `<path d="M${xp(8.1)} ${yp(-.55)} L${xp(9.4)} ${yp(-1.0)}" stroke="#4a4f54" stroke-width="2"/><ellipse cx="${xp(9.5)}" cy="${yp(-1.05)}" rx="3" ry="9" fill="#b8892e"/>`;
+  for (const d of (r ? R_ : H_)) {
+    const x = rx(d.x0, d.x1), w = rw(d.x0, d.x1), y = yp(d.y1), h = (d.y1 - d.y0) * PX;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fa(d.f)}" opacity=".92"/>`;
+    const t = d.n || KURZ[d.f];
+    if (h > 40 && w < 26) s += `<text x="${x + w / 2}" y="${y + h / 2}" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Nunito" transform="rotate(-90 ${x + w / 2} ${y + h / 2})" dy="3">${t}</text>`;
+    else if (w > 20 && h > 9) s += `<text x="${x + w / 2}" y="${y + Math.min(h / 2 + 3, 12)}" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Nunito">${t}</text>`;
+  }
+  /* 1,80 m im Salon und im Gang */
+  const fig = (m, boden) => { const fx = xp(m), k = yp(boden), hh = 1.8 * PX; return `<g stroke="#2a2019" stroke-width="1.5" fill="none" opacity=".65"><circle cx="${fx}" cy="${k - hh + 6}" r="5.5"/><path d="M${fx} ${k - hh + 11} V${k - hh * .45} M${fx} ${k - hh * .45} L${fx - 5} ${k} M${fx} ${k - hh * .45} L${fx + 5} ${k} M${fx - 8} ${k - hh * .72} L${fx + 8} ${k - hh * .72}"/></g>`; };
+  s += fig(4.6, .85) + fig(5.6, -1.0);
+  s += `<text x="${r ? 8 : W - 8}" y="${H - 7}" text-anchor="${r ? 'start' : 'end'}" font-size="9" fill="#2d5f6a" font-family="Nunito">${r ? 'Bug rechts · andere Wand (Steuerbord)' : 'Bug links · Hauptwand (Backbord)'} · 10,5 m</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kajüte, ${r ? 'andere Wand' : 'Hauptwand'}">${s}</svg>`;
+}
+document.getElementById('leg').innerHTML = Object.values(F).map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
+function baue() {
+  document.getElementById('skizze').innerHTML = zeichne(gedreht);
+  const L = gedreht ? R_ : H_;
+  document.getElementById('werte').innerHTML = `<span class="seite">${gedreht ? '↻ andere Wand' : 'Hauptwand'}</span><span>${[...new Set(L.map(d => d.n || KURZ[d.f]))].join(', ')}</span><span>4 Schlafplätze</span>`;
+}
+baue();
+function drehen() {
+  const sk = document.getElementById('skizze'); sk.classList.add('dreht');
+  setTimeout(() => { gedreht = !gedreht; baue(); requestAnimationFrame(() => requestAnimationFrame(() => sk.classList.remove('dreht'))); }, 190);
+}
+document.getElementById('dreh').addEventListener('click', drehen);
+document.getElementById('skizze').addEventListener('click', drehen);
+const herz = document.querySelector('.herz'); herz.addEventListener('click', () => herz.setAttribute('aria-pressed', herz.getAttribute('aria-pressed') !== 'true'));
+document.getElementById('kopie').addEventListener('click', () => {
+  const t = `Kajüte, der Plan (Entwurf v6.03): ${herz.getAttribute('aria-pressed') === 'true' ? 'gefällt mir' : 'noch nicht'}. ${document.getElementById('notiz').value.trim()}`;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => alert('Kopiert. Füge es im Chat ein.'), () => prompt('Zum Kopieren:', t));
+});
+</script>
+</body>
+</html>
