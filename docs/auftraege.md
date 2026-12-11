@@ -144,7 +144,7 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 ## B12. Rückmeldung 06.12.2026 (nach v5.98; Wortlaut Nachricht 15)
 - ◐ **A138** Frage zu G2: Macht der Reiseplan mit Wissens-Blöcken Sinn? Fragethemen suchen, Beispiele nennen. → im Chat beantwortet (Beispiele aus `data/sbf.json`).
 - ◐ **A139** (HR72 eingetragen; gilt ab G3) Neue Regel: Die erste Folge ist nur 5 Minuten lang und kein Intro mehr, sondern geht richtig los; weniger Fragen, gemütlich in die Folge starten.
-- ◐ **A140** (ergänzt in A153; v5.99: Story-Entwurf docs/folge-0.md, Rummel-Probe rummel.js) G5 zuerst: Dosenwerfen auf dem Rummel mit 5 Versuchen, jeder Treffer ein Punkt; ein Boot kostet 3 Punkte, für die übrigen 2 gibt es eine Verschönerung; wer nur 3 trifft, bekommt das Boot ohne Extras.
+- ✗ **A140** (gestrichen 11.12.2026, A174: „Scheiß auf den Rummel“; ergänzt in A153; v5.99: Story-Entwurf docs/folge-0.md, Rummel-Probe rummel.js) G5 zuerst: Dosenwerfen auf dem Rummel mit 5 Versuchen, jeder Treffer ein Punkt; ein Boot kostet 3 Punkte, für die übrigen 2 gibt es eine Verschönerung; wer nur 3 trifft, bekommt das Boot ohne Extras.
 - ✓ **A141** (v5.99: Tests und alte Folgen nur noch in der Werkstatt) App aufräumen: veraltete Tests in die Werkstatt.
 - ✓ **A142** Fragen beantworten: Wo ist die Moin-Hörprobe (A67)? Was ist K1–K4? Welche Running Gags stehen zur Auswahl? → im Chat beantwortet.
 - ✓ **A143** Die Fragen F1–F12 im Chat zum Beantworten aufschreiben. → im Chat.
@@ -159,7 +159,7 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ✓ **A150** Running Gags: Hinnerks unmoderne Witze, Smillas Konter, Backbords Unfug; dazu die Sprüche, mit denen die Crew dich blöd anredet. Der Rest kommt mit Besuch und Geschichte; sonst sinnvolle Geschichten mit Erfahrung.
 - ✓ **A151** F3 entfällt (Smillas Wechsel aufs Segelschiff). F4 bleibt (Harmsoog als Ziel). F5 entfällt (keine Frist), die Story und ihre Aufteilung werden neu überlegt. F6 erledigt; auch die alte Frieda ist wählbar (drei zur Wahl). F7, F8, F11 wie vorgeschlagen. F9: Quirin als längerer Gast im Binnenteil, Jasper vermutlich nicht nötig. F12 entfällt.
 - ✓ **A152** (HR71) Folgen eher 15 bis 20 Minuten lang (viel Info).
-- ◐ **A153** (v5.99: rummel.js) Rummel: Wer weniger als 3 trifft, versucht es nochmal; nicht zu schwer. Vielleicht ein besseres Spiel als Dosenwerfen, oder mehrere Buden zur Auswahl; das Boot gibt es nur an einer Bude. Rummel, Werft usw. müssen noch nicht perfekt sein: einfache Animationen, es geht um die Story und wie man in der Geschichte landet.
+- ✗ **A153** (gestrichen 11.12.2026, A174; v5.99: rummel.js) Rummel: Wer weniger als 3 trifft, versucht es nochmal; nicht zu schwer. Vielleicht ein besseres Spiel als Dosenwerfen, oder mehrere Buden zur Auswahl; das Boot gibt es nur an einer Bude. Rummel, Werft usw. müssen noch nicht perfekt sein: einfache Animationen, es geht um die Story und wie man in der Geschichte landet.
 - ✓ **A154** (v5.99) Den Stil in die App einbauen: Raum-Bühne mit Papier-Wasser und gewähltem Boot als Startbild an Deck.
 - ✓ **A155** (v5.99) Das Rennen mit dem Prüfungsboot (Animation mit Harms) bleibt am Startbild.
 - ✓ **A156** (v5.99) Leiste unten bleibt (in der Folge weg) für Kajüte und Deck wie bisher, aber in Dritteln: ein neues, kleineres Drittel für die Werft (Boot bearbeiten mit den Dingen, die man hat, upgraden).
@@ -177,10 +177,13 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ✓ **A166** (v6.01) Ganze Crew immer sichtbar an Deck („2. Ja“): Hinnerk steuert, Smilla auf einem eigenen Platz, Backbord vorn (`raum.js` `kitPlaetze`, alte Frieda mit Backbord auf dem Vorschiff).
 - ◐ **A168** (v6.01 Entwurf) Crew besser ausarbeiten, im Browser: Aussehen unter Deck, an Deck, bei verschiedenen Wetterlagen, Bilder genügen. Entwurf `docs/entwuerfe/crew-bilder.html` (fünf Lagen mit Hinnerk, Smilla, Backbord, Klabauter); Rückmeldung offen, danach in `figuren.js` übernehmen (A73).
 - ☐ **A167** (aus A164) Filmbühne zeichnet das Werft-Boot (`S.boot`) statt der festen Frieda; Szenen nennen Plätze (Steuer, Cockpit, Vorschiff) statt Koordinaten; Lehr-Animationen bleiben beim neutralen Boot; Sprechtexte boots-neutral oder kurze Varianten (Pinne/Rad).
-- ☐ **A169** (Nachricht 19, 11.12.2026) **Nur ein Hauptboot**, das mit Extras versehen werden kann („dann passt alles zusammen, wir können die Animationen super machen“). Ersetzt die Bootswahl aus A133, A157 (Werft: Boot wechseln) und die Preiswahl im Rummel (A153, A160). Offene Fragen im Bericht v6.01 (Nachtrag).
-- ☐ **A170** Die erstellten Boote (Frieda heute, Frieda A und B, Flitzer, Segler) bleiben und kommen bei Bedarf in die Geschichte (Nachbarn, Gäste, Charterboot).
-- ☐ **A171** Favorit ist der **Kutter**; etwas größere Kabine machen.
-- ☐ **A172** Danach die **Kajüte** bauen (ersetzt die Wahl aus A165): ggf. zwei Seiten, man kann sich „umdrehen“ und die Innenansicht der anderen Seite ansehen; dort z. B. SKS oder andere Dinge, so muss nicht alles an eine Seite. Das Wichtigste bleibt an der Hauptwand.
+- ✓ **A169** (v6.02) (Nachricht 19, 11.12.2026) **Nur ein Hauptboot**, das mit Extras versehen werden kann („dann passt alles zusammen, wir können die Animationen super machen“). Ersetzt die Bootswahl aus A133, A157 (Werft: Boot wechseln) und die Preiswahl im Rummel (A153, A160). Offene Fragen im Bericht v6.01 (Nachtrag).
+- ✓ **A170** (v6.02) Die erstellten Boote (Frieda heute, Frieda A und B, Flitzer, Segler) bleiben und kommen bei Bedarf in die Geschichte (Nachbarn, Gäste, Charterboot).
+- ✓ **A171** (v6.02) Favorit ist der **Kutter**; etwas größere Kabine machen.
+- ◐ **A172** (v6.02 Entwurf `docs/entwuerfe/kajuete-kutter.html`, K1–K3, Wahl offen) Danach die **Kajüte** bauen (ersetzt die Wahl aus A165): ggf. zwei Seiten, man kann sich „umdrehen“ und die Innenansicht der anderen Seite ansehen; dort z. B. SKS oder andere Dinge, so muss nicht alles an eine Seite. Das Wichtigste bleibt an der Hauptwand.
+- ◐ **A173** (Nachricht 20) Bücher auf die Hauptseite (dort lernt man selbst, gut erreichbar), aber kein so großes Bücherregal wie früher. In allen Entwürfen K1–K3 umgesetzt.
+- ✓ **A174** (v6.02, Nachricht 20) „Das fällt jetzt weg. Scheiß auf den Rummel.“ Rummel gestrichen (Werkstatt-Knopf entfernt, `rummel.js` bleibt im Repo); A140, A153 gestrichen. Der Kutter heißt Frieda (Frage 1: ja), Rad im Steuerhaus und Pinne im Beiboot (Frage 2: ja, die Geschichte wird ohnehin neu gebaut, nach den Lernblöcken), andere Boote nur in der Werkstatt (Frage 5: ja).
+- ✓ **A175** (v6.02, Nachricht 20) Umdrehen in der Kajüte per Knopf unten, wo der Daumen gut hinkommt (kein Wischen).
 
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).

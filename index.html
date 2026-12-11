@@ -570,7 +570,7 @@ html[data-motion="less"] *{animation:none!important;transition:none!important}
 </div></nav>
 <script>
 (function () {
-  window.__ver = "6.01";
+  window.__ver = "6.02";
   function bar(msg) {
     var b = document.getElementById('errbar');
     if (!b) { b = document.createElement('div'); b.id = 'errbar'; b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;background:#8a1f17;color:#fff;padding:10px 12px;font:14px/1.4 sans-serif;max-height:45vh;overflow:auto'; b.innerHTML = '<b>Skipper v4.2 hat ein Problem. Mach bitte einen Screenshot davon.</b>'; (document.body || document.documentElement).appendChild(b); }
@@ -4155,7 +4155,7 @@ function renderSettings() {
   <details class="werkstatt" id="werkstatt"><summary><b>🔧 Werkstatt</b> <span class="small muted">KI, Schlüssel, Stimmen erzeugen, Casting, Protokoll</span></summary>
   <div class="card"><b>🧪 Grafik-Tests</b><p class="small muted" style="margin:4px 0 8px">Neu zum Ausprobieren: Welt schräg von oben, Startbild „Leinen los“, Crew läuft übers Boot, Kajüte als Schnitt. Jeder Test mit „Vorher“.</p><button class="btn" id="grafiktest">Öffnen</button></div>
   <div class="card"><b>🎙️ Moin-Hörprobe</b><p class="small muted" style="margin:4px 0 8px">Zehn Begrüßungen der Crew zum Vergleichen, neu mit Eleven v4. Mit ♥ wählen, was bleibt.</p><button class="btn ghost" id="moinprobe">Anhören</button></div>
-  <div class="card"><b>🎡 Rummel (Folge 0, Entwurf)</b><p class="small muted" style="margin:4px 0 8px">Buden, fünf Würfe, ein Boot gewinnen, Harms trifft man. Einfache Probe, die Geschichte steht in docs/folge-0.md.</p><button class="btn ghost" id="wsrummel">🎡 Zum Rummel</button></div>
+  <!-- v6.02 (Nutzer 11.12.2026: „Scheiß auf den Rummel“): Rummel-Probe entfernt, rummel.js bleibt im Repo -->
   <div class="card"><b>🎬 Filmprobe und alte Probefolge</b><p class="small muted" style="margin:4px 0 8px">„Leise raus“ in drei Fassungen und die alte Probefolge „Schleuse mit Quirin“ (früher an Deck).</p><div class="row"><button class="btn ghost" id="wsfilm">🎬 Filmprobe</button><button class="btn ghost" id="wsprobe">Alte Probefolge</button></div></div>
   <div class="card"><b>🗄️ Alte Folgen und Tests</b><p class="small muted" style="margin:4px 0 8px">3D-Folgen, Rohbau, alter Probetag, Test Wiedersehen, Test Bühne, Crew-Gespräche. Nur zum Vergleichen.</p><button class="btn ghost" id="altefolgen">Öffnen</button></div>
   <div class="card"><label for="deckraum" style="margin-top:0">Deck</label>${sel('deckraum', [['neu', 'Neu: Raum-Bühne im Papier-Stil (Standard)'], ['alt', 'Bisher: Glasbühne am Liegeplatz']], c.deckRaum === false ? 'alt' : 'neu')}</div>
@@ -4234,7 +4234,6 @@ function renderSettings() {
       let n = h.nextElementSibling; while (n && n.tagName !== 'H2' && n.tagName !== 'DETAILS') { const m = n.nextElementSibling; d.appendChild(n); n = m; }
       h.replaceWith(d); });
     const w = app.querySelector('#werkstatt summary'); if (w) w.innerHTML = '<span class="sgi">🔧</span><span><b>Werkstatt</b><small>Grafik-Tests, Moin-Hörprobe, alte Folgen und Tests, KI, Schlüssel, Stimmen, Protokoll</small></span>';
-    const rm = $('#wsrummel'); if (rm) rm.onclick = () => nachladen('rummel.js').then(() => RUMMEL.start(() => setTab('deck'))).catch(() => toast('Der Rummel ließ sich nicht laden.'));
     const fs = $('#wsfilm'); if (fs) fs.onclick = () => { if (typeof filmWahl === 'function') filmWahl(); };
     const pr = $('#wsprobe'); if (pr) pr.onclick = () => nachladen('kurs.js').then(() => KURS.oeffnen('probe')).catch(() => toast('Die Folge ließ sich nicht laden.')); }
   app.querySelectorAll('.crewpick svg').forEach(s => s.style.width = '64px');

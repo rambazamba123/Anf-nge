@@ -219,7 +219,7 @@
        Smilla, Weiter, Abendwache und das Rennen mit Harms (A155) bleiben darunter. Zurück zum bisherigen Bild: Werkstatt → „Deck: bisher“ (S.cfg.deckRaum = false). */
     if (S.cfg.deckRaum !== false && !anlegen) {
       const el = app.querySelector('.bbuehne'), c = S.cfg, los = () => { AUD.unlock(); AUD.click(); BORD.stumm(); const n = hoerreiseNaechste(); if (HOERREISE[n]) hoerreiseOeffnen(HOERREISE[n][0]); };
-      const kit = S.boot && S.boot.typ && S.boot.typ !== 'frieda' ? nachladen('werft2.js').then(() => WERFT2.laden(S.boot.typ)).catch(() => {}) : Promise.resolve();   /* v6.00 (A157): gewähltes Boot aus der Werft */
+      const kit = nachladen('werft2.js').then(() => { WERFT2.stand(); return WERFT2.laden(WERFT2.HAUPT); }).catch(() => {});   /* v6.02 (A169): das eine Hauptboot, der Kutter Frieda, mit den Extras aus der Werft */
       Promise.all([nachladen('raum.js'), kit]).then(() => { if (!el.isConnected) return; /* v6.00 (A161): Seitenansicht wie früher, mit Hafenstädtchen dahinter */ RAUM.buehne(el, {szene: 'ansicht', blick: 'seite', schnitt: false, haeuser: true, stil: c.raumStil === 'weich' ? 'weich' : 'laviert', wasser: c.raumWasser, kamm: c.raumKamm, dichte: c.raumDichte, see: c.raumSee != null ? c.raumSee : 1, wetter: c.raumWetter || 'klar', zeit: c.raumZeit || 'tag', tippBoot: los}); })
         .catch(() => BORD.deck(app.querySelector('.bdeck'), {vonHand: false, kajuete: () => goBelow(), motor: () => {}}));
       requestAnimationFrame(() => setTimeout(() => { const r = $('#drennen'); if (r) r.classList.add('da'); }, 250));

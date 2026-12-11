@@ -105,7 +105,9 @@ const FARBE = n => `var(--frieda-${n},${({rumpf: '#fbf8f2', streifen: '#c0392b',
 /* Boot zeichnen. b = {x, y, kurs (Bug-Richtung, rad; 0 = nach Norden, also -y), farbe:{…} für fremde Boote, crew:[…], t} */
 /* v6.00 (A157, A131 erster Schritt): Ist in der Werft ein anderes Boot gewählt (S.boot.typ, Boots-Baukasten geladen), wird die eigene Frieda damit gezeichnet.
    Die Crew steht auf den Plätzen des Bootes (def.crew). Die alte Frieda (typ „frieda“) bleibt die bisherige, ausführliche Zeichnung. */
-function kitDef() { try { const typ = window.S && S.boot && S.boot.typ; return typ && typ !== 'frieda' && window.BOOTKERN && BOOTKERN.BOOTE[typ] ? BOOTKERN.BOOTE[typ] : null; } catch (e) { return null; } }
+/* v6.02 (A169): nur noch ein Hauptboot, der Kutter Frieda. Ist der Baukasten geladen (Deck lädt ihn), wird die eigene Frieda immer als Kutter gezeichnet. */
+const HAUPTBOOT = 'kutter';
+function kitDef() { try { return window.BOOTKERN && BOOTKERN.BOOTE[HAUPTBOOT] ? BOOTKERN.BOOTE[HAUPTBOOT] : null; } catch (e) { return null; } }
 const ringAktiv = () => { const d = kitDef(); return d && d.wasserlinie ? d.wasserlinie.map(([u, v]) => [u / .92, v / .97]) : RING; };
 /* v6.01 (A166, Nutzer 11.12.2026: „Ja“ zur ganzen Crew an Deck): Plätze nach Rolle statt nach Reihenfolge. Vorher stand Smilla am Rad und Hinnerk
    auf dem Beifahrersitz genau daneben (gleiche Höhe im Boot), von der Seite verdeckte einer den anderen. Jetzt: Hinnerk steuert, Smilla nimmt den
@@ -123,7 +125,7 @@ function kitPlaetze(def, leute) {
 }
 function kitBoot(K, b, st, t, figuren, def) {
   if (b.spiegel) return [{t: P(K, b.x, b.y, 0)[2], s: ''}];   /* ohne Spiegelbild (der Aufrufer liest [0].s) */
-  const typ = S.boot.typ, j = (S.boot.je || {})[typ] || {}, Kk = Object.assign({}, K, {art: K.e < .35 ? 'seite' : 'schraeg'});
+  const typ = HAUPTBOOT, j = ((window.S && S.boot && S.boot.je) || {})[typ] || {}, Kk = Object.assign({}, K, {art: K.e < .35 ? 'seite' : 'schraeg'});
   const bb = {typ, x: b.x, y: b.y, kurs: b.kurs, lage: b.lage, upgrades: j.upgrades || {}, dinge: j.dinge || {}, farben: j.farben || {}, unterwasser: b.unterwasser, fahrt: b.fahrt};
   let svg = BOOTKERN.zeichneBoot(Kk, bb, {tinte: !!st.laviert, w: st.w || .7, uid: 'rk'}, t);
   const ctx = BOOTKERN.kontext(Kk, bb, {}, t, def), plaetze = kitPlaetze(def, (b.crew || []).filter(m => !m.weg && !m.wasser));
