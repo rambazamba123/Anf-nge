@@ -12,12 +12,12 @@ machart: neu
 # Wo und wann: Kuttershaven, Hafenbüro am Kopf des Stegs, Morgen nach dem Kauf, Sonne, leichter Wind. Schließt an Hörtag 1 an („Morgen gehen wir zu Hilke ins Hafenbüro“).
 # Szene vor Stoff: Hilke soll den Liegeplatz auf dich umschreiben und glaubt den einen Euro nicht. Hinnerk will nur schnell unterschreiben und raus.
 #   Hilke hat für alles einen Ordner. Hinnerk hat eine neue Hecklaterne vom Flohmarkt dabei, für drei Euro, und ist stolz drauf.
-# Lernlast (HR56, HR73 Mittelweg): Szene: 59 (Elektroboot, Hilkes Hafenboot). Block: 73, 74, 152, 153 (welche Regeln wo gelten, vier Fälle, ein Merksatz). Szene: 85 mit 86 (die Laterne).
+# Lernlast (HR56, HR73 Mittelweg): Szene: 59 (Elektroboot, Hilkes Elektroboot). Block: 73, 74, 152, 153 (welche Regeln wo gelten, vier Fälle, ein Merksatz). Szene: 85 mit 86 (die Laterne).
 #   Was war neu? (1) Nur der Liegeplatz, kein Stoff. (2) Elektro ohne Schein bis 7,5 Kilowatt, nicht 11. (3) KVR auf der Hohen See und allem, was dran hängt; auf deutschen Seeschifffahrtsstraßen geht die Hausordnung vor; wo die liegen, steht in ihr selbst und in der Emsmündung-Ordnung; Extraregeln machen die Bekanntmachungen der GDWS.
 #   (4) Laternen und Horn: die drei Ordnungen regeln, was du brauchst, und das BSH lässt die Bauart zu.
 # Fragen: zwei Entweder-oder (HR59). 59: elf oder sieben Komma fünf. 74: Weltordnung oder Hausordnung. Der Rest als [[STOFF]].
 # Wer irrt: Hilke nicht; Hinnerk bei 86 (Flohmarkt-Laterne mit CE-Zeichen, die Falle aus data/karten-sbf.json), Klabauter mit Quatsch.
-# Zeigen, dann benennen: Hilkes Hafenboot summt am Steg vorbei, bevor die Zahl fällt; die Laterne liegt auf dem Tresen, bevor „Zulassung“ fällt.
+# Zeigen, dann benennen: Hilkes Elektroboot summt am Steg vorbei, bevor die Zahl fällt; die Laterne liegt auf dem Tresen, bevor „Zulassung“ fällt.
 # Luft: Hilke stempelt, Backbord im Papierkorb, Hinnerks „Tüddelkram“, Kaffee aus Hilkes Automat.
 # Running Gags (A150): Hinnerk sieht schlecht (liest „CE“ als „SEE“), Smillas Konter. Nebengeschichte des Tages: die Flohmarkt-Laterne, geht in 2-2 auf (eine echte wird bestellt).
 # Karte: Kuttershaven (data/karte-brede.json). Die Brede ist eine erfundene Seeschifffahrtsstraße; das wird nicht behauptet, nur gefragt („Gilt das hier?“).
@@ -28,7 +28,7 @@ machart: neu
 [[HEUTE: Papierkram bei Hilke im Hafenbüro | Welche Regeln gelten hier draußen? | Was eine Laterne an Bord haben muss]]
 
 [[ABSCHNITT: Ein Euro?]]
-[[SZENE: Kuttershaven, Hafenbüro am Kopf des Stegs, Morgen, Sonne. Ein Tresen, dahinter ein Regal voller dicker Ordner, an der Wand ein schwarzes Brett mit Zetteln. Hilke, die Hafenmeisterin, sitzt am Rechner. Hinnerk, Smilla und du kommen rein, Backbord schlüpft mit durch die Tür.]]
+[[SZENE: Kuttershaven, Hafenbüro am Kopf des Stegs, Morgen, Sonne. Ein Tresen, dahinter ein Regal voller dicker Ordner, an der Wand ein schwarzes Brett mit Zetteln. Hilke, die Hafenmeisterin, sitzt am Rechner. Hinnerk mit Klabauter auf der Schulter, Smilla und du kommen rein, Backbord schlüpft mit durch die Tür.]]
 [[REVIER: an Land]]
 [[AUDIO: Möwen]]
 HAFENMEISTER: Erst die Tür zu, dann reden. Moin.
@@ -45,14 +45,14 @@ HAFENMEISTER: Na dann. Name, Anschrift, Unterschrift. Hier, hier und hier.
 HAFENMEISTER: Und die Katze raus aus meinem Papierkorb.
 HINNERK: Dat is nich meine Katze. Die is jetzt mitverkauft.
 
-[[ABSCHNITT: Hilkes Hafenboot]]
-[[SZENE: Durchs Fenster des Hafenbüros sieht man ein kleines Hafenboot mit Elektromotor, das fast lautlos am Steg entlangsummt. Am Ruder Hilkes Neffe mit Schirmmütze.]]
+[[ABSCHNITT: Hilkes Elektroboot]]
+[[SZENE: Durchs Fenster des Hafenbüros sieht man Hilkes kleines Privatboot mit Elektromotor, das fast lautlos am Steg entlangsummt. Am Ruder Hilkes Neffe mit Schirmmütze.]]
 [[REVIER: an Land]]
 [[STOFF: sbf:59]]
-SMILLA: Wer fährt denn da dein Hafenboot?
-HAFENMEISTER: Mein Neffe. Der bringt die Post an die Liegeplätze. Ohne Schein.
+SMILLA: Wer fährt denn da dein Boot?
+HAFENMEISTER: Mein Neffe. Mit meinem kleinen Privatboot. Ohne Schein.
 HINNERK: Siehst du. Dat geht doch auch ohne.
-SMILLA: Das hat einen Elektromotor, Käpt'n. Da ist die Grenze eine andere.
+SMILLA: Das hat einen Elektromotor, Käpt'n.
 [[AUDIO: Schiffsglocke]]
 [[AUDIO: Schiffsglocke]]
 SMILLA: Frage an dich. Gestern hatten wir beim Verbrenner elf Komma null drei Kilowatt, also fünfzehn Pferdestärken. Gilt beim Elektromotor dieselbe Zahl, oder liegt die Grenze bei sieben Komma fünf Kilowatt?
@@ -62,7 +62,7 @@ SMILLA: Frage an dich. Gestern hatten wir beim Verbrenner elf Komma null drei Ki
 SMILLA: Elf Komma null drei ist die Zahl für den Verbrenner. Für den Elektromotor gibt es eine eigene, kleinere: sieben Komma fünf.
 [[VERTIEFUNG: ende]]
 SMILLA: Sieben Komma fünf Kilowatt, im Dauerbetrieb. Bis dahin ohne Schein.
-HAFENMEISTER: Meins hat vier. Hab ich extra so gekauft.
+HAFENMEISTER: Meins hat vier Kilowatt. Hab ich extra so gekauft.
 HINNERK: Dat Ding is so leise, da hörst du dein eigenes Herz.
 SMILLA: Für dich wär's gesund, Käpt'n.
 [[AUDIO: Möwen]]
@@ -76,10 +76,10 @@ HINNERK: Gesunder Menschenverstand.
 HAFENMEISTER: Der steht in keinem Ordner.
 HINNERK: Leider.
 SMILLA: Ich mach's kurz. Hör einfach zu, mitschreiben musst du nicht.
-SMILLA: Erster Ordner, die KVR. Die Kollisionsverhütungsregeln. Die gelten weltweit: auf der Hohen See und überall, wo ein Seeschiff von dort aus hinkommt. Ohne Ausnahme.
+SMILLA: Erster Ordner, die KVR. Die Kollisionsverhütungsregeln. Die gelten weltweit: auf der Hohen See und überall, wo ein Seeschiff von dort aus hinkommt. Auch in den Verkehrstrennungsgebieten.
 HINNERK: Weltweit. Auch in der Badewanne?
 SMILLA: Wenn ein Seeschiff reinpasst.
-SMILLA: Zweiter Ordner, die Seeschifffahrtsstraßen-Ordnung. Die gilt auf den deutschen Seeschifffahrtsstraßen, also auf den großen Revieren vor unserer Küste.
+SMILLA: Zweiter Ordner, die Seeschifffahrtsstraßen-Ordnung. Die gilt auf den deutschen Seeschifffahrtsstraßen, also auf den großen Revieren an unserer Küste und in den Flussmündungen.
 SMILLA: Und welche Gewässer das genau sind, steht in ihr selbst. Für die Ems gibt's noch eine eigene: die Schifffahrtsordnung Emsmündung. In den KVR steht dazu nichts.
 SMILLA: Dritter Ordner, die Bekanntmachungen der Generaldirektion Wasserstraßen und Schifffahrt. Da stehen die örtlichen Extraregeln für jedes einzelne Revier.
 HAFENMEISTER: Und was am schwarzen Brett hängt, die Nachrichten für Seefahrer, sind keine Regeln. Die melden nur, wenn sich was ändert. Eine Tonne verlegt, ein Feuer kaputt.
@@ -115,12 +115,12 @@ HINNERK: Da unten. Da steht See drauf. Für die See.
 HAFENMEISTER: Da steht Ce-E. Das Ce-E-Zeichen.
 SMILLA: Und das reicht nicht.
 HINNERK: Wieso nich? Dat is doch 'n Zeichen.
-SMILLA: Positionslaternen und Schallsignalanlagen an Bord brauchen eine Zulassung für ihre Bauart. Vom Bundesamt für Seeschifffahrt und Hydrographie, kurz BSH. Oder eine gleichwertige Zulassung aus einem anderen Land der Europäischen Union.
+SMILLA: Positionslaternen und Schallsignalanlagen auf Sportbooten unter deutscher Flagge brauchen eine Zulassung für ihre Bauart. Vom Bundesamt für Seeschifffahrt und Hydrographie, kurz BSH. Oder eine gleichwertige Zulassung aus einem anderen Land der Europäischen Union.
 HAFENMEISTER: Ce-E-Zeichen nein. TÜV-Siegel nein. Eine Bescheinigung vom Flohmarkt schon gar nicht.
 HINNERK: Dat Horn hab ich auch da her.
 SMILLA: Das Horn auch?
 HINNERK: [[INTENTION: kleinlaut]] Dat war im Paket.
-SMILLA: Welche Laternen, Sichtzeichen und Horn du brauchst und wie sie hängen müssen, regeln übrigens dieselben drei wie vorhin: die KVR, die Seeschifffahrtsstraßen-Ordnung und die Schifffahrtsordnung Emsmündung.
+SMILLA: Welche Laternen, Sichtzeichen und Horn du brauchst und wie sie hängen müssen, regeln die KVR, die Seeschifffahrtsstraßen-Ordnung und die Schifffahrtsordnung Emsmündung. Also die beiden ersten Ordner und die Ordnung für die Ems.
 HAFENMEISTER: Nicht die Führerscheinverordnung. Fragen die gern in der Prüfung, um euch reinzulegen.
 SMILLA: Die Ordnungen sagen, was du haben musst. Das BSH sagt, welches Gerät dafür zählt.
 KLABAUTER: Flohmarkt! Flohmarkt!

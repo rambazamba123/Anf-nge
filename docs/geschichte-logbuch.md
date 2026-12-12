@@ -27,7 +27,7 @@
 ### L2-1 „Hilkes Ordner“ (Kuttershaven, Hafenbüro, Morgen danach, Sonne)
 | Fakt | Anker | Nennungen | Echo geplant |
 |---|---|---|---|
-| sbf:59 Elektro ohne Schein bis 7,5 kW | Hilkes leises Hafenboot, der Neffe bringt die Post; „Meins hat vier“ | 3 | – |
+| sbf:59 Elektro ohne Schein bis 7,5 kW | Hilkes leises Privatboot, der Neffe am Ruder; „Meins hat vier Kilowatt“ | 3 | – |
 | sbf:73, 74, 152, 153 welche Ordnung wo gilt | Drei Ordner auf dem Tresen; „Hausordnung vor Weltordnung“; NfS am schwarzen Brett melden nur Änderungen | je 1–3 | Tag 6 Verkehrsregeln |
 | sbf:85, 86 Laternen: dieselben drei Ordnungen, Zulassung BSH oder EU | Hinnerks Flohmarkt-Laterne für drei Euro (liest „CE“ als „See“), jetzt Leselampe | 3 | L2-2 (neue Laterne bestellt, kommt nach Klüverhafen), Tag 10 Lichter |
 

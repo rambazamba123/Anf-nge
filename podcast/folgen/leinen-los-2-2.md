@@ -25,7 +25,7 @@ machart: neu
 # Fachlich: Fragen 77, 78, 158, 160 nach data/sbf.json, Merksätze wie data/karten-sbf.json (ohne quellen/ geprüft, R8). „Eine Hand fürs Boot“ ist Seemannsbrauch, keine Katalogfrage.
 # Länge: etwa acht Minuten, mit Harms' Rückfragen etwa zehn.
 
-[[HEUTE: Morgen geht's los: Einweisung an Bord | Was muss der Skipper vor der Fahrt selbst tun? | Warum das Beiboot abends liegen bleibt]]
+[[HEUTE: Morgen geht's los: Einweisung an Bord | Was muss der Skipper vor der Fahrt tun? | Darf ein kleines Boot ohne Lichter fahren?]]
 
 [[ABSCHNITT: Der Zettel]]
 [[SZENE: Kuttershaven, an Bord der Frieda am Steg, Nachmittag, Sonne, etwas Wind. Im Steuerhaus hängen drei Rettungswesten am Haken, neben der Tür ein Feuerlöscher. Hinnerk hält dir einen laminierten Zettel hin.]]
@@ -55,7 +55,7 @@ HINNERK: [[INTENTION: seufzend]] Na gut. Hut auf.
 [[SZENE: An Bord der Frieda. Hinnerk nimmt eine Rettungsweste vom Haken und zieht sie dir über, klickt den Gurt zu. Dann klopft er auf den Feuerlöscher, auf dem Backbord liegt.]]
 [[REVIER: hafen]]
 [[STOFF: sbf:78]]
-HINNERK: [[INTENTION: ruhig]] Arme hoch. So. Die Weste. Gurt zu, bis et klickt. Wenn du ins Wasser fällst, geht die von allein auf. Hier is 'ne Pfeife dran.
+HINNERK: [[INTENTION: ruhig]] Arme hoch. So. Die Weste. Gurt zu, bis et klickt. Dat is 'ne Automatikweste. Wenn du ins Wasser fällst, geht die von allein auf. Hier is 'ne Pfeife dran.
 KLABAUTER: Pfeife! Pfeife!
 HINNERK: Nich du. Feuerlöscher. Hier an der Tür. Sicherung raus, erst am Feuer drücken, unten auf den Brand halten. Die Katze runter da.
 SMILLA: Und das Wichtigste, Käpt'n.
@@ -72,7 +72,8 @@ HINNERK: Sach ich doch. Steht alles auf dem Zettel.
 [[SZENE: Auf dem Steg neben der Frieda liegt eine lose Leine quer über den Planken. Ein Mann mit Bollerwagen kommt den Steg entlang. Hinnerk steigt über die Reling und schießt die Leine auf.]]
 [[REVIER: hafen]]
 [[STOFF: sbf:77]]
-HINNERK: Moment. Da kommt einer mit Bollerwagen.
+SMILLA: Käpt'n, deine Leine liegt quer über dem Steg.
+HINNERK: Und da kommt einer mit Bollerwagen. Moment.
 [[AUDIO: Schritte]]
 HINNERK: So. Aufgeschossen. Liegt jetzt am Poller.
 SMILLA: Steht übrigens in keiner Vorschrift, dass du das musst.
@@ -106,7 +107,7 @@ SMILLA: Frage an dich. Darf so ein kleines Motorboot ohne Lichter fahren, wenn e
 [[VERTIEFUNG: sbf:160]]
 SMILLA: Wer keine Lichter hat, kann nicht gesehen werden. Darum bleibt das kleine Boot liegen, solange Lichter vorgeschrieben sind: nachts und bei schlechter Sicht. Kurz oder lang ist egal.
 [[VERTIEFUNG: ende]]
-SMILLA: Nein. Solange Lichter vorgeschrieben sind, also nachts und bei schlechter Sicht, bleibt es liegen. Außer im Notfall.
+SMILLA: Nein. Solange Lichter vorgeschrieben sind, also nachts und bei schlechter Sicht, bleibt es liegen. Außer im Notstand, also im echten Notfall.
 HINNERK: Bier is 'n Notfall.
 SMILLA: Bier ist kein Notstand.
 HINNERK: Für mich schon.
@@ -123,6 +124,7 @@ HARMS: Harms. Ich hab gehört, du hast die Frieda verkauft. Für einen Euro.
 HINNERK: Hilke hat's dir erzählt.
 HARMS: Der ganze Hafen erzählt es mir. Gib mir mal den neuen Eigner.
 HINNERK: Für dich.
+SMILLA: Stell auf laut. Das will ich hören.
 HARMS: Harms. Ich bin dein Prüfer. Am Ende dieser Reise stehst du vor mir, und dann will ich sehen, ob du ein Boot führen kannst. Oder ob du ein Badewannen-Kapitän bleibst.
 HARMS: Bis dahin rufe ich an. Wann es mir passt. Und dann frage ich, was hängen geblieben ist.
 HARMS: Und sag Hinnerk, er soll die Laterne vom Flohmarkt wegwerfen.

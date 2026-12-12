@@ -25,7 +25,7 @@ machart: neu
 # Fachlich: Fragen 75 und 76 nach data/sbf.json, Merksätze wie data/karten-sbf.json. Dass du ohne Schein unter Aufsicht steuern dürftest, wird bewusst nicht gesagt (ohne quellen/ nicht geprüft, R8).
 # Länge: etwa fünf Minuten (HR72).
 
-[[HEUTE: Hinnerk verkauft dir die Frieda | Wie viel Motor geht ohne Schein? | Wer an Bord den Hut aufhat]]
+[[HEUTE: Hinnerk verkauft dir die Frieda | Wie viel Motor geht ohne Schein? | Wer an Bord verantwortlich ist]]
 
 [[ABSCHNITT: Zu verkaufen]]
 [[SZENE: Kuttershaven, Vormittag, Sonne, kaum Wind. Am Steg liegt die Frieda, ein alter Kutter mit grünem Rumpf. An der Reling hängt ein Pappschild „Zu verkaufen“. Hinnerk sitzt auf einer Fischkiste, Smilla spleißt eine Leine.]]
@@ -43,7 +43,7 @@ HINNERK: [[INTENTION: gemütlich]] Na, {{anrede:w=min Deern|m=min Jung|n=Landrat
 SMILLA: Und mehr Rost als Herz.
 HINNERK: Dat is Patina.
 KLABAUTER: Patina! Patina!
-SMILLA: Das ist Klabauter. Der wohnt hier.
+SMILLA: Das ist Klabauter. Unser Papagei. Der wohnt hier.
 HINNERK: Der gehört zum Boot. Den kriegst du mit.
 SMILLA: Sag doch mal, was sie kosten soll.
 HINNERK: Einen Euro.
@@ -72,7 +72,7 @@ SMILLA: Hat unser Badewannen-Kapitän einen Schein?
 HINNERK: Noch nich.
 SMILLA: Na also. Unten drin läuft ein Diesel mit dreißig PS.
 HINNERK: Dreißig ehrliche Pferde. Jedes so alt wie ich.
-SMILLA: Frage an dich. Ohne Schein darfst du nur ein Boot mit kleinem Motor fahren. Wo ist die Grenze beim Verbrenner: bei fünfzehn PS oder bei dreißig?
+SMILLA: Frage an dich. Ohne Schein darfst du auf den Seeschifffahrtsstraßen nur ein Boot mit kleinem Motor fahren. Wo ist die Grenze beim Verbrenner: bei fünfzehn PS oder bei dreißig?
 [[WAHL: sbf:75 | *bei fünfzehn PS | bei dreißig PS]]
 [[DENKPAUSE: 6]]
 [[VERTIEFUNG: sbf:75]]
@@ -87,7 +87,7 @@ HINNERK: Dat war 'ne andere Zeit.
 [[PAUSE: kurz]]
 HINNERK: [[INTENTION: ruhig]] Na gut. Wir kriegen noch 'n Beiboot. Mit 'nem lütten Außenborder, fünf Pferdchen. Dat darfst du fahren. Später.
 
-[[ABSCHNITT: Wer den Hut aufhat]]
+[[ABSCHNITT: Wer das Sagen hat]]
 [[SZENE: Im Steuerhaus der Frieda. Hinnerk lehnt sich im Steuerstuhl zurück und macht die Augen zu. Smilla stellt sich ans Rad.]]
 [[REVIER: hafen]]
 [[STOFF: sbf:76]]
@@ -100,7 +100,7 @@ HINNERK: Mhm.
 SMILLA: Solange er überlegt, bin ich seine Stellvertreterin. Dann hab ich den Hut auf.
 [[AUDIO: Schiffsglocke]]
 [[AUDIO: Schiffsglocke]]
-SMILLA: Frage an dich. Wer passt auf, dass wir die Verkehrsregeln befolgen? Hinnerk und ich, beide zusammen? Oder immer nur einer: er oder ich?
+SMILLA: Frage an dich. Wer ist dafür verantwortlich, dass wir die Verkehrsregeln befolgen? Hinnerk und ich, beide zusammen? Oder immer nur einer: er oder ich?
 [[WAHL: sbf:76 | beide zusammen | *immer nur einer: er oder ich]]
 [[DENKPAUSE: 6]]
 [[VERTIEFUNG: sbf:76]]
@@ -112,7 +112,7 @@ HINNERK: [[INTENTION: ohne die Augen zu öffnen]] Einer hat den Hut auf. Zwei H�
 [[AUDIO: Möwen]]
 
 [[ABSCHNITT: Morgen Papierkram]]
-[[SZENE: Am Steg vor der Frieda, Mittag. Hinnerk nimmt das Schild „Zu verkaufen“ ab. Backbord springt herunter. Unten in der Kajüte klingelt ein rotes Telefon.]]
+[[SZENE: Am Steg vor der Frieda, Mittag. Hinnerk nimmt das Schild „Zu verkaufen“ ab. Backbord springt herunter. Drinnen im Salon klingelt ein rotes Telefon.]]
 [[REVIER: hafen]]
 HINNERK: So. Dat Schild kommt weg.
 SMILLA: Sag mal ehrlich, Käpt'n. Warum für einen Euro?
@@ -127,7 +127,7 @@ HINNERK: Noch mehr Papierkram.
 SMILLA: Dein Telefon klingelt, Käpt'n.
 HINNERK: Lass klingeln. Ich weiß schon, wer dat is.
 SMILLA: Wer denn?
-HINNERK: Morgen. [[INTENTION: gemütlich]] Heute is Feierabend. Wir haben 'n Boot verkauft.
+HINNERK: Erfährst du morgen. [[INTENTION: gemütlich]] Heute is Feierabend. Wir haben 'n Boot verkauft.
 SMILLA: Für einen Euro.
 HINNERK: Für 'n Zwei-Euro-Stück.
 [[MITNEHMEN: Ohne Schein nur mit kleinem Motor: Verbrenner bis 15 PS (11,03 kW), Elektro bis 7,5 kW | Die Länge des Bootes ist egal | Einer hat den Hut auf: der Fahrzeugführer oder sein Stellvertreter, nie beide]]
