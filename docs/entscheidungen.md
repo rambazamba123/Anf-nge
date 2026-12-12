@@ -108,3 +108,13 @@
   - **Ton:** eine Regel statt vieler, „ab 12“ bleibt als Leitlinie für den Inhalt (Claudes Vorschlag „ab 14“ war ein Fehler, diese Stufe gibt es nicht).
   - **Arbeitsweise:** Erst alle Regeln fest, dann teuer vertonen. Große Rückmeldungen werden wörtlich gespeichert, alle Anweisungen stehen auf einer Liste, bis sie erledigt sind (R18). Der Nutzer will auch Details entscheiden: Kleinigkeiten entscheidet Claude, nennt sie aber im Bericht („Das habe ich entschieden“).
   - **Später:** SKS-Lernende noch witziger piesacken, Knoten-Quiz mit Stoppuhr und eigener Erklärung je Knoten, Hand der Crew beim Navigieren in der Geschichte.
+
+## E39 (12.12.2026) Neue Story „Leinen los“ (Nutzer: „Passt“ zu S1–S8)
+- **S1 Einstieg:** Hinnerk verkauft dir seinen alten Kutter Frieda für einen Euro und fährt mit, bis du den Schein hast; Smilla passt auf, dass er nicht zu viel Unsinn erzählt.
+- **S2 Länge:** Sommer-Törn, jeder Hörtag ein Reisetag (26 Hörtage nach dem Lernplan); „sieben Tage“ entfällt.
+- **S3 Revier:** die erfundene Brede-Bucht, von Hafen zu Hafen; die Ziele ergeben sich aus dem Lernstoff.
+- **S4 Ende:** Prüfung bei Harms im Heimathafen, danach überlässt Hinnerk dir das Steuer und fährt als Gast mit.
+- **S5 Harms:** ab Tag 2, strenger Prüfer, über Telefon und Funk, ab und zu persönlich am Steg.
+- **S6 Klabauter:** von Anfang an, Hinnerks alter Papagei.
+- **S7 Alte Folgen:** neu schreiben, gute Szenen (Hafenkino, Gashahn, Sog, kochender Motor) dürfen wiederkommen.
+- **S8 Arbeitsweise:** erst ein Story-Bogen über alle Hörtage zur Freigabe, dann Hörtag 1 und 2 voll mit Lektorat.

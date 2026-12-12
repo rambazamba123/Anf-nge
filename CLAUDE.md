@@ -294,7 +294,10 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **Kajüte mit zwei Wänden** (A172, A173, A175): Entwurf `docs/entwuerfe/kajuete-kutter.html`, drei Aufteilungen K1–K3, Bücherbord auf der Hauptwand, Knopf ↻ Umdrehen unten.
 - [x] Entwurf (11.12.2026, ohne neue App-Version) Nachricht 21 (A176, A177): **Kajüte, der Plan** (`docs/entwuerfe/kajuete-plan.html`): erhöhter Salon im Steuerhaus (Steuerstand, Runde, Küche auf einer Ebene über dem Motor, Tür vom Achterdeck = Niedergang), vorn hinunter Durchgang mit Dusch-WC und Master-Koje, hinten hinunter Gang mit eingebautem Stockbett zum Motorraum; vier Schlafplätze; Boot rund 10,5 m, wird nach der Freigabe an den Plan angepasst.
 
+- [x] Story-Bogen (12.12.2026, ohne neue App-Version) Nachrichten 22 und 23 (A178, A179, E39): Boot und Kajüte ruhen; `docs/story-bogen.md` mit Rahmen und 26 Hörtagen (Ort, Anlass, Lernstoff aus `data/lernplan.json`), wartet auf Freigabe.
+
 ### Jetzt dran
+- **Seit 12.12.2026 zuerst (A178, A179):** Story-Bogen freigeben lassen (`docs/story-bogen.md`), dann Hörtag 1 (5 Minuten) und Hörtag 2 voll schreiben (Schreibkarte, PODCAST_BIBLE, reise.md §7, dialog-regeln, Lektorat). Boot und Kajüte (A167, A176, A177) ruhen bis danach.
 - **Plan ab v5.99 (Reihenfolge, Stand 06.12.2026):**
   1. **Kajüte** (A176): Freigabe des Plans (`docs/entwuerfe/kajuete-plan.html`), dann das Boot an den Plan anpassen (A177) und die Kajüte in der App bauen (zwei Wände, ↻ Umdrehen); Beiboot mit Außenborder. **Crew** nach der Rückmeldung zu `docs/entwuerfe/crew-bilder.html` in `figuren.js` übernehmen (A168, A73). **Filmbühne mit Werft-Boot** (A167).
   2. ~~G5 Folge 0 mit Rummel~~ gestrichen (A174); der Einstieg wird mit G2/G3 neu gedacht.
@@ -335,6 +338,7 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
 - **E31** (22.11.2026) Neue Stile verworfen; Feder/Aquarell weiterentwickeln (alle Winkel); weiche Glasbühne ausarbeiten, Vollbild-Varianten.
 - **E30** (22.11.2026) Rad zuerst nur Figuren und Glasplatten-Stile, Rest hinter „Mehr“; Glasplatten bleiben, Stilrichtungen nach Künstlern als Grundkonzepte erkunden, Figuren neu denken.
 - **E29** (21.11.2026) Standardschiff ohne Extras, Extras mit Hörreise-Tagen (Testmodus an, bis der Nutzer die Tage festlegt); Figuren-Varianten und Menüs im Glasplatten-Stil zur Auswahl.
+- **E39** (12.12.2026) Neue Story: Hinnerk verkauft dir die Frieda für einen Euro und fährt mit, bis du den Schein hast; Sommer-Törn über 26 Hörtage (statt sieben Tage) in der Brede-Bucht; Prüfung bei Harms im Heimathafen, dann übergibt Hinnerk das Steuer; Harms ab Tag 2; Klabauter von Anfang an; erst Story-Bogen, dann Hörtag 1 und 2.
 - **E28** (20.11.2026) Filmprobe A trägt am besten, Gespräche passt der Nutzer selbst an (Notizen ✏️); Glasebenen weich; Boot und Figuren austauschbar über den Baukasten (`docs/baukasten.md`, Werft); Backbord rot getigert.
 
 ### Handy-Checkliste (macht der Nutzer)
