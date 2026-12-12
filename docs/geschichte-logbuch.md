@@ -12,6 +12,34 @@
 
 ## 2. Folgen
 
+### Leinen los (neue Story ab 12.12.2026, E39, `docs/story-bogen.md`; Skripte `podcast/folgen/leinen-los-*.md`, IDs `ll-…`)
+> Gilt vor allem, was unten über Tag 1 der alten Geschichte steht (sieben Tage, Quirin, Klabauter fehlt, Harms ab 1-3). Die alten Einträge bleiben zum Nachschlagen.
+
+### L1 „Ein Euro“ (Kuttershaven, Steg und Steuerhaus, Vormittag, Sonne)
+| Fakt | Anker | Nennungen | Echo geplant |
+|---|---|---|---|
+| sbf:75 ohne Schein bis 15 PS Verbrenner, 7,5 kW Elektro, Länge egal | Der Zündschlüssel mit Korken, den Smilla dir wieder abnimmt; „dreißig ehrliche Pferde“ | 4 | Tag 4 Beiboot (fünf Pferdchen) |
+| sbf:76 Fahrzeugführer oder Stellvertreter, nie beide | Hinnerk „überlegt mit geschlossenen Augen“, Smilla hat den Hut auf; „Zwei Hüte gibt nur Streit“ | 4 | L2-2 Einweisung („Hut auf“), Tag 3 Schiffsführer |
+| Story: Frieda für einen Euro, Hinnerk fährt mit | Die Münze, die Hinnerk für zwei Euro hält (sieht schlecht) | – | Ende der Reise |
+| Story: Klabauter und Backbord gehören zum Boot | „Den kriegst du mit“, Backbord auf dem Schild | – | – |
+| Offen gelassen | Das rote Telefon klingelt aus („Morgen“) | – | L2-2 Harms |
+
+### L2-1 „Hilkes Ordner“ (Kuttershaven, Hafenbüro, Morgen danach, Sonne)
+| Fakt | Anker | Nennungen | Echo geplant |
+|---|---|---|---|
+| sbf:59 Elektro ohne Schein bis 7,5 kW | Hilkes leises Hafenboot, der Neffe bringt die Post; „Meins hat vier“ | 3 | – |
+| sbf:73, 74, 152, 153 welche Ordnung wo gilt | Drei Ordner auf dem Tresen; „Hausordnung vor Weltordnung“; NfS am schwarzen Brett melden nur Änderungen | je 1–3 | Tag 6 Verkehrsregeln |
+| sbf:85, 86 Laternen: dieselben drei Ordnungen, Zulassung BSH oder EU | Hinnerks Flohmarkt-Laterne für drei Euro (liest „CE“ als „See“), jetzt Leselampe | 3 | L2-2 (neue Laterne bestellt, kommt nach Klüverhafen), Tag 10 Lichter |
+
+### L2-2 „Eine Hand fürs Boot“ (Kuttershaven, an Bord am Steg, Nachmittag)
+| Fakt | Anker | Nennungen | Echo geplant |
+|---|---|---|---|
+| sbf:78 Fahrzeugführer weist alle selbst ein | Hinnerks laminierter Zettel, den er nicht lesen kann; Weste mit Pfeife | 4 | Tag 4 Sicherheitsrundgang |
+| sbf:77 Sorgfaltspflicht über die Vorschriften hinaus | Die Leine quer über dem Steg, der Bollerwagen | 3 | – |
+| sbf:158 Funk: Verkehrszentrale abhören | Lagebericht „Bagger an Tonne zwölf“, „Ich hör immer zu. Antworten tu ich nich.“ | 2 | Tag 6/8 Bagger im Fahrwasser |
+| sbf:160 unter 7 m ohne Lichter nicht, solange Lichter vorgeschrieben, außer Notstand | Hinnerks Bier vom Kiosk mit dem Beiboot; „Bier ist kein Notstand“ | 4 | Tag 4 Beiboot |
+| Harms stellt sich vor (HR70) | Rotes Telefon im Salon; weiß von der Flohmarkt-Laterne (Hilke) | – | ab jetzt Rückfragen |
+
 ### Gold-Folgen der neuen Machart (17.11.2026, Test; ersetzen die alte 1-3)
 | Folge | Fakten (Anker) | Neu angelegt für später |
 |---|---|---|

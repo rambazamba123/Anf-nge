@@ -298,8 +298,13 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
 
 - [x] v6.03 (12.12.2026) Nachricht 24 (A180): **Kajüte nach dem Plan in der App** (A176): erhöhter Salon im Steuerhaus mit Steuerstand, Runde, Brettern und Bücherbord (Hauptwand), SKS-Ecke, Funk, Küche, Pyro (andere Wand), vorn Durchgang mit Körbchen bzw. Dusch-WC und Master-Koje, achtern Gang mit Spielekiste bzw. Stockbett und Motor; Knopf ↻ Umdrehen unten rechts. **Boot an die Kajüte angepasst** (A177): ein langer Salon statt Kajütaufbau und Steuerhaus, Mast vorn, Ladebaum nach vorn, Außenfahrstand achtern, Maßstab 10,5 m. **Mund** bei langen Vokalen (A76, Vermutung). Zurückgestellt (neue Story): Filmbühne mit neuem Boot (A167), A71, Crew läuft auf dem neuen Boot.
 
+- [x] v6.04 (12.12.2026) Nachricht 25 (A181, „Story, Grafik, Funktionen, mach selbst eine Prioritätenliste“):
+  - **Hörtag 1 und 2 der neuen Story** (E39): `leinen-los-1.md` „Ein Euro“ (5 Minuten, sbf 75, 76), `leinen-los-2-1.md` „Hilkes Ordner“ (59, 73, 74, 85, 86, 152, 153), `leinen-los-2-2.md` „Eine Hand fürs Boot“ (77, 78, 158, 160, Harms stellt sich vor); Lektorat `docs/lektorat/leinen-los-tag-1-2.md`, Logbuch.
+  - **In der App** als neue Hörreise (IDs `ll-…`, ohne Film, bis die Filmbühne das neue Boot kennt, A167); alter Film-Tag 1 unter „Alte Folgen und Tests“.
+  - **Beiboot mit Außenborder** am Kutter (A149), in der Werft unter Ausbau wählbar.
+
 ### Jetzt dran
-- **Seit 12.12.2026 zuerst (A178, A179, A180):** Kajüte und Boot stehen (v6.03). Story-Bogen freigeben lassen (`docs/story-bogen.md`), dann Hörtag 1 (5 Minuten) und Hörtag 2 voll schreiben (Schreibkarte, PODCAST_BIBLE, reise.md §7, dialog-regeln, Lektorat). Boot und Kajüte (A167, A176, A177) ruhen bis danach.
+- **Seit 12.12.2026 zuerst (A178–A181):** Hörtag 1 und 2 stehen (v6.04). Hörtest des Nutzers abwarten, Story-Bogen bestätigen lassen, dann Hörtag 3 ff. nach `docs/story-bogen.md`. Danach Filmbühne mit dem neuen Boot (A167), damit die Hörtage als Film laufen.
 - **Plan ab v5.99 (Reihenfolge, Stand 06.12.2026):**
   1. **Kajüte** (A176): Freigabe des Plans (`docs/entwuerfe/kajuete-plan.html`), dann das Boot an den Plan anpassen (A177) und die Kajüte in der App bauen (zwei Wände, ↻ Umdrehen); Beiboot mit Außenborder. **Crew** nach der Rückmeldung zu `docs/entwuerfe/crew-bilder.html` in `figuren.js` übernehmen (A168, A73). **Filmbühne mit Werft-Boot** (A167).
   2. ~~G5 Folge 0 mit Rummel~~ gestrichen (A174); der Einstieg wird mit G2/G3 neu gedacht.

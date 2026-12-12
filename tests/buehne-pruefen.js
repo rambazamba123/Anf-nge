@@ -68,10 +68,11 @@ const lage = p => p.evaluate(() => Object.fromEntries([...document.querySelector
     r.length ? schlecht('Handystimme liest Zeichen vor: ' + r.slice(0, 3).join(' | ')) : ok('Handystimme: keine Zeichen-Reste in allen Folgen der Hörreise');
     await ctx.close(); }
   /* v5.67 Harms fragt zurück (HR57): nie Fragen der eben gehörten Folge, ohne frühere Folge keine Runde */
-  { const {p, ctx} = await oeffne(b, 'gold-1', 'Leise raus');
-    const r = await p.evaluate(() => { const vorher = JSON.stringify(S.hoerreise || {}); S.hoerreise = {gehoert: {'reise-1-1': '2026-11-16', 'reise-1-2': '2026-11-16'}, stoff: {'reise-1-1': [1, 2, 59], 'reise-1-2': [49, 63], 'gold-1': [41, 46, 47, 48]}};
-      const mit = KURS._harmsRunde('gold-1'); S.hoerreise = {gehoert: {}, stoff: {}}; const ohne = KURS._harmsRunde('gold-1'); S.hoerreise = JSON.parse(vorher); return {mit, ohne}; });
-    r.mit.length && r.mit.length <= 5 && !r.mit.some(n => [41, 46, 47, 48].includes(n)) ? ok(`Harms fragt zurück: ${r.mit.length} Fragen aus früheren Folgen`) : schlecht('Harms-Runde falsch: ' + JSON.stringify(r.mit));
+  /* v6.04: mit den Folgen der neuen Story „Leinen los“ (HOERREISE: ll-1, ll-2-1, ll-2-2) */
+  { const {p, ctx} = await oeffne(b, 'll-2-2', 'Der Zettel');
+    const r = await p.evaluate(() => { const vorher = JSON.stringify(S.hoerreise || {}); S.hoerreise = {gehoert: {'ll-1': '2026-12-12', 'll-2-1': '2026-12-12'}, stoff: {'ll-1': [75, 76], 'll-2-1': [59, 73, 74, 85, 86, 152, 153], 'll-2-2': [77, 78, 158, 160]}};
+      const mit = KURS._harmsRunde('ll-2-2'); S.hoerreise = {gehoert: {}, stoff: {}}; const ohne = KURS._harmsRunde('ll-2-2'); S.hoerreise = JSON.parse(vorher); return {mit, ohne}; });
+    r.mit.length && r.mit.length <= 5 && !r.mit.some(n => [77, 78, 158, 160].includes(n)) ? ok(`Harms fragt zurück: ${r.mit.length} Fragen aus früheren Folgen`) : schlecht('Harms-Runde falsch: ' + JSON.stringify(r.mit));
     r.ohne.length === 0 ? ok('Ohne frühere Folge ruft Harms nicht an') : schlecht('Harms-Runde ohne frühere Folge: ' + JSON.stringify(r.ohne));
     await ctx.close(); }
   { const {p, ctx, errs} = await oeffne(b, 'reise-1-3', 'Der Raser'); let erst = null, spaeter = null;

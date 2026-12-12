@@ -13,6 +13,10 @@
 (function () {
   const CODE = /\[\[\s*([A-ZÄÖÜ]+)\s*(?::\s*([^\]]*?))?\s*\]\]/g;
   const FOLGEN = {probe: {datei: 'podcast/archiv/folgen/probe-G6-3.md', titel: 'Brücken und Schleusen', unter: 'Alte Probefolge des Kajütenfunks (G6.3), mit Quirin'},
+    /* v6.04 (E39): neue Story „Leinen los“, Hörtag 1 und 2 (docs/story-bogen.md); ohne Film, bis die Filmbühne das neue Boot kennt (A167) */
+    'll-1': {datei: 'podcast/folgen/leinen-los-1.md', titel: 'Ein Euro', unter: 'Leinen los, Hörtag 1: Hinnerk verkauft dir die Frieda', wetter: 'schoen'},
+    'll-2-1': {datei: 'podcast/folgen/leinen-los-2-1.md', titel: 'Hilkes Ordner', unter: 'Leinen los, Hörtag 2, Folge 1: Papierkram im Hafenbüro', wetter: 'schoen'},
+    'll-2-2': {datei: 'podcast/folgen/leinen-los-2-2.md', titel: 'Eine Hand fürs Boot', unter: 'Leinen los, Hörtag 2, Folge 2: Einweisung, Funk, Harms ruft an', wetter: 'schoen'},
     /* Hörreise (docs/reise.md §7): erste Folge, Entwurf (Nutzer, 07.11.2026); die Probefolge oben bleibt */
     /* v5.66 Gold-Folgen der neuen Machart (docs/plan-hoerspiel-neu.md, podcast/schreibkarte.md); Folge 0 ist entfallen (GL8) */
     /* v5.83 (E36): Tag 1, Folgen 1-1 bis 1-3 als Film mit der Kajüte als Szenenbild (FK17); IDs bleiben (R7), die Fassungen ohne Film liegen unter alt-… */
