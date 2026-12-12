@@ -131,7 +131,7 @@ function kitBoot(K, b, st, t, figuren, def) {
   const ctx = BOOTKERN.kontext(Kk, bb, {}, t, def), plaetze = kitPlaetze(def, (b.crew || []).filter(m => !m.weg && !m.wasser));
   const vornLinks = ctx.Pw(0, -20, 10)[0] < ctx.Pw(0, 20, 10)[0];
   plaetze.forEach(([m, pl]) => {
-    const z = pl.z != null ? pl.z : (def.deckZ ? def.deckZ(pl.u, pl.v) : 12), p = ctx.Pw(pl.u, pl.v, z), sc = p[3] * .23 * (m.gross || 1);
+    const z = pl.z != null ? pl.z : (def.deckZ ? def.deckZ(pl.u, pl.v) : 12), p = ctx.Pw(pl.u, pl.v, z), sc = p[3] * .23 * (.08 / (def.massstab || .08)) * (m.gross || 1);   /* v6.03 (A177): Maßstab des Bootes (die Frieda gilt als 10,5 m) */
     const pose = m.id === 'backbord' ? (pl.pose === 'sitzen' ? 'sitzen' : 'liegen') : pl.pose === 'pinne' ? 'pinne' : pl.pose === 'rad' ? 'steuern' : pl.pose === 'sitzen' ? 'sitzen' : 'stehen';
     const id = figurenId(figuren, m.id, 'seite', pose, null);
     svg += `<use href="#${id}" transform="translate(${r1(p[0])} ${r1(p[1])}) scale(${r1((vornLinks ? -sc : sc) * 1000) / 1000} ${r1(sc * 1000) / 1000})"/>`; });

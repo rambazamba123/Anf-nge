@@ -73,10 +73,12 @@
     laufend = st; const arr = new Uint8Array(512), t0 = performance.now(), dauer = Math.max(1500, text.length * 62);
     await new Promise(res => { const tick = now => {
         if (nr0 !== sprechNr) return res();
-        const v = st ? pegelVon(st.an, arr) : null, ende = st ? st.fertig : now - t0 > dauer;
+        /* v6.03 (A76, Nutzer: „Beim langen Mooooin bleibt der Mund offen“): bei gleichbleibender Lautstärke (lange Vokale) zittert der Mund etwas, statt starr offen zu stehen */
+        const v0 = st ? pegelVon(st.an, arr) : null, ende = st ? st.fertig : now - t0 > dauer, v = v0 == null ? null : v0 * (.62 + .38 * Math.abs(Math.sin((now - t0) / 1000 * 10.5)));
         if (med) F().mund(med, v != null ? v : takt((now - t0) / 1000)); else FB().pegel(v);
         if (ende) return res(); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
     if (nr0 !== sprechNr) return;
+    laufend = null;   /* v6.03 (A76): sonst schließt das Ende einer App-Stimme (VOX, z. B. Moin-Kette) den Mund nicht mehr */
     if (med) F().mund(med, 0); else { FB().sprecher(''); FB().pegel(null); }
     setTimeout(() => { if (nr0 === sprechNr && box) { const b = box.querySelector('.bblase'); if (b && !b.querySelector('.bmenue')) b.classList.remove('an'); if (med) med.classList.remove('an'); } }, o.menue ? 4200 : 1400);
   }
