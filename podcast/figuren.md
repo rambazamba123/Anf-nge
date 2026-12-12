@@ -444,7 +444,7 @@ Erzeugt mit `node tools/sprueche-pruefen.js --md` aus `podcast/sprueche.json` (5
 
 | Figur | Lage | Varianten | möglich | Bedarf | benutzt |
 |---|---|---|---|---|---|
-| Käpt'n Hinnerk | Grüßen | 15 | 45 | 30 | 2 |
+| Käpt'n Hinnerk | Grüßen | 15 | 45 | 30 | 4 |
 | Käpt'n Hinnerk | Zustimmen | 14 | 42 | 36 | 0 |
 | Käpt'n Hinnerk | Ablehnen | 12 | 36 | 24 | 0 |
 | Käpt'n Hinnerk | Warnen | 12 | 36 | 24 | 0 |

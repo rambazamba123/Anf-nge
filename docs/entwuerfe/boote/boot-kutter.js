@@ -76,7 +76,7 @@ const deckZ = (u, v) => (Math.abs(u) < LUKE.u && v > LUKE.v0 && v < LUKE.v1) ? L
 /* Spiegel: Mittellinie von der Wasserlinie (v 50.5) bis an Deck (v 55.95) */
 const spiegelV = z => R_W[N + 3][1] + (R_D[N + 3][1] - R_W[N + 3][1]) * z / R_D[N + 3][2];
 
-const STD = {motor: 'd30', steuerhaus: 'holz', rumpf: 'kraweel', ladebaum: 'baum', beiboot: 'ohne', anker: 'hand'};
+const STD = {motor: 'd30', steuerhaus: 'holz', rumpf: 'kraweel', ladebaum: 'baum', beiboot: 'ohne', anker: 'hand'};   /* Beiboot nicht von Anfang an (A149); v6.04: das Schlauchboot hat jetzt einen Außenborder */
 const KL = Math.PI / 2;
 
 const def = BK.neuesBoot({
@@ -90,7 +90,7 @@ const def = BK.neuesBoot({
     motor: {name: 'Motor', wahl: {d30: 'Diesel 30 PS', d50: 'Diesel 50 PS mit Schalldämpfer', d75: 'Diesel 75 PS mit Schornstein'}, std: 'd30'},
     rumpf: {name: 'Rumpf', wahl: {kraweel: 'Holz glatt (kraweel)', klinker: 'Holz geklinkert', stahl: 'Stahl genietet'}, std: 'kraweel'},
     ladebaum: {name: 'Ladegeschirr', wahl: {ohne: 'Nur Mast', baum: 'Ladebaum mit Talje', winsch: 'Ladebaum mit Winsch'}, std: 'baum'},
-    beiboot: {name: 'Beiboot', wahl: {ohne: 'Ohne', jolle: 'Holzjolle auf dem Salondach', schlauch: 'Schlauchboot auf dem Salondach'}, std: 'ohne'},
+    beiboot: {name: 'Beiboot', wahl: {ohne: 'Ohne', jolle: 'Holzjolle auf dem Salondach', schlauch: 'Schlauchboot mit Außenborder auf dem Salondach'}, std: 'ohne'},
     anker: {name: 'Anker', wahl: {hand: 'Stockanker am Kranbalken', winsch: 'Ankerwinsch mit Bugrolle'}, std: 'hand'}
   },
   wasserlinie: R_W.map(([u, v]) => [u, v]),
@@ -524,6 +524,9 @@ function schlauchboot(c) {
   const stuecke = [];
   for (let i = 0; i < bahn.length - 1; i++) stuecke.push({t: c.Pw(...BK.mix(bahn[i], bahn[i + 1], .5))[2], s: c.rohr(bahn[i], bahn[i + 1], r, '#8a9096') + c.linie(bahn[i].map((x, k) => k === 2 ? x + r * .55 : x), bahn[i + 1].map((x, k) => k === 2 ? x + r * .55 : x), 'rgba(255,255,255,.35)', .35)});
   stuecke.push({t: c.Pw(0, 3.4, z0 + 1)[2], s: c.box(-4.4, 4.4, 3, 3.8, z0, z0 + 3, '#8a5a33')});
+  /* v6.04 (A149): kleiner Außenborder am Spiegel, hochgeklappt (das Beiboot liegt an Deck); fünf PS, also ohne Schein (sbf:75) */
+  stuecke.push({t: c.Pw(0, 5, z0 + 3)[2] - .1, s: c.rohr([0, 4.6, z0 + 2.4], [0, 10.4, z0 + 1.3], .42, '#3a3f44') + c.box(-.18, .18, 9.2, 11.2, z0 + .2, z0 + 1.6, '#3a3f44')
+    + c.box(-1.15, 1.15, 3.8, 6.4, z0 + 2.2, z0 + 5.2, '#2b2f33') + c.box(-1.2, 1.2, 3.75, 6.45, z0 + 4.7, z0 + 5.6, '#c9372c') + c.box(-.3, .3, 1.2, 3.8, z0 + 3.4, z0 + 3.8, '#9aa1a6')});
   s += stuecke.sort((a, e) => e.t - a.t).map(x => x.s).join('');
   s += c.zug([[-4.4, -6.5, z0 + r * 1.9], [-3.3, -10.6, z0 + r * 2], [0, -13.1, z0 + r * 2], [3.3, -10.6, z0 + r * 2], [4.4, -6.5, z0 + r * 1.9]], '#d8c7a0', .14);
   c.teil([0, -6, z0 + 2], s);
