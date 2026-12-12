@@ -62,8 +62,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await schritt('03h-kajuete-schnitt', page, async () => { await ev(page, () => { S.cfg.kajSchnitt = true; save(); setTab('cabin'); }); await sleep(1800);
     if (!await page.$('.ksch .ks-inhalt [data-was="knoten"]') || !await page.$('.ksch .ks-wand') || !await page.$('.ksch .ks-flaechen path')) throw new Error('Schnitt-Kajüte zeichnet nicht');
     if ((await page.$$('nav.tabs button')).length !== 3 || !await page.$('nav.tabs button[data-tab="werft"]')) throw new Error('Leiste hat nicht Deck, Kajüte und Werft (A25b, A156)');
-    await ev(page, () => document.querySelector('[data-was="funk"] rect[fill="transparent"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await sleep(300);
     await ev(page, () => document.querySelector('[data-was="knoten"] rect[fill="transparent"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await sleep(1500);
+    /* v6.03 (A172, A175, A176): Kajüte nach dem Plan mit zwei Wänden; Umdrehen zeigt die andere Wand (SKS-Ecke, Küche, Funk) */
+    await ev(page, () => { if (typeof stopAll === 'function') stopAll(); setTab('cabin'); }); await sleep(1200);
+    if (!await page.$('.ksch [data-was="navi"]') || !await page.$('.ksch [data-was="runde"]') || !await page.$('.ksch [data-was="frei"]')) throw new Error('Hauptwand: Steuerstand, Runde oder Bücher fehlen');
+    await ev(page, () => document.querySelector('.ksch .ks-dreh').click()); await sleep(900);
+    if (!await page.$('.ksch [data-was="sks"]') || !await page.$('.ksch [data-was="kueche"]') || await page.$('.ksch [data-was="runde"]')) throw new Error('Umdrehen zeigt nicht die andere Wand');
+    await ev(page, () => document.querySelector('[data-was="funk"] rect[fill="transparent"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))); await sleep(300);
+    await ev(page, () => document.querySelector('.ksch .ks-dreh').click()); await sleep(900);
     await ev(page, () => { if (typeof stopAll === 'function') stopAll(); setTab('cabin'); }); await sleep(1200); await ev(page, () => document.querySelector('#kswie').click()); await sleep(1500);
     if ((await page.evaluate(() => S.cfg.kajSchnitt)) !== false) throw new Error('Zurück zur bisherigen Kajüte klappt nicht'); });
   /* v5.93 (A105–A110): Grafik-Tests mit Umschalter auf der Bühne; Wasser auf der Grafikkarte (oder SVG als Ersatz), Boot schaukelt mit den Wellen, alter Wert „nacht“ beim Wetter wird zur Tageszeit (R7) */

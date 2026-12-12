@@ -20,9 +20,12 @@ const fW = t => t <= .5 ? .98 * Math.sin(Math.PI * t) ** .68 : .98 * (1 - .92 * 
 const KIELZ = v => -10.6 - 4.4 * (v + 43) / 86.8;                                          /* Kiel hinten tiefer */
 /* v6.02 (A171, Nutzer 11.12.2026: „Mein Favorit ist der Kutter, etwas größere Kabine machen noch“): statt der Fischluke ein Kajütaufbau
    über dem früheren Laderaum, länger und breiter, mit Bullaugen. LUKE heißt weiter so, weil Beiboot und Plätze darauf stehen. */
-const LUKE = {u: 8.4, v0: -20, v1: 14, z: SPRUNG(-20) + 9.5};                               /* Kajütaufbau, Dach oben auf z + .5 */
-const HAUS = {u: 9.2, v0: 19.6, v1: 36, z: 30.4};                                           /* Steuerhaus */
-const MAST = {v: -24};
+/* v6.03 (A177, Nutzer 11.12.2026: „Wir können das Boot später an die Kajüte anpassen“): Kajütaufbau und Steuerhaus sind EIN erhöhter Salon
+   (Plan docs/entwuerfe/kajuete-plan.html: Steuerstand vorn, Runde, Küche; Tür achtern aufs Achterdeck). Der Mast steht weiter vorn.
+   Die Frieda gilt jetzt als rund 10,5 m lang (massstab 9,5 cm je Einheit; die Crew wird entsprechend kleiner gezeichnet). */
+const HAUS = {u: 12.4, v0: -21, v1: 26, z: 31.5};                                           /* Salon im Steuerhaus */
+const LUKE = {u: HAUS.u - 1.2, v0: HAUS.v0 + 3, v1: HAUS.v1 - 3, z: HAUS.z + .6};          /* Salondach: Beiboot und Plätze stehen darauf */
+const MAST = {v: -35};
 
 /* Ring um das Boot: Bugpunkt, Steuerbordseite, gebogener Spiegel, Backbordseite (gleiche Punktzahl für alle Ebenen) */
 function ringVon(vB, vS, dS, uF, zF) {
@@ -79,16 +82,15 @@ const KL = Math.PI / 2;
 const def = BK.neuesBoot({
   id: 'kutter', name: 'Frieda (Kutter)', untertitel: 'Umgebauter Fischkutter, 9 m, Verdränger, Einbau-Diesel mit Welle',
   idee: 'Hinnerks alter Fischkutter, zum Wohnboot umgebaut: langsam, robust, liegt ruhig in der See, unter Deck viel Platz.',
-  laenge: 112, breite: 42,
+  laenge: 112, breite: 42, massstab: .095,
   farben: {rumpf: '#2f5f52', schanz: '#efe6cf', streifen: '#e2b23c', unterwasser: '#a5432f', deck: '#dcc8a0', dach: '#f1ead8', haus: '#a8693c',
     holz: '#8a5a33', mast: '#c9975a', fenster: '#86aec9', verdeck: '#5d7f99', metall: '#8d969c', dunkel: '#2f3236'},
   farbNamen: {rumpf: 'Rumpf', schanz: 'Schanzkleid', streifen: 'Zierstreifen', unterwasser: 'Unterwasser', deck: 'Deck', haus: 'Steuerhaus', dach: 'Dach'},
   upgrades: {
     motor: {name: 'Motor', wahl: {d30: 'Diesel 30 PS', d50: 'Diesel 50 PS mit Schalldämpfer', d75: 'Diesel 75 PS mit Schornstein'}, std: 'd30'},
-    steuerhaus: {name: 'Steuerstand', wahl: {offen: 'Offen mit Sprayhood', holz: 'Steuerhaus aus Holz'}, std: 'holz'},
     rumpf: {name: 'Rumpf', wahl: {kraweel: 'Holz glatt (kraweel)', klinker: 'Holz geklinkert', stahl: 'Stahl genietet'}, std: 'kraweel'},
     ladebaum: {name: 'Ladegeschirr', wahl: {ohne: 'Nur Mast', baum: 'Ladebaum mit Talje', winsch: 'Ladebaum mit Winsch'}, std: 'baum'},
-    beiboot: {name: 'Beiboot', wahl: {ohne: 'Ohne', jolle: 'Holzjolle auf dem Kajütdach', schlauch: 'Schlauchboot auf dem Kajütdach'}, std: 'ohne'},
+    beiboot: {name: 'Beiboot', wahl: {ohne: 'Ohne', jolle: 'Holzjolle auf dem Salondach', schlauch: 'Schlauchboot auf dem Salondach'}, std: 'ohne'},
     anker: {name: 'Anker', wahl: {hand: 'Stockanker am Kranbalken', winsch: 'Ankerwinsch mit Bugrolle'}, std: 'hand'}
   },
   wasserlinie: R_W.map(([u, v]) => [u, v]),
@@ -111,12 +113,12 @@ const def = BK.neuesBoot({
     pollerAchternSb: {art: 'klampe', name: 'Poller achtern Steuerbord', u: 9, v: 47.5, z: SPRUNG(47.5) + 1.3, dreh: -KL},
     pollerAchternBb: {art: 'klampe', name: 'Poller achtern Backbord', u: -9, v: 47.5, z: SPRUNG(47.5) + 1.3, dreh: KL}
   },
-  crew: {steuer: {u: -3, v: 29, z: SPRUNG(29), pose: 'rad'}, achterdeck: {u: 3, v: 45, z: SPRUNG(45)}, vorschiff: {u: -4, v: -33, z: SPRUNG(-33)}, luke: {u: 8.6, v: -7, z: SPRUNG(-7)}},
+  crew: {steuer: {u: -4, v: 32, z: SPRUNG(32), pose: 'rad'}, achterdeck: {u: 5, v: 44, z: SPRUNG(44)}, vorschiff: {u: -3, v: -42, z: SPRUNG(-42)}, seitendeck: {u: 15.5, v: -4, z: SPRUNG(-4)}},   /* v6.03: Hinnerk am Außenfahrstand achtern (drinnen stünde er hinter den Fenstern) */
   deckZ,
   bauen(c, b) { bauen(c, b); }
 });
 const PL = def.plaetze;
-const PL_DACH = {holz: {u: 0, v: 28, z: HAUS.z + 1.1, w: 16, d: 14}, offen: {u: 0, v: 33.2, z: 15.9, w: 9, d: 5}};
+const PL_DACH = {holz: {u: 0, v: 16, z: HAUS.z + 1.1, w: 16, d: 14}, offen: {u: 0, v: 16, z: HAUS.z + 1.1, w: 16, d: 14}};
 
 /* ---------- kleine Zeichenhilfen ---------- */
 const offenD = q => 'M' + q.map(p => BK.r1(p[0]) + ' ' + BK.r1(p[1])).join('L');
@@ -183,8 +185,8 @@ function bauen(c, b) {
   const up = Object.assign({}, STD, b.upgrades), F = c.F, uw = b.unterwasser;
 
   /* Plätze, die vom Ausbau abhängen: Dach (Steuerhaus oder Maschinenkappe), Luke (Beiboot obendrauf) */
-  Object.assign(PL.dach, PL_DACH[up.steuerhaus === 'offen' ? 'offen' : 'holz']);
-  PL.dach.name = up.steuerhaus === 'offen' ? 'Maschinenkappe' : 'Steuerhausdach';
+  Object.assign(PL.dach, PL_DACH.holz);
+  PL.dach.name = 'Salondach achtern';
   PL.luke.z = up.beiboot === 'jolle' ? LUKE.z + 4.6 : up.beiboot === 'schlauch' ? LUKE.z + 1.2 : LUKE.z + .5;
   PL.luke.name = up.beiboot === 'jolle' ? 'Jolle (kieloben)' : up.beiboot === 'schlauch' ? 'Schlauchboot' : 'Kajütdach';
 
@@ -277,23 +279,14 @@ function bauen(c, b) {
   for (const sd of [1, -1]) { const u = sd * (hbO(8) - .3), p = [u, 8, OBEN(8)], t = c.Pw(...p)[2];
     c.teil(p, klampe(c, u, 8), nah[seitePunkt(R_O, 8, sd).i] ? Math.min(0, tNah - t - 1.4) : 0); }
 
-  /* 7. Kajütaufbau (v6.02, A171): vorn schmaler, Seiten mit drei Bullaugen, Dach mit Schiebeluke und Handläufen */
-  { const {u: ku, v0, v1, z: kz} = LUKE, g = [[-ku * .62, v0], [ku * .62, v0], [ku, v0 + 6], [ku, v1], [-ku, v1], [-ku, v0 + 6]];
-    let s = c.loft(g.map(([u, v]) => [u, v, SPRUNG(v) - .3]), g.map(([u, v]) => [u, v, kz]), F('haus')) + c.deckel(g.map(([u, v]) => [u, v, kz + .5]), F('dach'));
-    s += c.loft(g.map(([u, v]) => [u, v, kz]), g.map(([u, v]) => [u * 1.03, v + (v < 0 ? -.15 : .15), kz + .5]), F('dach'));
-    for (const sd of [1, -1]) if (c.zuUns([sd, 0, 0])) for (const v of [-8, 0, 8]) {
-      const zm = (OBEN(v) + kz) / 2;   /* über dem Schanzkleid */
-      s += c.scheibe([sd * (ku + .06), v, zm], [0, 1, 0], [0, 0, 1], 1.55, '#c9a24a') + c.scheibe([sd * (ku + .1), v, zm], [0, 1, 0], [0, 0, 1], 1.1, F('fenster')); }
-    if (c.zuUns([0, -1, 0])) for (const u of [-2.6, 2.6]) { const zm = (OBEN(v0) + kz) / 2; s += c.scheibe([u, v0 - .06, zm], [1, 0, 0], [0, 0, 1], 1.2, '#c9a24a') + c.scheibe([u, v0 - .1, zm], [1, 0, 0], [0, 0, 1], .85, F('fenster')); }
-    s += c.box(-2.6, 2.6, v1 - 9, v1 - .6, kz + .5, kz + 1.3, F('holz'));
-    for (const u of [-ku + 1.4, ku - 1.4]) s += c.zug([[u, v0 + 7, kz + 1.1], [u, v1 - 1.5, kz + 1.1]], '#7a4a28', .32);
-    c.teil([0, (v0 + v1) / 2, kz], s); }
+  /* 7. (v6.03) Der Kajütaufbau ist im Salon aufgegangen (steuerHolz) */
 
   /* 8. Lüfter (Hutze) auf dem Vorschiff */
   { const p = [-7, -29, SPRUNG(-29)]; c.teil(p, c.rohr(p, [p[0], p[1], p[2] + 3.4], .7, '#efe6cf') + c.scheibe([p[0], p[1] - .5, p[2] + 3.9], [1, 0, 0], [0, .3, .95], 1.35, '#c0392b') + c.scheibe([p[0], p[1] - .7, p[2] + 3.85], [1, 0, 0], [0, .3, .95], .85, '#2b1d14')); }
 
   /* 9. Steuerstand */
-  if (up.steuerhaus === 'offen') steuerOffen(c, up); else steuerHolz(c, up);
+  steuerHolz(c, up);   /* v6.03: immer der Salon im Steuerhaus (die Wahl „offen“ gibt es nicht mehr) */
+  aussenfahrstand(c);
 
   /* 10. Motor: Abgas je nach Stärke */
   abgas(c, up);
@@ -333,10 +326,10 @@ function steuerHolz(c, up) {
     let s = fuell(c, [P(0, 0), P(1, 0), P(1, .07), P(0, .07)], 'rgba(40,22,8,.35)');
     if (n[1] < -.7) for (const [s0, s1] of [[.07, .33], [.37, .63], [.67, .93]]) s += fenster(P, n, s0, s1, .56, .88);
     else if (n[1] > .7) s += fenster(P, n, .58, .86, .58, .86) + c.flaeche([P(.14, .03), P(.44, .03), P(.44, .9), P(.14, .9)].map(p => p.map((x, i) => x + n[i] * .1)), '#7a4a2a', n) + fenster(P, n, .19, .39, .6, .82);
-    else if (n[0] > .7) { s += fenster(P, n, sv(21.2), sv(26.4), .56, .86);
-      const d0 = sv(28.4), d1 = sv(34.2); s += c.flaeche([P(d0, .03), P(d1, .03), P(d1, .9), P(d0, .9)].map(p => p.map((x, i) => x + n[i] * .1)), '#7a4a2a', n) + fenster(P, n, d0 + (d1 - d0) * .18, d1 - (d1 - d0) * .18, .55, .8)
+    else if (n[0] > .7) { for (const [va, vb] of [[v0 + 3, v0 + 12], [v0 + 14, v0 + 23], [v0 + 25, v0 + 34]]) s += fenster(P, n, sv(va), sv(vb), .5, .86);
+      const d0 = sv(v1 - 10), d1 = sv(v1 - 4); s += c.flaeche([P(d0, .03), P(d1, .03), P(d1, .9), P(d0, .9)].map(p => p.map((x, i) => x + n[i] * .1)), '#7a4a2a', n) + fenster(P, n, d0 + (d1 - d0) * .18, d1 - (d1 - d0) * .18, .55, .8)
         + c.scheibe(P(d0 + (d1 - d0) * .15, .45).map((x, i) => x + n[i] * .2), [0, 1, 0], [0, 0, 1], .35, '#c9a24a'); }
-    else if (n[0] < -.7) for (const [va, vb] of [[21.2, 26.4], [28.2, 33.6]]) s += fenster(P, n, sv(va), sv(vb), .56, .86);
+    else if (n[0] < -.7) for (const [va, vb] of [[v0 + 3, v0 + 12], [v0 + 14, v0 + 23], [v0 + 25, v0 + 34], [v0 + 36, v0 + 44]]) s += fenster(P, n, sv(va), sv(vb), .5, .86);
     return s;
   };
   let s = c.loft(unten, oben, F('haus'), deko);
@@ -347,15 +340,24 @@ function steuerHolz(c, up) {
     s += c.rohr([u0, va, SPRUNG(va)], [uo, vo, zT], .38, '#6e4326'); }
   /* Dach mit Überstand, Handläufe, Signalhorn */
   s += c.box(-hu - 1.1, hu + 1.1, v0 - 1.8, v1 + 1.1, zT, zT + 1.1, F('dach'));
-  const hl = [-1, 1].sort((a, e) => c.Pw(e * 8.4, 28, zT)[2] - c.Pw(a * 8.4, 28, zT)[2]);
-  for (const sd of hl) { for (const v of [21, 27.5, 34]) s += c.linie([sd * 8.4, v, zT + 1.1], [sd * 8.4, v, zT + 2], '#6e4326', .3); s += c.rohr([sd * 8.4, 20.6, zT + 2], [sd * 8.4, 34.4, zT + 2], .3, '#8a5a33'); }
-  s += c.rohr([-5, 20.2, zT + 1.6], [-5, 18.6, zT + 2.1], .3, '#c9a24a') + c.scheibe([-5, 18.4, zT + 2.15], [1, 0, 0], [0, 0, 1], .7, '#c9a24a');
+  const hU = hu - 1, hl = [-1, 1].sort((a, e) => c.Pw(e * hU, v1 - 6, zT)[2] - c.Pw(a * hU, v1 - 6, zT)[2]);
+  for (const sd of hl) { for (const v of [v0 + 2, (v0 + v1) / 2, v1 - 2]) s += c.linie([sd * hU, v, zT + 1.1], [sd * hU, v, zT + 2], '#6e4326', .3); s += c.rohr([sd * hU, v0 + 1.6, zT + 2], [sd * hU, v1 - 1.6, zT + 2], .3, '#8a5a33'); }
+  s += c.rohr([-5, v0 + .6, zT + 1.6], [-5, v0 - 1, zT + 2.1], .3, '#c9a24a') + c.scheibe([-5, v0 - 1.2, zT + 2.15], [1, 0, 0], [0, 0, 1], .7, '#c9a24a');
   c.teil([0, (v0 + v1) / 2, zT * .6], s);
   /* Laternenbretter mit Seitenlaternen (grün Steuerbord, rot Backbord) */
-  for (const sd of [1, -1]) { const u = sd * hu, p = [u + sd * .8, 22, 26];
-    const brett = c.box(Math.min(u, u + sd * 1.7), Math.max(u, u + sd * 1.7), 20.6, 23.6, 24.4, 27.6, sd > 0 ? '#2f7a4f' : '#c0392b')
-      + laterne(c, [u + sd * .95, 20.9, 26], [0, -1, 0], sd > 0 ? '#3fbf63' : '#e2412f');
+  for (const sd of [1, -1]) { const u = sd * hu, p = [u + sd * .8, v0 + 2.4, zT - 5.5];
+    const brett = c.box(Math.min(u, u + sd * 1.7), Math.max(u, u + sd * 1.7), v0 + 1, v0 + 4, zT - 7.1, zT - 3.9, sd > 0 ? '#2f7a4f' : '#c0392b')
+      + laterne(c, [u + sd * .95, v0 + 1.3, zT - 5.5], [0, -1, 0], sd > 0 ? '#3fbf63' : '#e2412f');
     c.teil(p, brett); }
+}
+
+/* ---------- v6.03: Außenfahrstand auf dem Achterdeck (Säule mit Rad), dort steht Hinnerk an Deck ---------- */
+function aussenfahrstand(c) {
+  const F = c.F, u = -4, v = 30.4, z0 = SPRUNG(v);
+  let s = c.box(u - 1.4, u + 1.4, v - 1.2, v + 1.2, z0, z0 + 9, F('holz')) + c.box(u - 1.8, u + 1.8, v - 1.6, v + 1.6, z0 + 9, z0 + 9.6, '#6e4326');
+  s += c.zug(c.ring([u, v + 1.9, z0 + 11.5], [1, 0, 0], [0, 0, 1], 2.6, 16), '#8a5a33', .45, true) + c.scheibe([u, v + 2, z0 + 11.5], [1, 0, 0], [0, 0, 1], .55, '#c9a24a');
+  for (let i = 0; i < 6; i++) { const w = i * Math.PI / 3; s += c.linie([u, v + 1.9, z0 + 11.5], [u + 3.1 * Math.cos(w), v + 1.9, z0 + 11.5 + 3.1 * Math.sin(w)], '#8a5a33', .28); }
+  c.teil([u, v, z0 + 5], s);
 }
 
 /* ---------- Offener Steuerstand mit Sprayhood, Maschinenkappe dahinter ---------- */
@@ -403,23 +405,22 @@ function steuerOffen(c, up) {
 
 /* ---------- Abgas: 30 PS dünnes Rohr, 50 PS mit Schalldämpfer, 75 PS Schornstein ---------- */
 function abgas(c, up) {
-  const offen = up.steuerhaus === 'offen', sw = '#2d2b29';
+  const offen = false, sw = '#2d2b29';
   if (up.motor === 'd75') {
-    const u = 6, v = 41.2, z0 = SPRUNG(v), z1 = 36.5;
+    const u = 6, v = HAUS.v1 - 6, z0 = HAUS.z + 1.1, z1 = HAUS.z + 7.5;
     const ring = (z, k, dv) => Array.from({length: 16}, (_, i) => { const w = i / 16 * Math.PI * 2; return [u + 1.85 * k * Math.cos(w), v + dv + 2.4 * k * Math.sin(w), z]; });
     let s = c.rumpf(ring(z0, 1.05, 0), ring(z1, .92, 1.4), '#3a3633', {baender: [[.56, .74, '#c0392b'], [.74, .79, '#f4ecd6'], [.86, 1, '#1f1d1b']]});
     s += c.deckel(ring(z1, .92, 1.4), '#151312') + c.rohr([u, v + 1.5, z1 - .4], [u, v + 1.6, z1 + 1.6], .55, sw);
     c.teil([u, v, 20], s);
     return;
   }
-  const u = offen ? 3.6 : 7.6, v = offen ? 35.6 : 36.9, z0 = offen ? 15.9 : SPRUNG(v), top = offen ? 27 : 38;
+  const u = HAUS.u - 3, v = HAUS.v1 - 3, z0 = HAUS.z + 1.1, top = HAUS.z + 8;
   let s = '';
   if (up.motor === 'd50') {
     s += c.rohr([u, v, z0], [u, v, top - 7], .72, sw) + c.rohr([u, v, top - 7], [u, v, top - 2.4], 1.4, '#45413d')
       + c.zug(c.ring([u, v, top - 6], [1, 0, 0], [0, 1, 0], 1.42, 12), '#2a2725', .12, true) + c.zug(c.ring([u, v, top - 3.4], [1, 0, 0], [0, 1, 0], 1.42, 12), '#2a2725', .12, true)
       + c.rohr([u, v, top - 2.4], [u, v, top + 1.6], .6, sw);
   } else s += c.rohr([u, v, z0], [u, v, top], .55, sw);
-  if (!offen) for (const z of [16, 25]) s += c.linie([u, v, z], [u - 1.3, v - .9, z], '#4a4f54', .25);
   const zk = up.motor === 'd50' ? top + 1.6 : top;
   s += c.scheibe([u, v + .3, zk + .35], [1, 0, 0], [0, .55, .84], up.motor === 'd50' ? .85 : .75, sw);
   c.teil([u, v, zk - 6], s);
@@ -440,11 +441,12 @@ function mastUndBaum(c, up) {
   if (up.ladebaum === 'ohne') return;
   /* Ladebaum, Hanger, Talje mit Haken */
   /* v6.02: höher, damit der Baum über dem neuen Kajütaufbau liegt */
-  const lb = [0, v + 1, z0 + 10], le = [0, -1, 29.5], blk = [0, -1, 28.6], hk = [0, -1, 23.4];
-  let t = c.rohr([0, v + .9, z0 + 9.1], [0, v + .9, z0 + 10.9], .7, '#4a4f54') + c.rohr(lb, le, .55, F('mast'));
+  /* v6.03: der Baum zeigt nach vorn übers Vordeck (achtern steht jetzt der Salon) */
+  const lb = [0, v - 1, z0 + 6], le = [0, v - 13, z0 + 13], blk = [0, v - 13, z0 + 12.1], hk = [0, v - 13, z0 + 5];
+  let t = c.rohr([0, v - .9, z0 + 5.1], [0, v - .9, z0 + 6.9], .7, '#4a4f54') + c.rohr(lb, le, .55, F('mast'));
   t += c.linie([0, v - .5, 45], le, draht, .18);
   t += c.scheibe(blk, [0, 1, 0], [0, 0, 1], .7, '#6e4326') + c.linie([-.2, blk[1], blk[2]], [-.2, hk[1], hk[2] + 1.6], '#d8c7a0', .16) + c.linie([.2, blk[1], blk[2]], [.2, hk[1], hk[2] + 1.6], '#d8c7a0', .16);
-  t += c.scheibe([0, hk[1], hk[2] + 1.6], [0, 1, 0], [0, 0, 1], .55, '#6e4326') + c.zug([[0, -1, hk[2] + 1], [0, -1, hk[2]], [0, -.3, hk[2] - .5], [0, .3, hk[2] + .1]], '#3b3f44', .25);
+  t += c.scheibe([0, hk[1], hk[2] + 1.6], [0, 1, 0], [0, 0, 1], .55, '#6e4326') + c.zug([[0, hk[1], hk[2] + 1], [0, hk[1], hk[2]], [0, hk[1] + .7, hk[2] - .5], [0, hk[1] + 1.3, hk[2] + .1]], '#3b3f44', .25);
   if (up.ladebaum === 'baum') t += c.linie([0, -1.3, 24.4], [0, v + .9, z0 + 4], '#d8c7a0', .16) + c.box(-.3, .3, v + .9, v + 1.5, z0 + 3.4, z0 + 4.2, '#6e4326');
   c.teil([0, -10, 22], t);
   if (up.ladebaum === 'winsch') {
