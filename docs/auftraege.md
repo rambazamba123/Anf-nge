@@ -186,6 +186,7 @@ Quelle: `docs/rueckmeldungen/2026-12-04.md`. Entscheidung **E38** in `docs/entsc
 - ✓ **A175** (v6.02, Nachricht 20) Umdrehen in der Kajüte per Knopf unten, wo der Daumen gut hinkommt (kein Wischen).
 - ◐ **A176** (Nachricht 21, v6.03 Entwurf) Kajüte nach Variante 1, aber neu aufgeteilt: Niedergang ins Steuerhaus, das Steuerhaus mit dem erhöhten Bereich verbunden (ein erhöhter Salon); dort auch eine Küche, auf der 2. Seite. Motor sitzt etwas unten (gut). Am Durchgang zu den Schlafräumen vorn ein Dusch-WC. Vier Schlafplätze: eine Master-Koje vorn, am Gang hinten zum Motor auf einer Seite ein eingebautes Stockbett. „Bau nochmal den Plan. Wir können das Boot später an die Kajüte anpassen.“ Entwurf `docs/entwuerfe/kajuete-plan.html`.
 - ☐ **A177** (aus A176) Das Boot später an die Kajüte anpassen (Kutter länger und höher, erhöhter Salon statt Kajütaufbau und Steuerhaus getrennt), wenn der Plan steht.
+- ☐ **A178** (Nachricht 22, 12.12.2026) „Wir legen das mit dem Boot ab und konzentrieren uns im nächsten Lauf auf den Bau der neuen Story.“ Boot und Kajüte (A167, A176, A177) ruhen bis danach. Fragen zur Story im Chat gestellt (S1–S8).
 
 ## C. Danach: Reiseplan und Geschichte neu
 - ☐ **A60** Reiseplan neu (`data/reiseplan.json`): Wissens-Bausteine je Thema (A35), Hörtage, chronologisch ab der Anmeldung des Boots (A38), Harms ab Tag 2 (A41), Strecke von Ort zu Ort (A20).
