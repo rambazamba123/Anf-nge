@@ -120,7 +120,11 @@ function kitPlaetze(def, leute) {
   const vorn = () => frei.find(p => p.k === 'vorschiff') || frei.find(p => p.k === 'bug') || frei.slice().sort((a, c) => a.v - c.v)[0];
   const wer = {hinnerk: () => steuer, smilla: nahWeg, backbord: vorn};
   const ordnung = leute.slice().sort((a, c) => (wer[c.id] ? 1 : 0) - (wer[a.id] ? 1 : 0));
-  for (const m of ordnung) { const pl = m.id === 'hinnerk' ? steuer : nimm((wer[m.id] || nahWeg)()); if (pl) raus.push([m, pl]); }
+  /* v6.05 (Probe): Wer einen festen Platz hat (m.platz, z. B. nach einem Gang), bekommt ihn zuerst; sonst nach Rolle wie oben */
+  const fest = new Set();
+  for (const m of ordnung) { const pl = m.platz && frei.find(p => p.k === m.platz) || (m.platz && steuer && steuer.k === m.platz ? steuer : null); if (pl) { if (pl !== steuer) nimm(pl); fest.add(m); raus.push([m, pl]); } }
+  const steuerBelegt = raus.some(([, p]) => p === steuer);
+  for (const m of ordnung) { if (fest.has(m)) continue; const pl = m.id === 'hinnerk' && !steuerBelegt ? steuer : nimm((wer[m.id] || nahWeg)()) || (m.id === 'hinnerk' ? nimm(nahWeg()) : null); if (pl) raus.push([m, pl]); }
   return raus;
 }
 function kitBoot(K, b, st, t, figuren, def) {
@@ -130,11 +134,18 @@ function kitBoot(K, b, st, t, figuren, def) {
   let svg = BOOTKERN.zeichneBoot(Kk, bb, {tinte: !!st.laviert, w: st.w || .7, uid: 'rk'}, t);
   const ctx = BOOTKERN.kontext(Kk, bb, {}, t, def), plaetze = kitPlaetze(def, (b.crew || []).filter(m => !m.weg && !m.wasser));
   const vornLinks = ctx.Pw(0, -20, 10)[0] < ctx.Pw(0, 20, 10)[0];
+  const zv = pl => pl.z != null ? pl.z : (def.deckZ ? def.deckZ(pl.u, pl.v) : 12);
   plaetze.forEach(([m, pl]) => {
-    const z = pl.z != null ? pl.z : (def.deckZ ? def.deckZ(pl.u, pl.v) : 12), p = ctx.Pw(pl.u, pl.v, z), sc = p[3] * .23 * (.08 / (def.massstab || .08)) * (m.gross || 1);   /* v6.03 (A177): Maßstab des Bootes (die Frieda gilt als 10,5 m) */
-    const pose = m.id === 'backbord' ? (pl.pose === 'sitzen' ? 'sitzen' : 'liegen') : pl.pose === 'pinne' ? 'pinne' : pl.pose === 'rad' ? 'steuern' : pl.pose === 'sitzen' ? 'sitzen' : 'stehen';
-    const id = figurenId(figuren, m.id, 'seite', pose, null);
-    svg += `<use href="#${id}" transform="translate(${r1(p[0])} ${r1(p[1])}) scale(${r1((vornLinks ? -sc : sc) * 1000) / 1000} ${r1(sc * 1000) / 1000})"/>`; });
+    /* v6.05 (Probe, „Crew läuft auf dem neuen Boot“): m.lauf = {von, nach (Platz-Schlüssel), t0, d}: geht in d Sekunden hinüber, dann steht m.platz = nach */
+    let u = pl.u, v = pl.v, z = zv(pl), gang = null, rueck = false;
+    const L = m.lauf, cr = def.crew || {};
+    if (L && cr[L.von] && cr[L.nach]) { const a = cr[L.von], b2 = cr[L.nach], k0 = L.t0 == null ? (L.t0 = t, 0) : Math.min(1, (t - L.t0) / L.d), k = k0 * k0 * (3 - 2 * k0);
+      u = a.u + (b2.u - a.u) * k; v = a.v + (b2.v - a.v) * k; z = zv(a) + (zv(b2) - zv(a)) * k; rueck = b2.v < a.v;
+      if (k0 >= 1) { m.platz = L.nach; m.lauf = null; } else gang = {art: (window.FIGUREN && FIGUREN.FIG[m.id] && FIGUREN.FIG[m.id].gangStd) || 'normal', t: (t * 1.4) % 1}; }
+    const p = ctx.Pw(u, v, z), sc = p[3] * .23 * (.08 / (def.massstab || .08)) * (m.gross || 1);   /* v6.03 (A177): Maßstab des Bootes (die Frieda gilt als 10,5 m) */
+    const pose = gang ? 'stehen' : m.kpose ? m.kpose : m.id === 'backbord' ? (pl.pose === 'sitzen' ? 'sitzen' : 'liegen') : pl.pose === 'pinne' ? 'pinne' : pl.pose === 'rad' ? 'steuern' : pl.pose === 'sitzen' ? 'sitzen' : 'stehen';
+    const id = figurenId(figuren, m.id, 'seite', pose, gang), sx = (vornLinks ? -sc : sc) * (gang && rueck ? -1 : 1);
+    svg += `<use href="#${id}" transform="translate(${r1(p[0])} ${r1(p[1])}) scale(${r1(sx * 1000) / 1000} ${r1(sc * 1000) / 1000})"/>`; });
   return [{t: P(K, b.x, b.y, 0)[2], s: svg}];
 }
 function boot(K, b, st, t, figuren) {
@@ -717,6 +728,10 @@ function buehne(el, o = {}) {
     rauf(id, ziel) { const m = leute().find(x => x.id === id); if (!m) return; const np = PLAETZE.niedergang.p; Object.assign(m, {ort: 'niedergang', u: np[0], v: 21.5, weg: false, ab: null, auf: 0, richt: Math.PI, gehWeg: null, gang: null, blick: null});
       m.nachAuf = () => { m.richt = 0; if (ziel) geh(id, ziel); }; },
     crew(id) { return leute().find(x => x.id === id); },
+    /* v6.05 (Probe): auf dem Kutter von Platz zu Platz gehen (Schlüssel aus def.crew: steuer, achterdeck, vorschiff, seitendeck) */
+    kitGeh(id, nach, d) { const m = leute().find(x => x.id === id), def = kitDef(); if (!m || !def || !(def.crew || {})[nach]) return false;
+      const von = m.platz || (kitPlaetze(def, leute().filter(x => !x.weg && !x.wasser)).find(([x]) => x === m) || [])[1]; m.lauf = {von: von && von.k ? von.k : von, nach, t0: null, d: d || 3}; m.platz = nach; return true; },
+    mit(id, o) { let m = leute().find(x => x.id === id); if (!m) { m = {id}; leute().push(m); } Object.assign(m, o || {}); return m; },
     ms() { return msN ? msSumme / msN : 0; },
     nah(v) { if (v !== undefined) nahSetzen(v); return K.nah || 0; },
     leicht(v) { if (v !== undefined) leicht = !!v; return leicht; },

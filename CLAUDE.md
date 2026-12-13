@@ -303,8 +303,10 @@ Plan, Befund und Stand: **`docs/plan-hoerspiel-neu.md`** (nach einem Abbruch dor
   - **In der App** als neue Hörreise (IDs `ll-…`, ohne Film, bis die Filmbühne das neue Boot kennt, A167); alter Film-Tag 1 unter „Alte Folgen und Tests“.
   - **Beiboot mit Außenborder** am Kutter (A149), in der Werft unter Ausbau wählbar.
 
+- [x] v6.05 (13.12.2026) Nachrichten 26–28 (A182, A183): **Probe „Leinen los“** (`probe.js`, Werkstatt und `?probe`): sechs Beispielszenen aus Hörtag 1 und 2 auf der neuen Grafik (Kutter am Steg und in Fahrt, Kajüte im Schnitt, Hafenbüro-Tresen, Abend vor Anker), Sprecher im Medaillon mit Mund, Untertitel, Gratis-Stimme, eine Entweder-oder-Frage; **Crew läuft auf dem Kutter** (`kitGeh`); **Figuren in Action** (alle Hinnerk-Varianten, Crew, Smilla in allen Körperbauten, Backbords Gangarten, Gäste); Varianten zum Umschalten (Hinnerk, Körperbau, Augen, Zeichenstil, Kleidung, Papier-Art, Tageszeit, Wetter, Seegang), „Übernehmen“ und „Auswahl kopieren“.
+
 ### Jetzt dran
-- **Seit 12.12.2026 zuerst (A178–A181):** Hörtag 1 und 2 stehen (v6.04). Hörtest des Nutzers abwarten, Story-Bogen bestätigen lassen, dann Hörtag 3 ff. nach `docs/story-bogen.md`. Danach Filmbühne mit dem neuen Boot (A167), damit die Hörtage als Film laufen.
+- **Seit 13.12.2026 zuerst (A183):** Auswahl des Nutzers aus der Probe abwarten und übernehmen. **Davor (A178–A181):** Hörtag 1 und 2 stehen (v6.04). Hörtest des Nutzers abwarten, Story-Bogen bestätigen lassen, dann Hörtag 3 ff. nach `docs/story-bogen.md`. Danach Filmbühne mit dem neuen Boot (A167), damit die Hörtage als Film laufen.
 - **Plan ab v5.99 (Reihenfolge, Stand 06.12.2026):**
   1. **Kajüte** (A176): Freigabe des Plans (`docs/entwuerfe/kajuete-plan.html`), dann das Boot an den Plan anpassen (A177) und die Kajüte in der App bauen (zwei Wände, ↻ Umdrehen); Beiboot mit Außenborder. **Crew** nach der Rückmeldung zu `docs/entwuerfe/crew-bilder.html` in `figuren.js` übernehmen (A168, A73). **Filmbühne mit Werft-Boot** (A167).
   2. ~~G5 Folge 0 mit Rummel~~ gestrichen (A174); der Einstieg wird mit G2/G3 neu gedacht.

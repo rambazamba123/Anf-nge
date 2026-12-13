@@ -72,6 +72,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await ev(page, () => document.querySelector('.ksch .ks-dreh').click()); await sleep(900);
     await ev(page, () => { if (typeof stopAll === 'function') stopAll(); setTab('cabin'); }); await sleep(1200); await ev(page, () => document.querySelector('#kswie').click()); await sleep(1500);
     if ((await page.evaluate(() => S.cfg.kajSchnitt)) !== false) throw new Error('Zurück zur bisherigen Kajüte klappt nicht'); });
+  /* v6.05 Probe „Leinen los“: Szene auf dem Kutter, Crew läuft (kitGeh), Variante wechseln, Galerie, Zurück stellt das Aussehen wie vorher */
+  await schritt('03j-probe', page, async () => { await ev(page, () => { window.__lookVorher = JSON.stringify((S.cfg && S.cfg.look) || {}); return probeOeffnen(() => setTab('cabin')); }); await sleep(3000);
+    if (!await page.$('#prb svg.raum .r-welt *')) throw new Error('Probe: Bühne fehlt');
+    await ev(page, () => document.querySelector('[data-sz="2"]').click()); await sleep(1800);
+    const ging = await ev(page, () => PROBE._B().kitGeh('smilla', 'steuer', 1)); if (!ging) throw new Error('Probe: Crew läuft nicht auf dem Kutter');
+    await ev(page, () => document.querySelector('[data-g="hin"][data-w="krause"]').click()); await sleep(1200);
+    await ev(page, () => document.querySelector('[data-tab="figuren"]').click()); await sleep(1200);
+    const n = await ev(page, () => document.querySelectorAll('.pr-karte svg .pr-fg *').length); if (n < 20) throw new Error('Probe: Figuren-Galerie leer');
+    await ev(page, () => document.querySelector('#prback').click()); await sleep(800);
+    if (await ev(page, () => JSON.stringify((S.cfg && S.cfg.look) || {}) !== window.__lookVorher)) throw new Error('Probe: Zurück stellt das Aussehen nicht wie vorher');
+  });
   /* v5.93 (A105–A110): Grafik-Tests mit Umschalter auf der Bühne; Wasser auf der Grafikkarte (oder SVG als Ersatz), Boot schaukelt mit den Wellen, alter Wert „nacht“ beim Wetter wird zur Tageszeit (R7) */
   await schritt('03i-grafik-wasser', page, async () => { await ev(page, () => { S.cfg.raumWetter = 'nacht'; delete S.cfg.raumZeit; save(); return nachladen('grafiktest.js').then(() => GRAFIKTEST.seite('raum')); }); await sleep(2500);
     if (!await page.$('.gt-um1 [data-th="zeit"]') || !await page.$('.gt-buehne svg.raum .r-welt *')) throw new Error('Grafik-Tests: Umschalter oder Bühne fehlt');
