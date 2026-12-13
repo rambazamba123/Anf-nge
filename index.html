@@ -570,7 +570,7 @@ html[data-motion="less"] *{animation:none!important;transition:none!important}
 </div></nav>
 <script>
 (function () {
-  window.__ver = "6.04";
+  window.__ver = "6.05";
   function bar(msg) {
     var b = document.getElementById('errbar');
     if (!b) { b = document.createElement('div'); b.id = 'errbar'; b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;background:#8a1f17;color:#fff;padding:10px 12px;font:14px/1.4 sans-serif;max-height:45vh;overflow:auto'; b.innerHTML = '<b>Skipper v4.2 hat ein Problem. Mach bitte einen Screenshot davon.</b>'; (document.body || document.documentElement).appendChild(b); }
@@ -2930,8 +2930,11 @@ function boot() {
   if (!S.introV5) return splash();
   if (!S.profile) return onboardingForm();
   setTab('deck'); tapToBoard();
+  if (/[?&]probe\b/.test(location.search)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} setTimeout(() => { const z = document.querySelector('.tapzone'); if (z) z.click(); setTimeout(() => probeOeffnen(), 400); }, 300); }
 }
 /* Beim Öffnen: einmal tippen (Browser erlauben Ton erst nach einer Berührung), dann Moin. */
+/* v6.05 Probe „Leinen los“ (probe.js): Werkstatt und index.html?probe */
+function probeOeffnen(zu) { return nachladen('probe.js').then(() => PROBE.oeffnen(zu || (() => setTab('deck')))).catch(() => toast('Die Probe ließ sich nicht laden. Prüf dein Internet.')); }
 function tapToBoard() {
   const z = document.createElement('button'); z.className = 'tapzone'; z.innerHTML = '<span>Antippen zum Anlegen</span>';
   z.setAttribute('aria-label', 'Antippen zum Anlegen. Startet Ton und Begrüßung.');
@@ -4153,6 +4156,7 @@ function renderSettings() {
 
 
   <details class="werkstatt" id="werkstatt"><summary><b>🔧 Werkstatt</b> <span class="small muted">KI, Schlüssel, Stimmen erzeugen, Casting, Protokoll</span></summary>
+  <div class="card"><b>🎬 Probe: Leinen los</b><p class="small muted" style="margin:4px 0 8px">Sechs kurze Beispielszenen aus Hörtag 1 und 2 mit dem Kutter und der neuen Kajüte, dazu alle Figuren und Varianten in Bewegung. Umschalten, vergleichen, auswählen.</p><button class="btn" id="probeauf">Öffnen</button></div>
   <div class="card"><b>🧪 Grafik-Tests</b><p class="small muted" style="margin:4px 0 8px">Neu zum Ausprobieren: Welt schräg von oben, Startbild „Leinen los“, Crew läuft übers Boot, Kajüte als Schnitt. Jeder Test mit „Vorher“.</p><button class="btn" id="grafiktest">Öffnen</button></div>
   <div class="card"><b>🎙️ Moin-Hörprobe</b><p class="small muted" style="margin:4px 0 8px">Zehn Begrüßungen der Crew zum Vergleichen, neu mit Eleven v4. Mit ♥ wählen, was bleibt.</p><button class="btn ghost" id="moinprobe">Anhören</button></div>
   <!-- v6.02 (Nutzer 11.12.2026: „Scheiß auf den Rummel“): Rummel-Probe entfernt, rummel.js bleibt im Repo -->
@@ -4298,6 +4302,7 @@ function renderSettings() {
   $('#course').onchange = () => { const v = $('#course').value; switchCourse(v); LOG.add('schein', 'gewechselt zu ' + COURSES[v].short); toast('Jetzt lernst du für den ' + COURSES[v].name + '.'); renderSettings(); };
   $('#rg1').onclick = () => { AUD.unlock(); rundgangStarten(); };
   $('#altefolgen').onclick = () => { AUD.click(); alteFolgen(); };
+  $('#probeauf').onclick = () => { AUD.click(); probeOeffnen(renderSettings); };
   $('#grafiktest').onclick = () => { AUD.click(); nachladen('grafiktest.js').then(() => GRAFIKTEST.seite()).catch(() => toast('Die Grafik-Tests ließen sich nicht laden. Prüf dein Internet.')); };
   $('#moinprobe').onclick = () => { AUD.click(); nachladen('moin.js').then(() => MOINPROBE.seite()).catch(() => toast('Die Hörprobe ließ sich nicht laden. Prüf dein Internet.')); };
   $('#intro').onclick = () => { stopAll(); S.introDone = false; save(); AUD.unlock(); runIntro(); };
