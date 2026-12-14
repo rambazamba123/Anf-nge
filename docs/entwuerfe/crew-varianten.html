@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crew neu gedacht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Entwurf v6.06 (Nutzer 14.12.2026): „Ich will nochmal verschiedene Varianten der Crew, nicht Kleidung, sondern die Charaktere an sich.
+   Smilla etwas älter und die Figur etwas betonter. Hinnerk nicht ganz so dick. Je Charakter drei Varianten oder mehr.
+   Versuche dann noch andere Techniken, sie zu erzeugen. Es soll gezeichnet aussehen, süß, schlicht.“
+   Aufbau: Jede Figur ist eine Formvorlage (Körperbau, Gesicht, Haar, Bart, Kleidung). Dieselbe Form wird von sechs Techniken gemalt
+   (Feder laviert, Flach und rund, Bleistift, Papierschnitt, Kreide, Zweifarbdruck). Zum Vergleich der heutige Stand aus figuren.js. */
+:root{--bg:#e8e2d3;--paper:#fbf6ec;--ink:#2a2019;--muted:#6c5f52;--line:#e1d5bf;--sea:#2d5f6a;--accent:#f0a23a;--accent-ink:#3a2408;--chip:#f3ece0;
+  --hfont:"Baloo 2","Trebuchet MS",sans-serif;--bfont:"Nunito","Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15212a;--paper:#22303a;--ink:#f1e8d8;--muted:#a9b3b6;--line:#344854;--sea:#7fb3bd;--accent:#f3b04f;--accent-ink:#2a1a05;--chip:#2b3a45}}
+:root[data-theme="dark"]{--bg:#15212a;--paper:#22303a;--ink:#f1e8d8;--muted:#a9b3b6;--line:#344854;--sea:#7fb3bd;--accent:#f3b04f;--accent-ink:#2a1a05;--chip:#2b3a45}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+body{color:var(--ink);font-family:var(--bfont);font-size:15px;line-height:1.45;padding:14px max(12px,env(safe-area-inset-right,0px)) 96px max(12px,env(safe-area-inset-left,0px))}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--hfont);font-size:28px;line-height:1.05;margin:0}
+h2{font-family:var(--hfont);font-size:19px;line-height:1.1;margin:4px 2px 0}
+p{margin:0}.lead{color:var(--muted);font-size:14px}
+.eyebrow{font-family:var(--hfont);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:700 13px var(--bfont);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chips button.an{background:var(--sea);color:#fff;border-color:var(--sea)}
+.erkl{font-size:13px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.karte{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px 6px 8px;display:flex;flex-direction:column;gap:4px;cursor:pointer;position:relative}
+.karte .bild{border-radius:10px;background:linear-gradient(#f7efde,#eee1c4);aspect-ratio:4/5;overflow:hidden;position:relative}
+.karte svg{position:absolute;inset:0;width:100%;height:100%}
+.karte b{font:800 14px var(--hfont);line-height:1.1}.karte small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.herz{position:absolute;top:10px;right:10px;border:1px solid var(--line);background:rgba(251,246,236,.9);color:#b5373a;border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer;z-index:2}
+.herz[aria-pressed="true"]{background:#b5373a;color:#fff;border-color:#b5373a}
+.crewbild{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px}
+.crewbild svg{width:100%;height:auto;display:block;border-radius:10px}
+.leiste{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:5}
+.leiste button{font:800 14px var(--bfont);border:0;border-radius:14px;padding:11px 16px;background:var(--accent);color:var(--accent-ink);cursor:pointer;flex:none}
+.leiste span{font-size:13px;color:var(--muted)}
+/* Leben: atmen, blinzeln; Antippen: winken und sprechen (Mensch), flattern (Papagei), Schwanz und Kopf (Katze) */
+.g-leib{transform-box:view-box;transform-origin:0 0;animation:atmen 3.4s ease-in-out infinite}
+@keyframes atmen{50%{transform:scale(1.012,1.018)}}
+.g-augen{transform-box:fill-box;transform-origin:center;animation:blinzeln 5s infinite}
+@keyframes blinzeln{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.g-armR{transform-box:view-box}
+.aktion .g-armR{animation:winken 1.3s ease-in-out 2}
+@keyframes winken{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(var(--wink,-150deg))}50%{transform:rotate(calc(var(--wink,-150deg) + 18deg))}}
+.g-mundauf{opacity:0}.aktion .g-mundauf{animation:reden .26s steps(1) 10}.aktion .g-mundzu{animation:reden2 .26s steps(1) 10}
+@keyframes reden{0%{opacity:1}50%{opacity:0}}@keyframes reden2{0%{opacity:0}50%{opacity:1}}
+.g-kopf{transform-box:view-box}.aktion .g-kopf{animation:nicken .9s ease-in-out 3}
+@keyframes nicken{50%{transform:translateY(1.5px) rotate(-2deg)}}
+.g-fluegelL,.g-fluegelR{transform-box:fill-box}.g-fluegelL{transform-origin:100% 10%}.g-fluegelR{transform-origin:0 10%}
+.aktion .g-fluegelL{animation:flatterL .22s ease-in-out 12}.aktion .g-fluegelR{animation:flatterR .22s ease-in-out 12}
+@keyframes flatterL{50%{transform:rotate(38deg)}}@keyframes flatterR{50%{transform:rotate(-38deg)}}
+.g-schwanz{transform-box:fill-box;transform-origin:0 100%;animation:wedeln 2.8s ease-in-out infinite}
+.aktion .g-schwanz{animation-duration:.7s}@keyframes wedeln{50%{transform:rotate(-9deg)}}
+@media (prefers-reduced-motion: reduce){.g-leib,.g-augen,.g-schwanz{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Entwurf v6.06 · Crew neu gedacht</div>
+  <h1>Crew neu gedacht</h1>
+  <p class="lead">Die Figuren selbst in neuen Varianten, jede mit eigenem Charakter. Oben wählst du die Technik, mit der gezeichnet wird. Antippen lässt eine Figur winken und reden. Markiere mit ♥, was dir gefällt, und kopiere die Auswahl unten in den Chat.</p>
+  <div><div class="chips" id="technik"></div><p class="erkl" id="technikText"></p></div>
+  <div class="chips" id="wer"></div>
+  <div class="crewbild" id="crewbild"></div>
+  <div id="liste"></div>
+</div>
+<div class="leiste"><span id="zahl">Noch nichts markiert</span><button id="kopie">📋 Auswahl kopieren</button></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Feder laviert: zitternde Tuschelinie, Wasserfarbe mit ausgefranstem Rand -->
+    <filter id="f-wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
+    <filter id="f-wc" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".45" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="k"/><feColorMatrix in="k" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.45 1.12" result="km"/><feComposite in="b" in2="km" operator="in"/></filter>
+    <!-- Bleistift: zwei leicht versetzte Linien, körnig -->
+    <filter id="f-blei" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/></filter>
+    <pattern id="p-schraff" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="4" stroke="#3b3b3b" stroke-width=".55" opacity=".5"/></pattern>
+    <!-- Papierschnitt: Schatten unter jeder Lage, Papierkorn -->
+    <filter id="f-pap" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx=".9" dy="1.4" stdDeviation=".9" flood-color="#3a2a18" flood-opacity=".38"/></filter>
+    <filter id="f-korn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .12  0 0 0 -.9 .55"/></filter>
+    <!-- Kreide: dicker, bröseliger Strich -->
+    <filter id="f-krei" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="8" result="k"/><feColorMatrix in="k" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2 1.5" result="km"/><feComposite in="d" in2="km" operator="in"/></filter>
+  </defs>
+</svg>
+
+<script src="../../figuren.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id), r1 = n => Math.round(n * 10) / 10;
+/* ---------- Farben ---------- */
+const hex = c => { c = c.replace('#', ''); if (c.length === 3) c = c.split('').map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)); };
+const zuHex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const dunkel = (c, k = .7) => zuHex(hex(c).map(v => v * k));
+const hell = (c, k = .35) => zuHex(hex(c).map(v => v + (255 - v) * k));
+const RISO = ['#ff6c8a', '#e8453c', '#ff8a2f', '#ffd400', '#44a35a', '#00838a', '#0078bf', '#2f3c64', '#925f52', '#8f9aa3', '#f6c7a6', '#f4efe4', '#3a3a3a'];   /* Druckfarben wie beim Risographen */
+const risoFarbe = c => { const a = hex(c); let best = RISO[0], bd = 1e9; for (const r of RISO) { const b = hex(r), d = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2; if (d < bd) { bd = d; best = r; } } return best; };
+
+/* ---------- Formen ---------- */
+const K = (cx, cy, r) => `M${r1(cx - r)} ${r1(cy)}a${r} ${r} 0 1 0 ${r1(2 * r)} 0a${r} ${r} 0 1 0 ${r1(-2 * r)} 0Z`;
+const E = (cx, cy, rx, ry) => `M${r1(cx - rx)} ${r1(cy)}a${rx} ${ry} 0 1 0 ${r1(2 * rx)} 0a${rx} ${ry} 0 1 0 ${r1(-2 * rx)} 0Z`;
+/* glatter Weg durch Punkte (Catmull-Rom), geschlossen oder offen */
+function glatt(p, zu = true) {
+  const n = p.length, g = i => p[zu ? (i + n) % n : Math.max(0, Math.min(n - 1, i))];
+  let d = `M${r1(p[0][0])} ${r1(p[0][1])}`;
+  for (let i = 0; i < (zu ? n : n - 1); i++) { const a = g(i - 1), b = g(i), c = g(i + 1), e = g(i + 2);
+    d += `C${r1(b[0] + (c[0] - a[0]) / 6)} ${r1(b[1] + (c[1] - a[1]) / 6)} ${r1(c[0] - (e[0] - b[0]) / 6)} ${r1(c[1] - (e[1] - b[1]) / 6)} ${r1(c[0])} ${r1(c[1])}`; }
+  return d + (zu ? 'Z' : '');
+}
+const spiegel = pts => pts.map(([x, y]) => [-x, y]);
+const sym = rechts => [...rechts, ...spiegel(rechts).reverse()];   /* rechte Seite oben→unten, dann links zurück */
+
+/* ---------- Ein Mensch von vorn ----------
+   s = Formvorlage. Ergebnis: Liste von Teilen {d, f (Farbe), g (Gruppe), linie (false = ohne Umriss), det (nur Strich)} */
+function mensch(s) {
+  const T = [], add = (g, d, f, o = {}) => T.push({g, d, f, ...o});
+  const H = s.h * .94, r = s.kopf * (s.kopfFaktor || 1.18), kx = s.kopfX || 1, ky = s.kopfY || 1, yk = -H + r * ky, ys = -H + 2 * r * ky + 3, tl = (H - 2 * r * ky) * (s.rumpf || .56), yh = ys + tl;
+  const B = 1.32, sw = s.schulter * B, ww = s.taille * B, hw = s.huefte * B, bu = s.bauch || 0, br = s.brust || 0;   /* rundlicher, süßer */
+  const haut = s.haut, J = s.jacke, Hs = s.hose;
+  /* Haare hinten */
+  haarHinten(s, add, yk, r, kx, ky, ys);
+  /* Beine und Schuhe */
+  const bw = Math.max(9, hw * .5), lx = hw * .5, sh = s.schuhH || 6;
+  const stiefel = s.stiefel;
+  for (const sx of [-1, 1]) {
+    const x = sx * lx;
+    add('leib', glatt([[x - bw / 2 - .5, yh - 6], [x + bw / 2 + .2, yh - 6], [x + bw / 2 - .6, -sh - 1], [x - bw / 2 + .6, -sh - 1]]), Hs);
+    if (stiefel) add('leib', glatt([[x - bw / 2 + .2, -stiefel], [x + bw / 2 - .2, -stiefel], [x + bw / 2 + .5, -3], [x - bw / 2 - .5, -3]]), s.schuhe);
+    add('leib', E(x + sx * 1.6, -3, bw / 2 + 3.2, 4.2), s.schuhe);
+  }
+  /* Rumpf: Schulter, Brust, Taille, Bauch, Hüfte */
+  const rumpfR = [[6, ys - 2], [sw * .78, ys - .5], [sw, ys + 6], [sw - 1 + br * 2.6, ys + tl * .26], [sw - 2 + br * 3.4, ys + tl * .36], [ww + bu * 10, ys + tl * .62], [hw + bu * 5, yh - 5], [hw + 1, yh + (s.saum || 3)]];
+  const rumpf = glatt(sym(rumpfR));
+  add('leib', rumpf, J, {rumpf: true});
+  kleidung(s, add, {ys, yh, tl, sw, ww, hw, bu, br, rumpf});
+  /* Brustlinie (nur angedeutet, jugendfrei): zwei weiche Bögen auf dem Oberteil; bei offener Jacke auf dem Shirt */
+  if (br > .2 && s.art !== 'latz') { const offen = s.art === 'regen' || s.art === 'oelzeug' || s.art === 'strick', by = ys + tl * .35, bx = offen ? 5.2 : sw * .42, c = dunkel(offen ? (s.innen || '#f2efe6') : J, .62);
+    for (const sx of [-1, 1]) add('leib', `M${r1(sx * (bx + (offen ? 1 : 6)))} ${r1(by - 3)}Q${r1(sx * (bx - (offen ? 1 : -1)))} ${r1(by + 3.8)} ${r1(sx * 1.2)} ${r1(by + .9)}`, c, {det: true, w: .95, alpha: .7}); }
+
+  /* Arme (der rechte winkt) */
+  const ay = ys + 5, al = tl * .95 + (s.armPlus || 0), ab = (s.arm || 7.5) * 1.35;
+  for (const sx of [-1, 1]) {
+    const x0 = sx * (sw - ab / 2 + .5 + (s.armAus || 0) * .3), x1 = sx * (sw + 3 + bu * 4 + br * 1.5 + (s.armAus || 0)), d = glatt([[x0 - sx * ab / 2, ay - 2], [x0 + sx * ab / 2 + sx, ay], [x1 + sx * ab * .42, ay + al - 2], [x1 - sx * ab * .42, ay + al]]);
+    const g = sx > 0 ? 'armR' : 'leib';
+    add(g, d, s.aermel || J); add(g, K(x1, ay + al + 3, 4.6), haut);
+  }
+  /* Hals und Kopf */
+  add('kopf', glatt([[-5, ys - 8], [5, ys - 8], [5.5, ys + 1], [-5.5, ys + 1]]), haut);
+  if (s.kragen) add('kopf', s.kragen(ys), s.kragenFarbe || J);
+  add('kopf', E(-r * kx + .5, yk + 2, 4.2, 5.4), haut); add('kopf', E(r * kx - .5, yk + 2, 4.2, 5.4), haut);
+  add('kopf', E(0, yk, r * kx, r * ky), haut);
+  if (s.ohrring) for (const sx of [-1, 1]) add('kopf', K(sx * (r * kx - .5), yk + 8, 1.4), '#e2b23c', {linie: false});
+  gesicht(s, add, yk, r, kx, ky);
+  haarVorn(s, add, yk, r, kx, ky);
+  bart(s, add, yk, r, kx, ky);
+  hut(s, add, yk, r, kx, ky);
+  if (s.pfeife) { add('kopf', `M5 ${r1(yk + r * .52)}q6 3 12 1`, '#5a3a22', {det: true, w: 2.2}); add('kopf', glatt([[15, yk + r * .52 - 7], [21, yk + r * .52 - 7], [20, yk + r * .52 + 1], [16, yk + r * .52 + 1]]), '#6e4326'); }
+  return {teile: T, vb: `-64 ${r1(-H - 12)} 128 ${r1(H + 18)}`, arm: [sw - 1, ay]};
+}
+function gesicht(s, add, yk, r, kx, ky) {
+  const ey = yk + r * .08, ex = r * kx * .37;
+  add('kopf', E(-r * .55 * kx, yk + r * .36, 5, 3), s.wangen || '#f0a08a', {linie: false, alpha: .55});
+  add('kopf', E(r * .55 * kx, yk + r * .36, 5, 3), s.wangen || '#f0a08a', {linie: false, alpha: .55});
+  add('augen', K(-ex, ey, (s.auge || 2.3) * 1.15), '#2a1c14', {linie: false}); add('augen', K(ex, ey, (s.auge || 2.3) * 1.15), '#2a1c14', {linie: false});
+  if ((s.auge || 2.3) > 2.6) { add('augen', K(-ex + .9, ey - .9, .8), '#fff', {linie: false}); add('augen', K(ex + .9, ey - .9, .8), '#fff', {linie: false}); }
+  if (s.wimpern) for (const sx of [-1, 1]) add('augen', `M${r1(sx * ex + sx * 1.6)} ${r1(ey - 1.6)}l${sx * 2.4} -1.6`, '#2a1c14', {det: true, w: .9});
+  const bc = s.braueFarbe || dunkel(s.haar, .75), bd = s.brauen || 0;
+  for (const sx of [-1, 1]) add('kopf', `M${r1(sx * (ex - 3.6))} ${r1(ey - 5.2 + bd * sx * 0)}q${sx * 3.6} ${-2.2 - bd} ${sx * 7.2} ${.6 + bd * 1.6}`, bc, {det: true, w: 1.3 + (s.braueDick || 0)});
+  if (s.falten) for (const sx of [-1, 1]) add('kopf', `M${r1(sx * (ex + 4.2))} ${r1(ey - 1)}l${sx * 2.6} -1.4M${r1(sx * (ex + 4.4))} ${r1(ey + 1.4)}l${sx * 2.6} .8`, dunkel(s.haut, .7), {det: true, w: .7});
+  if (s.brille) { for (const sx of [-1, 1]) add('kopf', s.brille === 'rund' ? K(sx * ex, ey, 4.6) : `M${r1(sx * ex - 5)} ${r1(ey - 3)}h10v6h-10Z`, '#3a2a1c', {det: true, w: 1}); add('kopf', `M${r1(-ex + 4.6)} ${r1(ey)}h${r1(2 * ex - 9.2)}`, '#3a2a1c', {det: true, w: 1}); }
+  if (s.sommersprossen) for (const [x, y] of [[-9, 5], [-7, 7], [-11, 7.5], [9, 5], [7, 7], [11, 7.5]]) add('kopf', K(x * kx, yk + r * .1 + y, .55), '#b3703f', {linie: false});
+  /* Nase */
+  const ny = yk + r * .3;
+  if (s.nase === 'knolle') add('kopf', E(0, ny, 4.6, 3.8), dunkel(s.haut, .92));
+  else if (s.nase === 'lang') add('kopf', `M-1 ${r1(ny - 8)}Q2 ${r1(ny)} 2.5 ${r1(ny + 1.2)}Q0 ${r1(ny + 2.6)} -2.2 ${r1(ny + 1.2)}`, dunkel(s.haut, .78), {det: true, w: 1});
+  else add('kopf', E(0, ny + .5, 2.2, 1.6), dunkel(s.haut, .82), {linie: false});
+  /* Mund: zu (Lächeln) und auf (sprechen) */
+  const my = yk + r * .52;
+  add('mundzu', `M-4 ${r1(my - 1)}Q0 ${r1(my + 2.8)} 4 ${r1(my - 1)}`, s.lippe || '#7a3a2c', {det: true, w: 1.2});
+  add('mundauf', E(0, my + .6, 3.2, 2.6), '#7a3a2c', {linie: false});
+  if (s.lippe && s.lippenstift) add('mundzu', E(0, my + .4, 3.2, 1.2), s.lippe, {linie: false, alpha: .6});
+}
+function haarHinten(s, add, yk, r, kx, ky, ys) {
+  const h = s.haar, st = s.frisur;
+  if (st === 'zopf') { add('leib', glatt([[r * kx * .2, yk - r * .2], [r * kx + 3, yk], [r * kx + 4, yk + r * .9], [r * kx - 2, yk + r * 1.1]]), h);
+    for (let i = 0; i < 6; i++) add('leib', E(r * kx - 4 - i * 1.2, ys + 2 + i * 7.4, 5.4 - i * .35, 4.6), h);
+    add('leib', K(r * kx - 11.5, ys + 46, 2.6), s.band || '#2f6f8f'); }
+  if (st === 'pferd') add('leib', glatt([[r * kx * .5, yk - r * .6], [r * kx + 9, yk - r * .5], [r * kx + 14, yk + r * .4], [r * kx + 10, yk + r * 1.4], [r * kx + 3, yk + r * .7]]), h);
+  if (st === 'bob') add('leib', glatt([[-r * kx - 3, yk - r * .2], [r * kx + 3, yk - r * .2], [r * kx + 4.5, yk + r * .75], [r * kx - 1, yk + r * .85], [-r * kx + 1, yk + r * .85], [-r * kx - 4.5, yk + r * .75]]), h);
+  if (st === 'lang') add('leib', glatt([[-r * kx - 2, yk - r * .5], [r * kx + 2, yk - r * .5], [r * kx + 6, yk + r * 1.1], [r * kx + 2, ys + 18], [-r * kx - 2, ys + 18], [-r * kx - 6, yk + r * 1.1]]), h);
+  if (st === 'locken') for (const [x, y, q] of [[-1, .2, 8], [1, .2, 8], [-1.05, .7, 7], [1.05, .7, 7], [-.8, 1.1, 6], [.8, 1.1, 6]]) add('leib', K(x * r * kx, yk + y * r, q), h);
+}
+function haarVorn(s, add, yk, r, kx, ky) {
+  const h = s.haar, st = s.frisur, top = yk - r * ky;
+  if (st === 'kranz' || st === 'glatze') { if (st === 'kranz') for (const sx of [-1, 1]) add('kopf', glatt([[sx * r * kx * .72, yk - r * .5], [sx * (r * kx + 2), yk - r * .2], [sx * (r * kx + 1.5), yk + r * .25], [sx * r * kx * .86, yk + r * .1]]), h); return; }
+  if (st === 'buerste') { add('kopf', glatt([[-r * kx + 1, yk - r * .3], [-r * kx * .8, top - 1], [r * kx * .8, top - 1], [r * kx - 1, yk - r * .3], [0, yk - r * .52]]), h); return; }
+  if (st === 'locken') { for (const [x, y, q] of [[-.6, -.85, 8], [0, -.98, 8.5], [.6, -.85, 8], [-.9, -.45, 7], [.9, -.45, 7], [-.3, -.62, 6], [.3, -.62, 6]]) add('kopf', K(x * r * kx, yk + y * r, q), h); return; }
+  /* Kappe mit Pony (kurz, zopf, pferd, bob, lang, dutt) */
+  const pony = st === 'bob' ? -.3 : st === 'lang' ? -.05 : -.25;
+  add('kopf', glatt([[-r * kx - 1.5, yk + r * .15], [-r * kx * .95, yk - r * .7], [0, top - 2.5], [r * kx * .95, yk - r * .7], [r * kx + 1.5, yk + r * .15], [r * kx * .5, yk + r * pony], [r * kx * .05, yk - r * .42], [-r * kx * .35, yk + r * pony - .05 * r]]), h);
+  if (st === 'dutt') add('kopf', K(0, top - 5, 8), h);
+  if (st === 'pferd' || st === 'zopf') add('kopf', K(r * kx * .62, top + r * .35, 2.6), s.band || '#2f6f8f');
+}
+function bart(s, add, yk, r, kx, ky) {
+  const b = s.bart, c = s.bartFarbe || s.haar, my = yk + r * .52;
+  if (!b) return;
+  if (b === 'walross') add('kopf', glatt([[0, my - 6.5], [7, my - 7.2], [12.5, my - 1.5], [10, my + 3.6], [4, my + 1], [0, my + 1.6], [-4, my + 1], [-10, my + 3.6], [-12.5, my - 1.5], [-7, my - 7.2]]), c);
+  if (b === 'voll') add('kopf', glatt([[-r * kx + 1.5, yk + r * .1], [-r * kx * .7, yk + r * .8], [0, yk + r * 1.32], [r * kx * .7, yk + r * .8], [r * kx - 1.5, yk + r * .1], [8, my - 4], [0, my - 6], [-8, my - 4]]), c);
+  if (b === 'krause') add('kopf', glatt([[-r * kx + .5, yk + r * .05], [-r * kx * .8, yk + r * .85], [0, yk + r * 1.28], [r * kx * .8, yk + r * .85], [r * kx - .5, yk + r * .05], [r * kx * .7, yk + r * .62], [0, yk + r * .92], [-r * kx * .7, yk + r * .62]]), c);
+  if (b === 'zwirbel') { add('kopf', `M0 ${r1(my - 4.4)}C-5 ${r1(my - 6)} -10 ${r1(my - 3)} -12 ${r1(my - 6)}C-12.5 ${r1(my - 8)} -10 ${r1(my - 8)} -10.5 ${r1(my - 6.6)}`, c, {det: true, w: 3.4}); add('kopf', `M0 ${r1(my - 4.4)}C5 ${r1(my - 6)} 10 ${r1(my - 3)} 12 ${r1(my - 6)}C12.5 ${r1(my - 8)} 10 ${r1(my - 8)} 10.5 ${r1(my - 6.6)}`, c, {det: true, w: 3.4}); }
+  if (b === 'schnauz') add('kopf', glatt([[0, my - 4.6], [5.5, my - 5], [7, my - 2.6], [0, my - 2.8], [-7, my - 2.6], [-5.5, my - 5]]), c);
+  if (b === 'kinn') add('kopf', glatt([[-6, my + 2.5], [0, my + 1.5], [6, my + 2.5], [3, my + 9], [0, my + 10], [-3, my + 9]]), c);
+  if (b === 'stoppel') for (let i = 0; i < 14; i++) add('kopf', K(Math.sin(i * 2.4) * 10 * kx, my + 2.5 + (i % 4) * 1.6, .45), dunkel(c, .8), {linie: false});
+}
+function hut(s, add, yk, r, kx, ky) {
+  const h = s.hut, c = s.hutFarbe, top = yk - r * ky;
+  if (!h) return;
+  if (h === 'elbsegler') { add('kopf', glatt([[-r * kx * .98, yk - r * .42], [-r * kx * .9, top - 1.5], [r * kx * .9, top - 1.5], [r * kx * .98, yk - r * .42]]), c);
+    add('kopf', glatt([[-r * kx * .98, yk - r * .5], [r * kx * .98, yk - r * .5], [r * kx * .9, yk - r * .36], [-r * kx * .9, yk - r * .36]]), dunkel(c, .75));
+    add('kopf', `M${r1(-r * kx * .9)} ${r1(yk - r * .38)}Q0 ${r1(yk - r * .2)} ${r1(r * kx * .9)} ${r1(yk - r * .38)}L${r1(r * kx * .7)} ${r1(yk - r * .3)}Q0 ${r1(yk - r * .05)} ${r1(-r * kx * .7)} ${r1(yk - r * .3)}Z`, '#1e1e22');
+    add('kopf', `M${r1(-r * kx * .3)} ${r1(yk - r * .62)}q${r1(r * kx * .3)} -3 ${r1(r * kx * .6)} 0`, '#c9a03c', {det: true, w: 1.6}); }
+  if (h === 'kapitaen') { add('kopf', glatt([[-r * kx * 1.1, yk - r * .62], [-r * kx * 1.02, top - 4], [r * kx * 1.02, top - 4], [r * kx * 1.1, yk - r * .62], [0, yk - r * .55]]), c);
+    add('kopf', glatt([[-r * kx * .95, yk - r * .62], [r * kx * .95, yk - r * .62], [r * kx * .92, yk - r * .42], [-r * kx * .92, yk - r * .42]]), '#1e1e22');
+    add('kopf', `M${r1(-r * kx * .85)} ${r1(yk - r * .43)}Q0 ${r1(yk - r * .22)} ${r1(r * kx * .85)} ${r1(yk - r * .43)}L${r1(r * kx * .6)} ${r1(yk - r * .34)}Q0 ${r1(yk - r * .1)} ${r1(-r * kx * .6)} ${r1(yk - r * .34)}Z`, '#1e1e22');
+    add('kopf', E(0, yk - r * .72, 4.2, 3.4), '#d9b44a'); }
+  if (h === 'wolle' || h === 'fischer') { add('kopf', glatt([[-r * kx - 1, yk - r * .3], [-r * kx * .9, top - (h === 'wolle' ? 4 : 1)], [0, top - (h === 'wolle' ? 7 : 3)], [r * kx * .9, top - (h === 'wolle' ? 4 : 1)], [r * kx + 1, yk - r * .3]]), c);
+    add('kopf', glatt([[-r * kx - 1.6, yk - r * .45], [r * kx + 1.6, yk - r * .45], [r * kx + 1.6, yk - r * .22], [-r * kx - 1.6, yk - r * .22]]), dunkel(c, .82));
+    if (h === 'wolle') add('kopf', K(0, top - 9, 4.8), hell(c, .5)); }
+  if (h === 'kopftuch') { add('kopf', glatt([[-r * kx - 1, yk - r * .15], [-r * kx * .85, top + 1], [0, top - 2], [r * kx * .85, top + 1], [r * kx + 1, yk - r * .15], [0, yk - r * .5]]), c);
+    add('kopf', glatt([[r * kx - 1, yk - r * .2], [r * kx + 8, yk - r * .45], [r * kx + 9, yk - r * .05], [r * kx + 1, yk + r * .05]]), c);
+    for (const [x, y] of [[-.4, -.75], [.1, -.85], [.55, -.65], [-.7, -.45]]) add('kopf', K(x * r * kx, yk + y * r, 1.2), '#fbf6ec', {linie: false}); }
+  if (h === 'brille-haar') add('kopf', `M${r1(-r * kx * .7)} ${r1(top + 5)}h${r1(r * kx * .6)}M${r1(r * kx * .1)} ${r1(top + 5)}h${r1(r * kx * .6)}`, '#1d1d1f', {det: true, w: 3.4});
+}
+/* Kleidung über dem Rumpf (Kragen, Knöpfe, offene Jacke, Streifen, Latz) */
+function kleidung(s, add, m) {
+  const {ys, yh, tl, sw, ww, hw, bu, br} = m, J = s.jacke, art = s.art;
+  if (art === 'troyer') { add('leib', glatt([[-7, ys - 3], [7, ys - 3], [7.5, ys + 4], [-7.5, ys + 4]]), dunkel(J, .85)); add('leib', `M0 ${r1(ys - 2)}V${r1(ys + 11)}`, '#d9b44a', {det: true, w: 1}); add('leib', glatt([[-hw - 1, yh - 3], [hw + 1, yh - 3], [hw + 1, yh + 3], [-hw - 1, yh + 3]]), dunkel(J, .85)); }
+  if (art === 'oelzeug' || art === 'regen') { const innen = s.innen || '#f2efe6';
+    add('leib', glatt([[-6, ys - 1], [6, ys - 1], [5 + br * 2, ys + tl * .5], [4.5, yh + 2], [-4.5, yh + 2], [-5 - br * 2, ys + tl * .5]]), innen);
+    if (br > .2) { const by = ys + tl * .34; for (const sx of [-1, 1]) add('leib', `M${r1(sx * 6)} ${r1(by - 2)}q${sx * 2} 4 ${sx * 1} 7`, dunkel(innen, .75), {det: true, w: .7}); }
+    for (const sx of [-1, 1]) add('leib', glatt([[sx * 5.5, ys - 3], [sx * 11, ys - 4], [sx * 8, ys + 9]], true), dunkel(J, .88));
+    if (art === 'oelzeug') for (let i = 0; i < 3; i++) add('leib', K(-7, ys + 12 + i * tl * .25, 1.1), '#6a6a6a', {linie: false}); }
+  if (art === 'joppe') { for (let i = 0; i < 3; i++) for (const sx of [-1, 1]) add('leib', K(sx * 5.5, ys + 10 + i * tl * .24, 1.6), '#d9b44a'); for (const sx of [-1, 1]) add('leib', glatt([[sx * 1, ys - 2], [sx * 10, ys - 3], [sx * 9, ys + 13], [sx * 3, ys + 7]]), dunkel(J, .85)); }
+  if (art === 'uniform') { for (let i = 0; i < 4; i++) add('leib', K(0, ys + 9 + i * tl * .2, 1.4), '#d9b44a'); for (const sx of [-1, 1]) add('leib', glatt([[sx * (sw * .55), ys + 1], [sx * (sw + 1), ys + 3], [sx * (sw + .5), ys + 6], [sx * (sw * .55), ys + 4.4]]), '#d9b44a');
+    add('leib', glatt([[-4, ys - 2], [4, ys - 2], [0, ys + 5]]), '#f2efe6'); add('leib', glatt([[-1.3, ys + 1], [1.3, ys + 1], [2, ys + 9], [0, ys + 11], [-2, ys + 9]]), '#1e2a3a'); }
+  if (art === 'ringel') { const st = []; for (let y = ys + 4; y < yh + 2; y += 6) st.push(`M${r1(-hw - sw)} ${r1(y)}H${r1(hw + sw)}V${r1(y + 2.8)}H${r1(-hw - sw)}Z`);
+    add('leib', st.join(''), s.streifen || '#f2efe6', {linie: false, clip: m.rumpf}); add('leib', `M-7 ${r1(ys - 1)}Q0 ${r1(ys + 6)} 7 ${r1(ys - 1)}`, dunkel(J, .7), {det: true, w: 1.2}); }
+  if (art === 'latz') { add('leib', glatt([[-ww * .75, ys + tl * .3], [ww * .75, ys + tl * .3], [ww + bu * 9, ys + tl * .66], [hw + 1, yh + 3], [-hw - 1, yh + 3], [-ww - bu * 9, ys + tl * .66]]), s.hose);
+    for (const sx of [-1, 1]) add('leib', `M${r1(sx * sw * .55)} ${r1(ys + 1)}L${r1(sx * ww * .62)} ${r1(ys + tl * .32)}`, dunkel(s.hose, .85), {det: true, w: 2.6});
+    add('leib', glatt([[-5, ys + tl * .42], [5, ys + tl * .42], [5, ys + tl * .56], [-5, ys + tl * .56]]), dunkel(s.hose, .88)); }
+  if (art === 'strick') { add('leib', glatt([[-6, ys - 1], [6, ys - 1], [0, ys + tl * .42]]), s.innen || '#f2efe6'); add('leib', `M0 ${r1(ys + tl * .42)}V${r1(yh + 2)}`, dunkel(J, .7), {det: true, w: 1});
+    add('leib', glatt([[-ww - bu * 9 - 1, ys + tl * .6], [ww + bu * 9 + 1, ys + tl * .6], [ww + bu * 9 + 1, ys + tl * .7], [-ww - bu * 9 - 1, ys + tl * .7]]), s.guertel || '#6e4326'); add('leib', glatt([[-2.5, ys + tl * .58], [2.5, ys + tl * .58], [2.5, ys + tl * .72], [-2.5, ys + tl * .72]]), '#d9b44a');
+    if (s.tuch) add('leib', glatt([[-6, ys - 2], [6, ys - 2], [3, ys + 6], [5, ys + 13], [0, ys + 8], [-5, ys + 13], [-3, ys + 6]]), s.tuch); }
+  if (art === 'weste') { add('leib', glatt([[-5, ys - 1], [5, ys - 1], [4, yh], [-4, yh]]), s.innen || '#f2efe6');
+    for (const sx of [-1, 1]) add('leib', glatt([[sx * 4, ys + 2], [sx * (sw - 2), ys + 4], [sx * (hw + bu * 5), yh - 2], [sx * 3, yh + 2]]), s.weste || '#6e4326');
+    if (s.fliege) add('leib', glatt([[0, ys], [-5, ys - 2.5], [-5, ys + 2.5], [0, ys], [5, ys - 2.5], [5, ys + 2.5]]), s.fliege); }
+  if (art === 'duffle') { for (let i = 0; i < 3; i++) { add('leib', E(0, ys + 12 + i * tl * .24, 3.6, 1.2), '#d8c7a0'); } add('leib', glatt([[-sw + 2, ys - 6], [0, ys - 9], [sw - 2, ys - 6], [sw - 1, ys + 2], [-sw + 1, ys + 2]]), dunkel(J, .85)); }
+  if (art === 'shirt') add('leib', `M-6 ${r1(ys - 1)}Q0 ${r1(ys + 5)} 6 ${r1(ys - 1)}`, dunkel(J, .7), {det: true, w: 1});
+}
+
+/* ---------- Tiere ---------- */
+function papagei(s) {
+  const T = [], add = (g, d, f, o = {}) => T.push({g, d, f, ...o}), k = s.k || 1, sc = (x, y) => [x * k, y * k];
+  add('leib', glatt([[-3, -6], [3, -6], [9, -48 * k + 30], [0, -18], [-9, -48 * k + 30]]), s.schwanz);   /* Schwanz unten */
+  add('leib', `M-12 2H40`, '#8a5a33', {det: true, w: 5});   /* Stange */
+  add('leib', E(0, -26 * k, 15 * k * (s.rund || 1), 21 * k), s.leib);
+  add('leib', E(0, -21 * k, 9 * k * (s.rund || 1), 13 * k), s.brust);
+  add('fluegelL', glatt([[-10 * k, -40 * k], [-17 * k * (s.rund || 1), -24 * k], [-13 * k, -8 * k], [-6 * k, -14 * k]]), s.fluegel);
+  add('fluegelR', glatt([[10 * k, -40 * k], [17 * k * (s.rund || 1), -24 * k], [13 * k, -8 * k], [6 * k, -14 * k]]), s.fluegel);
+  if (s.spitzen) { add('fluegelL', E(-13 * k, -11 * k, 3.4 * k, 4.4 * k), s.spitzen); add('fluegelR', E(13 * k, -11 * k, 3.4 * k, 4.4 * k), s.spitzen); }
+  for (const sx of [-1, 1]) add('leib', `M${sx * 4} -4q${sx} 4 ${sx * 3} 5M${sx * 4} -4q0 4 0 5`, '#6e5a4a', {det: true, w: 1.6});
+  const yk = -50 * k;
+  if (s.haube) add('kopf', glatt([[-3, yk - 8 * k], [0, yk - 22 * k], [4, yk - 26 * k], [5, yk - 12 * k], [2, yk - 6 * k]]), s.haube);
+  add('kopf', E(0, yk, 12.5 * k, 12 * k), s.kopf);
+  if (s.maske) { add('kopf', E(-5 * k, yk - 1, 4.6 * k, 4.2 * k), s.maske, {linie: false}); add('kopf', E(5 * k, yk - 1, 4.6 * k, 4.2 * k), s.maske, {linie: false}); }
+  add('augen', K(-5 * k, yk - 1.5, 2.1), '#1a1410', {linie: false}); add('augen', K(5 * k, yk - 1.5, 2.1), '#1a1410', {linie: false});
+  add('augen', K(-4.3 * k, yk - 2.3, .7), '#fff', {linie: false}); add('augen', K(5.7 * k, yk - 2.3, .7), '#fff', {linie: false});
+  add('mundzu', glatt([[-3.6, yk + 2], [3.6, yk + 2], [2.4, yk + 8.5], [0, yk + 10], [-2.4, yk + 8.5]]), s.schnabel || '#e8c27a');
+  add('mundauf', glatt([[-3.6, yk + 2], [3.6, yk + 2], [2.6, yk + 6], [0, yk + 12.5], [-2.6, yk + 6]]), s.schnabel || '#e8c27a');
+  add('kopf', E(-7.5 * k, yk + 5, 2.8, 1.7), '#f0a08a', {linie: false, alpha: .5}); add('kopf', E(7.5 * k, yk + 5, 2.8, 1.7), '#f0a08a', {linie: false, alpha: .5});
+  return {teile: T, vb: `-44 ${-82 * k - 8} 88 ${82 * k + 22}`};
+}
+function katze(s) {
+  const T = [], add = (g, d, f, o = {}) => T.push({g, d, f, ...o}), w = s.breit || 1, hb = s.hoch || 1, f = s.fell, st = s.streifen;
+  add('schwanz', s.buschig ? glatt([[12 * w, -6], [26 * w, -10], [34 * w, -26], [30 * w, -44], [24 * w, -40], [27 * w, -26], [19 * w, -16], [10 * w, -14]]) : glatt([[12 * w, -5], [26 * w, -8], [32 * w, -24], [29 * w, -40], [26 * w, -38], [27 * w, -25], [21 * w, -14], [11 * w, -12]]), f);
+  if (st) add('schwanz', `M${28 * w} -22l4 -2M${29 * w} -31l4 0`, st, {det: true, w: 2});
+  add('leib', glatt([[0, -40 * hb], [13 * w, -32 * hb], [18 * w, -10], [14 * w, 0], [-14 * w, 0], [-18 * w, -10], [-13 * w, -32 * hb]]), f);
+  if (st) for (const sx of [-1, 1]) add('leib', `M${sx * 15 * w} ${-24 * hb}q${-sx * 4} 2 ${-sx * 6} 0M${sx * 17 * w} ${-15}q${-sx * 4} 2 ${-sx * 7} 0`, st, {det: true, w: 2.2});
+  add('leib', glatt([[0, -34 * hb], [7 * w, -24 * hb], [6 * w, -6], [-6 * w, -6], [-7 * w, -24 * hb]]), s.latz || hell(f, .35));
+  for (const sx of [-1, 1]) add('leib', E(sx * 7 * w, -2, 5.4, 3.6), s.pfoten || f);
+  const yk = -48 * hb, kr = (s.kopf || 15);
+  add('kopf', glatt([[-kr * .95, yk - kr * .25], [-kr * .9, yk - kr * 1.2], [-kr * .3, yk - kr * .75]]), f);
+  add('kopf', s.knick ? glatt([[kr * .95, yk - kr * .25], [kr * 1.25, yk - kr * .85], [kr * .3, yk - kr * .75]]) : glatt([[kr * .95, yk - kr * .25], [kr * .9, yk - kr * 1.2], [kr * .3, yk - kr * .75]]), f);
+  add('kopf', E(0, yk, kr * (s.kopfX || 1.08), kr * .92), f);
+  if (st) add('kopf', `M-4 ${r1(yk - kr * .85)}l1.5 4.5M0 ${r1(yk - kr * .92)}v5M4 ${r1(yk - kr * .85)}l-1.5 4.5`, st, {det: true, w: 1.8});
+  add('kopf', E(0, yk + kr * .38, kr * .5, kr * .32), s.schnauze || hell(f, .55));
+  const ae = s.auge || 2.4;
+  add('augen', K(-kr * .4, yk - kr * .05, ae), '#2a1c14', {linie: false}); add('augen', K(kr * .4, yk - kr * .05, ae), '#2a1c14', {linie: false});
+  if (ae > 2.6) { add('augen', K(-kr * .4 + .9, yk - kr * .05 - .9, .8), '#fff', {linie: false}); add('augen', K(kr * .4 + .9, yk - kr * .05 - .9, .8), '#fff', {linie: false}); }
+  add('kopf', glatt([[-1.8, yk + kr * .22], [1.8, yk + kr * .22], [0, yk + kr * .34]]), '#d98a8a', {linie: false});
+  add('mundzu', `M-3 ${r1(yk + kr * .42)}q1.5 1.6 3 0q1.5 1.6 3 0`, '#5a3a2c', {det: true, w: .9});
+  add('mundauf', E(0, yk + kr * .48, 2, 1.8), '#7a3a2c', {linie: false});
+  for (const sx of [-1, 1]) add('kopf', `M${sx * 5} ${r1(yk + kr * .35)}l${sx * 9} -1.5M${sx * 5} ${r1(yk + kr * .42)}l${sx * 9} 1.5`, '#5a4a3a', {det: true, w: .5});
+  add('kopf', E(-kr * .62, yk + kr * .3, 3, 1.8), '#f0a08a', {linie: false, alpha: .45}); add('kopf', E(kr * .62, yk + kr * .3, 3, 1.8), '#f0a08a', {linie: false, alpha: .45});
+  return {teile: T, vb: `-44 ${yk - kr * 1.4 - 6} 88 ${-yk + kr * 1.4 + 14}`};
+}
+
+/* ---------- Die Varianten ---------- */
+const HAUT = '#efc19c', HAUT2 = '#f4caa6';
+const FIG = {
+  hinnerk: {name: "Käpt'n Hinnerk", art: 'mensch', liste: [
+    {id: 'H1', name: 'Der Seebär', text: 'Breite Schultern, kleiner Bauch statt großem. Walross-Schnauzer, Elbsegler-Mütze, Troyer, Pfeife. Brummig und gemütlich.',
+      s: {h: 196, kopf: 29, schulter: 23, taille: 19, huefte: 18, bauch: .35, haut: HAUT, haar: '#e9e4da', frisur: 'kranz', bart: 'walross', bartFarbe: '#f1ece2', hut: 'elbsegler', hutFarbe: '#25304a', jacke: '#34465f', art: 'troyer', hose: '#4b505b', schuhe: '#3c4a3a', nase: 'knolle', falten: 1, brauen: 1, braueDick: .6, pfeife: 1}},
+    {id: 'H2', name: 'Der lange Lulatsch', text: 'Groß und hager, ein bisschen krumm. Kurzer weißer Vollbart, rote Fischermütze, gelbes Ölzeug offen über dem Pulli. Trocken und wortkarg.',
+      s: {h: 214, kopf: 27, kopfY: 1.08, schulter: 20, taille: 15, huefte: 15, bauch: 0, rumpf: .5, haut: HAUT, haar: '#e9e4da', frisur: 'kranz', bart: 'voll', bartFarbe: '#f1ece2', hut: 'fischer', hutFarbe: '#c0392b', jacke: '#e8b33c', art: 'oelzeug', innen: '#34465f', hose: '#3d4a5e', schuhe: '#2a2a2e', stiefel: 22, nase: 'lang', falten: 1, armPlus: 8}},
+    {id: 'H3', name: 'Der Kapitän alter Schule', text: 'Mittelgroß, aufrecht, kaum Bauch. Friesenbart unter dem Kinn, Oberlippe frei, Kapitänsmütze, Joppe mit Messingknöpfen. Würdevoll, mit Schalk.',
+      s: {h: 200, kopf: 28, schulter: 22, taille: 18, huefte: 18, bauch: .2, haut: HAUT, haar: '#d6d0c5', frisur: 'kranz', bart: 'krause', bartFarbe: '#f1ece2', hut: 'kapitaen', hutFarbe: '#f2efe6', jacke: '#25304a', art: 'joppe', hose: '#25304a', schuhe: '#1e1e22', nase: 'knolle', falten: 1, pfeife: 1}},
+    {id: 'H4', name: 'Der Knubbel-Opa', text: 'Klein und kompakt, aber nicht dick. Glatze mit Haarkranz, buschige Brauen, Zwirbelbart, Weste über dem Hemd. Der Erzähler mit Funkeln.',
+      s: {h: 182, kopf: 30, schulter: 21, taille: 18, huefte: 18, bauch: .25, haut: HAUT, haar: '#e9e4da', frisur: 'kranz', bart: 'zwirbel', bartFarbe: '#f1ece2', jacke: '#c9b88e', art: 'weste', innen: '#f2efe6', weste: '#6e4326', hose: '#4b505b', schuhe: '#3a2a1c', nase: 'knolle', falten: 1, brauen: 1, braueDick: 1.2, auge: 2.8}}
+  ]},
+  smilla: {name: 'Skipperin Smilla', art: 'mensch', liste: [
+    {id: 'S1', name: 'Die Skipperin', text: 'Ende zwanzig. Lange rote Haare im Zopf über der Schulter, rote Regenjacke offen über dem Shirt, Taille und Hüfte betont. Klar, schlagfertig.',
+      s: {h: 198, kopf: 22, kopfFaktor: 1.02, rumpf: .5, schulter: 16.5, taille: 10, huefte: 16.5, brust: .9, armAus: 3, arm: 6.2, haut: HAUT2, haar: '#b8582c', frisur: 'zopf', band: '#2f6f8f', jacke: '#c8503c', art: 'regen', innen: '#f2efe6', brustFarbe: '#f2efe6', hose: '#3d4f6e', schuhe: '#e2b23c', stiefel: 20, nase: 'stups', sommersprossen: 1, wimpern: 1, auge: 2.5}},
+    {id: 'S2', name: 'Die Sportliche', text: 'Anfang dreißig. Kurzer Bob, Sonnenbrille im Haar, enger Ringelpulli, schmale Hose, Turnschuhe. Sportlich und schnell im Kopf.',
+      s: {h: 200, kopf: 21.5, kopfFaktor: 1.02, rumpf: .5, schulter: 16.5, taille: 10, huefte: 16, brust: .85, armAus: 3, arm: 6.2, haut: HAUT2, haar: '#6b3a22', frisur: 'bob', hut: 'brille-haar', jacke: '#1f3a5f', art: 'ringel', streifen: '#f2efe6', brustFarbe: '#1f3a5f', hose: '#2e2a26', schuhe: '#f2efe6', nase: 'stups', wimpern: 1, ohrring: 1, auge: 2.4}},
+    {id: 'S3', name: 'Die Bootsbauerin', text: 'Ende zwanzig. Wilde Locken unter dem Kopftuch, gelbe Latzhose über dem Shirt, Ärmel hoch. Packt an, lacht laut.',
+      s: {h: 194, kopf: 22, kopfFaktor: 1.02, rumpf: .5, schulter: 17, taille: 10.5, huefte: 17, brust: .85, armAus: 3, arm: 6.4, haut: '#e0a982', haar: '#3a2418', frisur: 'locken', hut: 'kopftuch', hutFarbe: '#2f8a6a', jacke: '#f2efe6', art: 'latz', brustFarbe: '#e8b33c', hose: '#e8b33c', schuhe: '#4a3a2a', stiefel: 16, nase: 'stups', wimpern: 1, auge: 2.5}},
+    {id: 'S4', name: 'Die Kapitänin', text: 'Anfang dreißig. Hoher Pferdeschwanz, taillierte Strickjacke mit Gürtel, Halstuch, kleine Ohrringe. Ruhig, sicher, ein bisschen elegant.',
+      s: {h: 202, kopf: 21.5, kopfFaktor: 1.02, rumpf: .5, schulter: 16.5, taille: 9.6, huefte: 16.5, brust: .95, armAus: 3, arm: 6.2, haut: HAUT2, haar: '#a0522d', frisur: 'pferd', band: '#c9a03c', jacke: '#2f4a6e', art: 'strick', innen: '#f2efe6', tuch: '#c8503c', guertel: '#6e4326', brustFarbe: '#2f4a6e', hose: '#e8e2d0', schuhe: '#6e4326', stiefel: 18, nase: 'stups', wimpern: 1, ohrring: 1, lippe: '#b0453a', lippenstift: 1, auge: 2.5}}
+  ]},
+  harms: {name: 'Kapitän Harms', art: 'mensch', liste: [
+    {id: 'P1', name: 'Der Strenge', text: 'Hager, kerzengerade, Kapitänsmütze, Uniform mit Schulterklappen, eckige Brille, schmaler Schnauzer. Ein Blick reicht.',
+      s: {h: 206, kopf: 26, kopfY: 1.1, schulter: 20, taille: 16, huefte: 16, haut: HAUT, haar: '#8a8a8a', frisur: 'buerste', bart: 'schnauz', bartFarbe: '#8a8a8a', hut: 'kapitaen', hutFarbe: '#f2efe6', jacke: '#1e2a3a', art: 'uniform', hose: '#1e2a3a', schuhe: '#111', nase: 'lang', brille: 'eckig', brauen: -1, braueDick: .5}},
+    {id: 'P2', name: 'Der Brocken', text: 'Breit und kantig, grauer Bürstenschnitt, Kinnbart, Dufflecoat. Knurrt mehr, als er redet.',
+      s: {h: 200, kopf: 28, kopfX: 1.08, schulter: 24, taille: 20, huefte: 19, bauch: .2, haut: '#e8b894', haar: '#9a9a9a', frisur: 'buerste', bart: 'kinn', bartFarbe: '#9a9a9a', jacke: '#5a4a3a', art: 'duffle', hose: '#2e2a26', schuhe: '#1e1e22', nase: 'gerade', brauen: -1, braueDick: 1}},
+    {id: 'P3', name: 'Der Pedant', text: 'Klein, Glatze mit Haarkranz, runde Brille, Weste und Fliege, immer mit Klemmbrett. Korrekt bis zum Komma.',
+      s: {h: 184, kopf: 28, schulter: 19, taille: 16, huefte: 16, haut: HAUT, haar: '#b9b2a6', frisur: 'kranz', jacke: '#f2efe6', art: 'weste', innen: '#f2efe6', weste: '#4a4f5a', fliege: '#8a2b2b', hose: '#4a4f5a', schuhe: '#1e1e22', nase: 'lang', brille: 'rund', brauen: -1}}
+  ]},
+  klabauter: {name: 'Papagei Klabauter', art: 'papagei', liste: [
+    {id: 'K1', name: 'Klassisch grün', text: 'Grüner Körper, roter Kopf, gelbe Brust, blaue Flügelspitzen. Der Papagei, den jeder sofort erkennt.', s: {leib: '#3f9a4a', brust: '#e8c33c', kopf: '#d0413a', fluegel: '#2f7f3c', spitzen: '#2f6fb0', schwanz: '#c0392b'}},
+    {id: 'K2', name: 'Grauer Graukopf', text: 'Grau mit leuchtend rotem Schwanz und weißer Augenmaske. Sieht klug aus und redet nur Quatsch.', s: {leib: '#9aa0a6', brust: '#b9bec2', kopf: '#a8aeb3', fluegel: '#7f868c', schwanz: '#d0413a', maske: '#f2efe6', schnabel: '#3a3a3a'}},
+    {id: 'K3', name: 'Der Knubbel', text: 'Kugelrund und klein, türkis und gelb, mit Federtolle. Mehr Ball als Vogel.', s: {k: .85, rund: 1.3, leib: '#2fa3a0', brust: '#f2d36b', kopf: '#f2d36b', fluegel: '#24807e', spitzen: '#2f6fb0', schwanz: '#24807e', haube: '#f2a03c'}},
+    {id: 'K4', name: 'Der Kakadu-Kumpel', text: 'Weiß mit gelber Haube und rosa Wangen. Plustert sich bei jedem Wort auf.', s: {leib: '#f4f1ea', brust: '#fbf8f2', kopf: '#f4f1ea', fluegel: '#e6e1d6', schwanz: '#e6e1d6', haube: '#f2d03c', schnabel: '#4a4a4a'}}
+  ]},
+  backbord: {name: 'Bordkatze Backbord', art: 'katze', liste: [
+    {id: 'B1', name: 'Die Kugel', text: 'Rot getigert, kugelrund, weißer Latz. Liegt überall im Weg.', s: {fell: '#e08a3c', streifen: '#b0602a', latz: '#f6ead8', breit: 1.25, hoch: .9, kopf: 16}},
+    {id: 'B2', name: 'Die Schlanke', text: 'Lange Beine, schmaler Kopf, langer Schwanz. Schleicht elegant und schmeißt trotzdem alles um.', s: {fell: '#d87a32', streifen: '#a85520', breit: .85, hoch: 1.15, kopf: 13.5, kopfX: 1}},
+    {id: 'B3', name: 'Der Flausch', text: 'Langes Fell, große glänzende Augen, buschiger Schwanz. Zum Knuddeln, beißt aber.', s: {fell: '#e6964a', streifen: '#c0702e', latz: '#fbefe0', breit: 1.1, hoch: 1, kopf: 16.5, auge: 3.2, buschig: 1}},
+    {id: 'B4', name: 'Die Socke', text: 'Weiße Pfoten und Schnauze, ein Knickohr. Sieht immer ein bisschen schief aus.', s: {fell: '#d9823a', streifen: '#a8581f', latz: '#fbf6ec', pfoten: '#fbf6ec', schnauze: '#fbf6ec', breit: 1, hoch: 1, kopf: 15, knick: 1}}
+  ]}
+};
+
+/* ---------- Techniken ---------- */
+const TECHNIK = {
+  laviert: {name: 'Feder laviert', text: 'Wie heute in der App: brauner Tuschestrich, der leicht zittert, darunter Wasserfarbe mit ausgefranstem Rand. Warm, wie Pettersson und Findus.'},
+  flach: {name: 'Flach und rund', text: 'Nur Farbflächen, kein Strich, alles rund. Ganz schlicht und süß, wie ein Kinderbuch-Aufkleber. Am leichtesten fürs Handy.'},
+  blei: {name: 'Bleistift', text: 'Grauer Bleistiftstrich, doppelt und etwas krakelig, Farbe schraffiert. Wie eine Skizze aus dem Notizbuch.'},
+  papier: {name: 'Papierschnitt', text: 'Jede Form ist ein ausgeschnittenes Stück Papier mit kleinem Schatten darunter, ohne Strich. Passt zum Wasser im Papier-Stil.'},
+  kreide: {name: 'Kreide', text: 'Dicker, bröseliger Strich in der dunkleren Farbe der Fläche, Farbe mit Korn. Wie Janosch mit Wachsmalkreide.'},
+  riso: {name: 'Zweifarbdruck', text: 'Wenige kräftige Druckfarben, leicht verrutscht, dunkelblaue Linie obendrauf. Wie ein Siebdruck-Plakat.'},
+  heute: {name: 'Heute in der App', text: 'Zum Vergleich: die Figuren, wie sie heute in der App gezeichnet werden (figuren.js). Die neuen Varianten gibt es dort noch nicht.'}
+};
+let tech = 'laviert', wer = 'alle';
+try { const t = localStorage.getItem('crewvar-tech'); if (TECHNIK[t]) tech = t; } catch (e) {}
+let fav = []; try { fav = JSON.parse(localStorage.getItem('crewvar-fav') || '[]'); } catch (e) {}
+const merk = () => { try { localStorage.setItem('crewvar-fav', JSON.stringify(fav)); localStorage.setItem('crewvar-tech', tech); } catch (e) {} };
+
+let uid = 0;
+function malen(fig, t) {
+  const id = 'cv' + (uid++), gruppen = {};
+  const reihen = [];   /* Teile in Reihenfolge, Gruppen fassen aufeinanderfolgende Teile zusammen */
+  const linie = t === 'laviert' ? '#4a3020' : t === 'blei' ? '#3b3b3b' : t === 'riso' ? '#2a3a6a' : null;
+  for (const p of fig.teile) {
+    const f = t === 'riso' ? risoFarbe(p.f) : t === 'kreide' ? hell(p.f, .12) : t === 'papier' ? zuHex(hex(p.f).map((v, i) => v * .92 + [244, 236, 220][i] * .08)) : p.f;
+    const al = p.alpha != null ? ` opacity="${p.alpha}"` : '';
+    let s = '';
+    if (p.det) { const c = t === 'riso' ? '#2a3a6a' : t === 'flach' || t === 'papier' ? dunkel(p.f, .9) : p.f; s = `<path d="${p.d}" fill="none" stroke="${c}" stroke-width="${(p.w || 1) * (t === 'kreide' ? 1.5 : 1)}" stroke-linecap="round" stroke-linejoin="round"${t === 'kreide' ? ' filter="url(#f-krei)"' : t === 'blei' ? ' filter="url(#f-blei)"' : ''}${al}/>`; }
+    else if (p.clip) { const cid = id + 'c' + reihen.length; s = `<clipPath id="${cid}"><path d="${p.clip}"/></clipPath><path d="${p.d}" fill="${f}" clip-path="url(#${cid})"${al}/>`; }
+    else {
+      const ohne = p.linie === false;
+      if (t === 'laviert') s = `<path d="${p.d}" fill="${f}" filter="url(#f-wc)"${al}/>` + (ohne ? '' : `<path d="${p.d}" fill="none" stroke="${linie}" stroke-width="1.25" stroke-linejoin="round" filter="url(#f-wob)"/>`);
+      else if (t === 'flach') s = `<path d="${p.d}" fill="${f}"${al}/>`;
+      else if (t === 'blei') s = `<path d="${p.d}" fill="${hell(f, .25)}" opacity="${p.alpha != null ? p.alpha : .9}"/>` + (ohne ? '' : `<path d="${p.d}" fill="url(#p-schraff)" opacity=".55"/><g filter="url(#f-blei)"><path d="${p.d}" fill="none" stroke="${linie}" stroke-width=".8" transform="translate(.5 -.3)"/><path d="${p.d}" fill="none" stroke="${linie}" stroke-width=".6" opacity=".7" transform="translate(-.4 .4)"/></g>`);
+      else if (t === 'papier') s = `<path d="${p.d}" fill="${f}"${ohne ? '' : ' filter="url(#f-pap)"'}${al}/>`;
+      else if (t === 'kreide') s = `<path d="${p.d}" fill="${f}"${al}/>` + (ohne ? '' : `<path d="${p.d}" fill="none" stroke="${dunkel(p.f, .6)}" stroke-width="2.4" stroke-linejoin="round" filter="url(#f-krei)"/>`);
+      else if (t === 'riso') s = `<path d="${p.d}" fill="${f}" style="mix-blend-mode:multiply" transform="translate(1.6 1.1)"${p.alpha != null ? ` opacity="${p.alpha * .9}"` : ' opacity=".9"'}/>` + (ohne ? '' : `<path d="${p.d}" fill="none" stroke="${linie}" stroke-width=".9" stroke-linejoin="round"/>`);
+    }
+    reihen.push([p.g, s]);
+  }
+  let out = '', akt = null;
+  for (const [g, s] of reihen) { if (g !== akt) { if (akt) out += '</g>'; out += `<g class="g-${g}">`; akt = g; } out += s; }
+  if (akt) out += '</g>';
+  const korn = t === 'papier' || t === 'kreide' ? `<rect x="-200" y="-400" width="400" height="600" filter="url(#f-korn)" opacity="${t === 'papier' ? .5 : .35}" style="mix-blend-mode:multiply" pointer-events="none"/>` : '';
+  return out + korn;
+}
+function bauen(art, s) { return art === 'mensch' ? mensch(s) : art === 'papagei' ? papagei(s) : katze(s); }
+const HEUTE = {hinnerk: 'hinnerk', smilla: 'smilla', harms: 'harms', klabauter: 'klabauter', backbord: 'backbord'};
+
+function svgFuer(key, v, t) {
+  const F = FIG[key];
+  if (t === 'heute') {
+    if (!window.FIGUREN) return '<svg viewBox="0 0 10 10"></svg>';
+    const tier = F.art !== 'mensch', o = {blick: 'vorn', pose: tier ? 'sitzen' : 'stehen', dreh: false};
+    return `<svg viewBox="${tier ? '-30 -62 60 70' : '-60 -118 120 128'}" style="--wink:-150deg"><g class="g-leib">${FIGUREN.figur(HEUTE[key], o)}</g></svg>`;
+  }
+  const g = bauen(F.art, v.s), arm = g.arm || [0, 0];
+  return `<svg viewBox="${g.vb}" style="--wink:-150deg"><style>.g-armR{transform-origin:${r1(arm[0])}px ${r1(arm[1])}px}.g-kopf{transform-origin:0 0}</style>${malen(g, t)}</svg>`;
+}
+
+/* ---------- Seite ---------- */
+function chips() {
+  $('technik').innerHTML = Object.entries(TECHNIK).map(([k, v]) => `<button data-t="${k}" class="${k === tech ? 'an' : ''}">${v.name}</button>`).join('');
+  $('technikText').textContent = TECHNIK[tech].text;
+  $('wer').innerHTML = [['alle', 'Alle'], ...Object.entries(FIG).map(([k, v]) => [k, v.name])].map(([k, n]) => `<button data-w="${k}" class="${k === wer ? 'an' : ''}">${n}</button>`).join('');
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tech = b.dataset.t; merk(); alles(); });
+  document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { wer = b.dataset.w; alles(); });
+}
+function crewbild() {
+  /* Die Crew zusammen: je Figur die erste markierte Variante (sonst die erste), auf einer Planke */
+  const teile = Object.keys(FIG).map(k => { const F = FIG[k], m = F.liste.find(v => fav.includes(v.id)) || F.liste[0]; return [k, m]; });
+  if (tech === 'heute') { $('crewbild').innerHTML = ''; return; }
+  const pos = {hinnerk: [-150, 1], smilla: [-60, 1], harms: [30, 1], klabauter: [112, .9], backbord: [175, .85]};
+  let s = '';
+  for (const [k, v] of teile) { const g = bauen(FIG[k].art, v.s), [x, sc] = pos[k], hoch = FIG[k].art === 'mensch' ? .62 : FIG[k].art === 'papagei' ? .7 : .78;
+    s += `<g transform="translate(${x} 178) scale(${hoch * sc})">${malen(g, tech)}</g>`; }
+  $('crewbild').innerHTML = `<svg viewBox="-200 20 420 175"><rect x="-200" y="20" width="420" height="175" fill="#dfe9ea"/><rect x="-200" y="160" width="420" height="40" fill="#a8774a"/><path d="M-200 166H220M-200 176H220" stroke="#8a5a33" stroke-width="1"/>${s}</svg>
+    <p class="lead" style="padding:4px 4px 0;font-size:12.5px">Die Crew zusammen, in dieser Technik. Es steht je Figur die erste Variante mit ♥, sonst die erste.</p>`;
+}
+function alles() {
+  chips(); crewbild();
+  const keys = wer === 'alle' ? Object.keys(FIG) : [wer];
+  $('liste').innerHTML = keys.map(k => { const F = FIG[k], liste = tech === 'heute' ? [{id: k.toUpperCase().slice(0, 1) + '0', name: 'Heute', text: 'So sieht die Figur heute in der App aus.'}] : F.liste;
+    return `<h2>${F.name}</h2><div class="gitter">${liste.map(v => `<div class="karte" data-k="${k}" data-v="${v.id}"><button class="herz" data-f="${v.id}" aria-pressed="${fav.includes(v.id)}" aria-label="Merken">♥</button><div class="bild">${svgFuer(k, v, tech)}</div><b>${v.id} · ${v.name}</b><small>${v.text}</small></div>`).join('')}</div>`; }).join('');
+  /* Leben versetzt, damit nicht alle gleichzeitig blinzeln */
+  document.querySelectorAll('.karte').forEach((k, i) => k.querySelectorAll('.g-leib,.g-augen,.g-schwanz').forEach(g => g.style.animationDelay = `${-(i * .73) % 5}s`));
+  document.querySelectorAll('.karte').forEach(k => k.onclick = e => { if (e.target.closest('.herz')) return; const b = k.querySelector('svg'); b.classList.remove('aktion'); void b.getBoundingClientRect(); b.classList.add('aktion'); clearTimeout(k._t); k._t = setTimeout(() => b.classList.remove('aktion'), 2800); });
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { const id = b.dataset.f, i = fav.indexOf(id); if (i < 0) fav.push(id); else fav.splice(i, 1); b.setAttribute('aria-pressed', String(i < 0)); merk(); zahl(); crewbild(); });
+  zahl();
+}
+function zahl() { $('zahl').textContent = fav.length ? `${fav.length} markiert: ${fav.join(', ')}` : 'Noch nichts markiert'; }
+function text() {
+  const alle = Object.values(FIG).flatMap(F => F.liste.map(v => [F.name, v]));
+  return 'Crew neu gedacht – meine Auswahl\nTechnik: ' + TECHNIK[tech].name + '\n' + (fav.length ? fav.map(id => { const x = alle.find(([, v]) => v.id === id); return x ? `- ${x[0]}: ${id} ${x[1].name}` : '- ' + id; }).join('\n') : '- (nichts markiert)');
+}
+$('kopie').onclick = () => { const t = text(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('zahl').textContent = 'Kopiert. Füg es im Chat ein.'; }).catch(() => prompt('Kopieren:', t)); };
+alles();
+window.CREWVAR = {FIG, TECHNIK, mensch, malen};
+})();
+</script>
+</body>
+</html>
