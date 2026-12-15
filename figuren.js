@@ -49,7 +49,7 @@ const FIG = {
   hilke: {name: 'Hilke, Hafenmeisterin', gangStd: 'stapfen', typStd: 'kraeftig', wer: 'HAFENMEISTER', h: 94, w: 1.04, bauch: .25, lean: 0, nase: 'gerade', brille: true,
     farben: {haut: '#e9bb95', haar: '#6a4330', jacke: '#2f5d7c', hose: '#38404c', stiefel: '#2c2c2c', weste: '#e8873a', akzent: '#fffdf5'},
     kleid: {weste: {warn: 'Warnweste', ohne: 'ohne Weste'}}, std: {weste: 'warn'}},
-  harms: {name: 'Kapitän Harms', gangStd: 'marsch', typStd: 'schlaksig', wer: 'HARMS', h: 102, w: 1.02, bauch: .15, lean: -1, nase: 'lang', bart: 'kurz', haar: 'grau', brille: true,
+  harms: {name: 'Kapitän Harms', gangStd: 'marsch', typStd: 'schlaksig', wer: 'HARMS', h: 102, w: 1.02, bauch: .15, lean: -1, nase: 'lang', bart: '', haar: 'grau', brille: true,
     farben: {haut: '#ecc09e', bart: '#c9c6c0', haar: '#bdb9b2', jacke: '#1f2738', hose: '#1f2738', stiefel: '#141414', hut: '#f4f1ea', akzent: '#d9a93b'},
     kleid: {hut: {kapitaen: 'Kapitänsmütze', ohne: 'ohne Mütze'}}, std: {hut: 'kapitaen'}},
   backbord: {name: 'Bordkatze Backbord', gangStd: 'schleichen', typStd: 'klassisch', wer: 'BACKBORD', h: 24, tier: 'katze',
@@ -132,7 +132,7 @@ smilla: {
   jskipperin: {name: 'Die Skipperin', kurz: 'S1', muetze: false, h: 90, w: .84, brust: .9, taille: .64, huefte: 1.1, typ: {k: 1.02, bw: .96, bh: 1.04, auge: 'punkt', wange: .75}},
   jdutt: {name: 'Die Lässige', kurz: 'S2', h: 88, w: .84, brust: .8, taille: .66, huefte: 1.08, typ: {k: 1.04, bw: .96, bh: 1.02, auge: 'punkt', wange: .8}, std: {haar: 'dutt', jacke: 'ringel'}, farben: {haar: '#8e3f22'}},
   jkurz: {name: 'Die Kesse', kurz: 'S3', muetze: false, h: 87, w: .86, brust: .85, taille: .66, huefte: 1.06, typ: {k: 1.04, bw: .98, bh: 1.02, auge: 'punkt', wange: .85}, std: {haar: 'kurz', jacke: 'regen'}, farben: {haar: '#7a3418', jacke: '#2f6f8f'}},
-  jjanosch: {name: 'Die Janosch-Smilla', kurz: 'S4', muetze: false, h: 84, w: .88, brust: .75, taille: .7, huefte: 1.08, typ: {k: 1.24, bw: 1, bh: .9, auge: 'punkt', wange: 1.8}}
+  jjanosch: {name: 'Die Janosch-Smilla', kurz: 'S4', h: 84, w: .88, brust: .75, taille: .7, huefte: 1.08, typ: {k: 1.24, bw: 1, bh: .9, auge: 'punkt', wange: 1.8}}
 },
 harms: {
   bisher: {name: 'Wie bisher', kurz: 'P0'},
@@ -155,13 +155,14 @@ backbord: {
   jsocke: {name: 'Die Socke', kurz: 'B2', typ: {k: 1.25, bw: .95, bh: 1.05, auge: 'punkt', wange: 1.2}, std: {fell: 'socken'}}
 }};
 /* v5.85 (O175, Nutzer 22.11.2026): Hinnerk mit Walross-Schnauzer ist Standard; „Wie bisher“ (H1) bleibt in der Werft wählbar */
-const VAR_STD = {hinnerk: 'walross'};
+const VAR_STD = {hinnerk: 'walross', smilla: 'jjanosch'};
 function variante(id, o) { const V = VARIANTEN[id]; if (!V) return null; const w = (o && o.var) || (look().var || {})[id] || VAR_STD[id]; return w && V[w] && w !== 'bisher' ? V[w] : null; }
 function mitVariante(f, V) { return V ? {...f, ...V, farben: {...f.farben, ...(V.farben || {})}} : f; }
 /* Körperbau, der wirklich gilt: Aufruf (o.typ) vor Werft je Figur vor Variante vor „alle“ vor Standard der Figur */
 function typVon(id, o = {}) {
   const f = FIG[id]; if (!f) return TYPEN.klassisch; const L0 = look(), ex = o.typ || (L0.typ || {})[id], V = variante(id, o);
   if (ex) return TYPEN[ex] || TYPEN.klassisch;
+  if (L0.typAlle && TYPEN[L0.typAlle]) return TYPEN[L0.typAlle];   /* v6.07: der Körperbau aus der Werft gilt auch für Figuren mit eigener Variante */
   if (V && V.typ) return V.typ;
   return TYPEN[L0.typAlle || f.typStd || 'klassisch'] || TYPEN.klassisch;
 }
@@ -888,12 +889,12 @@ function papageiOben() {
 /* v5.80 neu (Nutzer 23.11.2026: „Diese Animationen funktionieren teilweise noch nicht gut“): echte Beinfolge je Gangart (Schritt: eins nach dem anderen,
    Trab: diagonal, Rennen: Galopp mit Strecken und Beugen, Springen: ein Bogen ohne Bildwechsel), Beine mit Gelenk, Kopf ruhig, Schwanz schwingt mit.
    offs: Phase der Beine [hinten links, hinten rechts, vorn links, vorn rechts]; amp Schrittweite; lift Pfote heben; bob Wippen; tief Körper tiefer; schwanz Haltung */
-const KATZE_GANG = {schleichen: {name: 'Schleichen', offs: [0, .5, .25, .75], amp: 2.6, lift: .9, bob: .25, tief: 2.2, tempo: .55, schwanz: 'tief', nick: 2},
-  traben: {name: 'Traben', offs: [0, .5, .5, 0], amp: 3.6, lift: 2, bob: .8, tempo: 1, schwanz: 'hoch', nick: 1.5},
-  rennen: {name: 'Rennen', offs: [0, .1, .5, .6], amp: 5.6, lift: 2.6, bob: 1.4, tempo: 1.8, schwanz: 'lang', beug: 2.4, kipp: 5},
-  stolzieren: {name: 'Stolzieren', offs: [0, .5, .25, .75], amp: 2.8, lift: 3, bob: .4, tempo: .8, kopf: -8, schwanz: 'kringel', nick: 1},
+const KATZE_GANG = {schleichen: {name: 'Schleichen', offs: [0, .5, .25, .75], duty: .7, amp: 2.6, lift: 1.1, bob: .25, tief: 1.5, tempo: .55, schwanz: 'tief', nick: 2},
+  traben: {name: 'Traben', offs: [0, .5, .5, 0], duty: .52, amp: 3.6, lift: 2, bob: .8, tempo: 1, schwanz: 'hoch', nick: 1.5},
+  rennen: {name: 'Rennen', offs: [0, .1, .5, .6], duty: .4, amp: 5.6, lift: 2.6, bob: 1.4, tempo: 1.8, schwanz: 'lang', beug: 2.4, kipp: 5},
+  stolzieren: {name: 'Stolzieren', offs: [0, .5, .25, .75], duty: .6, amp: 2.8, lift: 3, bob: .4, tempo: .8, kopf: -8, schwanz: 'kringel', nick: 1},
   springen: {name: 'Springen', sprung: 1, tempo: 1.2, hoehe: 9, schwanz: 'lang'},
-  tappen: {name: 'Tapsen', offs: [0, .5, .25, .75], amp: 1.6, lift: 2.6, bob: .6, tempo: .7, schwanz: 'hoch', nick: 2.5}};
+  tappen: {name: 'Tapsen', offs: [0, .5, .25, .75], duty: .62, amp: 1.6, lift: 2.6, bob: .6, tempo: .7, schwanz: 'hoch', nick: 2.5}};
 function katze(f, k, o) {
   const pose = o.pose || 'sitzen', fell = k.fell;
   const latz = fell === 'latz' || fell === 'socken', socken = fell === 'socken';
@@ -943,47 +944,64 @@ function katze(f, k, o) {
   }
   return s;
 }
-/* Laufende Katze: Beine mit Gelenk (zwei Glieder), Fußbahn als Bogen, Körper wippt, Kopf ruhiger, Schwanz mit Verzögerung. Ohne o.gang: Stand im Trab-Bild. */
+/* Laufende Katze (v6.07, Nachricht 31): längere Beine, Hinterbein mit Knie nach vorn und Ferse nach hinten (Z-Form),
+   Vorderbein mit Ellbogen hinten und Handgelenk; Pfoten als Bohne mit Zehen, die sich beim Anheben einrollen (Ballen zeigen nach hinten);
+   Stand- und Schwungphase getrennt (Pfote steht still, solange sie trägt). Ohne o.gang: Stand im Trab-Bild. */
 function katzeLauf(o, socken, Z) {
-  const KG = (o.gang && KATZE_GANG[o.gang.art]) || null, t = KG ? (o.gang.t || 0) % 1 : 0, ph = t * Math.PI * 2, P2 = Math.PI * 2;
-  const HUEFT = [[-8, 'h'], [-5, 'h'], [6, 'v'], [9, 'v']], L = 3.8;
-  /* Gelenk zwischen Hüfte H und Pfote F; Knie zeigt nach hinten (Katze: Ellbogen hinten, Sprunggelenk hinten) */
-  const bein = (hx, hy, fx, fy) => { let dx = fx - hx, dy = fy - hy, d = Math.hypot(dx, dy); if (d > 2 * L - .05) { const k = (2 * L - .05) / d; fx = hx + dx * k; fy = hy + dy * k; dx *= k; dy *= k; d = 2 * L - .05; }
-    const mx = (hx + fx) / 2, my = (hy + fy) / 2, h = Math.sqrt(Math.max(0, L * L - d * d / 4)), nx = -dy / d, ny = dx / d, sg = nx > 0 ? -1 : 1;
-    return [[hx, hy], [mx + nx * h * sg, my + ny * h * sg], [fx, fy]]; };
-  let koerperY = 0, kipp = 0, beug = 0, kopfY = 0, kopfRot = KG && KG.kopf || 0, fuesse;
+  const KG = (o.gang && KATZE_GANG[o.gang.art]) || null, t = KG ? (o.gang.t || 0) % 1 : 0, ph = t * Math.PI * 2;
+  const HUEFT = [[-8, 'h'], [-5, 'h'], [6, 'v'], [9, 'v']], HOCH = 2.4;
+  let koerperY = 0, kipp = 0, beug = 0, kopfY = 0, kopfRot = KG && KG.kopf || 0, fuesse, hub;
   if (KG && KG.sprung) {
     /* ein Sprung: Ducken (Boden), Abstoßen, Bogen in der Luft mit gestreckten Beinen, weich landen */
     const g = .32, hoehe = KG.hoehe || 9;
-    if (t < g) { const v = t / g; koerperY = 2.6 * Math.sin(Math.PI * v); kipp = -3 * Math.sin(Math.PI * v); fuesse = HUEFT.map(([x]) => [x + (x < 0 ? 1 : -1) * .8 * Math.sin(Math.PI * v), 0]); }
+    if (t < g) { const v = t / g; koerperY = 2.6 * Math.sin(Math.PI * v); kipp = -3 * Math.sin(Math.PI * v); fuesse = HUEFT.map(([x]) => [x + (x < 0 ? 1 : -1) * .8 * Math.sin(Math.PI * v), 0]); hub = [0, 0, 0, 0]; }
     else { const v = (t - g) / (1 - g), sb = Math.sin(Math.PI * v); koerperY = -hoehe * sb; kipp = -9 * Math.cos(Math.PI * v) * sb * 1.6;
-      fuesse = HUEFT.map(([x, w]) => w === 'h' ? [x - 4.6 * sb, -7 + 7 - 1.5 * sb + koerperY] : [x + 4.6 * sb, -7 + 7 - 2.6 * sb + koerperY]); }
+      fuesse = HUEFT.map(([x, w]) => w === 'h' ? [x - 5 * sb, -1.5 * sb + koerperY] : [x + 5 * sb, -2.6 * sb + koerperY]); hub = HUEFT.map(() => .5 * sb); }
     kopfY = -koerperY * .15;
   } else {
-    const A = KG ? KG.amp : 0, LI = KG ? KG.lift : 0;
+    const A = KG ? KG.amp : 0, LI = KG ? KG.lift : 0, D = KG ? KG.duty || .6 : .6;
     koerperY = KG ? -KG.bob * Math.abs(Math.sin(ph * 2)) + (KG.tief || 0) : 0; kopfY = KG ? KG.bob * .45 * Math.abs(Math.sin(ph * 2)) : 0;
     if (KG && KG.beug) { beug = KG.beug * Math.sin(ph); kipp = KG.kipp * Math.sin(ph + .6); }
     if (KG && KG.nick) kopfRot += KG.nick * Math.sin(ph * 2);
-    fuesse = HUEFT.map(([x], i) => { const th = ph + (KG ? KG.offs[i] : 0) * P2; return [x + A * Math.sin(th) + (x < 0 ? -beug : beug) * .5, -LI * Math.max(0, Math.cos(th))]; });
+    hub = [];
+    fuesse = HUEFT.map(([x], i) => { const off = (x < 0 ? -beug : beug) * .5 + (x < 0 ? -.6 : .8);
+      if (!KG) { hub.push(0); return [x + off, 0]; }
+      const p = (t + KG.offs[i]) % 1;
+      if (p < D) { hub.push(0); return [x + off + A * (1 - 2 * p / D), 0]; }   /* Standphase: Pfote steht, der Körper zieht drüber */
+      const v = (p - D) / (1 - D), e = v * v * (3 - 2 * v), sb = Math.sin(Math.PI * v); hub.push(sb); return [x + off - A + 2 * A * e, -LI * sb]; });
   }
+  koerperY -= HOCH;
   const tief = KG && KG.tief ? KG.tief : 0;
-  let s = `<ellipse cx="1" cy=".6" rx="${r1(13 - Math.min(6, Math.max(0, -koerperY) * .5))}" ry="1.6" fill="#2a1608" opacity=".14"/>`;
+  let s = `<ellipse cx="1" cy=".6" rx="${r1(13 - Math.min(6, Math.max(0, -(koerperY + HOCH)) * .5))}" ry="1.6" fill="#2a1608" opacity=".14"/>`;
   /* Schwanz: Haltung je Gangart, schwingt verzögert */
   const sw = KG ? Math.sin(ph - 1.2) * (KG.sprung ? 2 : 2.4) : 0, by = -9 + koerperY, art = KG ? KG.schwanz : 'hoch';
   const sd = art === 'tief' ? `M-10 ${by} Q-17 ${r1(by + 2 + sw * .4)} -22 ${r1(by + 5 + sw)}` : art === 'lang' ? `M-10 ${by} Q-18 ${r1(by - 2 + sw * .5)} -25 ${r1(by - 1 + sw)}`
     : art === 'kringel' ? `M-10 ${by} Q-15 ${r1(by - 10)} ${r1(-12 + sw * .4)} ${r1(by - 16)} Q${r1(-8 + sw * .3)} ${r1(by - 19)} ${r1(-7 + sw * .3)} ${r1(by - 15)}` : `M-10 ${by} Q-16 ${r1(by - 4 + sw * .4)} ${r1(-18 + sw * .6)} ${r1(by - 11)}`;
   s += Z.schwanz(sd, -10, by);
-  /* Hüften drehen mit dem Körper (Kippen beim Galopp und Sprung) */
-  const kr = kipp * Math.PI / 180, hueft = x => { const px = x + (x < 0 ? -beug * .5 : beug * .5) - 1, py = -7 + 10; return [1 + px * Math.cos(kr) - py * Math.sin(kr), -10 + px * Math.sin(kr) + py * Math.cos(kr) + koerperY]; };
-  const b = HUEFT.map(([x], i) => { const [hx, hy2] = hueft(x); return bein(hx, hy2, fuesse[i][0], fuesse[i][1]); });
-  const zeichneBein = i => `<g${i % 2 ? ' class="hinten"' : ''}>${glied(b[i], 3.2, 'fell')}${Z.pfote(r1(b[i][2][0] + .8), r1(b[i][2][1] - .5), socken)}</g>`;
-  s += zeichneBein(1) + zeichneBein(3);
+  /* Hüften und Schultern drehen mit dem Körper (Kippen beim Galopp und Sprung) */
+  const kr = kipp * Math.PI / 180, hueft = x => { const px = x + (x < 0 ? -beug * .5 : beug * .5) - 1, py = 2.6; return [1 + px * Math.cos(kr) - py * Math.sin(kr), -10 + px * Math.sin(kr) + py * Math.cos(kr) + koerperY]; };
+  /* zwei Glieder von A nach B, Gelenk zur Seite rich (-1 hinten, +1 vorn) */
+  const ik = (A, B, L1, L2, rich) => { let dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy) || .01; const m = L1 + L2 - .05; if (d > m) { B = [A[0] + dx * m / d, A[1] + dy * m / d]; dx = B[0] - A[0]; dy = B[1] - A[1]; d = m; }
+    const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, L1 * L1 - a * a)), ux = dx / d, uy = dy / d; let nx = -uy, ny = ux; if (nx * rich < 0) { nx = -nx; ny = -ny; }
+    return [[A[0], A[1]], [A[0] + ux * a + nx * h, A[1] + uy * a + ny * h], B]; };
+  const rot = (v, g) => { const c = Math.cos(g * Math.PI / 180), si = Math.sin(g * Math.PI / 180); return [v[0] * c - v[1] * si, v[0] * si + v[1] * c]; };
+  /* Pfote: Ursprung am Handgelenk bzw. an der Ferse, Zehen nach vorn, Sohle unten; eingerollt zeigt sie die rosa Ballen */
+  const pfote = (x, y, g, ballen) => `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(g)})"><path d="M-1.5 .1 Q-1.7 -1.2 .1 -1.1 Q2.5 -1.1 2.9 .4 Q3.1 1.6 1.8 1.7 L-.6 1.7 Q-1.6 1.7 -1.5 .1Z" class="${socken ? '' : 'f-fell '}ln"${socken ? ' fill="#f6f2ea"' : ''}/><path d="M1.2 -.5 Q1.6 .5 1.2 1.6 M2.2 -.2 Q2.6 .6 2.3 1.6" class="det" style="opacity:.8"/>${ballen ? `<path d="M-.2 1.6 Q.8 2.1 1.8 1.6" stroke="#e39a98" stroke-width=".8" fill="none" stroke-linecap="round"/>` : ''}</g>`;
+  const glieder = (teile) => teile.map(([p, b]) => `<path class="ol" style="--b:${b}" d="M${p.map(pt).join(' L')}"/>`).join('') + teile.map(([p, b]) => `<path class="gl s-fell" style="--b:${b}" d="M${p.map(pt).join(' L')}"/>`).join('');
+  const bein = i => { const [H0] = HUEFT[i], hinten = HUEFT[i][1] === 'h', H = hueft(H0), [fx, fy] = fuesse[i], u = Math.min(1, hub[i] || 0);
+    if (hinten) {
+      const meta = rot([-1.7, -3.1], -u * 28), J = [fx + meta[0], fy + meta[1] - .2], k = ik(H, J, 4.3, 4.0, 1);
+      return `<g${i % 2 ? ' class="hinten"' : ''}>${glieder([[[k[0], k[1]], 4.2], [[k[1], k[2]], 2.8], [[J, [fx - .2, fy - 1.1]], 2.4]])}${pfote(fx - .4, fy - 1.6, u * 38, u > .25)}</g>`;
+    }
+    const W = [fx, fy - 1.6], k = ik(H, W, 4.1, 4.0, -1);
+    return `<g${i % 2 ? ' class="hinten"' : ''}>${glieder([[[k[0], k[1]], 3.6], [[k[1], k[2]], 2.7]])}${pfote(W[0], W[1], u * 48, u > .4)}</g>`; };
+  /* Beine kommen unter dem Körper hervor (vorher lagen die nahen Beine mit Umriss auf dem Bauch) */
+  s += bein(1) + bein(3) + bein(0) + bein(2);
   s += `<g transform="translate(0 ${r1(koerperY)}) rotate(${r1(kipp)} 1 -10)">`;
   const hx0 = -11 - beug * .5, vx0 = 12 + beug * .5;
   s += `<path d="M${r1(hx0)} -9 Q${r1(hx0)} -15 ${r1(hx0 + 7)} -15 L${r1(vx0 - 6)} -15 Q${r1(vx0)} -15 ${r1(vx0)} -10 Q${r1(vx0)} -5 ${r1(vx0 - 6)} -5 L${r1(hx0 + 5)} -5 Q${r1(hx0)} -5 ${r1(hx0)} -9Z" class="f-fell ln"/>` + Z.streifenRumpf([[-7, -14.6, -6, -6], [-3, -15, -2, -6], [1, -15, 2, -6], [5, -15, 5, -7]]);
   s += `<path d="M-6 -5.4 Q0 -4 6 -5.4 Q2 -7 -6 -5.4Z" class="f-bauch"/>` + Z.halsband(11 + beug * .5, -12, 30);
   s += `<g transform="translate(0 ${r1(kopfY - (tief ? tief * .3 : 0))})">${Z.kopf(14 + beug * .5, -15, r1(4 + kopfRot - kipp * .6))}</g></g>`;
-  s += zeichneBein(0) + zeichneBein(2);
   return s;
 }
 
@@ -1052,10 +1070,11 @@ function tischArme(id, o = {}) {
   return `<g class="cr cr-${id} stil"${vfa}><g transform="scale(${sk})"><g transform="scale(${T.bw} ${T.bh})">${s}</g></g></g>`;
 }
 /* Sprechen ohne Filmbühne (Medaillon, Entwurfsseiten): Mund 0…1 öffnen, Schnabel aufmachen, Kopf zum Betrachter drehen (0 = Seite, 1 = vorn) */
+const MUND_MAX = .55;
 function mundSetzen(el, v) {
-  const k = Math.max(0, Math.min(1, v || 0));
-  el.querySelectorAll('.m-auf').forEach(a => { const x = +a.dataset.ax, y = +a.dataset.ay; a.setAttribute('transform', `translate(${x} ${y}) scale(${(.72 + .28 * k).toFixed(3)} ${k.toFixed(3)}) translate(${-x} ${-y})`); const z = a.previousElementSibling; if (z) z.style.opacity = k > .1 ? 0 : 1; });
-  el.querySelectorAll('.schnabel').forEach(b => b.setAttribute('transform', `rotate(${(k * 34).toFixed(1)} ${b.dataset.ax} ${b.dataset.ay})`));
+  const k0 = Math.max(0, Math.min(1, v || 0)), k = k0 * MUND_MAX;   /* v6.07: Mund geht höchstens gut halb so weit auf (Nachricht 31) */
+  el.querySelectorAll('.m-auf').forEach(a => { const x = +a.dataset.ax, y = +a.dataset.ay; a.setAttribute('transform', `translate(${x} ${y}) scale(${(.72 + .28 * k0).toFixed(3)} ${k.toFixed(3)}) translate(${-x} ${-y})`); const z = a.previousElementSibling; if (z) z.style.opacity = k0 > .1 ? 0 : 1; });
+  el.querySelectorAll('.schnabel').forEach(b => b.setAttribute('transform', `rotate(${(k0 * 22).toFixed(1)} ${b.dataset.ax} ${b.dataset.ay})`));
 }
 function wendeSetzen(el, u) {
   (el.matches && el.matches('[data-wende]') ? [el] : [...el.querySelectorAll('[data-wende]')]).forEach(w => { const sv = w.querySelector('.kw-s'), vv = w.querySelector('.kw-v'), x = +w.dataset.hx, y = +w.dataset.hy; if (!sv || !vv) return;
