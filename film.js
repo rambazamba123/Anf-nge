@@ -1024,9 +1024,9 @@ function zeichne(now) {
       const sp = sprecher && p.wer === sprecher, ziel = !sp ? 0 : pegel != null ? pegel : Math.max(0, Math.min(1, .08 + .92 * Math.max(0, Math.sin(t * 12.6 + p.ph)) * (.55 + .45 * Math.sin(t * 3.3 + p.ph * 2))));
       p.o += (ziel - p.o) * Math.min(1, dt * 24);
       if (Math.abs(p.o - p.oz) < .015) continue; p.oz = p.o;
-      if (p.art === 'schnabel') { p.el.setAttribute('transform', `rotate(${(p.o * 34).toFixed(1)} ${p.px} ${p.py})`); continue; }
-      if (p.auf) { const x = +p.auf.dataset.ax, y = +p.auf.dataset.ay; p.auf.setAttribute('transform', `translate(${x} ${y}) scale(${(.72 + .28 * p.o).toFixed(3)} ${p.o.toFixed(3)}) translate(${-x} ${-y})`); if (p.zu) p.zu.style.opacity = p.o > .1 ? 0 : 1; }
-      else p.el.setAttribute('transform', `translate(${p.px} ${p.py}) scale(1 ${(1 + p.o * 1.4).toFixed(2)}) translate(${-p.px} ${-p.py})`);
+      if (p.art === 'schnabel') { p.el.setAttribute('transform', `rotate(${(p.o * 22).toFixed(1)} ${p.px} ${p.py})`); continue; }
+      if (p.auf) { const x = +p.auf.dataset.ax, y = +p.auf.dataset.ay; p.auf.setAttribute('transform', `translate(${x} ${y}) scale(${(.72 + .28 * p.o).toFixed(3)} ${(p.o * .55).toFixed(3)}) translate(${-x} ${-y})`); if (p.zu) p.zu.style.opacity = p.o > .1 ? 0 : 1; }
+      else p.el.setAttribute('transform', `translate(${p.px} ${p.py}) scale(1 ${(1 + p.o * .8).toFixed(2)}) translate(${-p.px} ${-p.py})`);
       continue;
     }
     else if (p.art === 'zopf') w = Math.sin(t * 2.3 + p.ph) * 7;

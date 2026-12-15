@@ -75,14 +75,14 @@ const TEXT = {
     jhutzel: 'Klein und krumm, lange Nase, kurzer weißer Bart. Ein Hutzelmännchen, das alles schon gesehen hat.',
     jbaer: 'Wolkenbart und Birnennase, breit in den Schultern, aber kein Bauch. Ein Brummbär mit weichem Kern.',
     jfischer: 'Friesenbart unter dem Kinn, Knollennase, rote Fischermütze. Der Erzähler am Hafen.'},
-  smilla: {bisher: 'Heute in der App.', jskipperin: 'Ende zwanzig, größer, schmale Taille, Hüfte, zwei Linien für die Brust. Zopf und rote Jacke. Selbstbewusst.',
+  smilla: {bisher: 'Bis v6.06 in der App.', jskipperin: 'Ende zwanzig, größer, schmale Taille, Hüfte, zwei Linien für die Brust. Zopf und rote Jacke. Selbstbewusst.',
     jdutt: 'Lässiger Dutt, enger Ringelpulli, dunkleres Rot im Haar. Sportlich und schlagfertig.', jkurz: 'Kurze Haare, blaue Regenjacke, Sommersprossen. Kess, mit frechem Blick.',
-    jjanosch: 'Am meisten Janosch: runder Kopf, rote Wangen, kleiner Körper, trotzdem mit Taille. Süß und keck.'},
-  harms: {bisher: 'Heute in der App.', jlatte: 'Lang und dünn wie ein Mast, steht zu gerade. Streng ohne ein Wort.', jknurr: 'Birnennase und grauer Schnauzer, etwas breiter. Knurrt, bevor er redet.',
+    jjanosch: 'Am meisten Janosch: runder Kopf, rote Wangen, kleiner Körper, trotzdem mit Taille. Süß und keck. Seit v6.07 Standard in der App, mit der Mütze von früher.'},
+  harms: {bisher: 'Heute in der App, seit v6.07 ohne Bart.', jlatte: 'Lang und dünn wie ein Mast, steht zu gerade. Streng ohne ein Wort.', jknurr: 'Birnennase und grauer Schnauzer, etwas breiter. Knurrt, bevor er redet.',
     jpedant: 'Klein, glatt rasiert, lange Nase, Brille. Korrekt bis zum Komma.'},
   hilke: {bisher: 'Heute in der App.', jhafen: 'Rundlicher, Knollennase, rote Wangen. Die Chefin vom Hafen.'},
   klabauter: {bisher: 'Heute in der App.', jgrau: 'Grauer Papagei mit dunklem Schnabel und größerem Kopf. Sieht klug aus, redet Quatsch.', jbunt: 'Knallbunt und rund, großer Kopf. Ein Papagei wie aus dem Bilderbuch.'},
-  backbord: {bisher: 'Heute in der App.', jkugel: 'Mit weißem Latz. (Den Körperbau der Katze kann die Zeichenmaschine noch nicht ändern, nur Fell und Kopf.)', jsocke: 'Mit weißen Pfoten wie Socken.'}
+  backbord: {bisher: 'Heute in der App, seit v6.07 mit längeren Beinen, Pfoten mit Zehen und neuem Gang.', jkugel: 'Mit weißem Latz. (Den Körperbau der Katze kann die Zeichenmaschine noch nicht ändern, nur Fell und Kopf.)', jsocke: 'Mit weißen Pfoten wie Socken.'}
 };
 const NAME = {hinnerk: "Käpt'n Hinnerk", smilla: 'Skipperin Smilla', harms: 'Kapitän Harms', hilke: 'Hafenmeisterin Hilke', klabauter: 'Papagei Klabauter', backbord: 'Bordkatze Backbord'};
 const SATZ = {hinnerk: 'Moin. Dat is die Frieda.', smilla: 'Den Schlüssel nehm ich mal.', harms: 'Ich bin dein Prüfer.', hilke: 'Erst melden, dann festmachen.', klabauter: 'Patina! Patina!', backbord: 'Miau.'};
@@ -127,7 +127,7 @@ function alles() {
   const keys = wer === 'alle' ? Object.keys(REIHE) : [wer];
   $('liste').innerHTML = keys.map(id => `<h2>${NAME[id]}</h2>` + REIHE[id].map(v => { const x = V[id][v] || {name: 'Wie bisher', kurz: '–'}, key = id + ':' + v;
     return `<div class="karte" data-id="${id}" data-v="${v}"><button class="herz" data-f="${key}" aria-pressed="${fav.includes(key)}" aria-label="Merken">♥</button>
-      <div class="kopf"><span class="nr">${x.kurz}</span><b>${x.name}${v === 'walross' || v === 'bisher' ? ' (heute)' : ''}</b></div>
+      <div class="kopf"><span class="nr">${x.kurz}</span><b>${x.name}${v === ({hinnerk: 'walross', smilla: 'jjanosch'}[id] || 'bisher') ? ' (heute)' : ''}</b></div>
       <div class="drei"><div class="bild">${vorn(id, v)}<small>${tier(id) ? 'sitzend' : 'von vorn'}</small></div><div class="bild">${seite(id, v)}<small>${tier(id) ? 'unterwegs' : 'im Gehen'}</small></div><div class="bild nah">${nah(id, v)}<small>ganz nah</small></div></div>
       <p class="text">${(TEXT[id] || {})[v] || ''}</p></div>`; }).join('')).join('');
   requestAnimationFrame(() => document.querySelectorAll('svg[data-nah]').forEach(zuschneiden));

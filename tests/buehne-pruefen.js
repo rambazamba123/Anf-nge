@@ -191,7 +191,7 @@ const lage = p => p.evaluate(() => Object.fromEntries([...document.querySelector
       const a = w && w.querySelector('.kw-v .m-auf'), offen = a ? +((a.getAttribute('transform') || '').match(/scale\([\d.]+ ([\d.]+)\)/) || [0, 0])[1] : 0;
       FILMB.sprecher(''); FILMB.pegel(null); await new Promise(r => setTimeout(r, 900)); const zurueck = w && w.querySelector('.kw-s').style.display !== 'none';
       return {vorn, offen, zurueck}; });
-    dk.vorn && dk.offen > .5 && dk.zurueck ? ok(`Deck: beim Sprechen Kopf her, Mund auf (${dk.offen.toFixed(2)}), danach zurück`) : schlecht('Deck Sprechen ' + JSON.stringify(dk));
+    dk.vorn && dk.offen > .25 && dk.zurueck ? ok(`Deck: beim Sprechen Kopf her, Mund auf (${dk.offen.toFixed(2)}), danach zurück`) : schlecht('Deck Sprechen ' + JSON.stringify(dk));
     await p.evaluate(() => setTab('cabin')); await sleep(2600);
     const r = await p.evaluate(() => { const bw = document.querySelector('.bkaj').getBoundingClientRect(), drin = id => { const e = document.querySelector('.bkaj #' + id); if (!e) return false; const q = e.getBoundingClientRect(); return q.left >= bw.left - 2 && q.right <= bw.right + 2 && q.top >= bw.top - 2 && q.bottom <= bw.bottom + 2; };
       const start = ['fk-knotenbrett', 'fk-hinnerk', 'fk-smilla', 'fk-tischplatte', 'fk-hocker', 'fk-klabauter', 'fk-backbord', 'fk-becher-hinnerk', 'fk-becher-smilla', 'fk-becher-du'].filter(id => !drin(id));
