@@ -118,7 +118,41 @@ const VARIANTEN = {hinnerk: {
   wolke: {name: 'Wolkenbart', kurz: 'H4', bart: 'rausche', typ: {k: 1.16, bw: 1.24, bh: .93, auge: 'perle', wange: 1.6}},
   gestutzt: {name: 'Kurz gestutzt', kurz: 'H5', bart: 'gestutzt', typ: {k: 1.1, bw: 1.24, bh: .97, auge: 'glanz', wange: 1.3}, farben: {bart: '#d6d0c5', haar: '#d6d0c5'}},
   zwirbel: {name: 'Zwirbelbart', kurz: 'H6', bart: 'zwirbel', typ: {k: 1.12, bw: 1.26, bh: .95, auge: 'glanz', wange: 1.5}},
-  knuddel: {name: 'Knuddel-Hinnerk', kurz: 'H7', typ: {k: 1.28, bw: 1.32, bh: .86, auge: 'perle', wange: 1.9}}
+  knuddel: {name: 'Knuddel-Hinnerk', kurz: 'H7', typ: {k: 1.28, bw: 1.32, bh: .86, auge: 'perle', wange: 1.9}},
+  /* v6.06 (Nutzer 15.12.2026: „Am besten sind schon die ‚heute in der App‘ … Wie würde sie Janosch zeichnen? Charakterbildung … Hinnerk nicht ganz so dick“):
+     Janosch-Varianten: großer Kopf, kleiner Körper, Birnennase, schmaler als bisher, leicht krumm */
+  jbirne: {name: 'Janosch: Birnennase', kurz: 'J1', bart: 'walross', nase: 'birne', w: 1.02, bauch: .22, lean: 6, typ: {k: 1.2, bw: 1.06, bh: .88, auge: 'punkt', wange: 1.8}},
+  jhutzel: {name: 'Janosch: Hutzelkapitän', kurz: 'J2', bart: 'gestutzt', nase: 'lang', h: 92, w: .96, bauch: .08, lean: 9, typ: {k: 1.28, bw: 1, bh: .82, auge: 'punkt', wange: 1.5}, farben: {bart: '#dcd6cb', haar: '#dcd6cb'}},
+  jbaer: {name: 'Janosch: Brummbär', kurz: 'J3', bart: 'rausche', nase: 'birne', w: 1.08, bauch: .18, lean: 4, typ: {k: 1.22, bw: 1.1, bh: .9, auge: 'punkt', wange: 1.9}},
+  jfischer: {name: 'Janosch: Fischermütze', kurz: 'J4', bart: 'krause', nase: 'knolle', w: 1, bauch: .2, lean: 5, typ: {k: 1.24, bw: 1.04, bh: .86, auge: 'punkt', wange: 1.7}, std: {hut: 'fischer', jacke: 'troyer'}}
+},
+/* v6.06 Janosch-Varianten der übrigen Figuren (Entwurf docs/entwuerfe/janosch-crew.html; Standard bleibt wie bisher, R7) */
+smilla: {
+  bisher: {name: 'Wie bisher', kurz: 'S0'},
+  jskipperin: {name: 'Die Skipperin', kurz: 'S1', muetze: false, h: 90, w: .84, brust: .9, taille: .64, huefte: 1.1, typ: {k: 1.02, bw: .96, bh: 1.04, auge: 'punkt', wange: .75}},
+  jdutt: {name: 'Die Lässige', kurz: 'S2', h: 88, w: .84, brust: .8, taille: .66, huefte: 1.08, typ: {k: 1.04, bw: .96, bh: 1.02, auge: 'punkt', wange: .8}, std: {haar: 'dutt', jacke: 'ringel'}, farben: {haar: '#8e3f22'}},
+  jkurz: {name: 'Die Kesse', kurz: 'S3', muetze: false, h: 87, w: .86, brust: .85, taille: .66, huefte: 1.06, typ: {k: 1.04, bw: .98, bh: 1.02, auge: 'punkt', wange: .85}, std: {haar: 'kurz', jacke: 'regen'}, farben: {haar: '#7a3418', jacke: '#2f6f8f'}},
+  jjanosch: {name: 'Die Janosch-Smilla', kurz: 'S4', muetze: false, h: 84, w: .88, brust: .75, taille: .7, huefte: 1.08, typ: {k: 1.24, bw: 1, bh: .9, auge: 'punkt', wange: 1.8}}
+},
+harms: {
+  bisher: {name: 'Wie bisher', kurz: 'P0'},
+  jlatte: {name: 'Die lange Latte', kurz: 'P1', h: 108, w: .94, bauch: 0, lean: -3, typ: {k: 1.1, bw: .94, bh: 1.06, auge: 'punkt', wange: .8}},
+  jknurr: {name: 'Der Knurrhahn', kurz: 'P2', nase: 'birne', bart: 'walross', w: 1.06, bauch: .2, lean: -1, typ: {k: 1.22, bw: 1.06, bh: .9, auge: 'punkt', wange: 1.2}, farben: {bart: '#9c9890'}},
+  jpedant: {name: 'Der Pedant', kurz: 'P3', h: 94, w: .92, bauch: .1, lean: -2, bart: '', nase: 'lang', typ: {k: 1.24, bw: .94, bh: .88, auge: 'punkt', wange: .9}}
+},
+hilke: {
+  bisher: {name: 'Wie bisher', kurz: 'L0'},
+  jhafen: {name: 'Die Hafenchefin', kurz: 'L1', nase: 'knolle', w: 1.1, bauch: .3, huefte: 1.08, typ: {k: 1.2, bw: 1.06, bh: .9, auge: 'punkt', wange: 1.7}}
+},
+klabauter: {
+  bisher: {name: 'Wie bisher', kurz: 'K0'},
+  jgrau: {name: 'Graukopf', kurz: 'K1', typ: {k: 1.3, bw: 1, bh: 1, auge: 'punkt', wange: 1.2}, farben: {kopf: '#a7adb2', koerper: '#8d949a', fluegel: '#6f777e', schnabel: '#3a3a3a', bauch: '#c2c7cb', fuss: '#5a5a5a'}},
+  jbunt: {name: 'Knallbunt', kurz: 'K2', typ: {k: 1.35, bw: 1.1, bh: .95, auge: 'punkt', wange: 1.4}, farben: {kopf: '#2f6fb0', koerper: '#e8453c', fluegel: '#f2b33c', schnabel: '#f4ead2', bauch: '#ffd84a', fuss: '#6b6b6b'}}
+},
+backbord: {
+  bisher: {name: 'Wie bisher', kurz: 'B0'},
+  jkugel: {name: 'Mit Latz', kurz: 'B1', typ: {k: 1.2, bw: 1.25, bh: .88, auge: 'punkt', wange: 1.4}, std: {fell: 'latz'}},
+  jsocke: {name: 'Die Socke', kurz: 'B2', typ: {k: 1.25, bw: .95, bh: 1.05, auge: 'punkt', wange: 1.2}, std: {fell: 'socken'}}
 }};
 /* v5.85 (O175, Nutzer 22.11.2026): Hinnerk mit Walross-Schnauzer ist Standard; „Wie bisher“ (H1) bleibt in der Werft wählbar */
 const VAR_STD = {hinnerk: 'walross'};
@@ -207,7 +241,7 @@ function glied(pts, b, farbe, extra = '') {
 }
 const hand = (x, y, rot = 0) => `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(rot)})"><path d="M-3.2 -1.5 Q-3.6 3.6 0 4.2 Q3.4 3.8 3.2 -1 Q3 -3.6 0 -3.6 Q-3 -3.6 -3.2 -1.5Z" class="f-haut ln"/><path d="M2.6 -1.2 Q5.2 -1.2 4.8 1.4" class="det"/></g>`;
 function laune(o) { return o.laune || 'normal'; }
-function kleidVon(id, o) { const f = FIG[id], k = {...f.std, ...((o && o.kleid) || {})}; for (const t of Object.keys(f.kleid)) if (!f.kleid[t][k[t]]) k[t] = f.std[t]; return k; }
+function kleidVon(id, o) { const f = mitVariante(FIG[id], variante(id, o || {})), k = {...f.std, ...((o && o.kleid) || {})};   /* v6.06: eine Variante kann eigene Standard-Kleidung haben */ for (const t of Object.keys(f.kleid)) if (!f.kleid[t][k[t]]) k[t] = f.std[t]; return k; }
 
 /* Augen in fünf Arten; die Größe kommt vom Körperbau (o._t), Glanzlichter bleiben auch in dunklen Stilen hell */
 function augeSvg(ax, ay, o, staunt, rx, ry) {
@@ -298,9 +332,11 @@ function bartSeite(f, o, hx, hy, mundL) {
     + pf(`M${X(7.2)} ${Y(4.2)} Q${X(10.6)} ${Y(3.4)} ${X(12.6)} ${Y(4.8)} Q${X(14.6)} ${Y(6)} ${X(16)} ${Y(4.4)} Q${X(16.8)} ${Y(3.2)} ${X(15.8)} ${Y(2.4)} Q${X(16.2)} ${Y(3.8)} ${X(15)} ${Y(4.4)} Q${X(13.6)} ${Y(5.2)} ${X(12.4)} ${Y(6.2)} Q${X(9.6)} ${Y(6.8)} ${X(7.2)} ${Y(5.8)}Z`);
   return '';
 }
+/* v6.06 Birnennase wie bei Janosch: oben schmal, unten dick und rot */
+const NASE_BIRNE = (hx, hy) => `<path d="M${r1(hx - .6)} ${r1(hy - 2.6)} Q${r1(hx - 4.8)} ${r1(hy + 4.6)} ${r1(hx + 1)} ${r1(hy + 5.6)} Q${r1(hx + 6.8)} ${r1(hy + 4.6)} ${r1(hx + 2.8)} ${r1(hy - 2.6)} Q${r1(hx + 1.1)} ${r1(hy - 3.6)} ${r1(hx - .6)} ${r1(hy - 2.6)}Z" class="f-haut ln"/><circle cx="${r1(hx + 1.6)}" cy="${r1(hy + 3)}" r="2.4" class="wange"/>`;
 function bartVorn(f, o, hx, hy, mund, mundL) {
   const b = f.bart, X = v => r1(hx + v), Y = v => r1(hy + v);
-  const nase = f.nase === 'knolle' ? `<circle cx="${X(1.2)}" cy="${Y(2.4)}" r="3.6" class="f-haut ln"/><circle cx="${X(1.6)}" cy="${Y(2.8)}" r="2" class="wange"/>` : '';
+  const nase = f.nase === 'knolle' ? `<circle cx="${X(1.2)}" cy="${Y(2.4)}" r="3.6" class="f-haut ln"/><circle cx="${X(1.6)}" cy="${Y(2.8)}" r="2" class="wange"/>` : f.nase === 'birne' ? NASE_BIRNE(hx, hy) : '';
   const kurz = (extra = '') => pf(`M${X(-8.4)} ${Y(2)} Q${X(-8)} ${Y(11)} ${X(0)} ${Y(11.6)} Q${X(8)} ${Y(11)} ${X(8.4)} ${Y(2)} Q${X(6)} ${Y(8.4)} ${X(0)} ${Y(8.4)} Q${X(-6)} ${Y(8.4)} ${X(-8.4)} ${Y(2)}Z`, extra ? 'f-bart' : 'f-bart ln', extra);
   if (b === 'krause') return mund + pf(`M${X(-9.4)} ${Y(-1.6)} Q${X(-11.2)} ${Y(12.4)} ${X(0)} ${Y(16.4)} Q${X(11.2)} ${Y(12.4)} ${X(9.4)} ${Y(-1.6)} Q${X(8.6)} ${Y(5.4)} ${X(5.8)} ${Y(9.4)} Q${X(.4)} ${Y(11.8)} ${X(-5.4)} ${Y(9.4)} Q${X(-8.6)} ${Y(5.4)} ${X(-9.4)} ${Y(-1.6)}Z`)
     + `<path d="M${X(-4)} ${Y(12)} q1 2.2 3 2.8 M${X(4)} ${Y(12)} q-1 2.2 -3 2.8 M${X(-8)} ${Y(6)} q0 2.6 1.6 4 M${X(8)} ${Y(6)} q0 2.6 -1.6 4" class="det"/>`;
@@ -342,6 +378,7 @@ function kopfSeite(id, f, k, o, hx, hy) {
   /* Nase */
   const N = {knolle: `<path d="M${hx + 8.6} ${hy - 1.8} Q${hx + 13.6} ${hy - 1.6} ${hx + 13} ${hy + 2.6} Q${hx + 12.2} ${hy + 5} ${hx + 9} ${hy + 3.8}" class="f-haut ln"/><circle cx="${hx + 11.2}" cy="${hy + 1.6}" r="1.8" class="wange"/>`,
     stups: `<path d="M${hx + 9} ${hy - 1} Q${hx + 11.4} ${hy + 1.2} ${hx + 10.6} ${hy + 2.4} Q${hx + 9.8} ${hy + 3} ${hx + 9} ${hy + 2.6}" class="f-haut ln"/>`,
+    birne: `<path d="M${hx + 8.4} ${hy - 3.4} Q${hx + 11} ${hy - 2.6} ${hx + 11.6} ${hy} Q${hx + 16.4} ${hy + 1} ${hx + 15.4} ${hy + 4.6} Q${hx + 13.6} ${hy + 7.4} ${hx + 9.4} ${hy + 5}" class="f-haut ln"/><circle cx="${hx + 13}" cy="${hy + 3}" r="2.2" class="wange"/>`,
     gerade: `<path d="M${hx + 9} ${hy - 3} L${hx + 11.6} ${hy + 2.2} Q${hx + 11} ${hy + 3.4} ${hx + 9.2} ${hy + 3.2}" class="f-haut ln"/>`,
     lang: `<path d="M${hx + 8.8} ${hy - 3.4} Q${hx + 13.8} ${hy + 2.2} ${hx + 13.6} ${hy + 3.6} Q${hx + 12.6} ${hy + 4.6} ${hx + 9.2} ${hy + 3.8}" class="f-haut ln"/>`}[f.nase] || '';
   s += N;
@@ -356,6 +393,7 @@ function kopfSeite(id, f, k, o, hx, hy) {
   if (f.bart === 'kurz') s += `<path d="M${hx - 2.6} ${hy + 3} Q${hx - 2.4} ${hy + 10.6} ${hx + 3} ${hy + 11} Q${hx + 9.6} ${hy + 10.6} ${hx + 10.6} ${hy + 4.6} Q${hx + 9} ${hy + 8.4} ${hx + 6.4} ${hy + 8.4} Q${hx + 2} ${hy + 8.4} ${hx - 2.6} ${hy + 3}Z" class="f-bart ln"/>`;
   if (f.bart === 'schnauz') s += schnauz('seite', hx, hy);
   s += bartSeite(f, o, hx, hy, MUND[L]);
+  if (f.nase === 'birne') s += N;   /* v6.06: die Birnennase liegt über dem Schnauzer */
   /* Smilla (v5.78, Nutzer: „etwas attraktiver“, jugendfrei): Wimpern, Lippen, eine lose Strähne */
   if (id === 'smilla') s += `<path d="M${ax + 1} ${ay - 1.3} l1.7 -1.1 M${ax + 1.5} ${ay - .3} l1.9 -.5" class="det" style="opacity:1"/><path d="M${hx - 1} ${hy - 8} Q${hx - 4.6} ${hy - 1} ${hx - 2.6} ${hy + 6}" class="s-haar" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
   /* Haar vorn und oben */
@@ -374,7 +412,7 @@ function kopfSeite(id, f, k, o, hx, hy) {
     if (k.hut === 'fischer') s += `<path d="M${hx - 9.8} ${hy - 4} Q${hx - 10.6} ${hy - 17} ${hx} ${hy - 17.2} Q${hx + 10.6} ${hy - 17} ${hx + 10.2} ${hy - 4.6}Z" fill="#b8402f" class="ln"/><path d="M${hx - 10.4} ${hy - 8.4} H${hx + 10.6} V${hy - 4} H${hx - 10.4}Z" fill="#9c3426" class="ln"/>${[-6, -2, 2, 6].map(x => `<path d="M${hx + x} ${hy - 8} V${hy - 4.4}" class="det"/>`).join('')}`;
     if (k.hut === 'suedwester') s += `<path d="M${hx - 8} ${hy - 6} Q${hx - 7} ${hy - 16} ${hx + 1} ${hy - 16} Q${hx + 9} ${hy - 16} ${hx + 9} ${hy - 6}Z" fill="#e7b730" class="ln"/><path d="M${hx + 13} ${hy - 6} Q${hx} ${hy - 9} ${hx - 13} ${hy - 4} Q${hx - 16} ${hy + 3} ${hx - 13} ${hy + 4} Q${hx - 10} ${hy - 1} ${hx - 2} ${hy - 4} Q${hx + 6} ${hy - 6} ${hx + 13} ${hy - 6}Z" fill="#e7b730" class="ln"/>`;
   }
-  if (id === 'smilla' && k.jacke !== 'ringel') s += `<path d="M${hx - 9.4} ${hy - 6} Q${hx - 9} ${hy - 14.6} ${hx + .4} ${hy - 14.8} Q${hx + 9.6} ${hy - 14.4} ${hx + 9.4} ${hy - 6.4} Q${hx} ${hy - 9} ${hx - 9.4} ${hy - 6}Z" class="f-hut ln"/><circle cx="${hx - 1}" cy="${hy - 16}" r="2.6" class="f-akzent ln"/>`;
+  if (id === 'smilla' && k.jacke !== 'ringel' && f.muetze !== false) s += `<path d="M${hx - 9.4} ${hy - 6} Q${hx - 9} ${hy - 14.6} ${hx + .4} ${hy - 14.8} Q${hx + 9.6} ${hy - 14.4} ${hx + 9.4} ${hy - 6.4} Q${hx} ${hy - 9} ${hx - 9.4} ${hy - 6}Z" class="f-hut ln"/><circle cx="${hx - 1}" cy="${hy - 16}" r="2.6" class="f-akzent ln"/>`;
   if (id === 'harms' && k.hut === 'kapitaen') s += `<path d="M${hx - 10.4} ${hy - 7.6} Q${hx - 12} ${hy - 16.4} ${hx + 1} ${hy - 16.6} Q${hx + 13} ${hy - 16.2} ${hx + 11.6} ${hy - 8.4}Z" class="f-hut ln"/><path d="M${hx - 9} ${hy - 8.4} H${hx + 10.4} V${hy - 5} H${hx - 9}Z" class="tinte"/>
     <path d="M${hx + 4} ${hy - 5.4} Q${hx + 12} ${hy - 6} ${hx + 15.4} ${hy - 3.4} Q${hx + 10} ${hy - 2.4} ${hx + 4} ${hy - 3.4}Z" class="tinte"/><circle cx="${hx + 6.4}" cy="${hy - 10.6}" r="1.8" class="f-akzent ln"/>`;
   return `<g class="kopfg"${dreh(o, 'kopf', f.wer, hx - 1, hy + 9)}>${s}</g>`;
@@ -397,7 +435,7 @@ function kopfVorn(id, f, k, o, hx, hy) {
   s += [-1, 1].map(sd => { const ax = hx + sd * 3.8 + .6; return `<g class="auge"${dreh(o, 'blink', f.wer, ax, ay)}>${L === 'lacht' ? `<path d="M${ax - 1.5} ${ay + .4} Q${ax} ${ay - 1.6} ${ax + 1.5} ${ay + .4}" class="det" style="opacity:1"/>` : augeSvg(ax, ay, o, L === 'staunt', 1.1, 1.35)}</g>
     <path d="M${ax - 2.3} ${ay - 3 - (sd < 0 ? braue * .3 : 0)} Q${ax} ${ay - 4} ${ax + 2.3} ${ay - 3 - (sd > 0 ? braue * .3 : 0) + (braue > 0 ? sd * -1.2 : 0)}" class="det" style="opacity:1;stroke-width:calc(var(--strich) * ${id === 'hinnerk' ? 1.4 : .9})${id === 'hinnerk' ? ';stroke:var(--bart)' : ''}"/>`; }).join('');
   if (f.brille) s += [-1, 1].map(sd => `<circle cx="${hx + sd * 3.8 + .6}" cy="${ay}" r="2.8" fill="#fff" fill-opacity=".18" class="det" style="opacity:1"/>`).join('') + `<path d="M${hx - .6} ${ay} H${hx + 1.8}" class="det" style="opacity:1"/>`;
-  s += {knolle: `<circle cx="${hx + 1.2}" cy="${hy + 2.4}" r="3.6" class="f-haut ln"/><circle cx="${hx + 1.6}" cy="${hy + 2.8}" r="2" class="wange"/>`, stups: `<path d="M${hx + .2} ${hy + .6} Q${hx + 2.6} ${hy + 3.2} ${hx + .4} ${hy + 3.6}" class="det" style="opacity:1"/>`,
+  s += {knolle: `<circle cx="${hx + 1.2}" cy="${hy + 2.4}" r="3.6" class="f-haut ln"/><circle cx="${hx + 1.6}" cy="${hy + 2.8}" r="2" class="wange"/>`, birne: NASE_BIRNE(hx, hy), stups: `<path d="M${hx + .2} ${hy + .6} Q${hx + 2.6} ${hy + 3.2} ${hx + .4} ${hy + 3.6}" class="det" style="opacity:1"/>`,
     gerade: `<path d="M${hx + .8} ${hy - 1} L${hx + 2} ${hy + 3} L${hx} ${hy + 3.4}" class="det" style="opacity:1"/>`, lang: `<path d="M${hx + .6} ${hy - 2} Q${hx + 3.6} ${hy + 3} ${hx + 2.6} ${hy + 4.4} Q${hx + 1} ${hy + 4.8} ${hx - .4} ${hy + 4}" class="f-haut ln"/>`}[f.nase] || '';
   const mx = hx + .8, my = hy + 6.4;
   const MUND = {froh: `<path d="M${mx - 2.6} ${my - .6} Q${mx} ${my + 2} ${mx + 2.6} ${my - .6}" class="det" style="opacity:1"/>`, lacht: `<path d="M${mx - 2.8} ${my - .8} Q${mx} ${my + 3.4} ${mx + 2.8} ${my - .8}Z" fill="#7a2e22" class="det" style="opacity:1"/>`,
@@ -423,7 +461,7 @@ function kopfVorn(id, f, k, o, hx, hy) {
     if (k.hut === 'fischer') s += `<path d="M${hx - 10.6} ${hy - 4} Q${hx - 11} ${hy - 18} ${hx} ${hy - 18} Q${hx + 11} ${hy - 18} ${hx + 10.6} ${hy - 4}Z" fill="#b8402f" class="ln"/><path d="M${hx - 11} ${hy - 8.4} H${hx + 11} V${hy - 4} H${hx - 11}Z" fill="#9c3426" class="ln"/>`;
     if (k.hut === 'suedwester') s += `<path d="M${hx - 8.6} ${hy - 6} Q${hx - 8} ${hy - 16.4} ${hx} ${hy - 16.4} Q${hx + 8} ${hy - 16.4} ${hx + 8.6} ${hy - 6}Z" fill="#e7b730" class="ln"/><path d="M${hx - 15} ${hy - 4} Q${hx} ${hy - 9} ${hx + 15} ${hy - 4} Q${hx + 13} ${hy - 1} ${hx + 11} ${hy - 2} Q${hx} ${hy - 6} ${hx - 11} ${hy - 2} Q${hx - 13} ${hy - 1} ${hx - 15} ${hy - 4}Z" fill="#e7b730" class="ln"/>`;
   }
-  if (id === 'smilla' && k.jacke !== 'ringel') s += `<path d="M${hx - 9.8} ${hy - 6.4} Q${hx - 10} ${hy - 15} ${hx} ${hy - 15.2} Q${hx + 10} ${hy - 15} ${hx + 9.8} ${hy - 6.4} Q${hx} ${hy - 9.4} ${hx - 9.8} ${hy - 6.4}Z" class="f-hut ln"/><circle cx="${hx}" cy="${hy - 16.4}" r="2.6" class="f-akzent ln"/>`;
+  if (id === 'smilla' && k.jacke !== 'ringel' && f.muetze !== false) s += `<path d="M${hx - 9.8} ${hy - 6.4} Q${hx - 10} ${hy - 15} ${hx} ${hy - 15.2} Q${hx + 10} ${hy - 15} ${hx + 9.8} ${hy - 6.4} Q${hx} ${hy - 9.4} ${hx - 9.8} ${hy - 6.4}Z" class="f-hut ln"/><circle cx="${hx}" cy="${hy - 16.4}" r="2.6" class="f-akzent ln"/>`;
   if (id === 'harms' && k.hut === 'kapitaen') s += `<path d="M${hx - 12} ${hy - 8} Q${hx - 13} ${hy - 17} ${hx} ${hy - 17.4} Q${hx + 13} ${hy - 17} ${hx + 12} ${hy - 8}Z" class="f-hut ln"/><path d="M${hx - 10} ${hy - 8.6} H${hx + 10} V${hy - 5} H${hx - 10}Z" class="tinte"/><path d="M${hx - 9} ${hy - 5} Q${hx} ${hy - 1.4} ${hx + 9} ${hy - 5}Z" class="tinte"/><circle cx="${hx}" cy="${hy - 11.4}" r="2" class="f-akzent ln"/>`;
   return `<g class="kopfg"${dreh(o, 'kopf', f.wer, hx, hy + 9)}>${s}</g>`;
 }
@@ -440,7 +478,7 @@ function kopfRuecken(id, f, k, o, hx, hy) {
   if (id === 'hinnerk' && k.hut === 'elbsegler') s += `<path d="M${hx - 10.6} ${hy - 3} Q${hx - 11} ${hy - 16} ${hx} ${hy - 16.2} Q${hx + 11} ${hy - 16} ${hx + 10.6} ${hy - 3} Q${hx} ${hy - 5} ${hx - 10.6} ${hy - 3}Z" class="f-hut ln"/><path d="M${hx - 10.6} ${hy - 6.4} Q${hx} ${hy - 8.4} ${hx + 10.6} ${hy - 6.4} V${hy - 3} Q${hx} ${hy - 5} ${hx - 10.6} ${hy - 3}Z" class="tinte" opacity=".7"/>`;
   if (id === 'hinnerk' && k.hut === 'fischer') s += `<path d="M${hx - 10.6} ${hy - 4} Q${hx - 11} ${hy - 18} ${hx} ${hy - 18} Q${hx + 11} ${hy - 18} ${hx + 10.6} ${hy - 4}Z" fill="#b8402f" class="ln"/><path d="M${hx - 11} ${hy - 8.4} H${hx + 11} V${hy - 4} H${hx - 11}Z" fill="#9c3426" class="ln"/>`;
   if (id === 'hinnerk' && k.hut === 'suedwester') s += `<path d="M${hx - 8.6} ${hy - 6} Q${hx - 8} ${hy - 16.4} ${hx} ${hy - 16.4} Q${hx + 8} ${hy - 16.4} ${hx + 8.6} ${hy - 6}Z" fill="#e7b730" class="ln"/><path d="M${hx - 14} ${hy - 3} Q${hx} ${hy - 7} ${hx + 14} ${hy - 3} Q${hx + 14} ${hy + 6} ${hx} ${hy + 7} Q${hx - 14} ${hy + 6} ${hx - 14} ${hy - 3}Z" fill="#e7b730" class="ln"/>`;
-  if (id === 'smilla' && k.jacke !== 'ringel') s += `<path d="M${hx - 9.8} ${hy - 6.4} Q${hx - 10} ${hy - 15} ${hx} ${hy - 15.2} Q${hx + 10} ${hy - 15} ${hx + 9.8} ${hy - 6.4}Z" class="f-hut ln"/><circle cx="${hx}" cy="${hy - 16.4}" r="2.6" class="f-akzent ln"/>`;
+  if (id === 'smilla' && k.jacke !== 'ringel' && f.muetze !== false) s += `<path d="M${hx - 9.8} ${hy - 6.4} Q${hx - 10} ${hy - 15} ${hx} ${hy - 15.2} Q${hx + 10} ${hy - 15} ${hx + 9.8} ${hy - 6.4}Z" class="f-hut ln"/><circle cx="${hx}" cy="${hy - 16.4}" r="2.6" class="f-akzent ln"/>`;
   if (id === 'harms' && k.hut === 'kapitaen') s += `<path d="M${hx - 12} ${hy - 8} Q${hx - 13} ${hy - 17} ${hx} ${hy - 17.4} Q${hx + 13} ${hy - 17} ${hx + 12} ${hy - 8}Z" class="f-hut ln"/><path d="M${hx - 10} ${hy - 8.6} H${hx + 10} V${hy - 5} H${hx - 10}Z" class="tinte"/>`;
   s = haarHinten(f, 'ruecken', hx, hy) + s + haarVorn(f, 'ruecken', hx, hy);
   if (f.frisur || ['hafenmeister', 'schleuse'].includes(id)) s += hutGen(k.hut, 'ruecken', hx, hy);
@@ -532,10 +570,12 @@ function menschSeite(id, f, k, o) {
   s += arm([[0, 0], [1.6, 13], [4, 24]], wv, true, '');
   s += `${glied(beinV, 8.6 * w, 'hose')}` + stiefel(beinV[2], false);
   /* Rumpf */
-  const ta = id === 'smilla' || f.rund ? .8 : 1, ru = f.rund ? 1.1 : 1;
-  const T = [L(-3, -77 + dy), L(-8 * w, -74 + dy), L(-10.4 * w * ta, -58 + dy), L(-9.6 * w * ru, -46 + dy), L(-10.4 * w * ru, -38 + dy), L(10 * w + b * 3, -38 + dy), L(10.6 * w * (ta < 1 ? (f.rund ? 1.02 : .92) : 1) + b * 8, -54 + dy), L(8 * w * ta + b * 3, -62 + dy), L(5, -75 + dy), L(3, -77 + dy)];
+  const ta = f.taille ? Math.min(1, f.taille + .06) : id === 'smilla' || f.rund ? .8 : 1, ru = (f.rund ? 1.1 : 1) * (f.huefte || 1), br = f.brust || 0;   /* v6.06: Taille, Hüfte und Brust je Variante */
+  const T = [L(-3, -77 + dy), L(-8 * w, -74 + dy), L(-10.4 * w * ta, -58 + dy), L(-9.6 * w * ru, -46 + dy), L(-10.4 * w * ru, -38 + dy), L(10 * w + b * 3, -38 + dy), L(10.6 * w * (ta < 1 ? (f.rund ? 1.02 : .92) : 1) + b * 8, -54 + dy), L(8 * w * ta + b * 3 + br * 3.2, -62 + dy), L(5, -75 + dy), L(3, -77 + dy)];
   s += `<path d="M${pt(T[0])} Q${pt(T[1])} ${pt(L(-8.6 * w, -70 + dy))} Q${pt(T[2])} ${pt(T[3])} L${pt(T[4])} Q${pt(L(0, -36 + dy))} ${pt(T[5])} Q${pt(T[6])} ${pt(T[7])} Q${pt(T[8])} ${pt(T[9])}Z" class="f-jacke ln" ${jackenFarbe(id, k)}/>`;
   s += `<path d="M${pt(L(-9.8 * w, -58 + dy))} Q${pt(L(-10 * w, -42 + dy))} ${pt(L(-8 * w, -39 + dy))} L${pt(L(-4 * w, -39 + dy))} Q${pt(L(-7 * w, -48 + dy))} ${pt(L(-7.4 * w, -60 + dy))}Z" class="sch"/><path d="M${pt(L(-9.4 * w, -56 + dy))} L${pt(L(-6 * w, -40 + dy))}" class="schraff"/>`;
+  /* v6.06 (Nutzer 15.12.2026: „mit wenigen Mitteln, ggf. 2 Linien für die Brüste“): eine Linie im Profil, jugendfrei */
+  if (br) s += `<path d="M${pt(L(7.4 * w, -68.5 + dy))} Q${pt(L(9.4 * w + br * 3.6, -64 + dy))} ${pt(L(7.6 * w + br * 1.6, -59.2 + dy))}" class="det" style="opacity:.85"/>`;
   s += `<g transform="translate(${r1(ln * .5)} 0)">${jackeDetails(id, k, 'seite', -9.6 * w, 8 * w + b * 3, -74 + dy, -38 + dy, b)}${weste(id, k, 'seite', -9.6 * w, 9.6 * w + b * 3, -73 + dy, -40 + dy)}</g>`;
   /* Kopf */
   const [hx, hy] = L(3.4, -86.4 + dy);
@@ -575,10 +615,12 @@ function menschVorn(id, f, k, o) {
   const schwung = sd => G && !G.tasche ? (1 + sd * Math.sin(gph)) * G.arm * .09 : 0, buck = pose === 'buecken';
   beine.forEach((pts, i) => { s += glied(pts, 8.6 * w, 'hose'); const a = pts[2]; s += `<path d="M${a[0] - 4.6} ${a[1] - 9} H${a[0] + 4.6} V${a[1] + 5} H${a[0] - 4.6}Z" class="f-stiefel ln"/><path d="M${a[0] - 5.4} ${a[1] + 4} Q${a[0]} ${a[1] + 2.6} ${a[0] + 5.4} ${a[1] + 4} Q${a[0] + 6} ${a[1] + 7.6} ${a[0]} ${a[1] + 7.6} Q${a[0] - 6} ${a[1] + 7.6} ${a[0] - 5.4} ${a[1] + 4}Z" class="f-stiefel ln"/>`; });
   const beinS = s; s = '';   /* Beine getrennt, damit das Bücken nur den Oberkörper staucht */
-  const ta = id === 'smilla' || f.rund ? .74 : 1, ru = f.rund ? 1.08 : 1;
+  const ta = f.taille || (id === 'smilla' || f.rund ? .74 : 1), ru = (f.rund ? 1.08 : 1) * (f.huefte || 1), br = f.brust || 0;   /* v6.06 */
   const T = `M-3.4 ${-77 + dy} Q${-9 * w} ${-76 + dy} ${-10.4 * w} ${-71 + dy} Q${-12 * w * ta - b * 2} ${-56 + dy} ${-11 * w * ru - b * 2} ${-46 + dy} L${-11.6 * w * ru - b} ${-38 + dy} Q0 ${-35.6 + dy} ${11.6 * w * ru + b} ${-38 + dy} L${11 * w * ru + b * 2} ${-46 + dy} Q${12 * w * ta + b * 2} ${-56 + dy} ${10.4 * w} ${-71 + dy} Q${9 * w} ${-76 + dy} 3.4 ${-77 + dy}Z`;
   s += `<path d="${T}" class="f-jacke ln" ${jackenFarbe(id, k)}/><path d="M${-11 * w} ${-60 + dy} Q${-11.6 * w} ${-44 + dy} ${-9 * w} ${-38.6 + dy} L${-5 * w} ${-38 + dy} Q${-8 * w} ${-50 + dy} ${-8.4 * w} ${-62 + dy}Z" class="sch"/>`;
   s += jackeDetails(id, k, 'vorn', -11 * w, 11 * w, -74 + dy, -38 + dy, b) + weste(id, k, 'vorn', -11 * w, 11 * w, -73 + dy, -40 + dy);
+  /* v6.06: zwei kurze Bögen für die Brust (nur mit f.brust, jugendfrei) */
+  if (br) s += [-1, 1].map(sd => `<path d="M${r1(sd * 8.2 * w)} ${r1(-66 + dy)} Q${r1(sd * (6.6 * w + br * 1.2))} ${r1(-60.2 + dy + br)} ${r1(sd * 1.6 * w)} ${r1(-62.6 + dy)}" class="det" style="opacity:.85"/>`).join('');
   const hx = .4, hy = -86.6 + dy;
   s += `<path d="M-3 ${hy + 7} V${hy + 11} H3 V${hy + 7}" class="f-haut ln"/>`;
   const teil1 = s; s = '';
@@ -972,7 +1014,7 @@ function papagei(f, k, o) {
 function figur(id, o = {}) {
   css();
   const f0 = FIG[id]; if (!f0) return '';
-  const k = kleidVon(id, o.kleid ? o : {kleid: (look().kleid || {})[id]});
+  const k = kleidVon(id, o.kleid ? o : {kleid: (look().kleid || {})[id], var: o.var});
   const L0 = look(), V = variante(id, o), f = mitVariante(f0, V), T = typVon(id, o);
   /* v5.85 (Nutzer 22.11.2026: „die Figuren außer den Tieren mit den Punktaugen“): Menschen haben Punktaugen, solange in der Werft keine andere Augenart gewählt ist */
   o = {...o, _t: T, auge: o.auge || L0.auge || (f.tier ? null : 'punkt')};
@@ -995,7 +1037,7 @@ function figur(id, o = {}) {
    o.kante = Tischkante (lokales y, wie bei der Pose), o.halt = 'becher' (Hinnerk), 'stift' (Smilla) oder nichts */
 function tischArme(id, o = {}) {
   css(); const f0 = FIG[id]; if (!f0 || f0.tier) return '';
-  const f = mitVariante(f0, variante(id, o)), k = kleidVon(id, o.kleid ? o : {kleid: (look().kleid || {})[id]}), T = typVon(id, o);
+  const f = mitVariante(f0, variante(id, o)), k = kleidVon(id, o.kleid ? o : {kleid: (look().kleid || {})[id], var: o.var}), T = typVon(id, o);
   const w = f.w, ar = aermelFarbe(id, k), sy = -51, ke = o.kante != null ? o.kante : sy + 14, hy = ke + 9.5;
   let s = '';
   for (const sd of [-1, 1]) {
@@ -1006,7 +1048,8 @@ function tischArme(id, o = {}) {
     s += `<ellipse cx="${r1(hx - sd * .5)}" cy="${r1(hy + 2.2)}" rx="3.4" ry="2.5" class="f-haut ln"/><path d="M${r1(hx - sd * 2.6)} ${r1(hy + 3)} q${sd * 2.2} 1.3 ${sd * 4.4} .1" class="det"/>`;
   }
   const sk = f.h / 100;
-  return `<g class="cr cr-${id} stil"><g transform="scale(${sk})"><g transform="scale(${T.bw} ${T.bh})">${s}</g></g></g>`;
+  const vfa = f.farben !== f0.farben ? ` style="${Object.entries(f.farben).filter(([t, c]) => f0.farben[t] !== c).map(([t, c]) => `--${id}-${t}:${c}`).join(';')}"` : '';   /* v6.06: Farben der Variante auch an den Armen */
+  return `<g class="cr cr-${id} stil"${vfa}><g transform="scale(${sk})"><g transform="scale(${T.bw} ${T.bh})">${s}</g></g></g>`;
 }
 /* Sprechen ohne Filmbühne (Medaillon, Entwurfsseiten): Mund 0…1 öffnen, Schnabel aufmachen, Kopf zum Betrachter drehen (0 = Seite, 1 = vorn) */
 function mundSetzen(el, v) {

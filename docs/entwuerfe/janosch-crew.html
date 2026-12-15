@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de" data-stil="laviert">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crew mit Janosch-Blick</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Entwurf v6.06 (Nutzer 15.12.2026): „Am besten sind schon die ‚heute in der App‘. Diese weiter bearbeiten. Schau sie dir aus künstlerischer Sicht an.
+   Wie würde sie Janosch zeichnen? Gib mir davon nochmal Varianten. Zeichenstil passt so. Es geht um: Charakterbildung, sexy Smilla, mit wenigen Mitteln,
+   ggf. 2 Linien für die Brüste o. ä. Gib mir jeweils auch eine Nahansicht, da man sie im Sitzen auch von sehr nah sieht.“
+   Gezeichnet von figuren.js (dieselbe Maschine wie in der App), neue Varianten in FIGUREN.VARIANTEN; Standard in der App bleibt wie bisher. */
+:root{--bg:#e8e2d3;--paper:#fbf6ec;--ink:#2a2019;--muted:#6c5f52;--line:#e1d5bf;--sea:#2d5f6a;--accent:#f0a23a;--accent-ink:#3a2408;--chip:#f3ece0;
+  --hfont:"Baloo 2","Trebuchet MS",sans-serif;--bfont:"Nunito","Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15212a;--paper:#22303a;--ink:#f1e8d8;--muted:#a9b3b6;--line:#344854;--sea:#7fb3bd;--accent:#f3b04f;--accent-ink:#2a1a05;--chip:#2b3a45}}
+:root[data-theme="dark"]{--bg:#15212a;--paper:#22303a;--ink:#f1e8d8;--muted:#a9b3b6;--line:#344854;--sea:#7fb3bd;--accent:#f3b04f;--accent-ink:#2a1a05;--chip:#2b3a45}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+body{color:var(--ink);font-family:var(--bfont);font-size:15px;line-height:1.45;padding:14px max(12px,env(safe-area-inset-right,0px)) 96px max(12px,env(safe-area-inset-left,0px))}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--hfont);font-size:28px;line-height:1.05;margin:0}
+h2{font-family:var(--hfont);font-size:20px;line-height:1.1;margin:8px 2px 0}
+p{margin:0}.lead{color:var(--muted);font-size:14px}
+.eyebrow{font-family:var(--hfont);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);font-weight:700}
+.blick{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px}
+.blick b{font-family:var(--hfont);font-size:15px}.blick ul{margin:6px 0 0;padding-left:18px}.blick li{margin:2px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:700 13px var(--bfont);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chips button.an{background:var(--sea);color:#fff;border-color:var(--sea)}
+.karte{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 8px 10px;display:flex;flex-direction:column;gap:6px;position:relative}
+.karte .kopf{display:flex;align-items:center;gap:8px;padding-right:44px}
+.nr{font:800 13px var(--hfont);background:var(--sea);color:#fff;border-radius:8px;padding:1px 7px}
+.karte b{font:800 16px var(--hfont)}
+.drei{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:6px}
+.bild{border-radius:10px;overflow:hidden;position:relative;aspect-ratio:3/4;background:linear-gradient(#f6eedd,#efe3c8);cursor:pointer}
+.bild.nah{background:linear-gradient(#6e4a2e 0 70%,#5a3a22 70%)}
+.bild svg{position:absolute;inset:0;width:100%;height:100%}
+.bild small{position:absolute;left:5px;bottom:4px;font:700 10.5px var(--bfont);color:#5a4a3a;background:rgba(255,250,240,.8);border-radius:6px;padding:0 5px;z-index:2}
+.text{font-size:13px;color:var(--muted)}
+.herz{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--chip);color:#b5373a;border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer}
+.herz[aria-pressed="true"]{background:#b5373a;color:#fff;border-color:#b5373a}
+.leiste{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:5}
+.leiste button{font:800 14px var(--bfont);border:0;border-radius:14px;padding:11px 16px;background:var(--accent);color:var(--accent-ink);cursor:pointer;flex:none}
+.leiste span{font-size:13px;color:var(--muted)}
+.atmen{transform-box:view-box;animation:atmen 3.4s ease-in-out infinite}@keyframes atmen{50%{transform:translateY(-.35px) scale(1.004)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Entwurf v6.06 · aufbauend auf „Heute in der App“</div>
+  <h1>Crew mit Janosch-Blick</h1>
+  <p class="lead">Dieselben Figuren wie in der App, gleicher Zeichenstil (Feder laviert), aber mit mehr Charakter. Jede Variante dreimal: von vorn, von der Seite im Gehen und ganz nah am Tisch, so wie man sie in der Kajüte sieht. Antippen lässt sie reden. ♥ markiert, unten kopierst du die Auswahl.</p>
+  <div class="blick"><b>Wie würde Janosch sie zeichnen?</b>
+    <ul>
+      <li><b>Großer Kopf, kleiner Körper.</b> Der Kopf trägt den Charakter, der Körper ist ein Sack mit Beinchen. Darum sind alle Köpfe etwas größer, die Beine kürzer.</li>
+      <li><b>Die Nase ist das Gesicht.</b> Janosch-Leute haben dicke Birnennasen, oft rot. Hinnerk und Harms bekommen sie zur Auswahl.</li>
+      <li><b>Punktaugen, eng zusammen, dazu buschige Brauen.</b> Fast keine Mimik, die Haltung erzählt.</li>
+      <li><b>Krumme Haltung.</b> Alte Leute lehnen nach vorn, Strenge stehen zu gerade. Hinnerk ist jetzt schmaler, aber gebeugt.</li>
+      <li><b>Wenige Linien.</b> Für Smillas Figur reichen eine schmale Taille, etwas Hüfte und zwei kurze Bögen auf der Jacke, im Profil ein einziger Bogen. Mehr braucht es nicht, und es bleibt jugendfrei.</li>
+    </ul>
+  </div>
+  <div class="chips" id="wer"></div>
+  <div id="liste"></div>
+</div>
+<div class="leiste"><span id="zahl">Noch nichts markiert</span><button id="kopie">📋 Auswahl kopieren</button></div>
+<script src="../../figuren.js"></script>
+<script>
+(() => {
+'use strict';
+const F = window.FIGUREN, V = F.VARIANTEN, $ = id => document.getElementById(id), r1 = n => Math.round(n * 10) / 10;
+const TEXT = {
+  hinnerk: {bisher: 'Heute in der App: kräftig, Walross-Schnauzer.', walross: 'Der heutige Standard zum Vergleich.',
+    jbirne: 'Dicke Birnennase, Walross-Schnauzer, schmaler Körper, leicht nach vorn gebeugt. Brummig und gemütlich.',
+    jhutzel: 'Klein und krumm, lange Nase, kurzer weißer Bart. Ein Hutzelmännchen, das alles schon gesehen hat.',
+    jbaer: 'Wolkenbart und Birnennase, breit in den Schultern, aber kein Bauch. Ein Brummbär mit weichem Kern.',
+    jfischer: 'Friesenbart unter dem Kinn, Knollennase, rote Fischermütze. Der Erzähler am Hafen.'},
+  smilla: {bisher: 'Heute in der App.', jskipperin: 'Ende zwanzig, größer, schmale Taille, Hüfte, zwei Linien für die Brust. Zopf und rote Jacke. Selbstbewusst.',
+    jdutt: 'Lässiger Dutt, enger Ringelpulli, dunkleres Rot im Haar. Sportlich und schlagfertig.', jkurz: 'Kurze Haare, blaue Regenjacke, Sommersprossen. Kess, mit frechem Blick.',
+    jjanosch: 'Am meisten Janosch: runder Kopf, rote Wangen, kleiner Körper, trotzdem mit Taille. Süß und keck.'},
+  harms: {bisher: 'Heute in der App.', jlatte: 'Lang und dünn wie ein Mast, steht zu gerade. Streng ohne ein Wort.', jknurr: 'Birnennase und grauer Schnauzer, etwas breiter. Knurrt, bevor er redet.',
+    jpedant: 'Klein, glatt rasiert, lange Nase, Brille. Korrekt bis zum Komma.'},
+  hilke: {bisher: 'Heute in der App.', jhafen: 'Rundlicher, Knollennase, rote Wangen. Die Chefin vom Hafen.'},
+  klabauter: {bisher: 'Heute in der App.', jgrau: 'Grauer Papagei mit dunklem Schnabel und größerem Kopf. Sieht klug aus, redet Quatsch.', jbunt: 'Knallbunt und rund, großer Kopf. Ein Papagei wie aus dem Bilderbuch.'},
+  backbord: {bisher: 'Heute in der App.', jkugel: 'Mit weißem Latz. (Den Körperbau der Katze kann die Zeichenmaschine noch nicht ändern, nur Fell und Kopf.)', jsocke: 'Mit weißen Pfoten wie Socken.'}
+};
+const NAME = {hinnerk: "Käpt'n Hinnerk", smilla: 'Skipperin Smilla', harms: 'Kapitän Harms', hilke: 'Hafenmeisterin Hilke', klabauter: 'Papagei Klabauter', backbord: 'Bordkatze Backbord'};
+const SATZ = {hinnerk: 'Moin. Dat is die Frieda.', smilla: 'Den Schlüssel nehm ich mal.', harms: 'Ich bin dein Prüfer.', hilke: 'Erst melden, dann festmachen.', klabauter: 'Patina! Patina!', backbord: 'Miau.'};
+const REIHE = {hinnerk: ['walross', 'jbirne', 'jhutzel', 'jbaer', 'jfischer'], smilla: ['bisher', 'jskipperin', 'jdutt', 'jkurz', 'jjanosch'], harms: ['bisher', 'jlatte', 'jknurr', 'jpedant'],
+  hilke: ['bisher', 'jhafen'], klabauter: ['bisher', 'jgrau', 'jbunt'], backbord: ['bisher', 'jkugel', 'jsocke']};
+let wer = 'alle', fav = []; try { fav = JSON.parse(localStorage.getItem('janosch-fav') || '[]'); } catch (e) {}
+const merk = () => { try { localStorage.setItem('janosch-fav', JSON.stringify(fav)); } catch (e) {} };
+const tier = id => !!F.FIG[id].tier;
+const hoehe = (id, v) => ((V[id][v] || {}).h || F.FIG[id].h);
+
+/* drei Bilder je Variante */
+function vorn(id, v) {
+  const o = {blick: 'vorn', pose: tier(id) ? 'sitzen' : 'stehen', var: v, dreh: false};
+  const h = tier(id) ? 50 : hoehe(id, v) * 1.22;
+  return `<svg viewBox="${tier(id) ? '-30 -54 60 62' : `-${r1(h * .38)} ${r1(-h)} ${r1(h * .76)} ${r1(h + 6)}`}"><g class="atmen">${F.figur(id, o)}</g></svg>`;
+}
+function seite(id, v) {
+  const h = tier(id) ? 50 : hoehe(id, v) * 1.22;
+  return `<svg viewBox="${tier(id) ? '-34 -54 68 62' : `-${r1(h * .38)} ${r1(-h)} ${r1(h * .76)} ${r1(h + 6)}`}" data-lauf="${id}|${v}"><g class="lg"></g></svg>`;
+}
+function nah(id, v) {
+  if (tier(id)) return `<svg viewBox="-20 -52 40 48" data-nah="${id}|${v}"><g class="ng">${F.figur(id, {blick: 'vorn', pose: 'sitzen', var: v, dreh: false})}</g></svg>`;
+  const T = F.typ(id, {var: v}), sk = hoehe(id, v) / 100, ke = -71 + 20 + 14, ty = ke * T.bh * sk;
+  const tisch = `<path d="M-90 ${r1(ty - 1)} H90 V${r1(ty + 60)} H-90Z" fill="#8a5a33"/><path d="M-90 ${r1(ty - 1)} H90" stroke="#4a2f1c" stroke-width="1.2"/><path d="M-90 ${r1(ty + 3)} H90" stroke="#a8774a" stroke-width=".8" opacity=".7"/>`;
+  return `<svg viewBox="-40 -110 80 100" data-nah="${id}|${v}"><g class="ng atmen">${F.figur(id, {blick: 'vorn', pose: 'tisch', var: v, dreh: false})}</g>${tisch}${F.tischArme(id, {var: v, halt: id === 'smilla' ? 'stift' : 'becher'})}</svg>`;
+}
+/* Nahansicht auf Kopf und Schultern zuschneiden (nach der echten Größe des Kopfes) */
+function zuschneiden(svg) {
+  const g = svg.querySelector('.ng'), kopf = g.querySelector('.kopfg') || g, m = svg.getScreenCTM(); if (!m) return;
+  const r = kopf.getBoundingClientRect(), inv = m.inverse(), p = (x, y) => { const q = svg.createSVGPoint(); q.x = x; q.y = y; return q.matrixTransform(inv); };
+  const a = p(r.left, r.top), b = p(r.right, r.bottom), w = b.x - a.x, hgt = b.y - a.y;
+  if (!(w > 0)) return;
+  const tierNah = svg.dataset.nah && tier(svg.dataset.nah.split('|')[0]);
+  /* Bild 3:4 wie der Rahmen; Mensch: Kopf oben, darunter Schultern und Hände auf dem Tisch. Tier: Kopf groß */
+  const vbW = tierNah ? Math.max(w, hgt) * .95 : w * 2.15, vbH = vbW * 4 / 3, cx = (a.x + b.x) / 2, top = a.y - (tierNah ? vbH * .08 : hgt * .22);
+  svg.setAttribute('viewBox', `${r1(cx - vbW / 2)} ${r1(top)} ${r1(vbW)} ${r1(vbH)}`);
+}
+
+function alles() {
+  $('wer').innerHTML = [['alle', 'Alle'], ...Object.keys(REIHE).map(k => [k, NAME[k]])].map(([k, n]) => `<button data-w="${k}" class="${k === wer ? 'an' : ''}">${n}</button>`).join('');
+  document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { wer = b.dataset.w; alles(); });
+  const keys = wer === 'alle' ? Object.keys(REIHE) : [wer];
+  $('liste').innerHTML = keys.map(id => `<h2>${NAME[id]}</h2>` + REIHE[id].map(v => { const x = V[id][v] || {name: 'Wie bisher', kurz: '–'}, key = id + ':' + v;
+    return `<div class="karte" data-id="${id}" data-v="${v}"><button class="herz" data-f="${key}" aria-pressed="${fav.includes(key)}" aria-label="Merken">♥</button>
+      <div class="kopf"><span class="nr">${x.kurz}</span><b>${x.name}${v === 'walross' || v === 'bisher' ? ' (heute)' : ''}</b></div>
+      <div class="drei"><div class="bild">${vorn(id, v)}<small>${tier(id) ? 'sitzend' : 'von vorn'}</small></div><div class="bild">${seite(id, v)}<small>${tier(id) ? 'unterwegs' : 'im Gehen'}</small></div><div class="bild nah">${nah(id, v)}<small>ganz nah</small></div></div>
+      <p class="text">${(TEXT[id] || {})[v] || ''}</p></div>`; }).join('')).join('');
+  requestAnimationFrame(() => document.querySelectorAll('svg[data-nah]').forEach(zuschneiden));
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.f, i = fav.indexOf(k); if (i < 0) fav.push(k); else fav.splice(i, 1); b.setAttribute('aria-pressed', String(i < 0)); merk(); zahl(); });
+  document.querySelectorAll('.karte').forEach(k => k.onclick = () => reden(k));
+  zahl();
+}
+/* Gehen: Seitenansicht in 12 Bildern je Schritt, vorab gerechnet */
+const vorrat = new Map();
+function bild(id, v, ph) {
+  const key = id + v + ph; if (vorrat.has(key)) return vorrat.get(key);
+  const f = F.FIG[id], o = {blick: 'seite', var: v, dreh: false};
+  if (f.tier === 'papagei') { o.pose = 'fliegen'; o.schlag = ph / 12; o.t = ph / 12; }
+  else if (f.tier === 'katze') { o.pose = 'laufen'; o.gang = {art: f.gangStd || 'schleichen', t: ph / 12}; }
+  else o.gang = {art: f.gangStd || 'normal', t: ph / 12};
+  const s = F.figur(id, o); vorrat.set(key, s); return s;
+}
+let t0 = performance.now(), letzt = -1;
+function tick() {
+  const ph = Math.floor((performance.now() - t0) / 1000 * 10) % 12;
+  if (ph !== letzt) { letzt = ph; document.querySelectorAll('svg[data-lauf]').forEach(s => { const r = s.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const [id, v] = s.dataset.lauf.split('|'); s.querySelector('.lg').innerHTML = bild(id, v, ph); }); }
+  requestAnimationFrame(tick);
+}
+/* Reden: Mund in der Nahansicht und von vorn, Gratis-Stimme des Geräts wenn vorhanden */
+function reden(k) {
+  const id = k.dataset.id, gs = [...k.querySelectorAll('.ng, .atmen')], tA = performance.now(); let an = true;
+  try { const u = new SpeechSynthesisUtterance(SATZ[id]); u.lang = 'de-DE'; u.pitch = id === 'klabauter' ? 1.8 : id === 'smilla' || id === 'hilke' ? 1.15 : .8; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  const lauf = () => { if (!an) return; const t = (performance.now() - tA) / 1000; gs.forEach(g => F.mund(g, Math.abs(Math.sin(t * 10.5)) * (.55 + .45 * Math.abs(Math.sin(t * 2.3))))); requestAnimationFrame(lauf); };
+  lauf(); setTimeout(() => { an = false; gs.forEach(g => F.mund(g, 0)); }, 1900);
+}
+function zahl() { $('zahl').textContent = fav.length ? `${fav.length} markiert` : 'Noch nichts markiert'; }
+$('kopie').onclick = () => {
+  const t = 'Crew mit Janosch-Blick – meine Auswahl\n' + (fav.length ? fav.map(k => { const [id, v] = k.split(':'), x = V[id][v] || {}; return `- ${NAME[id]}: ${x.kurz || ''} ${x.name || v}`; }).join('\n') : '- (nichts markiert)');
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('zahl').textContent = 'Kopiert. Füg es im Chat ein.'; }).catch(() => prompt('Kopieren:', t));
+};
+alles(); requestAnimationFrame(tick);
+window.JANOSCH = {alles};
+})();
+</script>
+</body>
+</html>
